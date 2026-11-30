@@ -15,7 +15,6 @@ import { RiAlertLine, RiCodeLine, RiDownloadLine, RiRestartLine } from '@remixic
 import { CATEGORY_ORDER, TokenEditor } from './TokenEditor'
 import { TokenPreview } from './TokenPreview'
 import type {
-  ContrastMode,
   ResolvedTokenEntry,
   ThemeMode,
   Token,
@@ -43,7 +42,6 @@ export function TokenPlayground() {
   const [level, setLevel] = useState<TokenLevel>('all')
   const [selectedShade, setSelectedShade] = useState<Record<string, string>>({})
   const [paletteTools, setPaletteTools] = useState<Set<string>>(() => new Set())
-  const [swatchContrastMode, setSwatchContrastMode] = useState<ContrastMode>('lc-white')
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false)
 
   const [activeModal, setActiveModal] = useState<ActiveModalType>(null)
@@ -157,8 +155,6 @@ export function TokenPlayground() {
     setCategory(cat)
     const editorBody = document.getElementById('playground-editor-body')
     if (editorBody) editorBody.scrollTop = 0
-    const previewSec = document.getElementById(`pv-${cat}`)
-    if (previewSec) previewSec.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }, [])
 
   const handleSelectShade = useCallback((parentId: string, tokenId: string) => {
@@ -371,13 +367,10 @@ export function TokenPlayground() {
 
         <TokenPreview
           tokens={derived.tokens}
-          resolved={derived.resolved}
           theme={theme}
           sidebarCollapsed={sidebarCollapsed}
-          swatchContrastMode={swatchContrastMode}
           onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
           onThemeChange={handleThemeChange}
-          onSwatchContrastChange={setSwatchContrastMode}
           onJump={handleJump}
         />
       </div>
