@@ -119,7 +119,28 @@ import {
   TreeItemContent,
   TreeSection
 } from '@pact-design/react'
-import { ColorPalette } from '../demos/ColorPalette'
+import {
+  ColorGlobalPaletteDemo,
+  ColorSemanticDemo,
+  ColorSurfaceDemo,
+  ColorTextBorderDemo,
+  OpacityTokensDemo
+} from '../demos/ColorTokensDemo'
+import {
+  BorderTokensDemo,
+  ElevationShadowDemo,
+  ElevationZIndexDemo,
+  FocusRingDemo
+} from '../demos/ElevationTokensDemo'
+import { MotionDurationDemo, MotionEasingDemo } from '../demos/MotionTokensDemo'
+import { SizingControlDemo, SizingIconDemo, SizingScaleDemo } from '../demos/SizingTokensDemo'
+import { SpacingPaddingDemo, SpacingScaleDemo } from '../demos/SpacingTokensDemo'
+import {
+  TypographySizesDemo,
+  TypographyStylesDemo,
+  TypographyTabularDemo,
+  TypographyWeightsDemo
+} from '../demos/TypographyTokensDemo'
 import { CodeBlock } from './CodeBlock'
 import { CodeDemo } from './CodeDemo'
 import { ComponentPreview } from './ComponentPreview'
@@ -206,7 +227,26 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   tr: (props: ComponentPropsWithoutRef<'tr'>) => (
     <tr className="hover:bg-hover last:[&_td]:border-b-0" {...props} />
   ),
-  ColorPalette,
+  ColorGlobalPaletteDemo,
+  ColorSemanticDemo,
+  ColorSurfaceDemo,
+  ColorTextBorderDemo,
+  OpacityTokensDemo,
+  BorderTokensDemo,
+  ElevationShadowDemo,
+  ElevationZIndexDemo,
+  FocusRingDemo,
+  MotionDurationDemo,
+  MotionEasingDemo,
+  SizingControlDemo,
+  SizingIconDemo,
+  SizingScaleDemo,
+  SpacingPaddingDemo,
+  SpacingScaleDemo,
+  TypographySizesDemo,
+  TypographyStylesDemo,
+  TypographyTabularDemo,
+  TypographyWeightsDemo,
   CodeDemo,
   ComponentPreview,
   Autocomplete,
