@@ -20,6 +20,7 @@ import {
 } from '@remixicon/react'
 import { navSections, type NavItem } from '../../config/navigation'
 import type { ThemeMode } from '../../types/tokens'
+import { GlobalSearch } from './GlobalSearch'
 import { ThemeCustomizer } from './ThemeCustomizer'
 
 type ThemePreference = ThemeMode | 'system'
@@ -128,9 +129,9 @@ export function RootLayout() {
 
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-base text-fg">
-      <header className="flex items-center shrink-0 bg-layer-1 w-full justify-between py-sm px-xl border-b border-default">
-        <div className="flex w-full">
-          <Link to="/" className="flex items-center">
+      <header className="flex items-center shrink-0 bg-layer-1 w-full justify-between gap-md py-sm px-xl border-b border-default">
+        <div className="flex items-center gap-lg flex-1 min-w-0">
+          <Link to="/" className="flex items-center shrink-0">
             <img
               src={logoSrc}
               width={268}
@@ -139,9 +140,11 @@ export function RootLayout() {
               alt="Pact Design"
             />
           </Link>
+
+          <GlobalSearch />
         </div>
 
-        <div className="flex w-full justify-end">
+        <div className="flex shrink-0 justify-end">
           <div className="flex items-center gap-xs">
             <Button
               variant={isTokenPlayground ? 'primary' : 'secondary'}

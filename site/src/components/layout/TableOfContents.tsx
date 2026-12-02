@@ -20,6 +20,7 @@ function slugify(text: string): string {
 
 export function TableOfContents({ pageTitle = '總覽' }: TableOfContentsProps) {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const routerHash = useRouterState({ select: (s) => s.location.hash })
   const [headings, setHeadings] = useState<TocHeading[]>([])
   const [activeId, setActiveId] = useState<string>('page-overview')
 
@@ -32,10 +33,14 @@ export function TableOfContents({ pageTitle = '總覽' }: TableOfContentsProps) 
       const elements = Array.from(article.querySelectorAll('h2[data-doc-heading]')).filter(
         (el) => !el.closest('[data-component-preview]')
       )
+      const seen = new Map<string, number>()
       const extracted: TocHeading[] = elements.map((el, index) => {
         const rawText = (el.textContent ?? '').trim()
         if (!el.id) {
-          el.id = slugify(rawText) || `section-${index + 1}`
+          const baseId = slugify(rawText) || `section-${index + 1}`
+          const count = seen.get(baseId) ?? 0
+          seen.set(baseId, count + 1)
+          el.id = count === 0 ? baseId : `${baseId}-${count + 1}`
         }
         return {
           id: el.id,
@@ -49,11 +54,28 @@ export function TableOfContents({ pageTitle = '總覽' }: TableOfContentsProps) 
       ]
 
       setHeadings(allItems)
+
+      const rawHash = (routerHash || window.location.hash).replace(/^#/, '')
+      if (rawHash) {
+        let targetId = rawHash
+        try {
+          targetId = decodeURIComponent(rawHash)
+        } catch {
+          // Keep raw hash if malformed
+        }
+        const targetEl = document.getElementById(targetId)
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          setActiveId(targetId)
+          return
+        }
+      }
+
       setActiveId('page-overview')
     }, 60)
 
     return () => clearTimeout(timer)
-  }, [pathname, pageTitle])
+  }, [pathname, routerHash, pageTitle])
 
   // Track active heading as user scrolls inside <main>
   useEffect(() => {

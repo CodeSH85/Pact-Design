@@ -2,6 +2,24 @@
 
 declare module 'virtual:uno.css' {}
 
+declare module 'virtual:pact-search-index' {
+  export interface SearchDocumentEntry {
+    id: string
+    kind: 'page' | 'section'
+    group: string
+    pageId: string
+    pageTitle: string
+    title: string
+    route: string
+    hash?: string
+    description: string
+    content: string
+  }
+
+  export const searchIndex: SearchDocumentEntry[]
+  export default searchIndex
+}
+
 declare module '*.mdx' {
   import type { ComponentType } from 'react'
   import type { useMDXComponents } from '@mdx-js/react'
