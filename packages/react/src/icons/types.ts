@@ -12,8 +12,13 @@ export type IconSlot = ReactNode | IconComponent
 
 export type PactIconName =
   | 'chevronDown'
+  | 'chevronUp'
   | 'chevronRight'
   | 'chevronLeft'
+  | 'chevronsLeft'
+  | 'chevronsRight'
+  | 'sort'
+  | 'moreHorizontal'
   | 'check'
   | 'indeterminate'
   | 'close'
