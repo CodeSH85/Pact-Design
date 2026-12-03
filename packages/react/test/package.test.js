@@ -47,10 +47,15 @@ const COMPONENTS = [
   'Radio',
   'Separator',
   'Sheet',
-  'Tree'
+  'Tree',
+  'Virtualizer',
+  'Table',
+  'Pagination'
 ]
 
 const PURE_DISPLAY_COMPONENTS = new Set(['Badge'])
+const CUSTOM_COMPOSED_COMPONENTS = new Set(['Pagination'])
+const HEADLESS_COMPONENTS = new Set(['Virtualizer'])
 
 const DISABLEABLE_COMPONENTS = [
   'Autocomplete',
@@ -67,12 +72,14 @@ const DISABLEABLE_COMPONENTS = [
   'FileTrigger',
   'ListBox',
   'Menu',
+  'Pagination',
   'Radio',
   'SearchField',
   'Select',
   'Slider',
   'Switch',
   'Tab',
+  'Table',
   'TextField',
   'ToggleButton',
   'Tooltip',
@@ -218,7 +225,7 @@ describe('@pact-design/react package integrity', () => {
       assert.ok(fs.existsSync(compPath), `${name}/${name}.tsx must exist`)
 
       const compContent = fs.readFileSync(compPath, 'utf-8')
-      if (!PURE_DISPLAY_COMPONENTS.has(name)) {
+      if (!PURE_DISPLAY_COMPONENTS.has(name) && !CUSTOM_COMPOSED_COMPONENTS.has(name)) {
         assert.match(compContent, /react-aria-components/, `${name}.tsx must use react-aria-components`)
       }
 
@@ -308,7 +315,10 @@ describe('@pact-design/react package integrity', () => {
         .flatMap((m) => m[1].split(/\s+/))
         .filter((cls) => cls.startsWith('pd-'))
 
-      assert.ok(referencedClasses.length > 0, `${rel} must reference semantic pd-* CSS classes`)
+      const compName = path.basename(compPath, '.tsx')
+      if (!HEADLESS_COMPONENTS.has(compName)) {
+        assert.ok(referencedClasses.length > 0, `${rel} must reference semantic pd-* CSS classes`)
+      }
 
       for (const cls of new Set(referencedClasses)) {
         if (!definedClasses.has(cls)) {
