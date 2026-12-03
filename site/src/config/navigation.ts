@@ -59,6 +59,7 @@ export const navSections: NavSection[] = [
       { id: 'list-box', label: 'ListBox 選項清單', title: 'ListBox 選項清單', to: '/components/$id', params: { id: 'list-box' } },
       { id: 'menu', label: 'Menu 選單', title: 'Menu 選單', to: '/components/$id', params: { id: 'menu' } },
       { id: 'modal', label: 'Modal 互動視窗', title: 'Modal 互動視窗', to: '/components/$id', params: { id: 'modal' } },
+      { id: 'pagination', label: 'Pagination 分頁', title: 'Pagination 分頁', to: '/components/$id', params: { id: 'pagination' } },
       { id: 'popover', label: 'Popover 浮動視窗', title: 'Popover 浮動視窗', to: '/components/$id', params: { id: 'popover' } },
       { id: 'radio', label: 'Radio 單選按鈕', title: 'Radio 單選按鈕', to: '/components/$id', params: { id: 'radio' } },
       { id: 'search-field', label: 'SearchField 搜尋欄位', title: 'SearchField 搜尋欄位', to: '/components/$id', params: { id: 'search-field' } },
@@ -67,12 +68,14 @@ export const navSections: NavSection[] = [
       { id: 'sheet', label: 'Sheet 側邊抽屜', title: 'Sheet 側邊抽屜', to: '/components/$id', params: { id: 'sheet' } },
       { id: 'slider', label: 'Slider 滑桿', title: 'Slider 滑桿', to: '/components/$id', params: { id: 'slider' } },
       { id: 'switch', label: 'Switch 開關', title: 'Switch 開關', to: '/components/$id', params: { id: 'switch' } },
+      { id: 'table', label: 'Table 資料表', title: 'Table 資料表', to: '/components/$id', params: { id: 'table' } },
       { id: 'tabs', label: 'Tabs 頁籤', title: 'Tabs 頁籤', to: '/components/$id', params: { id: 'tabs' } },
       { id: 'text-field', label: 'TextField 文字輸入框', title: 'TextField 文字輸入框', to: '/components/$id', params: { id: 'text-field' } },
       { id: 'toast', label: 'Toast 訊息通知', title: 'Toast 訊息通知', to: '/components/$id', params: { id: 'toast' } },
       { id: 'toggle-button', label: 'ToggleButton 切換按鈕', title: 'ToggleButton 切換按鈕', to: '/components/$id', params: { id: 'toggle-button' } },
       { id: 'tooltip', label: 'Tooltip 工具提示', title: 'Tooltip 工具提示', to: '/components/$id', params: { id: 'tooltip' } },
       { id: 'tree', label: 'Tree 樹狀列表', title: 'Tree 樹狀列表', to: '/components/$id', params: { id: 'tree' } },
+      { id: 'virtualizer', label: 'Virtualizer 虛擬捲動', title: 'Virtualizer 虛擬捲動', to: '/components/$id', params: { id: 'virtualizer' } },
       { id: 'components-playground', label: 'Playground', title: 'Playground', to: '/components/playground' }
     ]
   }
