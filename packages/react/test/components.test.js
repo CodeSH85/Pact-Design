@@ -16,12 +16,30 @@ import {
   DatePicker,
   Disclosure,
   FileTrigger,
+  getPaginationRange,
+  GridLayout,
+  ListBox,
+  ListBoxItem,
+  ListLayout,
   ModalCloseButton,
+  Pagination,
+  ResizableTableContainer,
+  resolveVirtualLayout,
   SearchField,
   Select,
   SelectItem,
   Switch,
-  TextField
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableColumnResizer,
+  TableHeader,
+  TableLayout,
+  TableRow,
+  TextField,
+  Virtualizer,
+  WaterfallLayout
 } from '../dist/index.js'
 
 const h = React.createElement
@@ -243,5 +261,199 @@ describe('@pact-design/react component contracts (SSR)', () => {
 
     const disclosureHtml = renderToStaticMarkup(h(Disclosure, { title: 'Details' }, 'Body'))
     assert.match(disclosureHtml, /pd-button pd-disclosure-trigger/)
+  })
+
+  it('resolves Virtualizer layout presets and virtualizes collections', () => {
+    assert.equal(resolveVirtualLayout(), ListLayout)
+    assert.equal(resolveVirtualLayout('list'), ListLayout)
+    assert.equal(resolveVirtualLayout('table'), TableLayout)
+    assert.equal(resolveVirtualLayout('grid'), GridLayout)
+    assert.equal(resolveVirtualLayout('waterfall'), WaterfallLayout)
+    assert.equal(resolveVirtualLayout(GridLayout), GridLayout)
+
+    const virtualListHtml = renderToStaticMarkup(
+      h(
+        Virtualizer,
+        { layout: 'list', layoutOptions: { rowSize: 32 } },
+        h(
+          ListBox,
+          { 'aria-label': 'Virtual items', items: [{ id: '1', name: 'Alpha' }, { id: '2', name: 'Beta' }] },
+          (item) => h(ListBoxItem, { id: item.id }, item.name)
+        )
+      )
+    )
+    assert.match(virtualListHtml, /pd-listbox/)
+    assert.match(virtualListHtml, /role="listbox"/)
+  })
+
+  it('supports Table compositional slots, data shorthand, sorting, selection, resizable, and virtual mode', () => {
+    // Compositional slots with sorting, selection checkboxes, and disabled row
+    const slotTableHtml = renderToStaticMarkup(
+      h(
+        Table,
+        {
+          'aria-label': 'Users',
+          size: 'sm',
+          striped: true,
+          bordered: true,
+          selectionMode: 'multiple',
+          sortDescriptor: { column: 'name', direction: 'ascending' }
+        },
+        h(
+          TableHeader,
+          null,
+          h(TableColumn, { id: 'name', isRowHeader: true, allowsSorting: true, icons: { sortAsc: CustomSvgIcon } }, 'Name'),
+          h(TableColumn, { id: 'role', allowsSorting: true, align: 'end' }, 'Role')
+        ),
+        h(
+          TableBody,
+          null,
+          h(
+            TableRow,
+            { id: '1' },
+            h(TableCell, null, 'Ada'),
+            h(TableCell, { align: 'end', truncate: true }, 'Admin')
+          ),
+          h(
+            TableRow,
+            { id: '2', disabled: true },
+            h(TableCell, null, 'Grace'),
+            h(TableCell, { align: 'end' }, 'Maintainer')
+          )
+        )
+      )
+    )
+    assert.match(slotTableHtml, /<table[^>]*class="pd-table"/)
+    assert.match(slotTableHtml, /data-size="sm"/)
+    assert.match(slotTableHtml, /data-striped=""/)
+    assert.match(slotTableHtml, /data-bordered=""/)
+    assert.match(slotTableHtml, /pd-table-selection-column/)
+    assert.match(slotTableHtml, /pd-table-selection-cell/)
+    assert.match(slotTableHtml, /pd-checkbox/)
+    assert.match(slotTableHtml, /data-custom-icon="component"/)
+    assert.match(slotTableHtml, /data-sort-direction="ascending"/)
+    assert.match(slotTableHtml, /data-align="end"/)
+    assert.match(slotTableHtml, /data-truncate=""/)
+    assert.match(slotTableHtml, /data-disabled="true"/)
+    assert.match(slotTableHtml, /Ada/)
+    assert.match(slotTableHtml, /Grace/)
+
+    // Data-driven shorthand (columns + data) with resizable container
+    const dataTableHtml = renderToStaticMarkup(
+      h(Table, {
+        'aria-label': 'Projects',
+        resizable: true,
+        columns: [
+          { id: 'name', header: 'Project', isRowHeader: true, defaultWidth: 200 },
+          { id: 'status', header: 'Status', renderCell: (row) => `${row.status}!` }
+        ],
+        data: [
+          { id: 'p1', name: 'Pact Tokens', status: 'Active' },
+          { id: 'p2', name: 'Pact React', status: 'Beta' }
+        ]
+      })
+    )
+    assert.match(dataTableHtml, /pd-table-container/)
+    assert.match(dataTableHtml, /pd-table-resizer/)
+    assert.match(dataTableHtml, /Pact Tokens/)
+    assert.match(dataTableHtml, /Active!/)
+
+    // Built-in virtual scrolling renders div grid with data-virtual and custom height variable
+    const virtualTableHtml = renderToStaticMarkup(
+      h(Table, {
+        'aria-label': 'Virtual Table',
+        virtual: { height: 360, rowHeight: 36 },
+        columns: [
+          { id: 'id', header: 'ID', isRowHeader: true },
+          { id: 'label', header: 'Label' }
+        ],
+        items: [
+          { id: 'r1', label: 'Row 1' },
+          { id: 'r2', label: 'Row 2' }
+        ]
+      })
+    )
+    assert.match(virtualTableHtml, /<div[^>]*class="pd-table"/)
+    assert.match(virtualTableHtml, /data-virtual=""/)
+    assert.match(virtualTableHtml, /--pd-table-virtual-height:360px/)
+
+    // Explicit ResizableTableContainer + TableColumnResizer composition
+    const manualResizableHtml = renderToStaticMarkup(
+      h(
+        ResizableTableContainer,
+        null,
+        h(
+          Table,
+          { 'aria-label': 'Manual resizable' },
+          h(
+            TableHeader,
+            null,
+            h(TableColumn, { id: 'col1', isRowHeader: true }, 'Col 1', h(TableColumnResizer))
+          ),
+          h(TableBody, null, h(TableRow, { id: '1' }, h(TableCell, null, 'Val 1')))
+        )
+      )
+    )
+    assert.match(manualResizableHtml, /pd-table-container/)
+    assert.match(manualResizableHtml, /pd-table-resizer/)
+  })
+
+  it('computes deterministic Pagination ranges across boundary and ellipsis states', () => {
+    const toTokens = (opts) => getPaginationRange(opts).map((item) => (
+      item.type === 'page' ? item.value : '...'
+    ))
+
+    assert.deepEqual(toTokens({ page: 1, total: 1 }), [1])
+    assert.deepEqual(toTokens({ page: 1, total: 5 }), [1, 2, 3, 4, 5])
+    assert.deepEqual(toTokens({ page: 4, total: 7 }), [1, 2, 3, 4, 5, 6, 7])
+    assert.deepEqual(toTokens({ page: 1, total: 10 }), [1, 2, 3, 4, 5, '...', 10])
+    assert.deepEqual(toTokens({ page: 5, total: 10 }), [1, '...', 4, 5, 6, '...', 10])
+    assert.deepEqual(toTokens({ page: 10, total: 10 }), [1, '...', 6, 7, 8, 9, 10])
+    assert.deepEqual(toTokens({ page: 99, total: 10 }), [1, '...', 6, 7, 8, 9, 10])
+    assert.deepEqual(toTokens({ page: -3, total: 10 }), [1, 2, 3, 4, 5, '...', 10])
+    assert.deepEqual(toTokens({ page: 5, total: 10, boundaryCount: 0, siblingCount: 1 }), ['...', 4, 5, 6, '...'])
+    assert.deepEqual(toTokens({ page: 1, total: 10, boundaryCount: 0, siblingCount: 1 }), [1, 2, 3, '...'])
+  })
+
+  it('renders accessible Pagination in default, compact, link, disabled, and custom-icon modes', () => {
+    const defaultHtml = renderToStaticMarkup(
+      h(Pagination, {
+        total: 10,
+        page: 1,
+        showFirstLast: true,
+        icons: { previous: CustomSvgIcon }
+      })
+    )
+    assert.match(defaultHtml, /<nav[^>]*aria-label="Pagination"/)
+    assert.match(defaultHtml, /pd-pagination-list/)
+    assert.match(defaultHtml, /aria-current="page"/)
+    assert.match(defaultHtml, /data-current=""/)
+    assert.match(defaultHtml, /pd-button pd-pagination-button/)
+    assert.match(defaultHtml, /pd-pagination-ellipsis/)
+    assert.match(defaultHtml, /aria-label="First page"[^>]*disabled=""|disabled=""[^>]*aria-label="First page"/)
+    assert.match(defaultHtml, /aria-label="Previous page"[^>]*disabled=""|disabled=""[^>]*aria-label="Previous page"/)
+    assert.match(defaultHtml, /data-custom-icon="component"/)
+
+    const compactHtml = renderToStaticMarkup(
+      h(Pagination, { total: 12, page: 3, variant: 'compact', size: 'md' })
+    )
+    assert.match(compactHtml, /data-variant="compact"/)
+    assert.match(compactHtml, /data-size="md"/)
+    assert.match(compactHtml, /pd-pagination-compact-status[^>]*>3 \/ 12</)
+
+    const linkHtml = renderToStaticMarkup(
+      h(Pagination, { total: 5, page: 2, getPageHref: (p) => `/items?page=${p}` })
+    )
+    assert.match(linkHtml, /<a[^>]*href="\/items\?page=1"/)
+    assert.match(linkHtml, /<a[^>]*href="\/items\?page=3"/)
+
+    const disabledHtml = renderToStaticMarkup(
+      h(Pagination, { total: 5, page: 2, disabled: true })
+    )
+    const isDisabledHtml = renderToStaticMarkup(
+      h(Pagination, { total: 5, page: 2, isDisabled: true })
+    )
+    assert.match(disabledHtml, /data-disabled=""/)
+    assert.equal(disabledHtml, isDisabledHtml)
   })
 })
