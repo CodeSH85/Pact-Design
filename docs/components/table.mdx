@@ -1,0 +1,309 @@
+---
+title: "Table 資料表"
+eyebrow: "元件"
+description: "以結構化行列呈現多維度資料的表格元件，支援排序、批次選取、欄寬調整與大規模資料虛擬捲動。"
+---
+
+<ComponentPreview align="stretch">
+  <Table
+    aria-label="Workspace members"
+    bordered
+    columns={[
+      { id: 'name', header: 'Name', isRowHeader: true },
+      { id: 'role', header: 'Role' },
+      { id: 'region', header: 'Region' },
+      { id: 'status', header: 'Status', align: 'end' }
+    ]}
+    items={[
+      { id: '1', name: 'Avery Lin', role: 'Design Lead', region: 'Taipei', status: 'Active' },
+      { id: '2', name: 'Jordan Chen', role: 'Frontend Engineer', region: 'Tokyo', status: 'Active' },
+      { id: '3', name: 'Morgan Wu', role: 'Product Manager', region: 'London', status: 'Away' }
+    ]}
+  />
+</ComponentPreview>
+
+```tsx
+import { Table } from '@pact-design/react'
+
+const columns = [
+  { id: 'name', header: 'Name', isRowHeader: true },
+  { id: 'role', header: 'Role' },
+  { id: 'region', header: 'Region' },
+  { id: 'status', header: 'Status', align: 'end' as const }
+]
+
+const items = [
+  { id: '1', name: 'Avery Lin', role: 'Design Lead', region: 'Taipei', status: 'Active' },
+  { id: '2', name: 'Jordan Chen', role: 'Frontend Engineer', region: 'Tokyo', status: 'Active' },
+  { id: '3', name: 'Morgan Wu', role: 'Product Manager', region: 'London', status: 'Away' }
+]
+
+<Table
+  aria-label="Workspace members"
+  bordered
+  columns={columns}
+  items={items}
+/>
+```
+
+## 何時使用
+
+- 適合呈現結構化清單、報表數據、系統記錄與管理後台資源，讓使用者快速橫向比對同一欄位的數值與狀態。
+- 提供資料驅動速寫模式與組合式子元件兩種寫法：一般清單可直接傳入 `columns` 與 `items`，需要高度客製化欄位結構或表尾摘要時則可組合 `TableHeader`、`TableBody`、`TableRow` 與 `TableCell`。
+- 面對數百筆以上的大規模記錄時，可啟用內建 `virtual` 虛擬捲動維持流暢操作，或搭配 **Pagination 分頁** 進行分段瀏覽。
+- 若資料僅為單一維度的選項清單，建議改用 **ListBox 選項清單**；若具有多層父子隸屬關係，請使用 **Tree 樹狀列表**。
+
+## 密度與視覺樣式
+
+透過 `size` 在精實的 `sm`、標準的 `md` 與寬鬆的 `lg` 三種列高密度間切換，並可視版面需求開啟 `striped` 斑馬紋或 `bordered` 格線外框。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col gap-md">
+    <Table
+      aria-label="Compact striped table"
+      size="sm"
+      striped
+      bordered
+      columns={[
+        { id: 'key', header: 'Key', isRowHeader: true },
+        { id: 'environment', header: 'Environment' },
+        { id: 'latency', header: 'Latency', align: 'end' }
+      ]}
+      items={[
+        { id: 'r1', key: 'edge-us-01', environment: 'Production', latency: '14 ms' },
+        { id: 'r2', key: 'edge-eu-02', environment: 'Production', latency: '29 ms' },
+        { id: 'r3', key: 'edge-ap-03', environment: 'Staging', latency: '41 ms' }
+      ]}
+    />
+  </div>
+</ComponentPreview>
+
+```tsx
+<Table
+  aria-label="Compact striped table"
+  size="sm"
+  striped
+  bordered
+  columns={columns}
+  items={items}
+/>
+```
+
+## 排序與多選
+
+透過組合式結構搭配 `allowsSorting`、`sortDescriptor` 與 `onSortChange` 可實現欄位排序；開啟 `selectionMode="multiple"` 時，表頭與每一列會自動配置選取核取方塊與全選功能。
+
+<ComponentPreview align="stretch">
+  <TableSortableDemo />
+</ComponentPreview>
+
+```tsx
+import { useMemo, useState } from 'react'
+import {
+  Badge,
+  Table,
+  TableBody,
+  TableCell,
+  TableColumn,
+  TableHeader,
+  TableRow
+} from '@pact-design/react'
+
+function SortableTable({ rows }) {
+  const [sortDescriptor, setSortDescriptor] = useState({
+    column: 'latencyMs',
+    direction: 'ascending' as const
+  })
+
+  const sorted = useMemo(() => {
+    return [...rows].sort((a, b) => {
+      const col = sortDescriptor.column
+      const cmp = typeof a[col] === 'number'
+        ? a[col] - b[col]
+        : String(a[col]).localeCompare(String(b[col]))
+      return sortDescriptor.direction === 'descending' ? -cmp : cmp
+    })
+  }, [rows, sortDescriptor])
+
+  return (
+    <Table
+      aria-label="Sortable service table"
+      bordered
+      selectionMode="multiple"
+      sortDescriptor={sortDescriptor}
+      onSortChange={setSortDescriptor}
+    >
+      <TableHeader>
+        <TableColumn id="name" isRowHeader allowsSorting>Service</TableColumn>
+        <TableColumn id="region" allowsSorting>Region</TableColumn>
+        <TableColumn id="latencyMs" align="end" allowsSorting>Latency</TableColumn>
+        <TableColumn id="status" allowsSorting>Status</TableColumn>
+      </TableHeader>
+      <TableBody items={sorted}>
+        {(item) => (
+          <TableRow id={item.id}>
+            <TableCell>{item.name}</TableCell>
+            <TableCell>{item.region}</TableCell>
+            <TableCell align="end">{item.latencyMs} ms</TableCell>
+            <TableCell>
+              <Badge size="xs">{item.status}</Badge>
+            </TableCell>
+          </TableRow>
+        )}
+      </TableBody>
+    </Table>
+  )
+}
+```
+
+## 可調整欄寬
+
+設定 `resizable` 會自動包覆橫向捲動容器，並在各欄標題右側加上拖曳把手，使用者可用滑鼠拖曳或鍵盤方向鍵微調欄寬。
+
+<ComponentPreview align="stretch">
+  <TableResizableDemo />
+</ComponentPreview>
+
+```tsx
+<Table
+  aria-label="Resizable service table"
+  resizable
+  bordered
+  columns={[
+    { id: 'name', header: 'Service', isRowHeader: true, defaultWidth: '38%', minWidth: 120 },
+    { id: 'region', header: 'Region', defaultWidth: '24%', minWidth: 100 },
+    { id: 'latencyMs', header: 'Latency', align: 'end', defaultWidth: '18%', minWidth: 84 },
+    { id: 'status', header: 'Status', defaultWidth: '20%', minWidth: 96 }
+  ]}
+  items={items}
+/>
+```
+
+## 虛擬捲動
+
+設定 `virtual` 為 `true` 或傳入設定物件即可啟用內建虛擬捲動，僅渲染可視範圍內的資料列，同時依 `size` 自動套用對應列高，適合數百至數萬筆資料的流暢瀏覽。
+
+<ComponentPreview align="stretch">
+  <TableVirtualDemo />
+</ComponentPreview>
+
+```tsx
+<Table
+  aria-label="Virtualized service records"
+  bordered
+  striped
+  virtual={{ height: 280 }}
+  columns={columns}
+  items={rows}
+/>
+```
+
+## 搭配分頁瀏覽
+
+當需要讓使用者以固定每頁筆數檢視資料並自由跳頁時，可將 `Table` 與 **Pagination 分頁** 組合使用。
+
+<ComponentPreview align="stretch">
+  <TablePaginatedDemo />
+</ComponentPreview>
+
+```tsx
+import { useState } from 'react'
+import { Pagination, Table } from '@pact-design/react'
+
+function PaginatedTable({ allRows, columns }) {
+  const pageSize = 6
+  const [page, setPage] = useState(1)
+  const totalPages = Math.ceil(allRows.length / pageSize)
+  const pageRows = allRows.slice((page - 1) * pageSize, page * pageSize)
+
+  return (
+    <div className="flex flex-col gap-sm">
+      <Table
+        aria-label="Paginated service records"
+        size="sm"
+        bordered
+        columns={columns}
+        items={pageRows}
+      />
+      <Pagination total={totalPages} page={page} onChange={setPage} />
+    </div>
+  )
+}
+```
+
+## API 參考
+
+### Table
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 調整儲存格內距與列高密度；虛擬捲動時會自動對應預設列高與表頭高度。 |
+| `striped` | `boolean` | `false` | 是否啟用偶數列斑馬紋背景。 |
+| `bordered` | `boolean` | `false` | 是否顯示表格外框與欄位垂直分隔線。 |
+| `stickyHeader` | `boolean` | `false` | 非虛擬模式下捲動時是否將表頭固定於頂部。 |
+| `virtual` | `boolean \| TableVirtualOptions` | `false` | 啟用內建虛擬捲動，可傳入視窗高度與列高設定物件。 |
+| `resizable` | `boolean` | `false` | 啟用欄寬拖曳調整，並自動包覆捲動容器。 |
+| `columns` | `ReadonlyArray<TableColumnDef<T>>` | `—` | 速寫模式的欄位定義陣列，未傳入 `children` 時自動產生表頭與資料列。 |
+| `items` / `data` | `Iterable<T>` | `—` | 速寫模式的資料集合，`items` 優先於 `data`。 |
+| `getRowId` | `(item: T, index: number) => Key` | `item.id ?? index` | 速寫模式自訂每列唯一鍵值的函式。 |
+| `getRowDisabled` | `(item: T) => boolean` | `—` | 速寫模式判斷特定資料列是否停用。 |
+| `renderEmptyState` | `(props) => ReactNode` | `—` | 資料為空時於表格主體顯示的空狀態內容。 |
+| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'none'` | 設定資料列選取模式，啟用後會自動顯示核取方塊。 |
+| `selectedKeys` / `defaultSelectedKeys` | `'all' \| Iterable<Key>` | `—` | 受控或預設選取的資料列鍵值集合。 |
+| `onSelectionChange` | `(keys: Selection) => void` | `—` | 選取資料列變動時觸發的回呼函式。 |
+| `sortDescriptor` | `SortDescriptor` | `—` | 目前排序欄位與方向。 |
+| `onSortChange` | `(descriptor: SortDescriptor) => void` | `—` | 點擊可排序表頭時觸發的回呼函式。 |
+| `icons` | `TableSortIcons` | `—` | 自訂未排序、升冪與降冪排序圖示。 |
+
+### TableColumnDef
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `id` | `Key` | 必填 | 欄位唯一識別鍵，未設定 `accessor` 時會以此讀取資料屬性。 |
+| `header` | `ReactNode` | 必填 | 顯示於表頭的標題內容。 |
+| `accessor` | `keyof T \| ((item: T) => ReactNode)` | `—` | 指定讀取儲存格資料的欄位鍵或轉換函式。 |
+| `renderCell` | `(item: T) => ReactNode` | `—` | 自訂儲存格渲染內容，優先順序高於 `accessor`。 |
+| `allowsSorting` | `boolean` | `false` | 是否允許使用者點擊此欄表頭進行排序。 |
+| `isRowHeader` | `boolean` | `false` | 標記為主識別欄以供無障礙輔助工具朗讀。 |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | 表頭與儲存格的水平對齊方式。 |
+| `truncate` | `boolean` | `false` | 是否對過長文字套用單行省略號截斷。 |
+| `width` / `defaultWidth` / `minWidth` / `maxWidth` | `ColumnSize` | `—` | 固定、預設、最小與最大欄寬設定。 |
+| `resizable` | `boolean` | 繼承 `Table.resizable` | 單獨控制此欄是否顯示欄寬調整把手。 |
+
+### TableVirtualOptions
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `height` | `number \| string` | `'24rem'` | 虛擬捲動可視區域的高度，例如 `320` 或 `'24rem'`。 |
+| `rowHeight` | `number` | 依 `size` 為 `32` / `40` / `48` | 固定列高像素值。 |
+| `headingHeight` | `number` | 依 `size` 為 `32` / `36` / `40` | 表頭固定高度像素值。 |
+| `estimatedRowHeight` | `number` | `—` | 不定高度資料列的預估列高，取代固定 `rowHeight`。 |
+| `estimatedHeadingHeight` | `number` | `—` | 不定高度表頭的預估高度。 |
+| `shouldObserveItemSize` | `boolean` | `false` | 是否持續偵測內容高度變化並自動更新虛擬版面。 |
+
+### TableColumn
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | 欄位標題水平對齊方式。 |
+| `allowsSorting` | `boolean` | `false` | 是否啟用欄位排序與排序圖示。 |
+| `isRowHeader` | `boolean` | `false` | 將此欄設為列主標題。 |
+| `resizable` | `boolean` | `false` | 是否於欄右側自動渲染欄寬拖曳把手。 |
+| `icons` | `TableSortIcons` | `—` | 自訂此欄的排序圖示。 |
+
+### TableCell
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `align` | `'start' \| 'center' \| 'end'` | `'start'` | 儲存格內容水平對齊方式。 |
+| `truncate` | `boolean` | `false` | 是否於單行超出時顯示省略號。 |
+
+### 子元件
+
+- **`TableHeader`**：表頭容器，於選取模式開啟時會自動插入全選欄位，可透過 `showSelectionColumn={false}` 隱藏。
+- **`TableBody`**：資料列主體容器，支援傳入 `items` 渲染函式與 `renderEmptyState`。
+- **`TableRow`**：單一資料列，支援 `disabled` 或 `isDisabled` 停用整列互動，並可透過 `showSelectionCell={false}` 隱藏核取方塊。
+- **`TableFooter`**：表尾摘要列容器。
+- **`TableColumnResizer`**：獨立欄寬拖曳把手，供完全自訂表頭內容時使用。
+- **`TableLoadMoreItem`**：捲動至底部時觸發分批載入更多資料的輔助項目。
+- **`ResizableTableContainer`**：可調整欄寬的表格外層容器，在未直接使用 `Table` 的 `resizable` 屬性時可手動包覆。
