@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { parseDate, type CalendarDate } from '@internationalized/date'
 import {
   Autocomplete,
@@ -18,8 +18,11 @@ import {
   Form,
   FormActions,
   FormSection,
+  ListBox,
+  ListBoxItem,
   Menu,
   Modal,
+  Pagination,
   Popover,
   Radio,
   RadioGroup,
@@ -32,6 +35,7 @@ import {
   Tab,
   TabList,
   TabPanel,
+  Table,
   Tabs,
   TextField,
   ToggleButton,
@@ -41,8 +45,12 @@ import {
   Tree,
   TreeItem,
   TreeItemContent,
+  Virtualizer,
   toast,
-  type MenuItemData
+  type MenuItemData,
+  type TableColumnDef,
+  type TableProps,
+  type TableSize
 } from '@pact-design/react'
 import {
   RiAddLine,
@@ -67,6 +75,36 @@ interface CityOption {
   name: string
 }
 
+interface PlaygroundTableRow {
+  id: string
+  service: string
+  region: string
+  latencyMs: number
+  status: 'Active' | 'Degraded' | 'Paused'
+}
+
+type PlaygroundSortDescriptor = NonNullable<TableProps['sortDescriptor']>
+
+const TABLE_STATUS_TONE: Record<PlaygroundTableRow['status'], 'success' | 'warning' | 'default'> = {
+  Active: 'success',
+  Degraded: 'warning',
+  Paused: 'default'
+}
+
+function createPlaygroundRows(count: number): PlaygroundTableRow[] {
+  const services = ['Auth', 'Billing', 'Cache', 'Edge', 'Events', 'Metrics', 'Queue', 'Search', 'Storage', 'Webhooks']
+  const regions = ['us-east-1', 'us-west-2', 'eu-west-1', 'eu-central-1', 'ap-northeast-1']
+  const statuses: PlaygroundTableRow['status'][] = ['Active', 'Active', 'Active', 'Degraded', 'Paused']
+
+  return Array.from({ length: count }, (_, index) => ({
+    id: `REC-${String(index + 1).padStart(4, '0')}`,
+    service: `${services[index % services.length]} Worker ${index + 1}`,
+    region: regions[index % regions.length],
+    latencyMs: 14 + ((index * 19) % 135),
+    status: statuses[index % statuses.length]
+  }))
+}
+
 export function ComponentPlayground() {
   const [lastAction, setLastAction] = useState<string>('Ready — interact with any React Aria control below')
   const [checks, setChecks] = useState<CheckOptionsState>({
@@ -83,6 +121,71 @@ export function ComponentPlayground() {
   const [selectedRole, setSelectedRole] = useState<string>('admin')
   const [radioTier, setRadioTier] = useState<string>('system')
   const [selectedFile, setSelectedFile] = useState<string | null>(null)
+  const [tableSize, setTableSize] = useState<TableSize>('md')
+  const [tableVirtual, setTableVirtual] = useState<boolean>(false)
+  const [tableStriped, setTableStriped] = useState<boolean>(false)
+  const [tableResizable, setTableResizable] = useState<boolean>(false)
+  const [tablePage, setTablePage] = useState<number>(1)
+  const [tableSort, setTableSort] = useState<PlaygroundSortDescriptor>({
+    column: 'latencyMs',
+    direction: 'ascending'
+  })
+  const [paginationDemoPage, setPaginationDemoPage] = useState<number>(4)
+
+  const allTableRows = useMemo(() => createPlaygroundRows(500), [])
+  const virtualListItems = useMemo(
+    () => Array.from({ length: 1000 }, (_, index) => ({
+      id: `v-item-${index + 1}`,
+      label: `Token Entry ${String(index + 1).padStart(4, '0')}`
+    })),
+    []
+  )
+
+  const sortedTableRows = useMemo(() => {
+    const source = tableVirtual ? allTableRows : allTableRows.slice(0, 48)
+    const col = tableSort.column as keyof PlaygroundTableRow | undefined
+    if (!col) return source
+
+    return [...source].sort((a, b) => {
+      const first = a[col]
+      const second = b[col]
+      const cmp = typeof first === 'number' && typeof second === 'number'
+        ? first - second
+        : String(first).localeCompare(String(second))
+      return tableSort.direction === 'descending' ? -cmp : cmp
+    })
+  }, [allTableRows, tableSort, tableVirtual])
+
+  const tablePageSize = 6
+  const totalTablePages = Math.ceil(sortedTableRows.length / tablePageSize)
+  const displayedTableRows = useMemo(() => {
+    if (tableVirtual) return sortedTableRows
+    const start = (tablePage - 1) * tablePageSize
+    return sortedTableRows.slice(start, start + tablePageSize)
+  }, [sortedTableRows, tablePage, tableVirtual])
+
+  const tableColumns: TableColumnDef<PlaygroundTableRow>[] = useMemo(() => [
+    { id: 'id', header: 'ID', isRowHeader: true, allowsSorting: true, width: 112, minWidth: 96 },
+    { id: 'service', header: 'Service', allowsSorting: true, minWidth: 140 },
+    { id: 'region', header: 'Region', allowsSorting: true, width: 140, minWidth: 110 },
+    {
+      id: 'latencyMs',
+      header: 'Latency',
+      align: 'end',
+      allowsSorting: true,
+      width: 104,
+      minWidth: 88,
+      renderCell: (row) => <span className="tabular-nums">{row.latencyMs} ms</span>
+    },
+    {
+      id: 'status',
+      header: 'Status',
+      allowsSorting: true,
+      width: 112,
+      minWidth: 92,
+      renderCell: (row) => <Badge size="xs" tone={TABLE_STATUS_TONE[row.status]}>{row.status}</Badge>
+    }
+  ], [])
 
   const cities: CityOption[] = [
     { id: 'taipei', name: 'Taipei (TPE)' },
@@ -116,6 +219,12 @@ export function ComponentPlayground() {
         setTextValue('Pact Design System')
         setDateValue(parseDate('2026-11-13'))
         setSelectedCity('taipei')
+        setTableSize('md')
+        setTableVirtual(false)
+        setTableStriped(false)
+        setTableResizable(false)
+        setTablePage(1)
+        setPaginationDemoPage(4)
         setLastAction('Menu: Reset Playground State')
       }
     }
@@ -860,6 +969,184 @@ export function ComponentPlayground() {
               Danger Toast
             </Button>
           </div>
+        </div>
+      </section>
+
+      {/* 10. Table & Integrated Virtual Scrolling */}
+      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-2xs">
+          <h2 className="text-heading-sm text-fg">Table</h2>
+          <p className="text-body-sm text-fg-subtle m-0">
+            Sortable, selectable, and resizable data table with integrated virtual scrolling and pagination pairing.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-md pb-xs border-b border-subtle">
+          <ToggleButtonGroup
+            selectionMode="single"
+            disallowEmptySelection
+            selectedKeys={[tableSize]}
+            onSelectionChange={(keys) => {
+              const next = [...keys][0] as TableSize | undefined
+              if (next) {
+                setTableSize(next)
+                setLastAction(`Table Size: ${next}`)
+              }
+            }}
+          >
+            <ToggleButton id="sm" size="xs">SM</ToggleButton>
+            <ToggleButton id="md" size="xs">MD</ToggleButton>
+            <ToggleButton id="lg" size="xs">LG</ToggleButton>
+          </ToggleButtonGroup>
+
+          <div className="flex flex-wrap items-center gap-md">
+            <Switch
+              size="sm"
+              checked={tableVirtual}
+              onCheckedChange={(val) => {
+                setTableVirtual(val)
+                setTablePage(1)
+                setLastAction(`Table Virtual: ${val ? 'On (500 rows)' : 'Off (Paginated)'}`)
+              }}
+              label="Virtual (500 rows)"
+            />
+            <Switch
+              size="sm"
+              checked={tableStriped}
+              onCheckedChange={(val) => {
+                setTableStriped(val)
+                setLastAction(`Table Striped: ${val ? 'On' : 'Off'}`)
+              }}
+              label="Striped"
+            />
+            <Switch
+              size="sm"
+              checked={tableResizable}
+              onCheckedChange={(val) => {
+                setTableResizable(val)
+                setLastAction(`Table Resizable: ${val ? 'On' : 'Off'}`)
+              }}
+              label="Resizable"
+            />
+          </div>
+        </div>
+
+        <Table
+          aria-label="Playground service records"
+          size={tableSize}
+          striped={tableStriped}
+          bordered
+          resizable={tableResizable}
+          virtual={tableVirtual ? { height: 280 } : false}
+          selectionMode="multiple"
+          sortDescriptor={tableSort}
+          onSortChange={(descriptor) => {
+            setTableSort(descriptor)
+            setLastAction(`Table Sort: ${String(descriptor.column)} (${descriptor.direction})`)
+          }}
+          onSelectionChange={(keys) => {
+            const summary = keys === 'all' ? 'all' : `${keys.size} rows`
+            setLastAction(`Table Selection: ${summary}`)
+          }}
+          columns={tableColumns}
+          items={displayedTableRows}
+        />
+
+        {!tableVirtual && (
+          <div className="flex flex-wrap items-center justify-between gap-sm">
+            <span className="text-caption-sm text-fg-subtle tabular-nums">
+              Showing {(tablePage - 1) * tablePageSize + 1}–{Math.min(tablePage * tablePageSize, sortedTableRows.length)} of {sortedTableRows.length}
+            </span>
+            <Pagination
+              total={totalTablePages}
+              page={tablePage}
+              onChange={(nextPage) => {
+                setTablePage(nextPage)
+                setLastAction(`Table Page: ${nextPage} / ${totalTablePages}`)
+              }}
+              size="sm"
+              showFirstLast
+            />
+          </div>
+        )}
+      </section>
+
+      {/* 11. Pagination & Virtualizer */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-md">
+        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+          <div className="flex flex-col gap-2xs">
+            <h2 className="text-heading-sm text-fg">Pagination</h2>
+            <p className="text-body-sm text-fg-subtle m-0">
+              Accessible page navigation with default, compact, first/last, and disabled states.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-md">
+            <div className="flex flex-col gap-2xs">
+              <span className="text-caption-sm text-fg-subtle font-medium">Controlled with First/Last (page {paginationDemoPage} / 16)</span>
+              <Pagination
+                total={16}
+                page={paginationDemoPage}
+                onChange={(nextPage) => {
+                  setPaginationDemoPage(nextPage)
+                  setLastAction(`Pagination: Page ${nextPage}`)
+                }}
+                showFirstLast
+              />
+            </div>
+
+            <div className="flex flex-col gap-2xs">
+              <span className="text-caption-sm text-fg-subtle font-medium">Compact Variant</span>
+              <Pagination
+                total={16}
+                page={paginationDemoPage}
+                onChange={(nextPage) => {
+                  setPaginationDemoPage(nextPage)
+                  setLastAction(`Pagination (compact): Page ${nextPage}`)
+                }}
+                variant="compact"
+                showFirstLast
+              />
+            </div>
+
+            <div className="flex flex-col gap-2xs">
+              <span className="text-caption-sm text-fg-subtle font-medium">Disabled (size=&quot;xs&quot;)</span>
+              <Pagination total={8} defaultPage={3} size="xs" disabled />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+          <div className="flex flex-col gap-2xs">
+            <h2 className="text-heading-sm text-fg">Virtualizer</h2>
+            <p className="text-body-sm text-fg-subtle m-0">
+              Virtualized ListBox rendering 1,000 items on demand with full keyboard navigation.
+            </p>
+          </div>
+
+          <Virtualizer
+            layout="list"
+            layoutOptions={{ rowHeight: 32, padding: 4, gap: 2 }}
+          >
+            <ListBox
+              aria-label="Virtualized playground list"
+              surface="bordered"
+              selectionMode="single"
+              defaultSelectedKeys={['v-item-1']}
+              onSelectionChange={(keys) => {
+                if (keys !== 'all') {
+                  const first = keys.values().next().value
+                  if (first !== undefined) {
+                    setLastAction(`Virtualizer ListBox: ${String(first)}`)
+                  }
+                }
+              }}
+              items={virtualListItems}
+              style={{ display: 'block', height: 224, maxHeight: 'none', padding: 0 }}
+            >
+              {(item) => <ListBoxItem id={item.id}>{item.label}</ListBoxItem>}
+            </ListBox>
+          </Virtualizer>
         </div>
       </section>
     </div>
