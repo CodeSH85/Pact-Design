@@ -1,0 +1,174 @@
+---
+title: "Pagination 分頁"
+eyebrow: "元件"
+description: "將大量資料切分為多頁瀏覽的導覽控制項，協助使用者掌握總頁數並精準切換至目標頁面。"
+---
+
+<ComponentPreview>
+  <Pagination total={12} defaultPage={1} />
+</ComponentPreview>
+
+```tsx
+import { Pagination } from '@pact-design/react'
+
+<Pagination total={12} defaultPage={1} />
+```
+
+## 何時使用
+
+- 當資料表、搜尋結果或內容清單筆數龐大，一次載入會影響畫面閱讀與載入效率時，使用分頁讓使用者分段檢視。
+- 需要讓使用者清楚知道資料總共有幾頁，並能直接跳轉至特定頁碼或回訪先前位置時，分頁比無限捲動更具可預期性。
+- 若資料以連續瀏覽為主且不需跳頁定位，可改以 **Virtualizer 虛擬捲動** 搭配清單或 **Table 資料表** 呈現。
+
+## 顯示模式
+
+預設模式會顯示可點擊的數字頁碼與省略符號；當版面寬度受限於側邊欄或行動裝置時，可改用 `variant="compact"` 呈現精簡的目前頁數與總頁數。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col items-center gap-md">
+    <Pagination total={12} defaultPage={5} variant="default" />
+    <Pagination total={12} defaultPage={5} variant="compact" />
+  </div>
+</ComponentPreview>
+
+```tsx
+<Pagination total={12} defaultPage={5} variant="default" />
+<Pagination total={12} defaultPage={5} variant="compact" />
+```
+
+## 尺寸
+
+提供 `xs`、`sm`、`md`、`lg` 四種尺寸，可依介面密度與工具列高度自由搭配，預設採用精實的 `sm` 尺寸。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col items-center gap-md">
+    <Pagination total={8} defaultPage={2} size="xs" />
+    <Pagination total={8} defaultPage={2} size="sm" />
+    <Pagination total={8} defaultPage={2} size="md" />
+    <Pagination total={8} defaultPage={2} size="lg" />
+  </div>
+</ComponentPreview>
+
+```tsx
+<Pagination total={8} defaultPage={2} size="xs" />
+<Pagination total={8} defaultPage={2} size="sm" />
+<Pagination total={8} defaultPage={2} size="md" />
+<Pagination total={8} defaultPage={2} size="lg" />
+```
+
+## 首末頁與受控狀態
+
+開啟 `showFirstLast` 會在兩側補上跳至第一頁與最後一頁的按鈕；透過 `page` 與 `onChange` 即可將頁碼同步至資料查詢、網址參數或表格狀態。
+
+<ComponentPreview>
+  <PaginationControlledDemo />
+</ComponentPreview>
+
+```tsx
+import { useState } from 'react'
+import { Pagination } from '@pact-design/react'
+
+function ControlledPagination() {
+  const [page, setPage] = useState(4)
+
+  return (
+    <Pagination
+      total={12}
+      page={page}
+      onChange={setPage}
+      showFirstLast
+    />
+  )
+}
+```
+
+## 頁碼展開範圍
+
+透過 `siblingCount` 控制目前頁左右相鄰顯示的頁碼數量，並以 `boundaryCount` 指定起點與終點固定保留的頁碼數。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col items-center gap-md">
+    <Pagination total={20} defaultPage={10} siblingCount={1} boundaryCount={1} />
+    <Pagination total={20} defaultPage={10} siblingCount={2} boundaryCount={1} />
+    <Pagination total={20} defaultPage={10} siblingCount={1} boundaryCount={2} />
+  </div>
+</ComponentPreview>
+
+```tsx
+<Pagination total={20} defaultPage={10} siblingCount={1} boundaryCount={1} />
+<Pagination total={20} defaultPage={10} siblingCount={2} boundaryCount={1} />
+<Pagination total={20} defaultPage={10} siblingCount={1} boundaryCount={2} />
+```
+
+## 連結導覽與停用狀態
+
+傳入 `getPageHref` 時，每個可用頁碼會以超連結方式呈現，方便使用者透過右鍵開啟新分頁或讓搜尋引擎索引；設為 `disabled` 則可鎖定所有切換操作。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col items-center gap-md">
+    <Pagination
+      total={6}
+      defaultPage={2}
+      getPageHref={(p) => `#page-${p}`}
+    />
+    <Pagination total={6} defaultPage={2} disabled />
+  </div>
+</ComponentPreview>
+
+```tsx
+<Pagination
+  total={6}
+  defaultPage={2}
+  getPageHref={(page) => `?page=${page}`}
+/>
+
+<Pagination total={6} defaultPage={2} disabled />
+```
+
+## API 參考
+
+### Pagination
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `total` | `number` | 必填 | 總頁數，低於 `1` 時會自動限制為 `1`。 |
+| `page` | `number` | `—` | 受控模式下的目前頁碼，從 `1` 開始計算。 |
+| `defaultPage` | `number` | `1` | 非受控模式下的初始頁碼，從 `1` 開始計算。 |
+| `onChange` | `(page: number) => void` | `—` | 使用者切換至新頁碼時觸發的回呼函式。 |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'sm'` | 分頁按鈕尺寸與視覺密度。 |
+| `variant` | `'default' \| 'compact'` | `'default'` | `default` 顯示完整頁碼列，`compact` 僅呈現前後頁按鈕與頁數狀態。 |
+| `siblingCount` | `number` | `1` | 目前頁左右各顯示幾個相鄰頁碼。 |
+| `boundaryCount` | `number` | `1` | 開頭與結尾固定保留顯示的頁碼數量。 |
+| `showFirstLast` | `boolean` | `false` | 是否顯示跳至第一頁與最後一頁的快捷按鈕。 |
+| `getPageHref` | `(page: number) => string` | `—` | 提供時將可用頁碼渲染為超連結，適合搭配路由網址。 |
+| `icons` | `PaginationIcons` | `—` | 自訂上一頁、下一頁、第一頁、最後一頁與省略符號圖示。 |
+| `labels` | `PaginationLabels` | 預設英文標籤 | 自訂無障礙區域標籤、按鈕名稱與精簡狀態文字。 |
+| `isDisabled` / `disabled` | `boolean` | `false` | 是否停用所有分頁操作。 |
+| `className` | `string` | `—` | 額外套用於外層導覽容器的自訂樣式類別。 |
+
+### PaginationIcons
+
+| 屬性 | 型別 | 說明 |
+| :--- | :--- | :--- |
+| `previous` | `IconSlot` | 上一頁按鈕圖示。 |
+| `next` | `IconSlot` | 下一頁按鈕圖示。 |
+| `first` | `IconSlot` | 第一頁按鈕圖示。 |
+| `last` | `IconSlot` | 最後一頁按鈕圖示。 |
+| `ellipsis` | `IconSlot` | 省略符號圖示。 |
+
+### PaginationLabels
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `nav` | `string` | `'Pagination'` | 外層導覽區塊的無障礙名稱。 |
+| `previous` | `string` | `'Previous page'` | 上一頁按鈕的無障礙標籤。 |
+| `next` | `string` | `'Next page'` | 下一頁按鈕的無障礙標籤。 |
+| `first` | `string` | `'First page'` | 第一頁按鈕的無障礙標籤。 |
+| `last` | `string` | `'Last page'` | 最後一頁按鈕的無障礙標籤。 |
+| `page` | `(page: number) => string` | `` (p) => `Page ${p}` `` | 各頁碼按鈕的無障礙標籤產生函式。 |
+| `compactStatus` | `(page: number, total: number) => ReactNode` | `` (p, t) => `${p} / ${t}` `` | `compact` 模式的頁碼顯示內容。 |
+
+### 工具函式
+
+- **`getPaginationRange({ page, total, siblingCount, boundaryCount })`**：計算穩定的頁碼與省略節點陣列，可用於自訂分頁介面時維持一致的頁碼槽位數量。
+- **`clampPage(page, total)`**：將輸入頁碼安全收斂於 `1` 至 `total` 的整數範圍內。
