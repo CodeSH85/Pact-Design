@@ -124,7 +124,9 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
       'modal.css',
       'sheet.css',
       'toast.css',
-      'calendar.css'
+      'calendar.css',
+      'table.css',
+      'pagination.css'
     ]) {
       const singlePath = path.join(COMPONENTS_DIR_PATH, fileName)
       assert.ok(fs.existsSync(singlePath), `Expected granular component stylesheet ${fileName}`)

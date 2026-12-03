@@ -1,0 +1,100 @@
+.pd-pagination {
+  --_pagination-item-size: var(--pd-system-size-control-sm);
+  --_pagination-icon-size: var(--pd-system-size-icon-sm);
+
+  display: inline-flex;
+  align-items: center;
+
+  &:where([data-size="xs"]) {
+    --_pagination-item-size: var(--pd-system-size-control-xs);
+    --_pagination-icon-size: var(--pd-system-size-icon-xs);
+  }
+
+  &:where([data-size="md"]) {
+    --_pagination-item-size: var(--pd-system-size-control-md);
+    --_pagination-icon-size: var(--pd-system-size-icon-sm);
+  }
+
+  &:where([data-size="lg"]) {
+    --_pagination-item-size: var(--pd-system-size-control-lg);
+    --_pagination-icon-size: var(--pd-system-size-icon-md);
+  }
+}
+
+.pd-pagination-list {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pd-system-spacing-3xs);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pd-pagination-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pd-pagination-button {
+  min-width: var(--_pagination-item-size);
+  font-variant-numeric: tabular-nums;
+
+  &:where([data-current]) {
+    cursor: default;
+  }
+}
+
+.pd-pagination-icon {
+  width: var(--_pagination-icon-size);
+  height: var(--_pagination-icon-size);
+  flex-shrink: 0;
+}
+
+:where([dir="rtl"]) .pd-pagination-icon {
+  transform: scaleX(-1);
+}
+
+:where([dir="ltr"]) .pd-pagination-icon {
+  transform: none;
+}
+
+.pd-pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_pagination-item-size);
+  height: var(--_pagination-item-size);
+  color: var(--pd-system-color-fg-subtle);
+  user-select: none;
+}
+
+.pd-pagination-ellipsis-icon {
+  width: var(--_pagination-icon-size);
+  height: var(--_pagination-icon-size);
+}
+
+.pd-pagination-compact-status {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--pd-system-spacing-xs);
+  font: var(--pd-system-font-label-sm);
+  letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
+  font-variant-numeric: tabular-nums;
+  color: var(--pd-system-color-fg-muted);
+  user-select: none;
+}
+
+.pd-pagination:where([data-disabled]) .pd-pagination-compact-status,
+.pd-pagination:where([data-disabled]) .pd-pagination-ellipsis {
+  color: var(--pd-system-color-fg-disabled);
+}
+
+@media (forced-colors: active) {
+  .pd-pagination-button:where([data-current]) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+}

@@ -1,0 +1,370 @@
+.pd-table-container {
+  position: relative;
+  width: 100%;
+  overflow: auto;
+  border-radius: var(--pd-system-radius-sm);
+  border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
+  background-color: var(--pd-system-color-surface-layer-1);
+}
+
+.pd-table {
+  --_table-cell-px: var(--pd-system-spacing-sm);
+  --_table-cell-py: var(--pd-system-spacing-xs);
+  --_table-header-py: var(--pd-system-spacing-xs);
+  --_table-row-height: 2.5rem;
+  --_table-header-height: 2.25rem;
+
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--pd-system-color-surface-layer-1);
+  color: var(--pd-system-color-fg);
+  font: var(--pd-system-font-body-sm);
+  letter-spacing: var(--pd-system-font-body-sm-letter-spacing);
+  outline: none;
+
+  &:where([data-size="sm"]) {
+    --_table-cell-px: var(--pd-system-spacing-xs);
+    --_table-cell-py: var(--pd-system-spacing-2xs);
+    --_table-header-py: var(--pd-system-spacing-2xs);
+    --_table-row-height: 2rem;
+    --_table-header-height: 2rem;
+    font: var(--pd-system-font-label-sm);
+    letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
+  }
+
+  &:where([data-size="lg"]) {
+    --_table-cell-px: var(--pd-system-spacing-md);
+    --_table-cell-py: var(--pd-system-spacing-sm);
+    --_table-header-py: var(--pd-system-spacing-sm);
+    --_table-row-height: 3rem;
+    --_table-header-height: 2.5rem;
+    font: var(--pd-system-font-body-md);
+    letter-spacing: var(--pd-system-font-body-md-letter-spacing);
+  }
+
+  &:where([data-bordered]) {
+    border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
+    border-radius: var(--pd-system-radius-sm);
+  }
+
+  &:where(:focus-visible, [data-focus-visible]) {
+    outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
+    outline-offset: var(--pd-system-border-focus-offset-inset);
+  }
+}
+
+.pd-table-container .pd-table:where([data-bordered]) {
+  border: 0;
+  border-radius: 0;
+}
+
+div.pd-table,
+.pd-table:where([data-virtual]) {
+  display: block;
+  position: relative;
+  overflow: auto;
+  height: var(--pd-table-virtual-height, 24rem);
+}
+
+.pd-table-header {
+  background-color: var(--pd-system-color-surface-layer-2);
+}
+
+.pd-table:where([data-sticky-header]) thead.pd-table-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+div.pd-table-header {
+  background-color: var(--pd-system-color-surface-layer-2);
+  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
+  box-sizing: border-box;
+}
+
+.pd-table-column {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--_table-header-height);
+  padding-inline: var(--_table-cell-px);
+  padding-block: var(--_table-header-py);
+  text-align: start;
+  vertical-align: middle;
+  font: var(--pd-system-font-label-sm);
+  letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
+  font-weight: var(--pd-system-font-weight-medium);
+  color: var(--pd-system-color-fg-subtle);
+  background-color: var(--pd-system-color-surface-layer-2);
+  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
+  white-space: nowrap;
+  user-select: none;
+  outline: none;
+  transition-property: color, background-color;
+  transition-duration: var(--pd-system-motion-duration-fast);
+  transition-timing-function: var(--pd-system-motion-easing);
+
+  &:where([data-allows-sorting]) {
+    cursor: pointer;
+
+    &:where(:hover, [data-hovered]) {
+      color: var(--pd-system-color-fg);
+      background-color: var(--pd-system-color-surface-layer-2-hover);
+    }
+  }
+
+  &:where([data-sort-direction]) {
+    color: var(--pd-system-color-fg);
+  }
+
+  &:where(:focus-visible, [data-focus-visible]) {
+    outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
+    outline-offset: var(--pd-system-border-focus-offset-inset);
+  }
+
+  &:where([data-align="center"]) {
+    text-align: center;
+    justify-content: center;
+  }
+
+  &:where([data-align="end"]) {
+    text-align: end;
+    justify-content: flex-end;
+  }
+}
+
+div.pd-table-column {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  border-block-end: 0;
+}
+
+.pd-table:where([data-bordered]) .pd-table-column:not(:last-child),
+.pd-table:where([data-bordered]) .pd-table-cell:not(:last-child) {
+  border-inline-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border-subtle);
+}
+
+.pd-table-column-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pd-system-spacing-2xs);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pd-table-column-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pd-table-sort-icon {
+  width: var(--pd-system-size-icon-xs);
+  height: var(--pd-system-size-icon-xs);
+  flex-shrink: 0;
+  color: var(--pd-system-color-fg-disabled);
+  transition-property: color;
+  transition-duration: var(--pd-system-motion-duration-fast);
+
+  &:where([data-active]) {
+    color: var(--pd-system-color-primary-text);
+  }
+}
+
+.pd-table-column:where([data-sort-direction]) .pd-table-sort-icon {
+  color: var(--pd-system-color-primary-text);
+}
+
+.pd-table-column:where([data-allows-sorting]:not([data-sort-direction])):where(:hover, [data-hovered]) .pd-table-sort-icon {
+  color: var(--pd-system-color-fg-subtle);
+}
+
+.pd-table-selection-column {
+  width: 2.5rem;
+  min-width: 2.5rem;
+  padding-inline: var(--pd-system-spacing-xs);
+  text-align: center;
+  justify-content: center;
+}
+
+.pd-table-resizer {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+  z-index: 1;
+
+  &::after {
+    content: '';
+    width: var(--pd-system-border-width-md);
+    height: 60%;
+    border-radius: var(--pd-system-radius-full);
+    background-color: transparent;
+    transition-property: background-color, height;
+    transition-duration: var(--pd-system-motion-duration-fast);
+  }
+
+  &:where(:hover, [data-hovered])::after {
+    background-color: var(--pd-system-color-border-strong);
+  }
+
+  &:where([data-resizing], :focus-visible, [data-focus-visible])::after {
+    height: 100%;
+    background-color: var(--pd-system-color-border-focus);
+  }
+}
+
+.pd-table-body {
+  &:where([data-empty]) {
+    padding: var(--pd-system-spacing-xl);
+    text-align: center;
+    font: var(--pd-system-font-body-sm);
+    letter-spacing: var(--pd-system-font-body-sm-letter-spacing);
+    color: var(--pd-system-color-fg-subtle);
+  }
+}
+
+.pd-table-row {
+  background-color: var(--pd-system-color-surface-layer-1);
+  outline: none;
+  transition-property: background-color;
+  transition-duration: var(--pd-system-motion-duration-fast);
+  transition-timing-function: var(--pd-system-motion-easing);
+
+  &:where(:hover, [data-hovered]) {
+    background-color: var(--pd-system-color-surface-layer-1-hover);
+  }
+
+  &:where([data-selected]) {
+    background-color: var(--pd-system-color-surface-layer-1-selected);
+
+    &:where(:hover, [data-hovered]) {
+      background-color: var(--pd-system-color-surface-layer-1-selected-hover);
+    }
+  }
+
+  &:where(:focus-visible, [data-focus-visible]) {
+    outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
+    outline-offset: var(--pd-system-border-focus-offset-inset);
+  }
+
+  &:where([data-disabled]) {
+    color: var(--pd-system-color-fg-disabled);
+    cursor: not-allowed;
+
+    &:where(:hover, [data-hovered]) {
+      background-color: var(--pd-system-color-surface-layer-1);
+    }
+  }
+}
+
+.pd-table:where([data-striped]) .pd-table-row:nth-child(even) {
+  background-color: var(--pd-system-color-surface-layer-2);
+
+  &:where(:hover, [data-hovered]) {
+    background-color: var(--pd-system-color-surface-layer-2-hover);
+  }
+
+  &:where([data-selected]) {
+    background-color: var(--pd-system-color-surface-layer-2-selected);
+
+    &:where(:hover, [data-hovered]) {
+      background-color: var(--pd-system-color-surface-layer-2-selected-hover);
+    }
+  }
+}
+
+div.pd-table-row {
+  box-sizing: border-box;
+  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border-subtle);
+}
+
+.pd-table-cell {
+  box-sizing: border-box;
+  height: var(--_table-row-height);
+  padding-inline: var(--_table-cell-px);
+  padding-block: var(--_table-cell-py);
+  text-align: start;
+  vertical-align: middle;
+  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border-subtle);
+  outline: none;
+
+  &:where(:focus-visible, [data-focus-visible]) {
+    outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
+    outline-offset: var(--pd-system-border-focus-offset-inset);
+  }
+
+  &:where([data-align="center"]) {
+    text-align: center;
+    justify-content: center;
+  }
+
+  &:where([data-align="end"]) {
+    text-align: end;
+    justify-content: flex-end;
+  }
+
+  &:where([data-truncate]) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+div.pd-table-cell {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  border-block-end: 0;
+}
+
+tr.pd-table-row:last-child > .pd-table-cell {
+  border-block-end-color: transparent;
+}
+
+.pd-table-selection-cell {
+  width: 2.5rem;
+  min-width: 2.5rem;
+  padding-inline: var(--pd-system-spacing-xs);
+  text-align: center;
+  justify-content: center;
+}
+
+.pd-table-footer {
+  background-color: var(--pd-system-color-surface-layer-2);
+  font-weight: var(--pd-system-font-weight-medium);
+  border-block-start: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
+}
+
+.pd-table-load-more {
+  padding: var(--pd-system-spacing-sm);
+  text-align: center;
+  font: var(--pd-system-font-label-sm);
+  letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
+  color: var(--pd-system-color-fg-subtle);
+}
+
+@media (forced-colors: active) {
+  .pd-table-row:where([data-selected]) {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .pd-table-row:where([data-disabled]) {
+    color: GrayText;
+  }
+
+  .pd-table-resizer:where([data-resizing], :focus-visible, [data-focus-visible])::after {
+    background-color: Highlight;
+  }
+}
