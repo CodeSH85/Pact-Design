@@ -422,6 +422,56 @@ describe('@pact-design/react component contracts (SSR)', () => {
     )
     assert.match(manualResizableHtml, /pd-table-container/)
     assert.match(manualResizableHtml, /pd-table-resizer/)
+
+    // Per-column resizable: true auto-wraps in ResizableTableContainer without Table resizable prop
+    const perColumnResizableHtml = renderToStaticMarkup(
+      h(Table, {
+        'aria-label': 'Per-column resizable',
+        columns: [
+          { id: 'name', header: 'Name', isRowHeader: true, resizable: true },
+          { id: 'role', header: 'Role' }
+        ],
+        items: [
+          { id: 'r1', name: 'Ada', role: 'Admin' },
+          { id: 'r2', name: 'Grace', role: 'Maintainer' }
+        ]
+      })
+    )
+    assert.equal((perColumnResizableHtml.match(/pd-table-container/g) ?? []).length, 1)
+    assert.equal((perColumnResizableHtml.match(/pd-table-resizer/g) ?? []).length, 1)
+    // Even visual rows receive pd-table-row-even for striping parity (including virtual mode)
+    assert.equal((perColumnResizableHtml.match(/pd-table-row-even/g) ?? []).length, 1)
+
+    // Pre-wrapped ResizableTableContainer with per-column resizable does not double-wrap
+    const preWrappedResizableHtml = renderToStaticMarkup(
+      h(
+        ResizableTableContainer,
+        null,
+        h(Table, {
+          'aria-label': 'Pre-wrapped resizable',
+          columns: [{ id: 'name', header: 'Name', isRowHeader: true, resizable: true }],
+          items: [{ id: 'r1', name: 'Ada' }]
+        })
+      )
+    )
+    assert.equal((preWrappedResizableHtml.match(/pd-table-container/g) ?? []).length, 1)
+
+    // Shorthand Table scopes cell keys per row (idScope) and forwards dependencies/value
+    const multiRowHtml = renderToStaticMarkup(
+      h(Table, {
+        'aria-label': 'Scoped cells',
+        columns: [
+          { id: 'name', header: 'Name', isRowHeader: true },
+          { id: 'role', header: 'Role' }
+        ],
+        items: [
+          { id: 'row-a', name: 'Ada', role: 'Admin' },
+          { id: 'row-b', name: 'Grace', role: 'Lead' }
+        ]
+      })
+    )
+    assert.match(multiRowHtml, /data-key="row-a:name"/)
+    assert.match(multiRowHtml, /data-key="row-b:role"/)
   })
 
   it('computes deterministic Pagination ranges across boundary and ellipsis states', () => {
