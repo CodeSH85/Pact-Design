@@ -15,8 +15,18 @@ function range(start: number, end: number): number[] {
   return Array.from({ length }, (_, index) => start + index)
 }
 
+function normalizeTotal(total: number): number {
+  if (!Number.isFinite(total)) return 1
+  return Math.max(1, Math.floor(total))
+}
+
+function normalizeCount(count: number, fallback: number): number {
+  if (!Number.isFinite(count)) return fallback
+  return Math.max(0, Math.floor(count))
+}
+
 export function clampPage(page: number, total: number): number {
-  const safeTotal = Math.max(1, Math.floor(total))
+  const safeTotal = normalizeTotal(total)
   if (!Number.isFinite(page)) return 1
   return Math.min(Math.max(Math.floor(page), 1), safeTotal)
 }
@@ -31,10 +41,10 @@ export function getPaginationRange({
   siblingCount = 1,
   boundaryCount = 1
 }: PaginationRangeOptions): PaginationRangeItem[] {
-  const totalPages = Math.max(1, Math.floor(total))
+  const totalPages = normalizeTotal(total)
   const currentPage = clampPage(page, totalPages)
-  const siblings = Math.max(0, Math.floor(siblingCount))
-  const boundaries = Math.max(0, Math.floor(boundaryCount))
+  const siblings = normalizeCount(siblingCount, 1)
+  const boundaries = normalizeCount(boundaryCount, 1)
 
   const maxVisibleWithoutEllipsis = boundaries * 2 + siblings * 2 + 3
   if (totalPages <= maxVisibleWithoutEllipsis) {

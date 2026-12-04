@@ -16,6 +16,7 @@ import {
   DatePicker,
   Disclosure,
   FileTrigger,
+  clampPage,
   getPaginationRange,
   GridLayout,
   ListBox,
@@ -472,6 +473,42 @@ describe('@pact-design/react component contracts (SSR)', () => {
     )
     assert.match(multiRowHtml, /data-key="row-a:name"/)
     assert.match(multiRowHtml, /data-key="row-b:role"/)
+
+    // Single selection mode gives the selection column header a stable id and accessible label
+    const singleSelectHtml = renderToStaticMarkup(
+      h(Table, {
+        'aria-label': 'Single select',
+        selectionMode: 'single',
+        selectionColumnLabel: 'Select row',
+        columns: [{ id: 'name', header: 'Name', isRowHeader: true }],
+        items: [{ id: 'r1', name: 'Ada' }]
+      })
+    )
+    assert.match(singleSelectHtml, /data-key="__pd-selection"/)
+    assert.match(singleSelectHtml, /pd-table-visually-hidden[^>]*>Select row</)
+
+    // Resizable unbordered table does not mark container as bordered, while bordered does
+    const unborderedResizableHtml = renderToStaticMarkup(
+      h(Table, {
+        'aria-label': 'Unbordered resizable',
+        resizable: true,
+        columns: [{ id: 'name', header: 'Name', isRowHeader: true }],
+        items: [{ id: 'r1', name: 'Ada' }]
+      })
+    )
+    assert.match(unborderedResizableHtml, /class="pd-table-container"/)
+    assert.doesNotMatch(unborderedResizableHtml, /data-bordered=""[^>]*class="pd-table-container"|class="pd-table-container"[^>]*data-bordered=""/)
+
+    const borderedResizableHtml = renderToStaticMarkup(
+      h(Table, {
+        'aria-label': 'Bordered resizable',
+        resizable: true,
+        bordered: true,
+        columns: [{ id: 'name', header: 'Name', isRowHeader: true }],
+        items: [{ id: 'r1', name: 'Ada' }]
+      })
+    )
+    assert.match(borderedResizableHtml, /data-bordered=""[^>]*class="pd-table-container"|class="pd-table-container"[^>]*data-bordered=""/)
   })
 
   it('computes deterministic Pagination ranges across boundary and ellipsis states', () => {
@@ -489,6 +526,12 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.deepEqual(toTokens({ page: -3, total: 10 }), [1, 2, 3, 4, 5, '...', 10])
     assert.deepEqual(toTokens({ page: 5, total: 10, boundaryCount: 0, siblingCount: 1 }), ['...', 4, 5, 6, '...'])
     assert.deepEqual(toTokens({ page: 1, total: 10, boundaryCount: 0, siblingCount: 1 }), [1, 2, 3, '...'])
+    // Non-finite inputs (NaN / Infinity) clamp safely instead of returning [] or invalid bounds
+    assert.deepEqual(toTokens({ page: 1, total: Number.NaN }), [1])
+    assert.deepEqual(toTokens({ page: 1, total: Number.POSITIVE_INFINITY }), [1])
+    assert.deepEqual(toTokens({ page: 5, total: 10, siblingCount: Number.NaN, boundaryCount: Number.NaN }), [1, '...', 4, 5, 6, '...', 10])
+    assert.equal(clampPage(Number.NaN, Number.NaN), 1)
+    assert.equal(clampPage(5, Number.POSITIVE_INFINITY), 1)
   })
 
   it('renders accessible Pagination in default, compact, link, disabled, and custom-icon modes', () => {
@@ -522,6 +565,18 @@ describe('@pact-design/react component contracts (SSR)', () => {
     )
     assert.match(linkHtml, /<a[^>]*href="\/items\?page=1"/)
     assert.match(linkHtml, /<a[^>]*href="\/items\?page=3"/)
+    // Current page omits href so clicking it does not re-navigate
+    assert.doesNotMatch(linkHtml, /href="\/items\?page=2"/)
+    assert.match(linkHtml, /<button[^>]*aria-current="page"/)
+
+    const nanCompactHtml = renderToStaticMarkup(
+      h(Pagination, { total: Number.NaN, variant: 'compact' })
+    )
+    assert.match(nanCompactHtml, /pd-pagination-compact-status[^>]*>1 \/ 1</)
+    const infCompactHtml = renderToStaticMarkup(
+      h(Pagination, { total: Number.POSITIVE_INFINITY, variant: 'compact' })
+    )
+    assert.match(infCompactHtml, /pd-pagination-compact-status[^>]*>1 \/ 1</)
 
     const disabledHtml = renderToStaticMarkup(
       h(Pagination, { total: 5, page: 2, disabled: true })
