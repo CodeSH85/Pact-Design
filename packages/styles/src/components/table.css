@@ -1,51 +1,53 @@
 .pd-table-container {
   position: relative;
+  isolation: isolate;
   width: 100%;
   overflow: auto;
-  border-radius: var(--pd-system-radius-sm);
-  border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
-  background-color: var(--pd-system-color-surface-layer-1);
+  border-radius: var(--pd-component-table-container-radius);
+  border: var(--pd-system-border-width-sm) solid var(--pd-component-table-container-border);
+  background-color: var(--pd-component-table-container-bg);
 }
 
 .pd-table {
-  --_table-cell-px: var(--pd-system-spacing-sm);
-  --_table-cell-py: var(--pd-system-spacing-xs);
-  --_table-header-py: var(--pd-system-spacing-xs);
-  --_table-row-height: 2.5rem;
-  --_table-header-height: 2.25rem;
+  --_table-cell-px: var(--pd-component-table-cell-padding-x-md);
+  --_table-cell-py: var(--pd-component-table-cell-padding-y-md);
+  --_table-header-py: var(--pd-component-table-header-padding-y-md);
+  --_table-row-height: var(--pd-component-table-row-height-md);
+  --_table-header-height: var(--pd-component-table-header-height-md);
 
+  isolation: isolate;
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  background-color: var(--pd-system-color-surface-layer-1);
-  color: var(--pd-system-color-fg);
+  background-color: var(--pd-component-table-container-bg);
+  color: var(--pd-component-table-row-text);
   font: var(--pd-system-font-body-sm);
   letter-spacing: var(--pd-system-font-body-sm-letter-spacing);
   outline: none;
 
   &:where([data-size="sm"]) {
-    --_table-cell-px: var(--pd-system-spacing-xs);
-    --_table-cell-py: var(--pd-system-spacing-2xs);
-    --_table-header-py: var(--pd-system-spacing-2xs);
-    --_table-row-height: 2rem;
-    --_table-header-height: 2rem;
+    --_table-cell-px: var(--pd-component-table-cell-padding-x-sm);
+    --_table-cell-py: var(--pd-component-table-cell-padding-y-sm);
+    --_table-header-py: var(--pd-component-table-header-padding-y-sm);
+    --_table-row-height: var(--pd-component-table-row-height-sm);
+    --_table-header-height: var(--pd-component-table-header-height-sm);
     font: var(--pd-system-font-label-sm);
     letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
   }
 
   &:where([data-size="lg"]) {
-    --_table-cell-px: var(--pd-system-spacing-md);
-    --_table-cell-py: var(--pd-system-spacing-sm);
-    --_table-header-py: var(--pd-system-spacing-sm);
-    --_table-row-height: 3rem;
-    --_table-header-height: 2.5rem;
+    --_table-cell-px: var(--pd-component-table-cell-padding-x-lg);
+    --_table-cell-py: var(--pd-component-table-cell-padding-y-lg);
+    --_table-header-py: var(--pd-component-table-header-padding-y-lg);
+    --_table-row-height: var(--pd-component-table-row-height-lg);
+    --_table-header-height: var(--pd-component-table-header-height-lg);
     font: var(--pd-system-font-body-md);
     letter-spacing: var(--pd-system-font-body-md-letter-spacing);
   }
 
   &:where([data-bordered]) {
-    border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
-    border-radius: var(--pd-system-radius-sm);
+    border: var(--pd-system-border-width-sm) solid var(--pd-component-table-container-border);
+    border-radius: var(--pd-component-table-container-radius);
   }
 
   &:where(:focus-visible, [data-focus-visible]) {
@@ -64,22 +66,22 @@ div.pd-table,
   display: block;
   position: relative;
   overflow: auto;
-  height: var(--pd-table-virtual-height, 24rem);
+  height: var(--pd-component-table-virtual-height);
 }
 
 .pd-table-header {
-  background-color: var(--pd-system-color-surface-layer-2);
+  background-color: var(--pd-component-table-header-bg);
 }
 
 .pd-table:where([data-sticky-header]) thead.pd-table-header {
   position: sticky;
   top: 0;
-  z-index: 2;
+  z-index: var(--pd-component-table-header-z-index);
 }
 
 div.pd-table-header {
-  background-color: var(--pd-system-color-surface-layer-2);
-  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
+  background-color: var(--pd-component-table-header-bg);
+  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-header-border);
   box-sizing: border-box;
 }
 
@@ -94,9 +96,9 @@ div.pd-table-header {
   font: var(--pd-system-font-label-sm);
   letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
   font-weight: var(--pd-system-font-weight-medium);
-  color: var(--pd-system-color-fg-subtle);
-  background-color: var(--pd-system-color-surface-layer-2);
-  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
+  color: var(--pd-component-table-header-text);
+  background-color: var(--pd-component-table-header-bg);
+  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-header-border);
   white-space: nowrap;
   user-select: none;
   outline: none;
@@ -108,13 +110,13 @@ div.pd-table-header {
     cursor: pointer;
 
     &:where(:hover, [data-hovered]) {
-      color: var(--pd-system-color-fg);
-      background-color: var(--pd-system-color-surface-layer-2-hover);
+      color: var(--pd-component-table-header-text-hover);
+      background-color: var(--pd-component-table-header-bg-hover);
     }
   }
 
   &:where([data-sort-direction]) {
-    color: var(--pd-system-color-fg);
+    color: var(--pd-component-table-header-text-active);
   }
 
   &:where(:focus-visible, [data-focus-visible]) {
@@ -143,13 +145,13 @@ div.pd-table-column {
 
 .pd-table:where([data-bordered]) .pd-table-column:not(:last-child),
 .pd-table:where([data-bordered]) .pd-table-cell:not(:last-child) {
-  border-inline-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border-subtle);
+  border-inline-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-cell-border);
 }
 
 .pd-table-column-content {
   display: inline-flex;
   align-items: center;
-  gap: var(--pd-system-spacing-2xs);
+  gap: var(--pd-component-table-header-gap);
   min-width: 0;
   max-width: 100%;
 }
@@ -164,27 +166,27 @@ div.pd-table-column {
   width: var(--pd-system-size-icon-xs);
   height: var(--pd-system-size-icon-xs);
   flex-shrink: 0;
-  color: var(--pd-system-color-fg-disabled);
+  color: var(--pd-component-table-header-icon);
   transition-property: color;
   transition-duration: var(--pd-system-motion-duration-fast);
 
   &:where([data-active]) {
-    color: var(--pd-system-color-primary-text);
+    color: var(--pd-component-table-header-icon-active);
   }
 }
 
 .pd-table-column:where([data-sort-direction]) .pd-table-sort-icon {
-  color: var(--pd-system-color-primary-text);
+  color: var(--pd-component-table-header-icon-active);
 }
 
 .pd-table-column:where([data-allows-sorting]:not([data-sort-direction])):where(:hover, [data-hovered]) .pd-table-sort-icon {
-  color: var(--pd-system-color-fg-subtle);
+  color: var(--pd-component-table-header-icon-hover);
 }
 
 .pd-table-selection-column {
-  width: 2.5rem;
-  min-width: 2.5rem;
-  padding-inline: var(--pd-system-spacing-xs);
+  width: var(--pd-component-table-selection-width);
+  min-width: var(--pd-component-table-selection-width);
+  padding-inline: var(--pd-component-table-selection-padding-x);
   text-align: center;
   justify-content: center;
 }
@@ -193,14 +195,14 @@ div.pd-table-column {
   position: absolute;
   inset-block: 0;
   inset-inline-end: 0;
-  width: 0.5rem;
+  width: var(--pd-component-table-resizer-width);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: col-resize;
   touch-action: none;
   outline: none;
-  z-index: 1;
+  z-index: var(--pd-component-table-resizer-z-index);
 
   &::after {
     content: '';
@@ -213,41 +215,41 @@ div.pd-table-column {
   }
 
   &:where(:hover, [data-hovered])::after {
-    background-color: var(--pd-system-color-border-strong);
+    background-color: var(--pd-component-table-resizer-bg-hover);
   }
 
   &:where([data-resizing], :focus-visible, [data-focus-visible])::after {
     height: 100%;
-    background-color: var(--pd-system-color-border-focus);
+    background-color: var(--pd-component-table-resizer-bg-active);
   }
 }
 
 .pd-table-body {
   &:where([data-empty]) {
-    padding: var(--pd-system-spacing-xl);
+    padding: var(--pd-component-table-empty-padding);
     text-align: center;
     font: var(--pd-system-font-body-sm);
     letter-spacing: var(--pd-system-font-body-sm-letter-spacing);
-    color: var(--pd-system-color-fg-subtle);
+    color: var(--pd-component-table-empty-text);
   }
 }
 
 .pd-table-row {
-  background-color: var(--pd-system-color-surface-layer-1);
+  background-color: var(--pd-component-table-row-bg);
   outline: none;
   transition-property: background-color;
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
 
   &:where(:hover, [data-hovered]) {
-    background-color: var(--pd-system-color-surface-layer-1-hover);
+    background-color: var(--pd-component-table-row-bg-hover);
   }
 
   &:where([data-selected]) {
-    background-color: var(--pd-system-color-surface-layer-1-selected);
+    background-color: var(--pd-component-table-row-bg-selected);
 
     &:where(:hover, [data-hovered]) {
-      background-color: var(--pd-system-color-surface-layer-1-selected-hover);
+      background-color: var(--pd-component-table-row-bg-selected-hover);
     }
   }
 
@@ -257,34 +259,34 @@ div.pd-table-column {
   }
 
   &:where([data-disabled]) {
-    color: var(--pd-system-color-fg-disabled);
+    color: var(--pd-component-table-row-text-disabled);
     cursor: not-allowed;
 
     &:where(:hover, [data-hovered]) {
-      background-color: var(--pd-system-color-surface-layer-1);
+      background-color: var(--pd-component-table-row-bg);
     }
   }
 }
 
 .pd-table:where([data-striped]) .pd-table-row:nth-child(even) {
-  background-color: var(--pd-system-color-surface-layer-2);
+  background-color: var(--pd-component-table-row-striped-bg);
 
   &:where(:hover, [data-hovered]) {
-    background-color: var(--pd-system-color-surface-layer-2-hover);
+    background-color: var(--pd-component-table-row-striped-bg-hover);
   }
 
   &:where([data-selected]) {
-    background-color: var(--pd-system-color-surface-layer-2-selected);
+    background-color: var(--pd-component-table-row-striped-bg-selected);
 
     &:where(:hover, [data-hovered]) {
-      background-color: var(--pd-system-color-surface-layer-2-selected-hover);
+      background-color: var(--pd-component-table-row-striped-bg-selected-hover);
     }
   }
 }
 
 div.pd-table-row {
   box-sizing: border-box;
-  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border-subtle);
+  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-row-border);
 }
 
 .pd-table-cell {
@@ -294,7 +296,7 @@ div.pd-table-row {
   padding-block: var(--_table-cell-py);
   text-align: start;
   vertical-align: middle;
-  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-system-color-border-subtle);
+  border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-row-border);
   outline: none;
 
   &:where(:focus-visible, [data-focus-visible]) {
@@ -332,17 +334,17 @@ tr.pd-table-row:last-child > .pd-table-cell {
 }
 
 .pd-table-selection-cell {
-  width: 2.5rem;
-  min-width: 2.5rem;
-  padding-inline: var(--pd-system-spacing-xs);
+  width: var(--pd-component-table-selection-width);
+  min-width: var(--pd-component-table-selection-width);
+  padding-inline: var(--pd-component-table-selection-padding-x);
   text-align: center;
   justify-content: center;
 }
 
 .pd-table-footer {
-  background-color: var(--pd-system-color-surface-layer-2);
+  background-color: var(--pd-component-table-footer-bg);
   font-weight: var(--pd-system-font-weight-medium);
-  border-block-start: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
+  border-block-start: var(--pd-system-border-width-sm) solid var(--pd-component-table-footer-border);
 }
 
 .pd-table-load-more {
@@ -350,7 +352,7 @@ tr.pd-table-row:last-child > .pd-table-cell {
   text-align: center;
   font: var(--pd-system-font-label-sm);
   letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
-  color: var(--pd-system-color-fg-subtle);
+  color: var(--pd-component-table-empty-text);
 }
 
 @media (forced-colors: active) {
