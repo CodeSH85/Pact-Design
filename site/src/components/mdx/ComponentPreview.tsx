@@ -21,7 +21,7 @@ export function ComponentPreview({
   return (
     <div
       data-component-preview=""
-      className={`flex gap-md p-lg rounded-sm bg-layer-2 border border-default ${layoutClass} ${className}`.trim()}
+      className={`flex gap-sm sm:gap-md p-sm sm:p-md md:p-lg max-w-full overflow-x-auto rounded-sm bg-layer-2 border border-default ${layoutClass} ${className}`.trim()}
     >
       {children}
     </div>

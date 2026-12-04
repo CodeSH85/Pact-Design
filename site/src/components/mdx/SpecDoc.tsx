@@ -2,7 +2,11 @@ import { useEffect, type ComponentType } from 'react'
 import { MDXProvider, type useMDXComponents } from '@mdx-js/react'
 import { mdxComponents } from './MdxComponents'
 import { DocFooter } from '../layout/DocFooter'
-import { TableOfContents } from '../layout/TableOfContents'
+import {
+  MobileTableOfContents,
+  TableOfContents,
+  useDocHeadings
+} from '../layout/TableOfContents'
 
 export type DocCategory = 'spec' | 'components'
 
@@ -55,6 +59,7 @@ const registries: Record<DocCategory, Record<string, SpecRegistryEntry>> = {
 export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocProps) {
   const entry = registries[category][id]
   const title = entry?.frontmatter.title || 'Pact Design'
+  const { headings, activeId, onNavigate } = useDocHeadings(title)
 
   useEffect(() => {
     document.title = title === 'Pact Design'
@@ -74,18 +79,27 @@ export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocPro
   const { eyebrow } = frontmatter
 
   return (
-    <div className="flex gap-2xl items-start">
-      <div className="flex-1 min-w-0 flex flex-col gap-xl">
+    <div className="flex flex-col xl:flex-row gap-lg xl:gap-2xl items-stretch xl:items-start">
+      <div className="flex-1 min-w-0 flex flex-col gap-lg sm:gap-xl">
+        <MobileTableOfContents
+          key={`${category}-${id}`}
+          headings={headings}
+          activeId={activeId}
+          onNavigate={onNavigate}
+        />
+
         {showHeader && (
-          <header className="flex flex-col gap-xs pb-md border-b border-default">
+          <header className="flex flex-col gap-xs pb-sm sm:pb-md border-b border-default">
             {eyebrow && (
               <span className="text-caption-md text-primary-text uppercase">{eyebrow}</span>
             )}
-            <h1 className="text-heading-xl-medium text-fg my-sm">{title}</h1>
+            <h1 className="text-heading-lg sm:text-heading-xl-medium text-fg my-xs sm:my-sm break-words">
+              {title}
+            </h1>
           </header>
         )}
 
-        <article className="flex flex-col gap-md text-body-md text-fg">
+        <article className="flex flex-col gap-sm sm:gap-md text-body-md text-fg min-w-0">
           <MDXProvider components={mdxComponents}>
             <Content />
           </MDXProvider>
@@ -94,7 +108,11 @@ export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocPro
         <DocFooter currentId={id} />
       </div>
 
-      <TableOfContents pageTitle={title} />
+      <TableOfContents
+        headings={headings}
+        activeId={activeId}
+        onNavigate={onNavigate}
+      />
     </div>
   )
 }

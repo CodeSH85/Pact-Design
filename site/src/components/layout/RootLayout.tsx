@@ -324,8 +324,8 @@ export function RootLayout() {
             <Outlet />
           </main>
         ) : (
-          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto p-lg">
-            <div className="bg-layer-1 border-sm border-default py-md px-xl rounded-xs">
+          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto p-0 sm:p-md lg:p-lg">
+            <div className="bg-layer-1 border-0 sm:border-sm border-default py-md px-md sm:px-lg lg:px-xl sm:rounded-xs min-h-full">
               <Outlet />
             </div>
           </main>

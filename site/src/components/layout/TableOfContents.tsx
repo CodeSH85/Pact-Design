@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
+import { Disclosure } from '@pact-design/react'
 
-interface TocHeading {
+export interface TocHeading {
   id: string
   text: string
 }
 
-export interface TableOfContentsProps {
-  pageTitle?: string
+export interface DocHeadingsState {
+  headings: TocHeading[]
+  activeId: string
+  onNavigate: (id: string) => void
 }
 
 function slugify(text: string): string {
@@ -18,7 +21,7 @@ function slugify(text: string): string {
     .replace(/[^\p{L}\p{N}\-_]/gu, '')
 }
 
-export function TableOfContents({ pageTitle = '總覽' }: TableOfContentsProps) {
+export function useDocHeadings(pageTitle = '總覽'): DocHeadingsState {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const routerHash = useRouterState({ select: (s) => s.location.hash })
   const [headings, setHeadings] = useState<TocHeading[]>([])
@@ -116,7 +119,7 @@ export function TableOfContents({ pageTitle = '總覽' }: TableOfContentsProps) 
     return () => main.removeEventListener('scroll', handleScroll)
   }, [headings])
 
-  const handleNavigate = (id: string) => {
+  const onNavigate = useCallback((id: string) => {
     const main = document.querySelector('main')
     if (id === 'page-overview') {
       main?.scrollTo({ top: 0, behavior: 'smooth' })
@@ -131,9 +134,21 @@ export function TableOfContents({ pageTitle = '總覽' }: TableOfContentsProps) 
       setActiveId(id)
       window.history.replaceState(null, '', `#${id}`)
     }
-  }
+  }, [pathname])
 
-  // If there are no subheadings, only overview exists, no need for TOC
+  return { headings, activeId, onNavigate }
+}
+
+export interface TableOfContentsProps {
+  headings: TocHeading[]
+  activeId: string
+  onNavigate: (id: string) => void
+}
+
+/**
+ * Sticky right-hand table of contents for wide desktop viewports (`xl+`).
+ */
+export function TableOfContents({ headings, activeId, onNavigate }: TableOfContentsProps) {
   if (headings.length <= 1) {
     return null
   }
@@ -141,7 +156,7 @@ export function TableOfContents({ pageTitle = '總覽' }: TableOfContentsProps) 
   return (
     <aside
       aria-label="本頁目錄"
-      className="hidden lg:block w-48 xl:w-56 shrink-0 sticky top-md self-start"
+      className="hidden xl:block w-52 2xl:w-56 shrink-0 sticky top-md self-start"
     >
       <nav className="flex flex-col border-l border-default">
         {headings.map((item) => {
@@ -152,7 +167,7 @@ export function TableOfContents({ pageTitle = '總覽' }: TableOfContentsProps) 
               href={`#${item.id}`}
               onClick={(e) => {
                 e.preventDefault()
-                handleNavigate(item.id)
+                onNavigate(item.id)
               }}
               className={`py-xs pl-md text-label-sm transition-colors block text-left -ml-1px border-l-2 cursor-pointer ${
                 isActive
@@ -166,5 +181,61 @@ export function TableOfContents({ pageTitle = '總覽' }: TableOfContentsProps) 
         })}
       </nav>
     </aside>
+  )
+}
+
+/**
+ * Sticky collapsible table of contents bar for mobile, tablet, and small laptops (`< xl`).
+ */
+export function MobileTableOfContents({ headings, activeId, onNavigate }: TableOfContentsProps) {
+  const [expanded, setExpanded] = useState(false)
+
+  if (headings.length <= 1) {
+    return null
+  }
+
+  const activeText = headings.find((item) => item.id === activeId)?.text ?? headings[0].text
+
+  return (
+    <div className="xl:hidden sticky top-0 z-sticky -mt-md -mx-md px-md sm:-mx-lg sm:px-lg lg:-mx-xl lg:px-xl bg-layer-1/95 backdrop-blur-xs border-b border-default">
+      <Disclosure
+        variant="ghost"
+        isExpanded={expanded}
+        onExpandedChange={setExpanded}
+        className="[&_.pd-disclosure-trigger]:px-0 [&_.pd-disclosure-trigger>span]:min-w-0 [&_.pd-disclosure-trigger>span]:flex-1"
+        title={(
+          <span className="flex items-center gap-xs min-w-0">
+            <span className="text-label-xs font-semibold text-fg-subtle shrink-0">本頁目錄</span>
+            <span className="text-fg-subtle shrink-0" aria-hidden="true">·</span>
+            <span className="text-label-sm font-medium text-fg truncate">{activeText}</span>
+          </span>
+        )}
+        panelProps={{ className: 'p-0 pb-xs' }}
+      >
+        <nav aria-label="本頁目錄" className="flex flex-col max-h-64 overflow-y-auto border-l border-default ml-2xs">
+          {headings.map((item) => {
+            const isActive = activeId === item.id
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  setExpanded(false)
+                  onNavigate(item.id)
+                }}
+                className={`py-2xs pl-md pr-xs text-label-sm transition-colors block text-left -ml-1px border-l-2 cursor-pointer ${
+                  isActive
+                    ? 'border-primary text-fg font-medium'
+                    : 'border-transparent text-fg-subtle hover:text-fg'
+                }`}
+              >
+                {item.text}
+              </a>
+            )
+          })}
+        </nav>
+      </Disclosure>
+    </div>
   )
 }

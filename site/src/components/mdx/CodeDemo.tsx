@@ -64,7 +64,7 @@ export function CodeDemo({ code = '', language, children }: CodeDemoProps) {
   }
 
   return (
-    <div className="rounded-sm bg-layer-2 overflow-visible [&_[data-component-preview]]:border-0 [&_[data-component-preview]]:rounded-none">
+    <div className="min-w-0 max-w-full rounded-sm bg-layer-2 overflow-visible [&_[data-component-preview]]:border-0 [&_[data-component-preview]]:rounded-none">
       <div className="rounded-t-sm overflow-visible">
         <CodeBlockToolbar
           language={language}

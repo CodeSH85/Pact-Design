@@ -171,12 +171,12 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   h2: (props: ComponentPropsWithoutRef<'h2'>) => (
     <h2
       data-doc-heading=""
-      className="mb-0 mt-2xl text-heading-md text-fg-default scroll-mt-xl"
+      className="mb-0 mt-xl sm:mt-2xl text-heading-md text-fg-default scroll-mt-14 xl:scroll-mt-xl break-words"
       {...props}
     />
   ),
   h3: (props: ComponentPropsWithoutRef<'h3'>) => (
-    <h3 className="mt-sm text-heading-sm font-medium text-fg scroll-mt-xl" {...props} />
+    <h3 className="mt-sm text-heading-sm font-medium text-fg scroll-mt-14 xl:scroll-mt-xl break-words" {...props} />
   ),
   p: (props: ComponentPropsWithoutRef<'p'>) => (
     <p className="text-body-md text-fg-muted" {...props} />
@@ -207,7 +207,7 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   ),
   code: (props: ComponentPropsWithoutRef<'code'>) => (
     <code
-      className="text-mono-sm px-xs py-1px rounded-2xs bg-layer-2 border border-subtle text-fg"
+      className="text-mono-sm px-xs py-1px rounded-2xs bg-layer-2 border border-subtle text-fg break-words"
       {...props}
     />
   ),
@@ -221,7 +221,7 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
       const { backgroundColor: _bg, ...restStyle } = style ?? {}
       return (
         <pre
-          className={`m-0 p-md bg-layer-1 overflow-x-auto text-mono-sm [&_code]:p-0 [&_code]:bg-transparent [&_code]:border-0 ${className}`.trim()}
+          className={`m-0 p-sm sm:p-md bg-layer-1 max-w-full overflow-x-auto text-mono-sm [&_code]:p-0 [&_code]:bg-transparent [&_code]:border-0 [&_code]:break-normal ${className}`.trim()}
           style={restStyle}
           {...props}
         />
@@ -230,19 +230,19 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
     return <CodeBlock className={className} style={style} {...props} />
   },
   table: (props: ComponentPropsWithoutRef<'table'>) => (
-    <div className="overflow-x-auto border border-default rounded-xs bg-layer-2">
+    <div className="max-w-full overflow-x-auto border border-default rounded-xs bg-layer-2">
       <table className="w-full border-collapse text-left text-body-sm" {...props} />
     </div>
   ),
   th: (props: ComponentPropsWithoutRef<'th'>) => (
     <th
-      className="h-control-sm py-2xs px-sm bg-layer-2 text-fg-muted text-label-sm border-b border-default whitespace-nowrap"
+      className="h-control-sm py-2xs px-xs sm:px-sm bg-layer-2 text-fg-muted text-label-sm border-b border-default whitespace-nowrap"
       {...props}
     />
   ),
   td: (props: ComponentPropsWithoutRef<'td'>) => (
     <td
-      className="h-control-md py-xs px-sm bg-layer-1 border-b border-subtle text-fg align-middle"
+      className="h-control-md py-xs px-xs sm:px-sm bg-layer-1 border-b border-subtle text-fg align-middle"
       {...props}
     />
   ),
