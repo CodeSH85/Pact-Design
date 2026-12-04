@@ -88,7 +88,7 @@ export function TableSortableDemo() {
 
   return (
     <div className="flex flex-col gap-xs w-full">
-      <div className="flex items-center justify-between text-caption-sm text-fg-subtle">
+      <div className="flex flex-wrap items-center justify-between gap-xs text-caption-sm text-fg-subtle">
         <span>Click a sortable column header to toggle order.</span>
         <span className="tabular-nums">{selectedLabel}</span>
       </div>
@@ -181,7 +181,7 @@ export function TableVirtualDemo() {
 
   return (
     <div className="flex flex-col gap-xs w-full">
-      <div className="flex items-center justify-between text-caption-sm text-fg-subtle">
+      <div className="flex flex-wrap items-center justify-between gap-xs text-caption-sm text-fg-subtle">
         <span>Virtualized table rendering 500 rows on demand</span>
         <span className="tabular-nums">500 rows</span>
       </div>
@@ -264,7 +264,7 @@ export function VirtualizerListDemo() {
 
   return (
     <div className="flex flex-col gap-xs w-full max-w-80 mx-auto">
-      <div className="flex items-center justify-between text-caption-sm text-fg-subtle">
+      <div className="flex flex-wrap items-center justify-between gap-xs text-caption-sm text-fg-subtle">
         <span>1,000 items</span>
         <span className="tabular-nums">Selected: {String(selected)}</span>
       </div>
@@ -298,7 +298,7 @@ export function VirtualizerTableDemo() {
 
   return (
     <div className="flex flex-col gap-xs w-full">
-      <div className="flex items-center justify-between text-caption-sm text-fg-subtle">
+      <div className="flex flex-wrap items-center justify-between gap-xs text-caption-sm text-fg-subtle">
         <span>Standalone Virtualizer with TableLayout</span>
         <span className="tabular-nums">1,000 rows</span>
       </div>
@@ -340,14 +340,16 @@ export function PaginationControlledDemo() {
   const total = 12
 
   return (
-    <div className="flex flex-col items-center gap-sm">
-      <Pagination
-        total={total}
-        page={page}
-        onChange={setPage}
-        showFirstLast
-      />
-      <div className="flex items-center gap-xs text-caption-sm text-fg-subtle">
+    <div className="flex flex-col items-center gap-sm max-w-full">
+      <div className="max-w-full overflow-x-auto">
+        <Pagination
+          total={total}
+          page={page}
+          onChange={setPage}
+          showFirstLast
+        />
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-xs text-caption-sm text-fg-subtle">
         <span className="tabular-nums">Current page: {page} / {total}</span>
         <Button size="xs" variant="subtle" onPress={() => setPage(1)} isDisabled={page === 1}>
           Reset

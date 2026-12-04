@@ -119,7 +119,7 @@ export function ColorSurfaceDemo() {
   return (
     <div className="flex flex-col gap-md my-xs">
       <div className="flex flex-col gap-xs">
-        <div className="flex items-center justify-between gap-sm">
+        <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
           <h3 className="text-label-md font-medium text-fg m-0">
             多欄工作區表面階層預覽
           </h3>
@@ -131,10 +131,10 @@ export function ColorSurfaceDemo() {
           <header
             onClick={() => copyId(bgL1Id)}
             title={bgL1Id ? `點擊複製 ${cssVarExpr(bgL1Id)}` : undefined}
-            className="flex items-center justify-between gap-sm px-sm py-xs bg-layer-1 border-b border-default cursor-pointer"
+            className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm px-sm py-xs bg-layer-1 border-b border-default cursor-pointer"
           >
             <div className="flex items-center gap-xs">
-              <span className="inline-flex items-center justify-center w-5 h-5 rounded-2xs bg-primary text-on-primary text-label-xs font-bold">
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-2xs bg-primary text-on-primary text-label-xs font-bold shrink-0">
                 P
               </span>
               <strong className="text-label-sm text-fg">TopNav</strong>
@@ -145,7 +145,7 @@ export function ColorSurfaceDemo() {
                 <span>視窗 Window</span>
               </nav>
             </div>
-            <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-2 text-fg-subtle border-sm border-subtle">
+            <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-2 text-fg-subtle border-sm border-subtle truncate max-w-full">
               surface.layer-1 ({formatValue('color', val(bgL1Id))})
             </code>
           </header>
@@ -182,13 +182,13 @@ export function ColorSurfaceDemo() {
             <div
               onClick={() => copyId(bgBaseId)}
               title={bgBaseId ? `點擊複製 ${cssVarExpr(bgBaseId)}` : undefined}
-              className="flex-1 bg-base p-md flex flex-col gap-sm cursor-pointer"
+              className="flex-1 min-w-0 bg-base p-sm sm:p-md flex flex-col gap-sm cursor-pointer"
             >
               <div className="flex flex-wrap items-center justify-between gap-xs">
                 <strong className="text-label-xs text-fg-subtle">
                   底層畫布 Workspace Base
                 </strong>
-                <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg-subtle border-sm border-subtle">
+                <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg-subtle border-sm border-subtle truncate max-w-full">
                   surface.base ({formatValue('color', val(bgBaseId))})
                 </code>
               </div>
@@ -200,7 +200,7 @@ export function ColorSurfaceDemo() {
                   copyId(bgL2Id)
                 }}
                 title={bgL2Id ? `點擊複製 ${cssVarExpr(bgL2Id)}` : undefined}
-                className="bg-layer-2 rounded-xs border-sm border-default p-md flex flex-col gap-sm cursor-pointer"
+                className="bg-layer-2 rounded-xs border-sm border-default p-sm sm:p-md flex flex-col gap-sm cursor-pointer"
               >
                 <div className="flex flex-wrap items-center justify-between gap-xs pb-2xs border-b border-default">
                   <div>
@@ -364,7 +364,7 @@ export function ColorTextBorderDemo() {
 
   return (
     <div className="flex flex-col gap-xs my-xs">
-      <div className="flex items-center justify-between gap-sm">
+      <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
         <h3 className="text-label-md font-medium text-fg m-0">
           文字與邊框語意色（Layer-2 背景 APCA Lc 對比）
         </h3>
@@ -418,7 +418,7 @@ export function ColorSemanticDemo() {
     <div className="flex flex-col gap-md my-xs">
       {/* Solid Semantic Roles */}
       <div className="flex flex-col gap-xs">
-        <div className="flex items-center justify-between gap-sm">
+        <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
           <h3 className="text-label-md font-medium text-fg m-0">
             實心語意與互動狀態（Solid Semantic Roles · Strong / Stronger）
           </h3>
@@ -616,26 +616,28 @@ export function ColorGlobalPaletteDemo() {
           </h3>
           <span className="text-caption-md text-fg-subtle">點擊任一色票複製對應 CSS 變數</span>
         </div>
-        <div className="flex flex-wrap items-center gap-xs">
+        <div className="flex flex-wrap items-center gap-xs max-w-full">
           <span className="text-caption-md text-fg-subtle">對比顯示：</span>
-          <ToggleButtonGroup
-            aria-label="色票對比文字顯示"
-            selectionMode="single"
-            disallowEmptySelection
-            selectedKeys={new Set([contrastMode])}
-            onSelectionChange={(keys) => {
-              const next = [...keys][0]
-              if (next === 'lc-white' || next === 'lc-black' || next === 'wcag-white' || next === 'none') {
-                setContrastMode(next)
-              }
-            }}
-          >
-            {CONTRAST_MODES.map(([mode, label]) => (
-              <ToggleButton key={mode} id={mode} size="xs" variant="primary">
-                {label}
-              </ToggleButton>
-            ))}
-          </ToggleButtonGroup>
+          <div className="max-w-full overflow-x-auto">
+            <ToggleButtonGroup
+              aria-label="色票對比文字顯示"
+              selectionMode="single"
+              disallowEmptySelection
+              selectedKeys={new Set([contrastMode])}
+              onSelectionChange={(keys) => {
+                const next = [...keys][0]
+                if (next === 'lc-white' || next === 'lc-black' || next === 'wcag-white' || next === 'none') {
+                  setContrastMode(next)
+                }
+              }}
+            >
+              {CONTRAST_MODES.map(([mode, label]) => (
+                <ToggleButton key={mode} id={mode} size="xs" variant="primary">
+                  {label}
+                </ToggleButton>
+              ))}
+            </ToggleButtonGroup>
+          </div>
         </div>
       </div>
 
@@ -647,9 +649,9 @@ export function ColorGlobalPaletteDemo() {
               key={key}
               className="bg-layer-2 border border-default rounded-xs p-sm flex flex-col gap-xs"
             >
-              <div className="flex items-center justify-between gap-sm">
+              <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
                 <strong className="text-label-sm text-fg">{scaleName}</strong>
-                <code className="text-mono-xs text-fg-subtle">
+                <code className="text-mono-xs text-fg-subtle break-all">
                   --pd-global-color-{scaleName.replace(/([A-Z])/g, '-$1').toLowerCase()}-{'{100..1200}'}
                 </code>
               </div>

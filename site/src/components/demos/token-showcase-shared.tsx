@@ -172,7 +172,7 @@ export function TokenCodeChip({ tokenId, label, copyValue }: TokenCodeChipProps)
       {copied ? (
         <RiCheckLine className="w-3 h-3 shrink-0 text-success-text" aria-hidden="true" />
       ) : (
-        <RiFileCopyLine className="w-3 h-3 shrink-0 text-fg-subtle opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+        <RiFileCopyLine className="w-3 h-3 shrink-0 text-fg-subtle opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" aria-hidden="true" />
       )}
     </button>
   )
@@ -235,14 +235,14 @@ export function TokenSpecTable({
           {action}
         </div>
       )}
-      <div className="overflow-x-auto border border-default rounded-xs bg-layer-1">
+      <div className="max-w-full overflow-x-auto border border-default rounded-xs bg-layer-1">
         <table className="w-full border-collapse text-left text-body-sm">
           <thead>
             <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`h-control-sm py-2xs px-sm bg-layer-2 text-fg-muted text-label-sm font-medium border-b border-default whitespace-nowrap ${col.className ?? ''}`.trim()}
+                  className={`h-control-sm py-2xs px-xs sm:px-sm bg-layer-2 text-fg-muted text-label-sm font-medium border-b border-default whitespace-nowrap ${col.className ?? ''}`.trim()}
                 >
                   {col.header}
                 </th>
@@ -272,7 +272,7 @@ export function TokenSpecCell({
   className?: string
 }) {
   return (
-    <td className={`py-xs px-sm bg-layer-1 border-b border-subtle text-fg align-middle ${className}`.trim()}>
+    <td className={`py-2xs px-xs sm:py-xs sm:px-sm bg-layer-1 border-b border-subtle text-fg align-middle ${className}`.trim()}>
       {children}
     </td>
   )

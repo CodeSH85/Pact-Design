@@ -40,7 +40,7 @@ export function TypographyStylesDemo() {
               {formatValue('typography', val(t.id) ?? {})}
             </TokenSpecCell>
             <TokenSpecCell>
-              <div style={fontStyle(t.id)} className="text-fg truncate max-w-26rem">
+              <div style={fontStyle(t.id)} className="text-fg truncate max-w-16rem sm:max-w-26rem">
                 {sample}
               </div>
             </TokenSpecCell>

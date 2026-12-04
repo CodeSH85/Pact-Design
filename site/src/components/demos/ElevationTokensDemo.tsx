@@ -178,13 +178,13 @@ export function FocusRingDemo() {
     <div className="flex flex-col gap-md my-xs">
       {focusTokens.length > 0 && (
         <div className="flex flex-col gap-xs">
-          <div className="flex items-center justify-between gap-sm">
+          <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
             <h3 className="text-label-md font-medium text-fg m-0">
               System · 焦點環幾何偏移預覽（pd.system.border.focus.*）
             </h3>
             <span className="text-caption-md text-fg-subtle">點擊卡片複製對應 Offset 變數</span>
           </div>
-          <div className="flex flex-wrap gap-md p-md rounded-xs bg-layer-2 border border-default">
+          <div className="flex flex-wrap gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-layer-2 border border-default">
             {([
               ['pd.system.border.focus.offset.$root', 'offset (+2px)', '獨立按鈕與控制項外擴焦點環', '2px'],
               ['pd.system.border.focus.offset.flush', 'offset.flush (0px)', '輸入框與停靠面板齊平焦點環', '0px'],
@@ -253,13 +253,13 @@ export function ElevationShadowDemo() {
     <div className="flex flex-col gap-md my-xs">
       {shadows.length > 0 && (
         <div className="flex flex-col gap-xs">
-          <div className="flex items-center justify-between gap-sm">
+          <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
             <h3 className="text-label-md font-medium text-fg m-0">
               System · 複合陰影與焦點光暈（亮暗主題自適應）
             </h3>
             <span className="text-caption-md text-fg-subtle">點擊卡片複製對應 CSS 變數</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md p-md rounded-xs bg-base border border-default">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-base border border-default">
             {shadows.map((t) => (
               <button
                 key={t.id}

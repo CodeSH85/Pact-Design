@@ -28,7 +28,8 @@ function MotionTrackRow({
   forceActive
 }: MotionTrackRowProps) {
   const [hovered, setHovered] = useState(false)
-  const active = hovered || forceActive
+  const [toggled, setToggled] = useState(false)
+  const active = hovered || toggled || forceActive
   const vCss = `var(${cssName(token.id)})`
   const ref = refOf(token.node.$value)?.replace(/^pd\.global\./, '')
 
@@ -36,7 +37,8 @@ function MotionTrackRow({
     <tr
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="hover:bg-layer-1-hover last:[&_td]:border-b-0"
+      onClick={() => setToggled((prev) => !prev)}
+      className="hover:bg-layer-1-hover last:[&_td]:border-b-0 cursor-pointer"
     >
       <TokenSpecCell className="whitespace-nowrap">
         <TokenCodeChip tokenId={token.id} label={label} />
@@ -87,7 +89,7 @@ export function MotionDurationDemo() {
       {sysDurations.length > 0 && (
         <TokenSpecTable
           title="System · 轉場時間（pd.system.motion.duration.*）"
-          description="將滑鼠移至任一列，或點擊「同步預覽」同時比較各級轉場速度。"
+          description="將滑鼠移至或點擊任一列，或點擊「同步預覽」同時比較各級轉場速度。"
           action={(
             <Button
               variant="secondary"
@@ -102,7 +104,7 @@ export function MotionDurationDemo() {
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'ref', header: '參照', className: 'w-40' },
             { key: 'value', header: '數值', className: 'w-24' },
-            { key: 'example', header: '動態預覽（Hover 觸發）' }
+            { key: 'example', header: '動態預覽（Hover / 點擊）' }
           ]}
         >
           {sysDurations.map((t) => (
@@ -135,7 +137,7 @@ export function MotionDurationDemo() {
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'value', header: '數值', className: 'w-24' },
-            { key: 'example', header: '動態預覽（Hover 觸發）' }
+            { key: 'example', header: '動態預覽（Hover / 點擊）' }
           ]}
         >
           {globalDurations.map((t) => (
@@ -185,7 +187,7 @@ export function MotionEasingDemo() {
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'ref', header: '參照', className: 'w-40' },
             { key: 'value', header: '曲線參數', className: 'w-56' },
-            { key: 'example', header: '動態預覽（Hover 觸發）' }
+            { key: 'example', header: '動態預覽（Hover / 點擊）' }
           ]}
         >
           {sysEasings.map((t) => (
@@ -218,7 +220,7 @@ export function MotionEasingDemo() {
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'value', header: '曲線參數', className: 'w-56' },
-            { key: 'example', header: '動態預覽（Hover 觸發）' }
+            { key: 'example', header: '動態預覽（Hover / 點擊）' }
           ]}
         >
           {globalEasings.map((t) => (
