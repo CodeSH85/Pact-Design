@@ -25,7 +25,6 @@ const items = Array.from({ length: 1000 }, (_, index) => ({
     surface="bordered"
     selectionMode="single"
     items={items}
-    style={{ display: 'block', height: 240, maxHeight: 'none', padding: 0 }}
   >
     {(item) => <ListBoxItem id={item.id}>{item.label}</ListBoxItem>}
   </ListBox>
@@ -36,7 +35,7 @@ const items = Array.from({ length: 1000 }, (_, index) => ({
 
 - 當清單、選項選單或資料表需要同時瀏覽數百筆至數萬筆項目，且希望維持穩定捲動幀率與低記憶體佔用時使用。
 - 虛擬捲動僅將可視視窗與緩衝區域內的項目掛載至畫面，同時保留完整的鍵盤方向鍵導覽、字首定位與選取狀態。
-- 被包覆的子集合元件本身即作為捲動容器，因此請務必為子元件指定明確的高度，讓瀏覽器能建立獨立捲動視窗。
+- `ListBox` 與 `Table` 置於 `Virtualizer` 內時會自動切換為可捲動的虛擬化版面並套用預設視窗高度；若有自訂視窗高度需求，直接覆寫高度即可。
 - 若僅需為資料表開啟虛擬捲動，可直接使用 **Table 資料表** 內建的 `virtual` 屬性；若希望將大量資料切分頁次呈現，請改用 **Pagination 分頁**。
 
 ## 搭配資料表使用
@@ -99,7 +98,7 @@ import { ListBox, ListBoxItem, Virtualizer } from '@pact-design/react'
     aria-label="Variable height records"
     surface="bordered"
     items={items}
-    style={{ display: 'block', height: 280, maxHeight: 'none', padding: 0 }}
+    style={{ height: 280 }}
   >
     {(item) => <ListBoxItem id={item.id}>{item.label}</ListBoxItem>}
   </ListBox>
