@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactElement, type ReactNode, useContext, useMemo } from 'react'
+import { type CSSProperties, type ReactElement, type ReactNode, createContext, useContext, useMemo } from 'react'
 import { clsx } from 'clsx'
 import {
   Cell as AriaCell,
@@ -117,6 +117,8 @@ function resolveRowKey<T extends object>(
   return candidate !== undefined ? candidate : index
 }
 
+const ResizableContainerContext = createContext(false)
+
 export interface ResizableTableContainerProps extends AriaResizableTableContainerProps {}
 
 export function ResizableTableContainer({
@@ -125,12 +127,14 @@ export function ResizableTableContainer({
   ...props
 }: ResizableTableContainerProps) {
   return (
-    <AriaResizableTableContainer
-      className={clsx('pd-table-container', className)}
-      {...props}
-    >
-      {children}
-    </AriaResizableTableContainer>
+    <ResizableContainerContext.Provider value={true}>
+      <AriaResizableTableContainer
+        className={clsx('pd-table-container', className)}
+        {...props}
+      >
+        {children}
+      </AriaResizableTableContainer>
+    </ResizableContainerContext.Provider>
   )
 }
 
@@ -151,6 +155,7 @@ export interface TableHeaderProps<T extends object = object> extends AriaTableHe
 
 export function TableHeader<T extends object = object>({
   columns,
+  dependencies,
   showSelectionColumn = true,
   className,
   children,
@@ -162,6 +167,7 @@ export function TableHeader<T extends object = object>({
   return (
     <AriaTableHeader
       className={pdClass(className, 'pd-table-header')}
+      dependencies={dependencies}
       {...props}
     >
       {hasSelectionColumn && (
@@ -176,7 +182,7 @@ export function TableHeader<T extends object = object>({
       )}
       {columns !== undefined
         ? (
-          <Collection items={columns}>
+          <Collection items={columns} dependencies={dependencies}>
             {children as (item: T) => ReactElement}
           </Collection>
         )
@@ -244,26 +250,39 @@ export function TableBody<T extends object = object>({
   )
 }
 
-export interface TableRowProps<T extends object = object>
-  extends AriaRowProps<T>,
+export interface TableRowProps<T extends object = object, V = unknown>
+  extends Omit<AriaRowProps<T>, 'value'>,
   DisableableProps {
+  value?: V
   showSelectionCell?: boolean
 }
 
-export function TableRow<T extends object = object>({
+export function TableRow<T extends object = object, V = unknown>({
   columns,
+  dependencies,
+  value,
   showSelectionCell = true,
   className,
   children,
   ...props
-}: TableRowProps<T>) {
+}: TableRowProps<T, V>) {
   const ariaProps = resolveDisableableProps(props)
   const { selectionBehavior } = useTableOptions()
   const hasSelectionCell = showSelectionCell && selectionBehavior === 'toggle'
+  const collectionDependencies = [value, ...(dependencies ?? [])]
 
   return (
     <AriaRow
-      className={pdClass(className, 'pd-table-row')}
+      className={(renderProps) => {
+        const rowNode = renderProps.id !== undefined
+          ? renderProps.state.collection.getItem(renderProps.id)
+          : null
+        const isEvenRow = rowNode != null && rowNode.index % 2 === 1
+        const userClass = typeof className === 'function' ? className(renderProps) : className
+        return clsx('pd-table-row', isEvenRow && 'pd-table-row-even', userClass)
+      }}
+      dependencies={dependencies}
+      value={value as T | undefined}
       {...ariaProps}
     >
       {hasSelectionCell && (
@@ -273,7 +292,11 @@ export function TableRow<T extends object = object>({
       )}
       {columns !== undefined
         ? (
-          <Collection items={columns}>
+          <Collection
+            items={columns}
+            dependencies={collectionDependencies}
+            idScope={ariaProps.id}
+          >
             {children as (item: T) => ReactElement}
           </Collection>
         )
@@ -378,7 +401,9 @@ export function Table<T extends object = object>({
   ...props
 }: TableProps<T>) {
   const { isVirtualized: isAncestorVirtualized } = useContext(CollectionRendererContext)
+  const isInsideResizableContainer = useContext(ResizableContainerContext)
   const isVirtual = Boolean(virtual)
+  const hasResizableColumns = resizable || Boolean(columns?.some((column) => column.resizable))
   const virtualConfig = typeof virtual === 'object' ? virtual : undefined
   const virtualHeight = virtualConfig?.height
   const shouldObserveItemSize = virtualConfig?.shouldObserveItemSize
@@ -431,7 +456,7 @@ export function Table<T extends object = object>({
     columns
       ? (
         <>
-          <TableHeader columns={columns}>
+          <TableHeader columns={columns} dependencies={[resizable, icons]}>
             {(column) => (
               <TableColumn
                 id={column.id}
@@ -450,10 +475,15 @@ export function Table<T extends object = object>({
               </TableColumn>
             )}
           </TableHeader>
-          <TableBody items={normalizedRows} renderEmptyState={renderEmptyState}>
+          <TableBody
+            items={normalizedRows}
+            dependencies={[getRowDisabled]}
+            renderEmptyState={renderEmptyState}
+          >
             {({ key, item }) => (
               <TableRow
                 id={key}
+                value={item}
                 columns={columns}
                 isDisabled={getRowDisabled?.(item)}
               >
@@ -499,7 +529,7 @@ export function Table<T extends object = object>({
     )
   }
 
-  if (resizable) {
+  if (hasResizableColumns && !isInsideResizableContainer) {
     return <ResizableTableContainer>{tableElement}</ResizableTableContainer>
   }
 
