@@ -85,7 +85,7 @@ export function Pagination({
   'aria-label': ariaLabel,
   ...props
 }: PaginationProps) {
-  const totalPages = Math.max(1, Math.floor(total))
+  const totalPages = Number.isFinite(total) ? Math.max(1, Math.floor(total)) : 1
   const isControlled = page !== undefined
   const [internalPage, setInternalPage] = useState(() => clampPage(defaultPage, totalPages))
   const currentPage = clampPage(isControlled ? page : internalPage, totalPages)
@@ -132,7 +132,7 @@ export function Pagination({
     iconOnly?: boolean
     children: ReactNode
   }) => {
-    const href = !controlDisabled && getPageHref ? getPageHref(targetPage) : undefined
+    const href = !controlDisabled && !isCurrent && getPageHref ? getPageHref(targetPage) : undefined
     const sharedProps = {
       variant: isCurrent ? ('primary' as const) : ('ghost' as const),
       size,

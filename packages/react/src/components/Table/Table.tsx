@@ -91,6 +91,8 @@ const VIRTUAL_DENSITY_DEFAULTS: Record<TableSize, { rowHeight: number, headingHe
  * Aria's numeric column sizing API.
  */
 const SELECTION_COLUMN_WIDTH_PX = 40
+const SELECTION_COLUMN_ID = '__pd-selection'
+const DEFAULT_SELECTION_COLUMN_LABEL = 'Selection'
 
 function resolveCellValue<T extends object>(item: T, column: TableColumnDef<T>): ReactNode {
   if (column.renderCell) {
@@ -119,9 +121,12 @@ function resolveRowKey<T extends object>(
 
 const ResizableContainerContext = createContext(false)
 
-export interface ResizableTableContainerProps extends AriaResizableTableContainerProps {}
+export interface ResizableTableContainerProps extends AriaResizableTableContainerProps {
+  bordered?: boolean
+}
 
 export function ResizableTableContainer({
+  bordered = false,
   className,
   children,
   ...props
@@ -129,6 +134,7 @@ export function ResizableTableContainer({
   return (
     <ResizableContainerContext.Provider value={true}>
       <AriaResizableTableContainer
+        {...dataAttrs({ bordered })}
         className={clsx('pd-table-container', className)}
         {...props}
       >
@@ -151,12 +157,14 @@ export function TableColumnResizer({ className, ...props }: TableColumnResizerPr
 
 export interface TableHeaderProps<T extends object = object> extends AriaTableHeaderProps<T> {
   showSelectionColumn?: boolean
+  selectionColumnLabel?: string
 }
 
 export function TableHeader<T extends object = object>({
   columns,
   dependencies,
   showSelectionColumn = true,
+  selectionColumnLabel = DEFAULT_SELECTION_COLUMN_LABEL,
   className,
   children,
   ...props
@@ -172,12 +180,15 @@ export function TableHeader<T extends object = object>({
     >
       {hasSelectionColumn && (
         <AriaColumn
+          id={SELECTION_COLUMN_ID}
           className="pd-table-column pd-table-selection-column"
           width={SELECTION_COLUMN_WIDTH_PX}
           minWidth={SELECTION_COLUMN_WIDTH_PX}
           maxWidth={SELECTION_COLUMN_WIDTH_PX}
         >
-          {selectionMode === 'multiple' && <Checkbox slot="selection" />}
+          {selectionMode === 'multiple'
+            ? <Checkbox slot="selection" />
+            : <span className="pd-table-visually-hidden">{selectionColumnLabel}</span>}
         </AriaColumn>
       )}
       {columns !== undefined
@@ -378,6 +389,7 @@ export interface TableProps<T extends object = object> extends AriaTableProps {
   getRowId?: (item: T, index: number) => Key
   getRowDisabled?: (item: T) => boolean
   renderEmptyState?: TableBodyProps<T>['renderEmptyState']
+  selectionColumnLabel?: string
   icons?: TableSortIcons
 }
 
@@ -394,6 +406,7 @@ export function Table<T extends object = object>({
   getRowId,
   getRowDisabled,
   renderEmptyState,
+  selectionColumnLabel,
   icons,
   className,
   style,
@@ -456,7 +469,11 @@ export function Table<T extends object = object>({
     columns
       ? (
         <>
-          <TableHeader columns={columns} dependencies={[resizable, icons]}>
+          <TableHeader
+            columns={columns}
+            dependencies={[resizable, icons]}
+            selectionColumnLabel={selectionColumnLabel}
+          >
             {(column) => (
               <TableColumn
                 id={column.id}
@@ -530,7 +547,7 @@ export function Table<T extends object = object>({
   }
 
   if (hasResizableColumns && !isInsideResizableContainer) {
-    return <ResizableTableContainer>{tableElement}</ResizableTableContainer>
+    return <ResizableTableContainer bordered={bordered}>{tableElement}</ResizableTableContainer>
   }
 
   return tableElement
