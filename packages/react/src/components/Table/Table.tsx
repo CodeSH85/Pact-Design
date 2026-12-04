@@ -1,8 +1,9 @@
-import { type CSSProperties, type ReactElement, type ReactNode, useMemo } from 'react'
+import { type CSSProperties, type ReactElement, type ReactNode, useContext, useMemo } from 'react'
 import { clsx } from 'clsx'
 import {
   Cell as AriaCell,
   Collection,
+  CollectionRendererContext,
   Column as AriaColumn,
   ColumnResizer as AriaColumnResizer,
   ResizableTableContainer as AriaResizableTableContainer,
@@ -67,11 +68,29 @@ export interface TableColumnDef<T extends object = object> {
   textValue?: string
 }
 
+/**
+ * Numeric pixel defaults mirroring `--pd-component-table-row-height-*` and
+ * `--pd-component-table-header-height-*` at the standard 16px root font size:
+ * - sm: `pd.system.size.lg` (2rem = 32px) / `pd.system.size.lg` (2rem = 32px)
+ * - md: `pd.system.size.2xl` (2.5rem = 40px) / `pd.system.size.xl` (2.25rem = 36px)
+ * - lg: `pd.system.size.3xl` (3rem = 48px) / `pd.system.size.2xl` (2.5rem = 40px)
+ *
+ * React Aria's `TableLayout` requires synchronous numeric pixel measurements,
+ * so consumers overriding root font size or table height tokens can supply
+ * explicit `rowHeight` / `headingHeight` via the `virtual` prop.
+ */
 const VIRTUAL_DENSITY_DEFAULTS: Record<TableSize, { rowHeight: number, headingHeight: number }> = {
   sm: { rowHeight: 32, headingHeight: 32 },
   md: { rowHeight: 40, headingHeight: 36 },
   lg: { rowHeight: 48, headingHeight: 40 }
 }
+
+/**
+ * Pixel width mirroring `--pd-component-table-selection-width`
+ * (`pd.system.size.2xl` = 2.5rem = 40px at a 16px root font size) for React
+ * Aria's numeric column sizing API.
+ */
+const SELECTION_COLUMN_WIDTH_PX = 40
 
 function resolveCellValue<T extends object>(item: T, column: TableColumnDef<T>): ReactNode {
   if (column.renderCell) {
@@ -148,9 +167,9 @@ export function TableHeader<T extends object = object>({
       {hasSelectionColumn && (
         <AriaColumn
           className="pd-table-column pd-table-selection-column"
-          width={40}
-          minWidth={40}
-          maxWidth={40}
+          width={SELECTION_COLUMN_WIDTH_PX}
+          minWidth={SELECTION_COLUMN_WIDTH_PX}
+          maxWidth={SELECTION_COLUMN_WIDTH_PX}
         >
           {selectionMode === 'multiple' && <Checkbox slot="selection" />}
         </AriaColumn>
@@ -358,6 +377,7 @@ export function Table<T extends object = object>({
   children,
   ...props
 }: TableProps<T>) {
+  const { isVirtualized: isAncestorVirtualized } = useContext(CollectionRendererContext)
   const isVirtual = Boolean(virtual)
   const virtualConfig = typeof virtual === 'object' ? virtual : undefined
   const virtualHeight = virtualConfig?.height
@@ -385,7 +405,7 @@ export function Table<T extends object = object>({
   const resolvedStyle = useMemo<AriaTableProps['style']>(() => {
     if (virtualHeight === undefined) return style
     const heightCss = typeof virtualHeight === 'number' ? `${virtualHeight}px` : virtualHeight
-    const heightVar = { '--pd-table-virtual-height': heightCss } as CSSProperties
+    const heightVar = { '--pd-component-table-virtual-height': heightCss } as CSSProperties
     if (typeof style === 'function') {
       return (renderProps) => ({
         ...heightVar,
@@ -457,7 +477,7 @@ export function Table<T extends object = object>({
         striped,
         bordered,
         'sticky-header': stickyHeader,
-        virtual: isVirtual
+        virtual: isVirtual || Boolean(isAncestorVirtualized)
       })}
       className={pdClass(className, 'pd-table')}
       style={resolvedStyle}
@@ -467,7 +487,7 @@ export function Table<T extends object = object>({
     </AriaTable>
   )
 
-  if (isVirtual) {
+  if (isVirtual && !isAncestorVirtualized) {
     tableElement = (
       <Virtualizer
         layout="table"

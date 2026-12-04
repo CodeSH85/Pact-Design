@@ -1,6 +1,7 @@
-import { type ReactNode } from 'react'
+import { type ReactNode, useContext } from 'react'
 import { clsx } from 'clsx'
 import {
+  CollectionRendererContext,
   Header as AriaHeader,
   type HeaderProps as AriaHeaderProps,
   ListBox as AriaListBox,
@@ -31,9 +32,11 @@ export function ListBox<T extends object = object>({
   children,
   ...props
 }: ListBoxProps<T>) {
+  const { isVirtualized } = useContext(CollectionRendererContext)
+
   return (
     <AriaListBox
-      {...dataAttrs({ surface })}
+      {...dataAttrs({ surface, virtual: Boolean(isVirtualized) })}
       className={pdClass(className, 'pd-listbox')}
       {...props}
     >

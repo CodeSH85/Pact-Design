@@ -283,7 +283,33 @@ describe('@pact-design/react component contracts (SSR)', () => {
       )
     )
     assert.match(virtualListHtml, /pd-listbox/)
+    assert.match(virtualListHtml, /data-virtual=""/)
     assert.match(virtualListHtml, /role="listbox"/)
+
+    const plainListHtml = renderToStaticMarkup(
+      h(
+        ListBox,
+        { 'aria-label': 'Plain items', items: [{ id: '1', name: 'Alpha' }] },
+        (item) => h(ListBoxItem, { id: item.id }, item.name)
+      )
+    )
+    assert.match(plainListHtml, /pd-listbox/)
+    assert.doesNotMatch(plainListHtml, /data-virtual/)
+
+    const standaloneVirtualTableHtml = renderToStaticMarkup(
+      h(
+        Virtualizer,
+        { layout: 'table', layoutOptions: { rowHeight: 40, headingHeight: 36 } },
+        h(
+          Table,
+          { 'aria-label': 'Standalone virtual table' },
+          h(TableHeader, null, h(TableColumn, { id: 'name', isRowHeader: true }, 'Name')),
+          h(TableBody, null, h(TableRow, { id: '1' }, h(TableCell, null, 'Row 1')))
+        )
+      )
+    )
+    assert.match(standaloneVirtualTableHtml, /<div[^>]*class="pd-table"/)
+    assert.match(standaloneVirtualTableHtml, /data-virtual=""/)
   })
 
   it('supports Table compositional slots, data shorthand, sorting, selection, resizable, and virtual mode', () => {
@@ -375,7 +401,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
     )
     assert.match(virtualTableHtml, /<div[^>]*class="pd-table"/)
     assert.match(virtualTableHtml, /data-virtual=""/)
-    assert.match(virtualTableHtml, /--pd-table-virtual-height:360px/)
+    assert.match(virtualTableHtml, /--pd-component-table-virtual-height:360px/)
 
     // Explicit ResizableTableContainer + TableColumnResizer composition
     const manualResizableHtml = renderToStaticMarkup(
