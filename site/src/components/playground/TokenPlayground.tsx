@@ -9,7 +9,11 @@ import {
   ModalDialog,
   ModalFooter,
   ModalHeader,
-  toast
+  Tab,
+  TabList,
+  Tabs,
+  toast,
+  useBreakpoint
 } from '@pact-design/react'
 import { RiAlertLine, RiCodeLine, RiDownloadLine, RiRestartLine } from '@remixicon/react'
 import { CATEGORY_ORDER, TokenEditor } from './TokenEditor'
@@ -42,7 +46,9 @@ export function TokenPlayground() {
   const [level, setLevel] = useState<TokenLevel>('all')
   const [selectedShade, setSelectedShade] = useState<Record<string, string>>({})
   const [paletteTools, setPaletteTools] = useState<Set<string>>(() => new Set())
+  const isSplitLayout = useBreakpoint('lg')
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false)
+  const [mobilePane, setMobilePane] = useState<'editor' | 'preview'>('editor')
 
   const [activeModal, setActiveModal] = useState<ActiveModalType>(null)
   const [flashedId, setFlashedId] = useState<string | null>(null)
@@ -175,6 +181,7 @@ export function TokenPlayground() {
     const token = derived.tokens.get(id)
     if (!token) return
     setSidebarCollapsed(false)
+    setMobilePane('editor')
     setCategory(T.categoryOf(token.file))
     setLevel((prevLevel) => (prevLevel !== 'all' && prevLevel !== T.levelOf(token.file) ? 'all' : prevLevel))
     setQuery((prevQuery) => {
@@ -192,7 +199,7 @@ export function TokenPlayground() {
       if (target) {
         target.scrollIntoView({ block: 'center', behavior: 'smooth' })
       }
-    }, 40)
+    }, 60)
 
     setTimeout(() => {
       setFlashedId((cur) => (cur === id ? null : cur))
@@ -264,23 +271,25 @@ export function TokenPlayground() {
   }, [files, category])
 
   const isDirty = derived.dirtyFilesList.length > 0
+  const showEditor = isSplitLayout ? !sidebarCollapsed : mobilePane === 'editor'
+  const showPreview = isSplitLayout ? true : mobilePane === 'preview'
 
   return (
-    <div className="flex flex-col h-full min-h-0 overflow-hidden bg-layer-1 rounded-xs border-sm border-default">
+    <div className="flex flex-col h-full min-h-0 overflow-hidden bg-layer-1 rounded-none sm:rounded-xs border-0 sm:border-sm border-default">
       {/* Live Runtime CSS Custom Properties Override */}
       <style id="pact-playground-token-css">{derived.css}</style>
 
       {/* Playground Action Header */}
-      <header className="flex flex-wrap items-center justify-between gap-sm px-md py-xs bg-layer-2 border-b border-default shrink-0">
-        <div className="flex items-center gap-sm">
-          <span className="inline-flex items-center justify-center w-6 h-6 rounded-xs bg-primary text-on-primary text-label-sm font-bold">
+      <header className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm px-sm sm:px-md py-xs bg-layer-2 border-b border-default shrink-0">
+        <div className="flex items-center gap-xs sm:gap-sm min-w-0">
+          <span className="inline-flex items-center justify-center w-6 h-6 rounded-xs bg-primary text-on-primary text-label-sm font-bold shrink-0">
             P
           </span>
-          <div className="flex flex-col">
-            <strong className="text-label-md text-fg">
-              Pact Design Token Playground
+          <div className="flex flex-col min-w-0">
+            <strong className="text-label-sm sm:text-label-md text-fg truncate">
+              Token Playground
             </strong>
-            <small className="text-caption-sm text-fg-subtle">
+            <small className="text-caption-sm text-fg-subtle truncate">
               {derived.tokens.size} tokens · {Object.keys(files).length} 個檔案
             </small>
           </div>
@@ -304,7 +313,7 @@ export function TokenPlayground() {
               size="sm"
               title={derived.dirtyFilesList.join('\n')}
             >
-              {derived.dirtyFilesList.length} 個檔案未儲存
+              {derived.dirtyFilesList.length} 未儲存
             </Badge>
           )}
 
@@ -332,14 +341,35 @@ export function TokenPlayground() {
             onPress={handleDownload}
           >
             <RiDownloadLine />
-            下載 JSON (⌘S)
+            <span>
+              下載 JSON<span className="hidden sm:inline"> (⌘S)</span>
+            </span>
           </Button>
         </div>
       </header>
 
+      {/* Mobile & Tablet Pane Switcher */}
+      <div className="lg:hidden px-sm py-xs bg-layer-1 border-b border-default shrink-0">
+        <Tabs
+          variant="segmented"
+          size="sm"
+          selectedKey={mobilePane}
+          onSelectionChange={(key) => setMobilePane(key === 'preview' ? 'preview' : 'editor')}
+        >
+          <TabList aria-label="切換工作區檢視" className="w-full">
+            <Tab id="editor" className="flex-1 justify-center">
+              編輯器 Editor
+            </Tab>
+            <Tab id="preview" className="flex-1 justify-center">
+              即時預覽 Preview
+            </Tab>
+          </TabList>
+        </Tabs>
+      </div>
+
       {/* Main Split Workspace */}
       <div className="flex flex-1 min-h-0 overflow-hidden">
-        {!sidebarCollapsed && (
+        {showEditor && (
           <TokenEditor
             files={files}
             tokens={derived.tokens}
@@ -365,14 +395,16 @@ export function TokenPlayground() {
           />
         )}
 
-        <TokenPreview
-          tokens={derived.tokens}
-          theme={theme}
-          sidebarCollapsed={sidebarCollapsed}
-          onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
-          onThemeChange={handleThemeChange}
-          onJump={handleJump}
-        />
+        {showPreview && (
+          <TokenPreview
+            tokens={derived.tokens}
+            theme={theme}
+            sidebarCollapsed={sidebarCollapsed}
+            onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
+            onThemeChange={handleThemeChange}
+            onJump={handleJump}
+          />
+        )}
       </div>
 
       {/* CSS Custom Properties Modal */}
@@ -380,7 +412,7 @@ export function TokenPlayground() {
         size="lg"
         isOpen={activeModal === 'css'}
         onOpenChange={(open) => { if (!open) setActiveModal(null) }}
-        className="max-h-80vh flex flex-col overflow-hidden"
+        className="max-w-[calc(100vw-1rem)] max-h-85dvh flex flex-col overflow-hidden"
       >
         <ModalDialog className="flex-1 min-h-0 overflow-hidden">
           <ModalHeader title="產生的 CSS Custom Properties" />
@@ -414,7 +446,7 @@ export function TokenPlayground() {
         size="md"
         isOpen={activeModal === 'issues'}
         onOpenChange={(open) => { if (!open) setActiveModal(null) }}
-        className="max-h-80vh flex flex-col overflow-hidden"
+        className="max-w-[calc(100vw-1rem)] max-h-85dvh flex flex-col overflow-hidden"
       >
         <ModalDialog className="flex-1 min-h-0 overflow-hidden">
           <ModalHeader title={`Token 問題 (${derived.allIssues.length})`} />
@@ -461,6 +493,7 @@ export function TokenPlayground() {
         size="sm"
         isOpen={activeModal === 'reset'}
         onOpenChange={(open) => { if (!open) setActiveModal(null) }}
+        className="max-w-[calc(100vw-1rem)]"
       >
         <ModalDialog>
           <ModalHeader

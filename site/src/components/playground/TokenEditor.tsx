@@ -264,7 +264,7 @@ function DimensionControl({ value, onChange, label }: DimensionControlProps) {
   if (!units.includes(unit)) units.push(unit)
 
   return (
-    <div className="flex items-center gap-2xs">
+    <div className="flex flex-wrap items-center gap-2xs">
       {label && <span className="text-caption-sm text-fg-subtle min-w-16 shrink-0">{label}</span>}
       <Slider
         size="sm"
@@ -552,7 +552,7 @@ function JsonRawControl({ value, onChange, label }: JsonRawControlProps) {
   }, [value])
 
   return (
-    <div className="flex items-center gap-2xs">
+    <div className="flex flex-wrap items-center gap-2xs">
       {label && <span className="text-caption-sm text-fg-subtle min-w-16 shrink-0">{label}</span>}
       <FieldGroup
         size="xs"
@@ -1161,7 +1161,7 @@ function PaletteWidget({
       data-palette={parentId}
       className="flex flex-col gap-xs p-xs rounded-xs bg-layer-2 border-sm border-default"
     >
-      <div className="flex items-center justify-between gap-xs">
+      <div className="flex flex-wrap items-center justify-between gap-xs">
         <strong className="text-label-sm text-fg">
           {parentId.split('.').slice(1).join('.')}
         </strong>
@@ -1182,7 +1182,7 @@ function PaletteWidget({
         </ToggleButton>
       </div>
 
-      <div className="grid grid-cols-12 gap-3xs">
+      <div className="grid grid-cols-6 sm:grid-cols-12 gap-3xs">
         {list.map((t) => {
           const isSelected = t.id === activeId
           const dirty = isTokenDirty(t.id)
@@ -1414,11 +1414,11 @@ export function TokenEditor({
         fileLevel === 'component' ? `component · ${T.fileStemOf(file)}` : fileLevel
       fileSections.push(
         <section key={file} className="flex flex-col gap-xs">
-          <div className="flex items-center justify-between px-xs py-2xs rounded-2xs bg-layer-2 border-sm border-default">
+          <div className="flex flex-wrap items-center justify-between gap-2xs px-xs py-2xs rounded-2xs bg-layer-2 border-sm border-default">
             <h3 className="text-label-sm text-fg m-0">
               {sectionLabel}{themeTag}
             </h3>
-            <code className="text-mono-xs text-fg-subtle">{file}</code>
+            <code className="text-mono-xs text-fg-subtle truncate max-w-full">{file}</code>
           </div>
           <div className="flex flex-col gap-xs">
             {groupBlocks}
@@ -1429,7 +1429,7 @@ export function TokenEditor({
   }
 
   return (
-    <aside className="flex flex-col w-96 shrink-0 bg-layer-1 border-r border-default min-h-0 overflow-hidden">
+    <aside className="flex flex-col flex-1 lg:flex-none w-full lg:w-80 xl:w-96 shrink-0 bg-layer-1 lg:border-r border-default min-h-0 overflow-hidden">
       {/* Category Tabs */}
       <Tabs
         variant="pill"
@@ -1440,7 +1440,7 @@ export function TokenEditor({
       >
         <TabList
           aria-label="Token Categories"
-          className="flex flex-wrap gap-3xs p-xs bg-layer-2 border-b border-default w-full"
+          className="flex flex-nowrap overflow-x-auto lg:flex-wrap gap-3xs p-xs bg-layer-2 border-b border-default w-full"
         >
           {categories.map((cat) => {
             const count = [...tokens.values()].filter((t) => T.categoryOf(t.file) === cat).length
@@ -1449,7 +1449,7 @@ export function TokenEditor({
               <Tab
                 key={cat}
                 id={cat}
-                className="px-xs gap-2xs rounded-2xs border-sm border-subtle bg-layer-1 data-[selected]:border-primary"
+                className="shrink-0 px-xs gap-2xs rounded-2xs border-sm border-subtle bg-layer-1 data-[selected]:border-primary"
               >
                 {({ isSelected }) => (
                   <>
