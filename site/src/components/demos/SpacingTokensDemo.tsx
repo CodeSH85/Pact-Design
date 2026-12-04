@@ -19,13 +19,13 @@ export function SpacingPaddingDemo() {
 
   return (
     <div className="flex flex-col gap-xs my-xs">
-      <div className="flex items-center justify-between gap-sm">
+      <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
         <h3 className="text-label-md font-medium text-fg m-0">
           常用容器內距視覺對照（Padding Preview）
         </h3>
         <span className="text-caption-md text-fg-subtle">點擊複製對應 CSS 變數</span>
       </div>
-      <div className="flex flex-wrap items-end gap-md p-md rounded-xs bg-layer-2 border border-default">
+      <div className="flex flex-wrap items-end gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-layer-2 border border-default">
         {sizes.map((s) => {
           const id = `pd.system.spacing.${s}`
           return (

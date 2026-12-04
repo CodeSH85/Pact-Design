@@ -233,13 +233,13 @@ export function ComponentPlayground() {
   return (
     <div className="flex flex-col gap-xl">
       {/* Live status bar */}
-      <div className="flex items-center justify-between px-md py-sm rounded-sm bg-layer-2 border border-subtle sticky top-0 z-docked shadow-elevation-xs">
-        <span className="text-caption-md font-medium text-fg-muted">Event Log</span>
-        <code className="text-mono-xs text-primary">{lastAction}</code>
+      <div className="flex flex-wrap items-center justify-between gap-xs px-sm sm:px-md py-xs sm:py-sm rounded-sm bg-layer-2 border border-subtle sticky top-0 z-docked shadow-elevation-xs">
+        <span className="text-caption-md font-medium text-fg-muted shrink-0">Event Log</span>
+        <code className="text-mono-xs text-primary truncate max-w-full">{lastAction}</code>
       </div>
 
       {/* 1. Button Showcase */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">Button</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -350,7 +350,7 @@ export function ComponentPlayground() {
       </section>
 
       {/* 2. ToggleButton & ToggleButtonGroup */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">ToggleButton & ToggleButtonGroup</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -398,7 +398,7 @@ export function ComponentPlayground() {
 
       {/* 2b. Badge & Slider Showcase */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-md">
-        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Badge</h2>
             <p className="text-body-sm text-fg-subtle m-0">
@@ -425,7 +425,7 @@ export function ComponentPlayground() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Slider</h2>
             <p className="text-body-sm text-fg-subtle m-0">
@@ -456,7 +456,7 @@ export function ComponentPlayground() {
 
       {/* 3. Checkbox & Switch Showcase */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-md">
-        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Checkbox</h2>
             <p className="text-body-sm text-fg-subtle m-0">
@@ -491,7 +491,7 @@ export function ComponentPlayground() {
           </CheckboxGroup>
         </div>
 
-        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Switch</h2>
             <p className="text-body-sm text-fg-subtle m-0">
@@ -529,7 +529,7 @@ export function ComponentPlayground() {
 
       {/* 3b. RadioGroup & Separator */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-md">
-        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Radio & RadioGroup</h2>
             <p className="text-body-sm text-fg-subtle m-0">
@@ -565,7 +565,7 @@ export function ComponentPlayground() {
           </RadioGroup>
         </div>
 
-        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Separator</h2>
             <p className="text-body-sm text-fg-subtle m-0">
@@ -591,7 +591,7 @@ export function ComponentPlayground() {
       </section>
 
       {/* 4. Menu, Popover & Modal Overlays */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">Menu, Popover & Modal Overlays</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -669,7 +669,7 @@ export function ComponentPlayground() {
       </section>
 
       {/* 5. Disclosure & DisclosureGroup */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">Disclosure & DisclosureGroup</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -691,7 +691,7 @@ export function ComponentPlayground() {
       </section>
 
       {/* 5b. Tree */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">Tree</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -730,7 +730,7 @@ export function ComponentPlayground() {
       </section>
 
       {/* 6. Form Fields: TextField, ComboBox, DateField, DatePicker */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">Form Fields (TextField, ComboBox, DateField, DatePicker)</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -789,7 +789,7 @@ export function ComponentPlayground() {
       </section>
 
       {/* 7. Navigation: Breadcrumbs & Tabs */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">Navigation (Breadcrumbs & Tabs)</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -847,7 +847,7 @@ export function ComponentPlayground() {
       </section>
 
       {/* 8. Selection & Search: Select & Autocomplete */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">Selection & Filtering (Select & Autocomplete)</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -888,7 +888,7 @@ export function ComponentPlayground() {
       </section>
 
       {/* 9. Form, FileTrigger & Toast */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">Form, FileTrigger & Toast</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -907,7 +907,7 @@ export function ComponentPlayground() {
             title="Artifact Asset Submission"
             description="Upload icon SVG or token bundle specification"
           >
-            <div className="flex items-center gap-md">
+            <div className="flex flex-wrap items-center gap-sm sm:gap-md">
               <FileTrigger
                 acceptedFileTypes={['.json', '.svg', '.png']}
                 onSelect={(files) => {
@@ -973,7 +973,7 @@ export function ComponentPlayground() {
       </section>
 
       {/* 10. Table & Integrated Virtual Scrolling */}
-      <section className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
         <div className="flex flex-col gap-2xs">
           <h2 className="text-heading-sm text-fg">Table</h2>
           <p className="text-body-sm text-fg-subtle m-0">
@@ -1073,7 +1073,7 @@ export function ComponentPlayground() {
 
       {/* 11. Pagination & Virtualizer */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-md">
-        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Pagination</h2>
             <p className="text-body-sm text-fg-subtle m-0">
@@ -1081,42 +1081,48 @@ export function ComponentPlayground() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-md">
-            <div className="flex flex-col gap-2xs">
+          <div className="flex flex-col gap-md min-w-0">
+            <div className="flex flex-col gap-2xs min-w-0">
               <span className="text-caption-sm text-fg-subtle font-medium">Controlled with First/Last (page {paginationDemoPage} / 16)</span>
-              <Pagination
-                total={16}
-                page={paginationDemoPage}
-                onChange={(nextPage) => {
-                  setPaginationDemoPage(nextPage)
-                  setLastAction(`Pagination: Page ${nextPage}`)
-                }}
-                showFirstLast
-              />
+              <div className="max-w-full overflow-x-auto">
+                <Pagination
+                  total={16}
+                  page={paginationDemoPage}
+                  onChange={(nextPage) => {
+                    setPaginationDemoPage(nextPage)
+                    setLastAction(`Pagination: Page ${nextPage}`)
+                  }}
+                  showFirstLast
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col gap-2xs">
+            <div className="flex flex-col gap-2xs min-w-0">
               <span className="text-caption-sm text-fg-subtle font-medium">Compact Variant</span>
-              <Pagination
-                total={16}
-                page={paginationDemoPage}
-                onChange={(nextPage) => {
-                  setPaginationDemoPage(nextPage)
-                  setLastAction(`Pagination (compact): Page ${nextPage}`)
-                }}
-                variant="compact"
-                showFirstLast
-              />
+              <div className="max-w-full overflow-x-auto">
+                <Pagination
+                  total={16}
+                  page={paginationDemoPage}
+                  onChange={(nextPage) => {
+                    setPaginationDemoPage(nextPage)
+                    setLastAction(`Pagination (compact): Page ${nextPage}`)
+                  }}
+                  variant="compact"
+                  showFirstLast
+                />
+              </div>
             </div>
 
-            <div className="flex flex-col gap-2xs">
+            <div className="flex flex-col gap-2xs min-w-0">
               <span className="text-caption-sm text-fg-subtle font-medium">Disabled (size=&quot;xs&quot;)</span>
-              <Pagination total={8} defaultPage={3} size="xs" disabled />
+              <div className="max-w-full overflow-x-auto">
+                <Pagination total={8} defaultPage={3} size="xs" disabled />
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-md p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Virtualizer</h2>
             <p className="text-body-sm text-fg-subtle m-0">
