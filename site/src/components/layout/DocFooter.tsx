@@ -8,8 +8,8 @@ export interface DocFooterProps {
 function FooterNavLink({ item, direction }: { item: NavItem; direction: 'prev' | 'next' }) {
   const isPrev = direction === 'prev'
   const linkClassName = isPrev
-    ? 'flex flex-col gap-2xs p-md border border-default hover:border-strong hover:bg-layer-1-hover transition-colors group cursor-pointer text-left'
-    : 'flex flex-col gap-2xs p-md border border-default hover:border-strong hover:bg-layer-1-hover transition-colors group cursor-pointer text-right sm:col-start-2'
+    ? 'flex flex-col gap-2xs p-sm sm:p-md border border-default hover:border-strong hover:bg-layer-1-hover transition-colors group cursor-pointer text-left'
+    : 'flex flex-col gap-2xs p-sm sm:p-md border border-default hover:border-strong hover:bg-layer-1-hover transition-colors group cursor-pointer text-left sm:text-right sm:col-start-2'
 
   const content = (
     <>
@@ -17,7 +17,7 @@ function FooterNavLink({ item, direction }: { item: NavItem; direction: 'prev' |
         className={
           isPrev
             ? 'flex items-center gap-xs text-caption-sm text-fg-subtle group-hover:text-primary transition-colors'
-            : 'flex items-center justify-end gap-xs text-caption-sm text-fg-subtle group-hover:text-primary transition-colors'
+            : 'flex items-center justify-start sm:justify-end gap-xs text-caption-sm text-fg-subtle group-hover:text-primary transition-colors'
         }
       >
         {isPrev && <span aria-hidden="true">←</span>}
@@ -62,8 +62,8 @@ export function DocFooter({ currentId }: DocFooterProps) {
   }
 
   return (
-    <footer aria-label="上下頁導覽" className="pt-xl mt-xl border-t border-default">
-      <nav className="grid grid-cols-1 sm:grid-cols-2 gap-md">
+    <footer aria-label="上下頁導覽" className="pt-lg mt-lg sm:pt-xl sm:mt-xl border-t border-default">
+      <nav className="grid grid-cols-1 sm:grid-cols-2 gap-sm sm:gap-md">
         {prev ? (
           <FooterNavLink item={prev} direction="prev" />
         ) : (
