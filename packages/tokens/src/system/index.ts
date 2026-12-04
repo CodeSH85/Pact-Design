@@ -3,6 +3,7 @@ import type { globalTokens } from '../global/index.ts'
 import { systemBorder } from './border.ts'
 import { systemColor } from './color.ts'
 import { systemElevation } from './elevation.ts'
+import { systemLayout } from './layout.ts'
 import { systemMotion } from './motion.ts'
 import { systemOpacity } from './opacity.ts'
 import { systemRadius } from './radius.ts'
@@ -15,6 +16,7 @@ export const systemTokens = {
   color: systemColor,
   elevation: systemElevation,
   font: systemFont,
+  layout: systemLayout,
   motion: systemMotion,
   opacity: systemOpacity,
   radius: systemRadius,

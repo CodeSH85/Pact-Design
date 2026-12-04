@@ -46,6 +46,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   typography: '字體',
   spacing: '間距',
   sizing: '尺寸',
+  layout: '版面',
   border: '邊框',
   elevation: '陰影',
   motion: '動態',

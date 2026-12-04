@@ -69,6 +69,7 @@ export async function buildReact(): Promise<void> {
 
   // Mark compiled runtime modules as React Server Components client modules
   prependUseClient(path.join(DIST_DIR, 'components'))
+  prependUseClient(path.join(DIST_DIR, 'hooks'))
   prependUseClient(path.join(DIST_DIR, 'icons'))
   prependUseClient(path.join(DIST_DIR, 'internal'))
 }

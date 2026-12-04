@@ -5,6 +5,7 @@ import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseCssVariables } from '@pact-design/tokens/utils/contrast.js'
+import { breakpoints, containers } from '@pact-design/tokens/breakpoints'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -23,6 +24,8 @@ const UNO_PRESET_PATH = path.join(ROOT_DIR, 'build/uno/preset.js')
 const UNO_TYPES_PATH = path.join(ROOT_DIR, 'build/uno/preset.d.ts')
 
 const EXPECTED_THEME_SLOTS = [
+  'breakpoints',
+  'containers',
   'colors',
   'borderColor',
   'ringColor',
@@ -258,6 +261,10 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
     assert.equal(mod.pactTheme.opacity.halo, 'var(--pd-system-opacity-halo)')
     assert.equal(mod.pactTheme.opacity.disabled, 'var(--pd-system-opacity-disabled)')
 
+    // System layout breakpoints and containers emit raw CSS dimensions matching @pact-design/tokens/breakpoints
+    assert.deepEqual(mod.pactTheme.breakpoints, breakpoints)
+    assert.deepEqual(mod.pactTheme.containers, containers)
+
     // System border colors map to dedicated borderColor, ringColor, and outlineColor slots
     for (const slot of ['borderColor', 'ringColor', 'outlineColor']) {
       assert.equal(mod.pactTheme[slot].default, 'var(--pd-system-color-border)')
@@ -275,8 +282,19 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
     const mod = await import(`${pathToFileURL(UNO_PRESET_PATH).href}?t=${Date.now() + 1}`)
     const missing = []
 
+    const RAW_VALUE_SLOTS = new Set(['breakpoints', 'containers'])
+
     for (const [slot, entries] of Object.entries(mod.pactTheme)) {
       for (const [key, val] of Object.entries(entries)) {
+        if (RAW_VALUE_SLOTS.has(slot)) {
+          assert.match(
+            String(val),
+            /^\d+(\.\d+)?(px|rem|em)$/,
+            `Expected raw CSS dimension for pactTheme.${slot}.${key}, got: ${String(val)}`
+          )
+          continue
+        }
+
         const strings = typeof val === 'string'
           ? [val]
           : Array.isArray(val)

@@ -1,4 +1,5 @@
 import type { Config, DesignTokens, Dictionary } from 'style-dictionary/types'
+import { formatBreakpointsDts, formatBreakpointsJs } from './formats/breakpoints.ts'
 import { formatThemedCss } from './formats/css.ts'
 import { formatTokenMeta } from './formats/meta.ts'
 import { cssTransformList, customTransforms } from './transforms/dtcg.ts'
@@ -36,7 +37,9 @@ export function createLightConfig(
       transforms: customTransforms,
       formats: {
         'css/variables-themed': formatThemedCss,
-        'meta/json': formatTokenMeta
+        'meta/json': formatTokenMeta,
+        'js/breakpoints': formatBreakpointsJs,
+        'ts/breakpoints-dts': formatBreakpointsDts
       }
     },
     platforms: {
@@ -62,6 +65,20 @@ export function createLightConfig(
           {
             destination: 'tokens.json',
             format: 'meta/json'
+          }
+        ]
+      },
+      js: {
+        transforms: cssTransformList,
+        buildPath: 'build/js/',
+        files: [
+          {
+            destination: 'breakpoints.js',
+            format: 'js/breakpoints'
+          },
+          {
+            destination: 'breakpoints.d.ts',
+            format: 'ts/breakpoints-dts'
           }
         ]
       }
