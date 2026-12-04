@@ -10,6 +10,8 @@ import {
 export type FontSizeValue = string | [string, Record<string, string>]
 
 export interface UnoTheme {
+  breakpoints: Record<string, string>
+  containers: Record<string, string>
   colors: Record<string, string>
   borderColor: Record<string, string>
   ringColor: Record<string, string>
@@ -44,6 +46,8 @@ const FILE_HEADER = `/**
 
 function createEmptyTheme(): UnoTheme {
   return {
+    breakpoints: {},
+    containers: {},
     colors: {},
     borderColor: {},
     ringColor: {},
@@ -136,8 +140,16 @@ export function extractUnoTheme(tokens: TokenMetaEntry[]): UnoTheme {
 
     for (const rule of rules) {
       const keys = resolveKeys(token.path, rule)
-      const value: FontSizeValue = rule.typographyTuple
-        ? [
+      let value: FontSizeValue
+      if (rule.rawValue) {
+        if (!token.value) {
+          throw new Error(
+            `Token "${token.path.join('.')}" requires a resolved literal value in @pact-design/tokens/meta`
+          )
+        }
+        value = token.value
+      } else if (rule.typographyTuple) {
+        value = [
           `var(--${token.name}-font-size)`,
           {
             'line-height': `var(--${token.name}-line-height)`,
@@ -146,7 +158,9 @@ export function extractUnoTheme(tokens: TokenMetaEntry[]): UnoTheme {
             'font-family': `var(--${token.name}-font-family)`
           }
         ]
-        : `var(--${token.name})`
+      } else {
+        value = `var(--${token.name})`
+      }
 
       for (const slot of rule.slots as UnoSlot[]) {
         const bucket = theme[slot] as Record<string, FontSizeValue>
@@ -205,6 +219,8 @@ export function formatUnoTypes(): string {
   return `${FILE_HEADER}export type PactFontSizeValue = string | [string, Record<string, string>]
 
 export interface PactTheme {
+  breakpoints: Record<string, string>
+  containers: Record<string, string>
   colors: Record<string, string>
   borderColor: Record<string, string>
   ringColor: Record<string, string>

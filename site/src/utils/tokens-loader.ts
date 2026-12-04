@@ -35,6 +35,7 @@ const DOMAIN_TO_CATEGORY: Record<string, string> = {
   font: 'typography',
   spacing: 'spacing',
   size: 'sizing',
+  layout: 'layout',
   border: 'border',
   radius: 'border',
   elevation: 'elevation',

@@ -152,6 +152,7 @@ export default defineConfig({
     alias: {
       '@pact-design/tokens/css': path.resolve(TOKENS_PACKAGE_DIR, 'build/css/_variables.css'),
       '@pact-design/tokens/meta': path.resolve(TOKENS_PACKAGE_DIR, 'build/meta/tokens.json'),
+      '@pact-design/tokens/breakpoints': path.resolve(TOKENS_PACKAGE_DIR, 'build/js/breakpoints.js'),
       '@pact-design/tokens': TOKENS_PACKAGE_DIR,
       '@pact-design/styles/css/layered': path.resolve(STYLES_PACKAGE_DIR, 'build/css/layered.css'),
       '@pact-design/styles/css/tokens': path.resolve(STYLES_PACKAGE_DIR, 'build/css/tokens.css'),

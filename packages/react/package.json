@@ -16,6 +16,10 @@
       "types": "./dist/components/index.d.ts",
       "default": "./dist/components/index.js"
     },
+    "./hooks": {
+      "types": "./dist/hooks/index.d.ts",
+      "default": "./dist/hooks/index.js"
+    },
     "./utils": {
       "types": "./dist/utils/index.d.ts",
       "default": "./dist/utils/index.js"
@@ -44,6 +48,7 @@
   "dependencies": {
     "@internationalized/date": "^3.12.4",
     "@pact-design/styles": "workspace:*",
+    "@pact-design/tokens": "workspace:*",
     "clsx": "^2.1.1",
     "react-aria-components": "^1.22.1"
   },

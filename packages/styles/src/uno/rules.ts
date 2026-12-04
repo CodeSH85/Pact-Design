@@ -2,9 +2,12 @@ export interface TokenMetaEntry {
   name: string
   path: string[]
   $type?: string
+  value?: string
 }
 
 export type UnoSlot =
+  | 'breakpoints'
+  | 'containers'
   | 'colors'
   | 'borderColor'
   | 'ringColor'
@@ -40,6 +43,11 @@ export interface UnoRule {
   defaultFor?: string
   extraKeys?: string[]
   typographyTuple?: boolean
+  /**
+   * Emits the resolved literal CSS value (e.g. `768px`, `24rem`) instead of `var(--*)`.
+   * Required for media/container query theme slots (`breakpoints`, `containers`).
+   */
+  rawValue?: boolean
 }
 
 export type UnoRuleConfig = UnoRule | UnoRule[]
@@ -47,6 +55,7 @@ export type UnoRuleResolution = false | UnoRuleConfig | undefined
 
 const GLOBAL_OMITTED_CATEGORIES = new Set([
   'border',
+  'layout',
   'radius',
   'elevation',
   'motion',
@@ -89,6 +98,8 @@ const SYSTEM_SUB_RULES: Record<string, UnoRuleConfig | false> = {
   },
   'elevation.focus': { slots: ['boxShadow'], keyFrom: 'category' },
   'elevation.z': { slots: ['zIndex'], keyFrom: 'category-sub' },
+  'layout.breakpoint': { slots: ['breakpoints'], keyFrom: 'category-sub', rawValue: true },
+  'layout.container': { slots: ['containers'], keyFrom: 'category-sub', rawValue: true },
   'motion.duration': { slots: ['duration'], keyFrom: 'category-sub' },
   'font.family': { slots: ['fontFamily'], keyFrom: 'category-sub' },
   'font.weight': { slots: ['fontWeight'], keyFrom: 'category-sub' }

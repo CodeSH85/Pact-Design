@@ -34,6 +34,7 @@ export const navSections: NavSection[] = [
       { id: 'typography', label: '字體', title: '字體', to: '/foundations/$id', params: { id: 'typography' } },
       { id: 'spacing', label: '間距', title: '間距', to: '/foundations/$id', params: { id: 'spacing' } },
       { id: 'sizing', label: '尺寸', title: '尺寸', to: '/foundations/$id', params: { id: 'sizing' } },
+      { id: 'layout', label: '版面', title: '版面', to: '/foundations/$id', params: { id: 'layout' } },
       { id: 'elevation', label: '陰影', title: '陰影', to: '/foundations/$id', params: { id: 'elevation' } },
       { id: 'motion', label: '動態', title: '動態', to: '/foundations/$id', params: { id: 'motion' } },
       { id: 'design-token', label: 'Design Token', title: 'Design Token', to: '/foundations/$id', params: { id: 'design-token' } }

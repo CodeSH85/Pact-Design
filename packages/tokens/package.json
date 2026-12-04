@@ -6,6 +6,10 @@
   "exports": {
     "./css": "./build/css/_variables.css",
     "./meta": "./build/meta/tokens.json",
+    "./breakpoints": {
+      "types": "./build/js/breakpoints.d.ts",
+      "default": "./build/js/breakpoints.js"
+    },
     "./src/*": "./src/*",
     "./utils/*": "./utils/*"
   },

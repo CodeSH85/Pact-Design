@@ -2,6 +2,7 @@ import type { DtcgType, TypedTokenPath } from '../factory.ts'
 import { globalBorder } from './border.ts'
 import { globalColor } from './color.ts'
 import { globalElevation } from './elevation.ts'
+import { globalLayout } from './layout.ts'
 import { globalMotion } from './motion.ts'
 import { globalOpacity } from './opacity.ts'
 import { globalRadius } from './radius.ts'
@@ -14,6 +15,7 @@ export const globalTokens = {
   color: globalColor,
   elevation: globalElevation,
   font: globalFont,
+  layout: globalLayout,
   motion: globalMotion,
   opacity: globalOpacity,
   radius: globalRadius,

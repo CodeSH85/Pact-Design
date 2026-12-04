@@ -154,6 +154,7 @@ import {
   FocusRingDemo
 } from '../demos/ElevationTokensDemo'
 import { MotionDurationDemo, MotionEasingDemo } from '../demos/MotionTokensDemo'
+import { LayoutBreakpointDemo, LayoutContainerDemo } from '../demos/LayoutTokensDemo'
 import { SizingControlDemo, SizingIconDemo, SizingScaleDemo } from '../demos/SizingTokensDemo'
 import { SpacingPaddingDemo, SpacingScaleDemo } from '../demos/SpacingTokensDemo'
 import {
@@ -257,6 +258,8 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   ElevationShadowDemo,
   ElevationZIndexDemo,
   FocusRingDemo,
+  LayoutBreakpointDemo,
+  LayoutContainerDemo,
   MotionDurationDemo,
   MotionEasingDemo,
   SizingControlDemo,
