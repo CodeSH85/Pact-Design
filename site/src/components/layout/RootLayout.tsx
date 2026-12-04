@@ -320,7 +320,7 @@ export function RootLayout() {
         )}
 
         {isTokenPlayground ? (
-          <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden p-sm">
+          <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden p-0 sm:p-sm">
             <Outlet />
           </main>
         ) : (

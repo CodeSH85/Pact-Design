@@ -33,7 +33,7 @@ function PreviewSection({ id, title, note, children }: PreviewSectionProps) {
   return (
     <section
       id={`pv-${id}`}
-      className="flex flex-col gap-md p-md rounded-sm bg-layer-1 border-sm border-default"
+      className="flex flex-col gap-md p-sm sm:p-md rounded-sm bg-layer-1 border-sm border-default"
     >
       <header className="flex flex-col gap-3xs pb-xs border-b border-subtle">
         <h2 className="text-heading-xs text-fg m-0">{title}</h2>
@@ -197,13 +197,14 @@ export function TokenPreview({
   return (
     <div className="flex-1 min-w-0 flex flex-col min-h-0 overflow-hidden bg-base">
       {/* Preview Toolbar */}
-      <div className="flex flex-wrap items-center gap-sm px-md py-xs bg-layer-1 border-b border-default shrink-0">
+      <div className="flex flex-wrap items-center gap-xs sm:gap-sm px-sm sm:px-md py-xs bg-layer-1 border-b border-default shrink-0">
         <TooltipTrigger>
           <Button
             variant="secondary"
             size="xs"
             onPress={onToggleSidebar}
             aria-expanded={!sidebarCollapsed}
+            className="hidden lg:inline-flex"
           >
             {sidebarCollapsed ? <RiSideBarLine /> : <RiSideBarFill />}
             {sidebarCollapsed ? '展開側欄' : '收合側欄'}
@@ -225,15 +226,19 @@ export function TokenPreview({
         >
           <ToggleButton id="light" size="xs" variant="primary">
             <RiSunLine />
-            淺色主題 Light
+            <span>
+              淺色<span className="hidden sm:inline">主題 Light</span>
+            </span>
           </ToggleButton>
           <ToggleButton id="dark" size="xs" variant="primary">
             <RiMoonLine />
-            深色主題 Dark
+            <span>
+              深色<span className="hidden sm:inline">主題 Dark</span>
+            </span>
           </ToggleButton>
         </ToggleButtonGroup>
 
-        <span className="text-caption-md text-fg-subtle">
+        <span className="hidden md:inline text-caption-md text-fg-subtle">
           切換主題將同步預覽與左側編輯器（點擊預覽元素可跳轉至對應 token；完整規格視覺化請見「設計基礎」各章節）
         </span>
       </div>
@@ -241,7 +246,7 @@ export function TokenPreview({
       {/* Preview Canvas */}
       <div
         data-canvas={theme}
-        className="flex-1 min-h-0 overflow-y-auto p-md flex flex-col gap-lg"
+        className="flex-1 min-h-0 overflow-y-auto p-sm sm:p-md flex flex-col gap-lg"
       >
         <PreviewSection
           id="ui"
