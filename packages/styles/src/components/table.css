@@ -80,6 +80,8 @@ div.pd-table,
 }
 
 div.pd-table-header {
+  width: 100%;
+  height: 100%;
   background-color: var(--pd-component-table-header-bg);
   border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-header-border);
   box-sizing: border-box;
@@ -140,12 +142,13 @@ div.pd-table-column {
   align-items: center;
   height: 100%;
   overflow: hidden;
-  border-block-end: 0;
 }
 
-.pd-table:where([data-bordered]) .pd-table-column:not(:last-child),
-.pd-table:where([data-bordered]) .pd-table-cell:not(:last-child) {
-  border-inline-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-cell-border);
+.pd-table:where([data-bordered]) tr > .pd-table-column:not(:first-child),
+.pd-table:where([data-bordered]) tr > .pd-table-cell:not(:first-child),
+.pd-table:where([data-bordered]) div.pd-table-column:not([aria-colindex="1"]),
+.pd-table:where([data-bordered]) div.pd-table-cell:not([aria-colindex="1"]) {
+  border-inline-start: var(--pd-system-border-width-sm) solid var(--pd-component-table-cell-border);
 }
 
 .pd-table-column-content {
@@ -234,6 +237,11 @@ div.pd-table-column {
   }
 }
 
+div.pd-table-body {
+  width: 100%;
+  height: 100%;
+}
+
 .pd-table-row {
   background-color: var(--pd-component-table-row-bg);
   outline: none;
@@ -268,7 +276,9 @@ div.pd-table-column {
   }
 }
 
-.pd-table:where([data-striped]) .pd-table-row:nth-child(even) {
+.pd-table:where([data-striped]) tr.pd-table-row:nth-child(even),
+.pd-table:where([data-striped]) .pd-table-row.pd-table-row-even,
+.pd-table:where([data-striped]) div.pd-table-row:where([data-even]) {
   background-color: var(--pd-component-table-row-striped-bg);
 
   &:where(:hover, [data-hovered]) {
@@ -282,9 +292,17 @@ div.pd-table-column {
       background-color: var(--pd-component-table-row-striped-bg-selected-hover);
     }
   }
+
+  &:where([data-disabled]) {
+    &:where(:hover, [data-hovered]) {
+      background-color: var(--pd-component-table-row-striped-bg);
+    }
+  }
 }
 
 div.pd-table-row {
+  width: 100%;
+  height: 100%;
   box-sizing: border-box;
   border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-row-border);
 }
@@ -326,7 +344,6 @@ div.pd-table-cell {
   align-items: center;
   height: 100%;
   overflow: hidden;
-  border-block-end: 0;
 }
 
 tr.pd-table-row:last-child > .pd-table-cell {
