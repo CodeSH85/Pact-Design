@@ -112,7 +112,7 @@ export function ThemeCustomizer() {
 
   return (
     <Popover
-      contentProps={{ placement: 'bottom end', className: 'w-18rem' }}
+      contentProps={{ placement: 'bottom end', className: 'w-18rem max-w-[calc(100vw-1rem)]' }}
       dialogProps={{ className: 'p-md flex flex-col gap-md' }}
       trigger={(
         <Button

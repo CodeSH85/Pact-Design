@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useNavigate, useRouterState } from '@tanstack/react-router'
 import {
   Button,
@@ -8,19 +8,22 @@ import {
   MenuItem,
   MenuList,
   MenuPopover,
+  Sheet,
   ToastRegion,
   Tooltip,
-  TooltipTrigger
+  TooltipTrigger,
+  useBreakpoint
 } from '@pact-design/react'
 import {
   RiComputerLine,
   RiGithubFill,
+  RiMenuLine,
   RiMoonLine,
   RiSunLine
 } from '@remixicon/react'
 import { navSections, type NavItem } from '../../config/navigation'
 import type { ThemeMode } from '../../types/tokens'
-import { GlobalSearch } from './GlobalSearch'
+import { GlobalSearch, GlobalSearchModalTrigger } from './GlobalSearch'
 import { ThemeCustomizer } from './ThemeCustomizer'
 
 type ThemePreference = ThemeMode | 'system'
@@ -47,10 +50,10 @@ const SHARED_NAV_LINK_PROPS = {
   }
 }
 
-function SideNavLink({ item }: { item: NavItem }) {
+function SideNavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
   if (item.to === '/foundations/$id') {
     return (
-      <Link to="/foundations/$id" params={item.params} {...SHARED_NAV_LINK_PROPS}>
+      <Link to="/foundations/$id" params={item.params} onClick={onNavigate} {...SHARED_NAV_LINK_PROPS}>
         <span>{item.label}</span>
       </Link>
     )
@@ -58,16 +61,42 @@ function SideNavLink({ item }: { item: NavItem }) {
 
   if (item.to === '/components/$id') {
     return (
-      <Link to="/components/$id" params={item.params} {...SHARED_NAV_LINK_PROPS}>
+      <Link to="/components/$id" params={item.params} onClick={onNavigate} {...SHARED_NAV_LINK_PROPS}>
         <span>{item.label}</span>
       </Link>
     )
   }
 
   return (
-    <Link to={item.to} {...SHARED_NAV_LINK_PROPS}>
+    <Link to={item.to} onClick={onNavigate} {...SHARED_NAV_LINK_PROPS}>
       <span>{item.label}</span>
     </Link>
+  )
+}
+
+function SideNavContent({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <DisclosureGroup
+      allowsMultipleExpanded
+      defaultExpandedKeys={navSections.map((section) => section.title)}
+      className="gap-0 shrink-0"
+    >
+      {navSections.map((section) => (
+        <Disclosure
+          key={section.title}
+          id={section.title}
+          title={section.title}
+          variant="ghost"
+          panelProps={{ className: 'p-0' }}
+        >
+          <div className="flex flex-col">
+            {section.items.map((item) => (
+              <SideNavLink key={item.id} item={item} onNavigate={onNavigate} />
+            ))}
+          </div>
+        </Disclosure>
+      ))}
+    </DisclosureGroup>
   )
 }
 
@@ -78,7 +107,12 @@ function getSystemDark(): boolean {
 
 export function RootLayout() {
   const navigate = useNavigate()
+  const isDesktopSidebar = useBreakpoint('lg')
   const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const hash = useRouterState({ select: (s) => s.location.hash })
+  const mainRef = useRef<HTMLElement>(null)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+
   const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
   const routePath = basePath && pathname.startsWith(basePath)
     ? pathname.slice(basePath.length) || '/'
@@ -124,19 +158,47 @@ export function RootLayout() {
     return () => window.removeEventListener('pact:theme-change', onThemeSync)
   }, [resolvedTheme])
 
+  // Reset main scroll position when navigating to a new page without a hash target
+  useEffect(() => {
+    if (!hash) {
+      mainRef.current?.scrollTo({ top: 0 })
+    }
+  }, [pathname, hash])
+
   const ActiveThemeIcon = THEME_OPTIONS.find((opt) => opt.id === themePreference)?.icon ?? RiComputerLine
-  const logoSrc = `${import.meta.env.BASE_URL}${resolvedTheme === 'dark' ? 'PD_Logo_text_dark.png' : 'PD_Logo_text_light.png'}`
+  const iconLogoSrc = `${import.meta.env.BASE_URL}PD_logo.png`
+  const wordmarkLogoSrc = `${import.meta.env.BASE_URL}${resolvedTheme === 'dark' ? 'PD_Logo_text_dark.png' : 'PD_Logo_text_light.png'}`
+  const isSheetOpen = !isDesktopSidebar && mobileNavOpen
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden bg-base text-fg">
-      <header className="flex items-center shrink-0 bg-layer-1 w-full justify-between gap-md py-sm px-xl border-b border-default">
-        <div className="flex items-center gap-lg flex-1 min-w-0">
+    <div className="flex flex-col h-dvh overflow-hidden bg-base text-fg">
+      <header className="flex items-center shrink-0 bg-layer-1 w-full justify-between gap-xs sm:gap-md py-sm px-sm sm:px-md lg:px-xl border-b border-default">
+        <div className="flex items-center gap-xs sm:gap-md lg:gap-lg flex-1 min-w-0">
+          <Button
+            variant="ghost"
+            size="sm"
+            icon
+            aria-label="開啟導覽選單"
+            aria-expanded={isSheetOpen}
+            onPress={() => setMobileNavOpen(true)}
+            className="lg:hidden shrink-0"
+          >
+            <RiMenuLine />
+          </Button>
+
           <Link to="/" className="flex items-center shrink-0">
             <img
-              src={logoSrc}
+              src={iconLogoSrc}
+              width={28}
+              height={28}
+              className="h-6 w-6 block sm:hidden"
+              alt="Pact Design"
+            />
+            <img
+              src={wordmarkLogoSrc}
               width={268}
               height={47}
-              className="h-md w-auto block"
+              className="h-md w-auto hidden sm:block"
               alt="Pact Design"
             />
           </Link>
@@ -145,11 +207,14 @@ export function RootLayout() {
         </div>
 
         <div className="flex shrink-0 justify-end">
-          <div className="flex items-center gap-xs">
+          <div className="flex items-center gap-2xs sm:gap-xs">
+            <GlobalSearchModalTrigger />
+
             <Button
               variant={isTokenPlayground ? 'primary' : 'secondary'}
               size="sm"
               onPress={() => navigate({ to: isTokenPlayground ? '/' : '/playground' })}
+              className="hidden sm:inline-flex"
             >
               Playground
             </Button>
@@ -193,6 +258,7 @@ export function RootLayout() {
                 size="sm"
                 icon
                 aria-label="GitHub"
+                className="hidden sm:inline-flex"
               >
                 <RiGithubFill />
               </Button>
@@ -202,42 +268,63 @@ export function RootLayout() {
         </div>
       </header>
 
+      {/* Mobile & Tablet Navigation Drawer */}
+      <Sheet
+        position="left"
+        size="sm"
+        title="文件導覽"
+        isOpen={isSheetOpen}
+        onOpenChange={setMobileNavOpen}
+        panelClassName="max-w-18rem"
+        contentClassName="p-md gap-sm"
+        footer={(
+          <div className="flex items-center justify-between gap-xs w-full">
+            <Button
+              variant={isTokenPlayground ? 'primary' : 'secondary'}
+              size="sm"
+              onPress={() => {
+                setMobileNavOpen(false)
+                void navigate({ to: isTokenPlayground ? '/' : '/playground' })
+              }}
+            >
+              {isTokenPlayground ? '返回文件' : 'Token Playground'}
+            </Button>
+
+            <Button
+              href="https://github.com/CodeSH85/Pact-UI"
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="ghost"
+              size="sm"
+              aria-label="GitHub"
+            >
+              <RiGithubFill />
+              GitHub
+            </Button>
+          </div>
+        )}
+      >
+        <nav aria-label="文件導覽" className="flex flex-col">
+          <SideNavContent onNavigate={() => setMobileNavOpen(false)} />
+        </nav>
+      </Sheet>
+
       <div className="flex flex-1 min-h-0 overflow-hidden">
         {!isTokenPlayground && (
           <aside
-            className="flex flex-col w-16rem shrink-0 px-sm py-xs bg-layer-1 border-r border-default overflow-y-auto [scrollbar-gutter:stable]"
+            className="hidden lg:flex flex-col w-16rem shrink-0 px-sm py-xs bg-layer-1 border-r border-default overflow-y-auto [scrollbar-gutter:stable]"
             aria-label="文件導覽"
           >
-            <DisclosureGroup
-              allowsMultipleExpanded
-              defaultExpandedKeys={navSections.map((section) => section.title)}
-              className="gap-0 shrink-0"
-            >
-              {navSections.map((section) => (
-                <Disclosure
-                  key={section.title}
-                  id={section.title}
-                  title={section.title}
-                  variant="ghost"
-                  panelProps={{ className: 'p-0' }}
-                >
-                  <div className="flex flex-col">
-                    {section.items.map((item) => (
-                      <SideNavLink key={item.id} item={item} />
-                    ))}
-                  </div>
-                </Disclosure>
-              ))}
-            </DisclosureGroup>
+            <SideNavContent />
           </aside>
         )}
 
         {isTokenPlayground ? (
-          <main className="relative flex-1 min-w-0 min-h-0 overflow-hidden p-sm">
+          <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden p-sm">
             <Outlet />
           </main>
         ) : (
-          <main className="relative flex-1 min-w-0 overflow-y-auto p-lg">
+          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto p-lg">
             <div className="bg-layer-1 border-sm border-default py-md px-xl rounded-xs">
               <Outlet />
             </div>
