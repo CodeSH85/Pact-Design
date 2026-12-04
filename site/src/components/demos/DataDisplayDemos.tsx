@@ -285,7 +285,6 @@ export function VirtualizerListDemo() {
             }
           }}
           items={items}
-          style={{ display: 'block', height: 240, maxHeight: 'none', padding: 0 }}
         >
           {(item) => <ListBoxItem id={item.id}>{item.label}</ListBoxItem>}
         </ListBox>

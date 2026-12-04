@@ -1142,7 +1142,6 @@ export function ComponentPlayground() {
                 }
               }}
               items={virtualListItems}
-              style={{ display: 'block', height: 224, maxHeight: 'none', padding: 0 }}
             >
               {(item) => <ListBoxItem id={item.id}>{item.label}</ListBoxItem>}
             </ListBox>
