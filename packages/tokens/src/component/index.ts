@@ -7,6 +7,7 @@ import { popoverTokens } from './popover.ts'
 import { radioTokens } from './radio.ts'
 import { switchTokens } from './switch.ts'
 import { tabTokens } from './tab.ts'
+import { tableTokens } from './table.ts'
 import { toastTokens } from './toast.ts'
 
 export const componentTokens = {
@@ -19,5 +20,6 @@ export const componentTokens = {
   radio: radioTokens,
   switch: switchTokens,
   tab: tabTokens,
+  table: tableTokens,
   toast: toastTokens
 } as const
