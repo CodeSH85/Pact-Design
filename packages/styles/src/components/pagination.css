@@ -50,21 +50,26 @@
 
   &:where([data-current]) {
     cursor: default;
+
+    &:where(:not(:disabled, [data-disabled])):where(:hover, [data-hovered], :active, [data-pressed]) {
+      background-color: var(--pd-component-button-primary-bg);
+    }
   }
+}
+
+:where([dir="rtl"]) {
+  --_pagination-icon-transform: scaleX(-1);
+}
+
+:where([dir="ltr"]) {
+  --_pagination-icon-transform: none;
 }
 
 .pd-pagination-icon {
   width: var(--_pagination-icon-size);
   height: var(--_pagination-icon-size);
   flex-shrink: 0;
-}
-
-:where([dir="rtl"]) .pd-pagination-icon {
-  transform: scaleX(-1);
-}
-
-:where([dir="ltr"]) .pd-pagination-icon {
-  transform: none;
+  transform: var(--_pagination-icon-transform, none);
 }
 
 .pd-pagination-ellipsis {

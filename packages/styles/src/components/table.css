@@ -3,9 +3,13 @@
   isolation: isolate;
   width: 100%;
   overflow: auto;
-  border-radius: var(--pd-component-table-container-radius);
-  border: var(--pd-system-border-width-sm) solid var(--pd-component-table-container-border);
   background-color: var(--pd-component-table-container-bg);
+
+  &:where([data-bordered]),
+  &:where(:has(.pd-table[data-bordered])) {
+    border-radius: var(--pd-component-table-container-radius);
+    border: var(--pd-system-border-width-sm) solid var(--pd-component-table-container-border);
+  }
 }
 
 .pd-table {
@@ -46,6 +50,7 @@
   }
 
   &:where([data-bordered]) {
+    --_table-inner-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
     border: var(--pd-system-border-width-sm) solid var(--pd-component-table-container-border);
     border-radius: var(--pd-component-table-container-radius);
   }
@@ -57,8 +62,27 @@
 }
 
 .pd-table-container .pd-table:where([data-bordered]) {
+  --_table-inner-radius: 0;
   border: 0;
   border-radius: 0;
+}
+
+table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:first-child {
+  border-start-start-radius: var(--_table-inner-radius);
+}
+
+table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:last-child {
+  border-start-end-radius: var(--_table-inner-radius);
+}
+
+table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:first-child,
+table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :first-child {
+  border-end-start-radius: var(--_table-inner-radius);
+}
+
+table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:last-child,
+table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :last-child {
+  border-end-end-radius: var(--_table-inner-radius);
 }
 
 div.pd-table,
@@ -70,7 +94,7 @@ div.pd-table,
 }
 
 .pd-table-header {
-  background-color: var(--pd-component-table-header-bg);
+  background-color: transparent;
 }
 
 .pd-table:where([data-sticky-header]) thead.pd-table-header {
@@ -243,21 +267,21 @@ div.pd-table-body {
 }
 
 .pd-table-row {
-  background-color: var(--pd-component-table-row-bg);
+  --_table-row-bg: var(--pd-component-table-row-bg);
   outline: none;
   transition-property: background-color;
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
 
   &:where(:hover, [data-hovered]) {
-    background-color: var(--pd-component-table-row-bg-hover);
+    --_table-row-bg: var(--pd-component-table-row-bg-hover);
   }
 
   &:where([data-selected]) {
-    background-color: var(--pd-component-table-row-bg-selected);
+    --_table-row-bg: var(--pd-component-table-row-bg-selected);
 
     &:where(:hover, [data-hovered]) {
-      background-color: var(--pd-component-table-row-bg-selected-hover);
+      --_table-row-bg: var(--pd-component-table-row-bg-selected-hover);
     }
   }
 
@@ -271,7 +295,7 @@ div.pd-table-body {
     cursor: not-allowed;
 
     &:where(:hover, [data-hovered]) {
-      background-color: var(--pd-component-table-row-bg);
+      --_table-row-bg: var(--pd-component-table-row-bg);
     }
   }
 }
@@ -279,30 +303,42 @@ div.pd-table-body {
 .pd-table:where([data-striped]) tr.pd-table-row:nth-child(even),
 .pd-table:where([data-striped]) .pd-table-row.pd-table-row-even,
 .pd-table:where([data-striped]) div.pd-table-row:where([data-even]) {
-  background-color: var(--pd-component-table-row-striped-bg);
+  --_table-row-bg: var(--pd-component-table-row-striped-bg);
 
   &:where(:hover, [data-hovered]) {
-    background-color: var(--pd-component-table-row-striped-bg-hover);
+    --_table-row-bg: var(--pd-component-table-row-striped-bg-hover);
   }
 
   &:where([data-selected]) {
-    background-color: var(--pd-component-table-row-striped-bg-selected);
+    --_table-row-bg: var(--pd-component-table-row-striped-bg-selected);
 
     &:where(:hover, [data-hovered]) {
-      background-color: var(--pd-component-table-row-striped-bg-selected-hover);
+      --_table-row-bg: var(--pd-component-table-row-striped-bg-selected-hover);
     }
   }
 
   &:where([data-disabled]) {
     &:where(:hover, [data-hovered]) {
-      background-color: var(--pd-component-table-row-striped-bg);
+      --_table-row-bg: var(--pd-component-table-row-striped-bg);
     }
   }
+}
+
+tr.pd-table-row {
+  background-color: transparent;
+}
+
+tr.pd-table-row > .pd-table-cell {
+  background-color: var(--_table-row-bg);
+  transition-property: background-color;
+  transition-duration: var(--pd-system-motion-duration-fast);
+  transition-timing-function: var(--pd-system-motion-easing);
 }
 
 div.pd-table-row {
   width: 100%;
   height: 100%;
+  background-color: var(--_table-row-bg);
   box-sizing: border-box;
   border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-row-border);
 }
@@ -359,9 +395,25 @@ tr.pd-table-row:last-child > .pd-table-cell {
 }
 
 .pd-table-footer {
-  background-color: var(--pd-component-table-footer-bg);
   font-weight: var(--pd-system-font-weight-medium);
   border-block-start: var(--pd-system-border-width-sm) solid var(--pd-component-table-footer-border);
+}
+
+div.pd-table-footer,
+tfoot.pd-table-footer > tr > :where(td, th) {
+  background-color: var(--pd-component-table-footer-bg);
+}
+
+.pd-table-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .pd-table-load-more {
@@ -374,6 +426,12 @@ tr.pd-table-row:last-child > .pd-table-cell {
 
 @media (forced-colors: active) {
   .pd-table-row:where([data-selected]) {
+    --_table-row-bg: Highlight;
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  tr.pd-table-row:where([data-selected]) > .pd-table-cell {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
