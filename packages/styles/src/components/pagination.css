@@ -1,23 +1,31 @@
 .pd-pagination {
-  --_pagination-item-size: var(--pd-system-size-control-sm);
+  --_pagination-item-size: var(--pd-component-button-height-sm);
   --_pagination-icon-size: var(--pd-system-size-icon-sm);
+  --_pagination-font: var(--pd-system-font-label-sm);
+  --_pagination-letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
 
   display: inline-flex;
   align-items: center;
 
   &:where([data-size="xs"]) {
-    --_pagination-item-size: var(--pd-system-size-control-xs);
+    --_pagination-item-size: var(--pd-component-button-height-xs);
     --_pagination-icon-size: var(--pd-system-size-icon-xs);
+    --_pagination-font: var(--pd-system-font-label-xs);
+    --_pagination-letter-spacing: var(--pd-system-font-label-xs-letter-spacing);
   }
 
   &:where([data-size="md"]) {
-    --_pagination-item-size: var(--pd-system-size-control-md);
+    --_pagination-item-size: var(--pd-component-button-height-md);
     --_pagination-icon-size: var(--pd-system-size-icon-sm);
+    --_pagination-font: var(--pd-system-font-label-sm);
+    --_pagination-letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
   }
 
   &:where([data-size="lg"]) {
-    --_pagination-item-size: var(--pd-system-size-control-lg);
+    --_pagination-item-size: var(--pd-component-button-height-lg);
     --_pagination-icon-size: var(--pd-system-size-icon-md);
+    --_pagination-font: var(--pd-system-font-label-md);
+    --_pagination-letter-spacing: var(--pd-system-font-label-md-letter-spacing);
   }
 }
 
@@ -78,8 +86,8 @@
   display: inline-flex;
   align-items: center;
   padding-inline: var(--pd-system-spacing-xs);
-  font: var(--pd-system-font-label-sm);
-  letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
+  font: var(--_pagination-font);
+  letter-spacing: var(--_pagination-letter-spacing);
   font-variant-numeric: tabular-nums;
   color: var(--pd-system-color-fg-muted);
   user-select: none;

@@ -13,6 +13,20 @@
     border-radius: var(--pd-system-radius-sm);
     box-shadow: var(--pd-system-elevation-sm);
   }
+
+  &:where([data-virtual]) {
+    display: block;
+    gap: 0;
+    padding: 0;
+    height: var(--pd-component-popover-listbox-max-height);
+    max-height: none;
+  }
+}
+
+.pd-listbox:where([data-virtual]) .pd-collection-item {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: var(--pd-component-popover-item-height);
 }
 
 :where(.pd-field[data-disabled]) .pd-listbox {
