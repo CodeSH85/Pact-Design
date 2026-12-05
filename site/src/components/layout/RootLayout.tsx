@@ -54,7 +54,7 @@ function SideNavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => v
   if (item.to === '/foundations/$id') {
     return (
       <Link to="/foundations/$id" params={item.params} onClick={onNavigate} {...SHARED_NAV_LINK_PROPS}>
-        <span>{item.label}</span>
+        <span className="ml-md">{item.label}</span>
       </Link>
     )
   }
@@ -62,14 +62,14 @@ function SideNavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => v
   if (item.to === '/components/$id') {
     return (
       <Link to="/components/$id" params={item.params} onClick={onNavigate} {...SHARED_NAV_LINK_PROPS}>
-        <span>{item.label}</span>
+        <span className="ml-md">{item.label}</span>
       </Link>
     )
   }
 
   return (
     <Link to={item.to} onClick={onNavigate} {...SHARED_NAV_LINK_PROPS}>
-      <span>{item.label}</span>
+      <span className="ml-md">{item.label}</span>
     </Link>
   )
 }
@@ -141,6 +141,9 @@ export function RootLayout() {
     return () => media.removeEventListener('change', onChange)
   }, [])
 
+  const iconLogoSrc = `${import.meta.env.BASE_URL}${resolvedTheme === 'dark' ? 'PD_Logo_dark.png' : 'PD_Logo_light.png'}`
+  const wordmarkLogoSrc = `${import.meta.env.BASE_URL}${resolvedTheme === 'dark' ? 'PD_Logo_text_dark.png' : 'PD_Logo_text_light.png'}`
+
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', resolvedTheme)
     localStorage.setItem('pact-theme', themePreference)
@@ -166,8 +169,6 @@ export function RootLayout() {
   }, [pathname, hash])
 
   const ActiveThemeIcon = THEME_OPTIONS.find((opt) => opt.id === themePreference)?.icon ?? RiComputerLine
-  const iconLogoSrc = `${import.meta.env.BASE_URL}PD_logo.png`
-  const wordmarkLogoSrc = `${import.meta.env.BASE_URL}${resolvedTheme === 'dark' ? 'PD_Logo_text_dark.png' : 'PD_Logo_text_light.png'}`
   const isSheetOpen = !isDesktopSidebar && mobileNavOpen
 
   return (
@@ -312,7 +313,7 @@ export function RootLayout() {
       <div className="flex flex-1 min-h-0 overflow-hidden">
         {!isTokenPlayground && (
           <aside
-            className="hidden lg:flex flex-col w-16rem shrink-0 px-sm py-xs bg-layer-1 border-r border-default overflow-y-auto [scrollbar-gutter:stable]"
+            className="hidden lg:flex flex-col m-md rounded-sm min-w-16rem shrink-0 px-sm py-xs bg-layer-1 border border-default overflow-y-auto [scrollbar-gutter:stable]"
             aria-label="文件導覽"
           >
             <SideNavContent />
@@ -324,8 +325,8 @@ export function RootLayout() {
             <Outlet />
           </main>
         ) : (
-          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto p-0 sm:p-md lg:p-lg">
-            <div className="bg-layer-1 border-0 sm:border-sm border-default py-md px-md sm:px-lg lg:px-xl sm:rounded-xs min-h-full">
+          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto m-0 md:m-md">
+            <div className="flex flex-col py-md px-md sm:px-lg lg:px-xl min-h-full">
               <Outlet />
             </div>
           </main>

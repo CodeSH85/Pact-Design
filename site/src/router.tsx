@@ -72,7 +72,7 @@ const componentPlaygroundRoute = createRoute({
     }, [])
 
     return (
-      <div className="flex flex-col gap-xl">
+      <div className="flex-1 flex flex-col gap-xl">
         <header className="flex flex-col gap-xs pb-md border-b border-default">
           <span className="text-mono-xs text-primary">元件</span>
           <h1 className="text-heading-xl text-fg">Playground</h1>

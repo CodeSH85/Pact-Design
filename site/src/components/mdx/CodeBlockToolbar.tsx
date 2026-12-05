@@ -20,8 +20,8 @@ export function CodeBlockToolbar({
   const expandLabel = expanded ? '收合程式碼' : '展開程式碼'
 
   return (
-    <div className="flex items-center justify-between py-2xs bg-layer-1 rounded-t-xs">
-      <span className="text-mono-xs text-fg-subtle select-none">
+    <div className="flex items-center justify-between bg-layer-1 py-2xs border-sm border-default rounded-t-xs">
+      <span className="text-mono-xs text-fg-subtle select-none px-sm">
         {language && language !== 'text' ? language : 'code'}
       </span>
 

@@ -79,7 +79,7 @@ export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocPro
   const { eyebrow } = frontmatter
 
   return (
-    <div className="flex flex-col xl:flex-row gap-lg xl:gap-2xl items-stretch xl:items-start">
+    <div className="flex-1 flex flex-col xl:flex-row gap-lg xl:gap-2xl items-stretch">
       <div className="flex-1 min-w-0 flex flex-col gap-lg sm:gap-xl">
         <MobileTableOfContents
           key={`${category}-${id}`}
