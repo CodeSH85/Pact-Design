@@ -197,7 +197,7 @@ export function MobileTableOfContents({ headings, activeId, onNavigate }: TableO
   const activeText = headings.find((item) => item.id === activeId)?.text ?? headings[0].text
 
   return (
-    <div className="xl:hidden sticky top-0 z-sticky -mt-md -mx-md px-md sm:-mx-lg sm:px-lg lg:-mx-xl lg:px-xl bg-layer-1/95 backdrop-blur-xs border-b border-default">
+    <div className="xl:hidden sticky top-0 z-sticky -mt-md -mx-md px-md sm:-mx-lg sm:px-lg lg:-mx-xl lg:px-xl bg-base/95 backdrop-blur-xs border-b border-default">
       <Disclosure
         variant="ghost"
         isExpanded={expanded}

@@ -55,7 +55,7 @@ const ROLE_STOP_KEYS = [
 ] as const
 
 const SURFACE_STOP_KEYS = [
-  '0', '100', '200', '300', '400', '500', '600',
+  '0', '50', '100', '200', '300', '400', '500', '600',
   '700', '800', '900', '1000', '1100', '1200'
 ] as const
 
@@ -63,6 +63,7 @@ type SurfaceStopKey = (typeof SURFACE_STOP_KEYS)[number]
 
 /** Exact lightness ramp matching `globalColor.gray` so tinted surfaces preserve contrast. */
 const SURFACE_LIGHTNESS: Record<Exclude<SurfaceStopKey, '0'>, number> = {
+  50: 0.984,
   100: 0.968,
   200: 0.93,
   300: 0.87,
@@ -78,6 +79,7 @@ const SURFACE_LIGHTNESS: Record<Exclude<SurfaceStopKey, '0'>, number> = {
 }
 
 const SURFACE_CHROMA: Record<Exclude<SurfaceStopKey, '0'>, number> = {
+  50: 0.003,
   100: 0.005,
   200: 0.009,
   300: 0.013,
@@ -94,12 +96,13 @@ const SURFACE_CHROMA: Record<Exclude<SurfaceStopKey, '0'>, number> = {
 
 function buildGlobalSurfaceStops(
   paletteKey: 'gray' | 'coolGray' | 'warmGray',
-  stop0: string
+  stop0: string,
+  stop50: string
 ): Record<SurfaceStopKey, string> {
   const slug = kebab(paletteKey)
-  const stops = { 0: stop0 } as Record<SurfaceStopKey, string>
+  const stops = { 0: stop0, 50: stop50 } as Record<SurfaceStopKey, string>
   for (const key of SURFACE_STOP_KEYS) {
-    if (key === '0') continue
+    if (key === '0' || key === '50') continue
     stops[key] = `var(--pd-global-color-${slug}-${key})`
   }
   return stops
@@ -107,7 +110,7 @@ function buildGlobalSurfaceStops(
 
 function buildTintedSurfaceStops(hue: number): Record<SurfaceStopKey, string> {
   const stops = {
-    0: `oklch(0.992 0.003 ${hue})`
+    0: `oklch(0.996 0.0015 ${hue})`
   } as Record<SurfaceStopKey, string>
 
   for (const key of SURFACE_STOP_KEYS) {
@@ -145,19 +148,19 @@ export const SURFACE_PRESETS: ReadonlyArray<SurfacePresetOption> = [
     id: 'gray',
     label: 'Neutral',
     swatchColor: 'var(--pd-global-color-gray-500)',
-    stops: buildGlobalSurfaceStops('gray', 'var(--pd-global-color-white)')
+    stops: buildGlobalSurfaceStops('gray', 'var(--pd-global-color-white)', 'oklch(0.984 0 0)')
   },
   {
     id: 'coolGray',
     label: 'Slate',
     swatchColor: 'oklch(0.62 0.015 242)',
-    stops: buildGlobalSurfaceStops('coolGray', 'oklch(0.992 0.002 242)')
+    stops: buildGlobalSurfaceStops('coolGray', 'oklch(0.996 0.001 242)', 'oklch(0.984 0.0015 228.4322)')
   },
   {
     id: 'warmGray',
     label: 'Stone',
     swatchColor: 'oklch(0.62 0.018 104.8)',
-    stops: buildGlobalSurfaceStops('warmGray', 'oklch(0.992 0.003 104.8)')
+    stops: buildGlobalSurfaceStops('warmGray', 'oklch(0.996 0.0015 104.8)', 'oklch(0.984 0.003 106.2735)')
   },
   {
     id: 'blue',

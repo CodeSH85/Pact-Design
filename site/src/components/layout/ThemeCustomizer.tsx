@@ -67,7 +67,7 @@ function SwatchGroup({
                   'w-7 h-7 rounded-full cursor-pointer transition-transform border-sm',
                   'flex items-center justify-center p-0 mx-auto',
                   isSelected
-                    ? 'ring-2 ring-focus ring-offset-2 ring-offset-layer-2 border-transparent scale-105'
+                    ? 'ring-2 ring-focus ring-offset-2 ring-offset-elevated border-transparent scale-105'
                     : 'border-default hover:scale-110'
                 ].join(' ')}
                 style={{ backgroundColor: opt.swatchColor }}
