@@ -93,7 +93,7 @@ function resolveDocMeta(category: 'spec' | 'components', fileId: string, eyebrow
     }
   }
   if (fileId === 'introduction') {
-    return { route: '/', group: eyebrow || '開始' }
+    return { route: '/introduction', group: eyebrow || '開始' }
   }
   if (fileId === 'principles') {
     return { route: '/principles', group: eyebrow || '開始' }

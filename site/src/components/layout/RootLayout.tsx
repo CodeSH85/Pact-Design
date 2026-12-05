@@ -117,7 +117,9 @@ export function RootLayout() {
   const routePath = basePath && pathname.startsWith(basePath)
     ? pathname.slice(basePath.length) || '/'
     : pathname
+  const isLandingPage = routePath === '/'
   const isTokenPlayground = routePath === '/playground' || routePath === '/playground/'
+  const isFullWidthPage = isLandingPage || isTokenPlayground
 
   const [themePreference, setThemePreference] = useState<ThemePreference>(() => {
     if (typeof window !== 'undefined') {
@@ -211,10 +213,21 @@ export function RootLayout() {
           <div className="flex items-center gap-2xs sm:gap-xs">
             <GlobalSearchModalTrigger />
 
+            {isFullWidthPage && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onPress={() => navigate({ to: '/introduction' })}
+                className="hidden sm:inline-flex"
+              >
+                文件
+              </Button>
+            )}
+
             <Button
               variant={isTokenPlayground ? 'primary' : 'secondary'}
               size="sm"
-              onPress={() => navigate({ to: isTokenPlayground ? '/' : '/playground' })}
+              onPress={() => navigate({ to: isTokenPlayground ? '/introduction' : '/playground' })}
               className="hidden sm:inline-flex"
             >
               Playground
@@ -285,7 +298,7 @@ export function RootLayout() {
               size="sm"
               onPress={() => {
                 setMobileNavOpen(false)
-                void navigate({ to: isTokenPlayground ? '/' : '/playground' })
+                void navigate({ to: isTokenPlayground ? '/introduction' : '/playground' })
               }}
             >
               {isTokenPlayground ? '返回文件' : 'Token Playground'}
@@ -311,7 +324,7 @@ export function RootLayout() {
       </Sheet>
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
-        {!isTokenPlayground && (
+        {!isFullWidthPage && (
           <aside
             className="hidden lg:flex flex-col m-md rounded-sm min-w-16rem shrink-0 px-sm py-xs bg-layer-1 border border-default overflow-y-auto [scrollbar-gutter:stable]"
             aria-label="文件導覽"
@@ -322,6 +335,10 @@ export function RootLayout() {
 
         {isTokenPlayground ? (
           <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden p-0 sm:p-sm">
+            <Outlet />
+          </main>
+        ) : isLandingPage ? (
+          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto">
             <Outlet />
           </main>
         ) : (

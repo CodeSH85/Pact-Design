@@ -57,7 +57,7 @@ export function DocFooter({ currentId }: DocFooterProps) {
   }
 
   return (
-    <footer aria-label="上下頁導覽" className="mt-auto pt-lg sm:pt-xl border-t border-default">
+    <footer aria-label="上下頁導覽" className="mt-auto mb-lg pt-lg sm:pt-xl border-t border-default">
       <nav className="grid grid-cols-1 sm:grid-cols-2 gap-sm sm:gap-md">
         {prev && <FooterNavLink item={prev} direction="prev" />}
         {next && <FooterNavLink item={next} direction="next" />}

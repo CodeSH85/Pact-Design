@@ -7,6 +7,7 @@ import {
 } from '@tanstack/react-router'
 import { RootLayout } from './components/layout/RootLayout'
 import { DocFooter } from './components/layout/DocFooter'
+import { LandingPage } from './components/landing/LandingPage'
 import { SpecDoc } from './components/mdx/SpecDoc'
 import { TokenPlayground } from './components/playground/TokenPlayground'
 import { ComponentPlayground } from './components/playground/ComponentPlayground'
@@ -18,7 +19,13 @@ const rootRoute = createRootRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: function IndexPage() {
+  component: LandingPage
+})
+
+const introductionRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/introduction',
+  component: function IntroductionPage() {
     return <SpecDoc id="introduction" />
   }
 })
@@ -91,6 +98,7 @@ const componentPlaygroundRoute = createRoute({
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
+  introductionRoute,
   principlesRoute,
   foundationRoute,
   playgroundRoute,
