@@ -3,7 +3,7 @@ export type NavItem =
     id: string
     label: string
     title: string
-    to: '/' | '/principles' | '/components/playground'
+    to: '/introduction' | '/principles' | '/components/playground'
     params?: undefined
   }
   | {
@@ -23,7 +23,7 @@ export const navSections: NavSection[] = [
   {
     title: '開始',
     items: [
-      { id: 'introduction', label: '關於 Pact Design', title: '關於 Pact Design', to: '/' },
+      { id: 'introduction', label: '關於 Pact Design', title: '關於 Pact Design', to: '/introduction' },
       { id: 'principles', label: '設計原則', title: '設計原則', to: '/principles' }
     ]
   },
