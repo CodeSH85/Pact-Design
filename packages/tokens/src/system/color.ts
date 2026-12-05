@@ -10,7 +10,7 @@ const SURFACE_STOPS = [
 ] as const
 
 type Stop = (typeof ROLE_STOPS)[number]
-type SurfaceStop = '0' | (typeof SURFACE_STOPS)[number]
+type SurfaceStop = '0' | '50' | (typeof SURFACE_STOPS)[number]
 type ThemePaletteRole = 'primary' | 'secondary'
 type PaletteRoleRef = `pd.system.color.palette.${ThemePaletteRole}.${Stop}`
 type PaletteSurfaceRef = `pd.system.color.palette.surface.${SurfaceStop}`
@@ -68,11 +68,14 @@ function rolePaletteAlias(hue: HuePalette): Record<Stop, DtcgToken<'color', `{${
   ) as Record<Stop, DtcgToken<'color', `{${GlobalRefPath<'color'>}}`>>
 }
 
-function surfacePaletteAlias(): Record<SurfaceStop, DtcgToken<'color', `{${GlobalRefPath<'color'>}}`>> {
+type SurfacePaletteToken = DtcgToken<'color', `{${GlobalRefPath<'color'>}}` | OklchColorValue>
+
+function surfacePaletteAlias(): Record<SurfaceStop, SurfacePaletteToken> {
   return Object.fromEntries([
     ['0', ref('color', 'pd.global.color.white' as GlobalRefPath<'color'>)],
+    ['50', oklch(0.984, 0, 0)],
     ...SURFACE_STOPS.map((stop) => [stop, ref('color', `pd.global.color.gray.${stop}` as GlobalRefPath<'color'>)])
-  ]) as Record<SurfaceStop, DtcgToken<'color', `{${GlobalRefPath<'color'>}}`>>
+  ]) as Record<SurfaceStop, SurfacePaletteToken>
 }
 
 function surfaceStop(stop: SurfaceStop): PaletteSurfaceRef {
@@ -122,9 +125,9 @@ export const systemColor = {
     surface: surfacePaletteAlias()
   },
   surface: {
-    base: color({ light: surfaceStop('200'), dark: surfaceStop('1200') }),
+    base: color({ light: surfaceStop('0'), dark: surfaceStop('1200') }),
     'layer-1': {
-      $root: color({ light: surfaceStop('0'), dark: surfaceStop('1100') }),
+      $root: color({ light: surfaceStop('50'), dark: surfaceStop('1100') }),
       hover: color({ light: surfaceStop('100'), dark: surfaceStop('1000') }),
       active: color({ light: surfaceStop('200'), dark: surfaceStop('900') }),
       selected: {
@@ -142,7 +145,7 @@ export const systemColor = {
       }
     },
     elevated: color({
-      light: 'pd.system.color.surface.layer-2.$root',
+      light: surfaceStop('0'),
       dark: 'pd.system.color.surface.layer-2.$root'
     }),
     backdrop: color({ light: 'scrim.01', dark: 'scrim.02' }),
