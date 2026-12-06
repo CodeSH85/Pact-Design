@@ -1,71 +1,80 @@
 import { colorMap, colorRef, controlGeometry } from './helpers.ts'
 
-export const buttonTokens = {
-  ...controlGeometry(),
-  primary: {
-    bg: colorMap({
-      $root: 'pd.system.color.primary.$root',
-      hover: 'pd.system.color.primary.strong',
-      active: 'pd.system.color.primary.stronger'
+type ButtonSemanticColor = 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger'
+
+function semanticButtonColor(color: ButtonSemanticColor) {
+  return {
+    solid: colorMap({
+      bg: `pd.system.color.${color}.$root`,
+      'bg-hover': `pd.system.color.${color}.strong`,
+      'bg-active': `pd.system.color.${color}.stronger`,
+      text: `pd.system.color.on-${color}.$root`,
+      border: 'transparent'
     }),
-    text: colorRef('pd.system.color.on-primary.$root'),
-    border: colorRef('transparent')
-  },
-  secondary: {
-    bg: colorMap({
-      $root: 'pd.system.color.surface.layer-1.$root',
-      hover: 'pd.system.color.surface.layer-1.hover',
-      active: 'pd.system.color.surface.layer-1.active',
-      selected: 'pd.system.color.surface.layer-1.selected.$root'
+    subtle: colorMap({
+      bg: `pd.system.color.${color}.subtle`,
+      'bg-hover': `pd.system.color.${color}.muted`,
+      'bg-active': `pd.system.color.${color}.soft`,
+      text: `pd.system.color.on-${color}.subtle`,
+      border: `pd.system.color.${color}.border.$root`
     }),
     text: colorMap({
-      $root: 'pd.system.color.fg.$root',
-      selected: 'pd.system.color.fg.$root'
+      $root: `pd.system.color.${color}.text.$root`,
+      hover: `pd.system.color.${color}.text.strong`,
+      active: `pd.system.color.${color}.text.stronger`
     }),
     border: colorMap({
-      $root: 'pd.system.color.border.$root',
-      selected: 'pd.system.color.border.strong'
+      $root: `pd.system.color.${color}.border.$root`,
+      strong: `pd.system.color.${color}.border.strong`
     })
+  }
+}
+
+export const buttonTokens = {
+  ...controlGeometry(),
+  color: {
+    neutral: {
+      solid: colorMap({
+        bg: 'pd.system.color.neutral.$root',
+        'bg-hover': 'pd.system.color.neutral.strong',
+        'bg-active': 'pd.system.color.neutral.stronger',
+        text: 'pd.system.color.on-neutral.$root',
+        border: 'transparent'
+      }),
+      subtle: colorMap({
+        bg: 'pd.system.color.surface.layer-1.$root',
+        'bg-hover': 'pd.system.color.surface.layer-1.hover',
+        'bg-active': 'pd.system.color.surface.layer-1.active',
+        'bg-selected': 'pd.system.color.surface.layer-1.selected.$root',
+        text: 'pd.system.color.fg.$root',
+        border: 'pd.system.color.border.$root'
+      }),
+      ghost: colorMap({
+        'bg-hover': 'pd.system.color.surface.layer-2.hover',
+        'bg-active': 'pd.system.color.surface.layer-2.active',
+        'bg-selected': 'pd.system.color.surface.layer-1.selected.$root'
+      }),
+      text: colorMap({
+        $root: 'pd.system.color.fg.$root',
+        hover: 'pd.system.color.fg.$root',
+        active: 'pd.system.color.fg.$root'
+      }),
+      border: colorMap({
+        $root: 'pd.system.color.border.$root',
+        strong: 'pd.system.color.border.strong'
+      })
+    },
+    primary: semanticButtonColor('primary'),
+    secondary: semanticButtonColor('secondary'),
+    info: semanticButtonColor('info'),
+    success: semanticButtonColor('success'),
+    warning: semanticButtonColor('warning'),
+    danger: semanticButtonColor('danger')
   },
-  ghost: {
-    bg: colorMap({
-      $root: 'transparent',
-      hover: 'pd.system.color.surface.layer-2.hover',
-      active: 'pd.system.color.surface.layer-2.active',
-      selected: 'pd.system.color.surface.layer-1.selected.$root'
-    }),
-    text: colorMap({
-      $root: 'pd.system.color.fg.$root',
-      selected: 'pd.system.color.fg.$root'
-    }),
-    border: colorRef('transparent')
-  },
-  danger: {
-    bg: colorMap({
-      $root: 'pd.system.color.danger.$root',
-      hover: 'pd.system.color.danger.strong',
-      active: 'pd.system.color.danger.stronger'
-    }),
-    text: colorRef('pd.system.color.on-danger.$root'),
-    border: colorRef('transparent'),
-    focus: colorRef('pd.system.color.border.focus.danger')
-  },
-  subtle: {
-    bg: colorMap({
-      $root: 'pd.system.color.info.subtle',
-      hover: 'pd.system.color.info.muted',
-      active: 'pd.system.color.info.soft'
-    }),
-    text: colorRef('pd.system.color.on-info.subtle'),
-    border: colorRef('pd.system.color.info.border.$root')
-  },
-  link: {
-    text: colorMap({
-      $root: 'pd.system.color.primary.text.$root',
-      hover: 'pd.system.color.primary.text.strong',
-      active: 'pd.system.color.primary.text.stronger'
-    })
-  },
+  focus: colorMap({
+    $root: 'pd.system.color.border.focus.$root',
+    danger: 'pd.system.color.border.focus.danger'
+  }),
   disabled: {
     bg: colorRef('pd.system.color.surface.disabled'),
     text: colorRef('pd.system.color.fg.disabled'),

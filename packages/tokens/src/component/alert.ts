@@ -1,19 +1,19 @@
 import { colorMap, dim } from './helpers.ts'
 
-type AlertSemanticTone = 'info' | 'success' | 'warning' | 'danger'
+type AlertSemanticColor = 'info' | 'success' | 'warning' | 'danger'
 
-function semanticTone(tone: AlertSemanticTone) {
+function semanticColor(color: AlertSemanticColor) {
   return colorMap({
-    bg: `pd.system.color.${tone}.subtle`,
-    border: `pd.system.color.${tone}.border.$root`,
-    text: `pd.system.color.on-${tone}.subtle`,
-    icon: `pd.system.color.${tone}.text.$root`,
-    'close-hover': `pd.system.color.${tone}.muted`,
-    'solid-bg': `pd.system.color.${tone}.$root`,
-    'solid-text': `pd.system.color.on-${tone}.$root`,
-    'solid-close-hover': `pd.system.color.${tone}.strong`,
-    'outline-text': `pd.system.color.${tone}.text.$root`,
-    'outline-close-hover': `pd.system.color.${tone}.subtle`
+    bg: `pd.system.color.${color}.subtle`,
+    border: `pd.system.color.${color}.border.$root`,
+    text: `pd.system.color.on-${color}.subtle`,
+    icon: `pd.system.color.${color}.text.$root`,
+    'close-hover': `pd.system.color.${color}.muted`,
+    'solid-bg': `pd.system.color.${color}.$root`,
+    'solid-text': `pd.system.color.on-${color}.$root`,
+    'solid-close-hover': `pd.system.color.${color}.strong`,
+    'outline-text': `pd.system.color.${color}.text.$root`,
+    'outline-close-hover': `pd.system.color.${color}.subtle`
   })
 }
 
@@ -27,10 +27,10 @@ export const alertTokens = {
   icon: {
     size: dim('pd.system.size.icon.sm')
   },
-  tone: {
-    info: semanticTone('info'),
-    success: semanticTone('success'),
-    warning: semanticTone('warning'),
-    danger: semanticTone('danger')
+  color: {
+    info: semanticColor('info'),
+    success: semanticColor('success'),
+    warning: semanticColor('warning'),
+    danger: semanticColor('danger')
   }
 } as const
