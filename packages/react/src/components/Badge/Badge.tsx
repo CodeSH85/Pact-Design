@@ -1,9 +1,10 @@
 import { type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
 import { clsx } from 'clsx'
 import { dataAttrs } from '../../internal/index.ts'
+import { type PactColor, type PactVariant } from '../../utils/index.ts'
 
-export type BadgeTone = 'default' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger'
-export type BadgeVariant = 'subtle' | 'solid' | 'outline'
+export type BadgeColor = PactColor
+export type BadgeVariant = Extract<PactVariant, 'solid' | 'subtle' | 'outline'>
 export type BadgeSize = 'xs' | 'sm' | 'md'
 
 export type BadgeLogicalPlacement =
@@ -66,8 +67,8 @@ export function formatBadgeContent(content: ReactNode, max: number): ReactNode {
   return content
 }
 
-export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'content'> {
-  tone?: BadgeTone
+export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'content' | 'color'> {
+  color?: BadgeColor
   variant?: BadgeVariant
   size?: BadgeSize
   content?: ReactNode
@@ -84,7 +85,7 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'conte
 }
 
 export function Badge({
-  tone = 'default',
+  color = 'primary',
   variant = 'solid',
   size = 'sm',
   content,
@@ -142,7 +143,7 @@ export function Badge({
       {children}
       <span
         {...dataAttrs({
-          tone,
+          color,
           variant,
           size,
           dot,

@@ -5,17 +5,17 @@ import {
 } from 'react-aria-components'
 
 export type SeparatorOrientation = 'horizontal' | 'vertical'
-export type SeparatorTone = 'subtle' | 'default' | 'strong'
+export type SeparatorEmphasis = 'subtle' | 'default' | 'strong'
 
 export interface SeparatorProps extends Omit<AriaSeparatorProps, 'orientation'> {
   orientation?: SeparatorOrientation
-  tone?: SeparatorTone
+  emphasis?: SeparatorEmphasis
   className?: string
 }
 
 export function Separator({
   orientation = 'horizontal',
-  tone = 'subtle',
+  emphasis = 'subtle',
   className,
   ...props
 }: SeparatorProps) {
@@ -25,7 +25,7 @@ export function Separator({
     <AriaSeparator
       orientation={resolvedOrientation}
       data-orientation={resolvedOrientation}
-      data-tone={tone}
+      data-emphasis={emphasis}
       className={clsx('pd-separator', className)}
       {...props}
     />

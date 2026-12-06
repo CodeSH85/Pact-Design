@@ -8,9 +8,9 @@ export {
   MenuSeparator,
   MenuTrigger,
   type MenuIcons,
+  type MenuItemColor,
   type MenuItemData,
   type MenuItemProps,
-  type MenuItemTone,
   type MenuProps
 } from './Menu.tsx'
 

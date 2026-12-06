@@ -2,10 +2,11 @@ import { useState, type HTMLAttributes, type ReactNode } from 'react'
 import { clsx } from 'clsx'
 import { renderIcon, type IconSlot, type PactIconName } from '../../icons/index.ts'
 import { dataAttrs } from '../../internal/index.ts'
+import { type PactColor, type PactVariant } from '../../utils/index.ts'
 import { Button } from '../Button/index.ts'
 
-export type AlertTone = 'info' | 'success' | 'warning' | 'danger'
-export type AlertVariant = 'subtle' | 'solid' | 'outline'
+export type AlertColor = Extract<PactColor, 'info' | 'success' | 'warning' | 'danger'>
+export type AlertVariant = Extract<PactVariant, 'subtle' | 'solid' | 'outline'>
 
 export interface AlertIcons {
   info?: IconSlot
@@ -15,7 +16,7 @@ export interface AlertIcons {
   close?: IconSlot
 }
 
-const alertToneIconNames: Record<AlertTone, PactIconName> = {
+const alertColorIconNames: Record<AlertColor, PactIconName> = {
   info: 'info',
   success: 'success',
   warning: 'warning',
@@ -78,8 +79,8 @@ export function AlertActions({ className, children, ...props }: AlertActionsProp
   )
 }
 
-export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
-  tone?: AlertTone
+export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'color'> {
+  color?: AlertColor
   variant?: AlertVariant
   title?: ReactNode
   header?: ReactNode
@@ -96,7 +97,7 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
 }
 
 export function Alert({
-  tone = 'info',
+  color = 'info',
   variant = 'subtle',
   title,
   header,
@@ -122,9 +123,9 @@ export function Alert({
     return null
   }
 
-  const resolvedRole = role ?? (tone === 'warning' || tone === 'danger' ? 'alert' : 'status')
-  const iconSlot = icon !== undefined ? icon : icons?.[tone]
-  const renderedIcon = renderIcon(iconSlot, alertToneIconNames[tone], 'pd-alert-icon')
+  const resolvedRole = role ?? (color === 'warning' || color === 'danger' ? 'alert' : 'status')
+  const iconSlot = icon !== undefined ? icon : icons?.[color]
+  const renderedIcon = renderIcon(iconSlot, alertColorIconNames[color], 'pd-alert-icon')
 
   const hasHeader = header !== undefined && header !== null && header !== false
   const hasTitle = !hasHeader && title !== undefined && title !== null && title !== false
@@ -143,7 +144,7 @@ export function Alert({
   return (
     <div
       role={resolvedRole}
-      {...dataAttrs({ tone, variant })}
+      {...dataAttrs({ color, variant })}
       className={clsx('pd-alert', className)}
       {...props}
     >
@@ -163,6 +164,7 @@ export function Alert({
       {closable && (
         <Button
           variant="ghost"
+          color="neutral"
           size="xs"
           radius="2xs"
           icon

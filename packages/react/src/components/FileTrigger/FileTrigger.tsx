@@ -16,6 +16,7 @@ export interface FileTriggerProps
   DisableableProps {
   label?: ReactNode
   variant?: ButtonProps['variant']
+  color?: ButtonProps['color']
   size?: ButtonProps['size']
   icon?: IconSlot
   icons?: FileTriggerIcons
@@ -24,7 +25,8 @@ export interface FileTriggerProps
 
 export function FileTrigger({
   label,
-  variant = 'secondary',
+  variant = 'subtle',
+  color = 'neutral',
   size = 'md',
   icon,
   icons,
@@ -38,7 +40,7 @@ export function FileTrigger({
   return (
     <AriaFileTrigger {...props}>
       {children ?? (
-        <Button variant={variant} size={size} isDisabled={resolvedDisabled}>
+        <Button variant={variant} color={color} size={size} isDisabled={resolvedDisabled}>
           {renderIcon(icon ?? icons?.upload, 'upload', 'pd-field-icon')}
           <span>{label ?? 'Choose file'}</span>
         </Button>

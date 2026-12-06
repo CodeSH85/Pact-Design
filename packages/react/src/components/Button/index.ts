@@ -1,6 +1,7 @@
 export {
   Button,
   type ButtonActionProps,
+  type ButtonColor,
   type ButtonLinkProps,
   type ButtonProps,
   type ButtonRadius,

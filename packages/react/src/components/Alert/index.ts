@@ -5,13 +5,13 @@ export {
   AlertHeader,
   AlertTitle,
   type AlertActionsProps,
+  type AlertColor,
   type AlertDescriptionProps,
   type AlertHeaderProps,
   type AlertIcons,
   type AlertProps,
   type AlertTitleElement,
   type AlertTitleProps,
-  type AlertTone,
   type AlertVariant
 } from './Alert.tsx'
 

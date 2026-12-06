@@ -21,6 +21,7 @@ import {
 import {
   Button,
   type ButtonActionProps,
+  type ButtonColor,
   type ButtonRadius,
   type ButtonSize,
   type ButtonVariant
@@ -111,8 +112,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 })
 
 export interface FieldButtonProps
-  extends Omit<ButtonActionProps, 'variant' | 'size' | 'radius' | 'icon'> {
+  extends Omit<ButtonActionProps, 'variant' | 'color' | 'size' | 'radius' | 'icon'> {
   variant?: ButtonVariant
+  color?: ButtonColor
   size?: ButtonSize
   radius?: ButtonRadius
   icon?: boolean
@@ -120,6 +122,7 @@ export interface FieldButtonProps
 
 export function FieldButton({
   variant = 'ghost',
+  color = 'neutral',
   size = 'xs',
   radius = '2xs',
   icon = true,
@@ -130,6 +133,7 @@ export function FieldButton({
   return (
     <Button
       variant={variant}
+      color={color}
       size={size}
       radius={radius}
       icon={icon}

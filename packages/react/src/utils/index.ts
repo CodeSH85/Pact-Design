@@ -10,6 +10,8 @@ export {
   type DisableableProps,
   type FieldSharedProps,
   type OverlaySharedProps,
+  type PactColor,
+  type PactVariant,
   type ResolvedClearable,
   type SelectionControlProps,
   type SelectionMode,

@@ -60,6 +60,7 @@ export function SelectTrigger({
   return (
     <Button
       variant="ghost"
+      color="neutral"
       size={size}
       className={pdClass(className, 'pd-field-group', 'pd-field-group-compact-end', 'pd-select-trigger')}
       {...props}

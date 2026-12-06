@@ -115,6 +115,7 @@ export function Calendar<T extends DateValue>({
             <Button
               slot="previous"
               variant="ghost"
+              color="neutral"
               size="xs"
               radius="xs"
               icon
@@ -126,6 +127,7 @@ export function Calendar<T extends DateValue>({
             <Button
               slot="next"
               variant="ghost"
+              color="neutral"
               size="xs"
               radius="xs"
               icon

@@ -186,6 +186,7 @@ export function DisclosureHeader({
       <Button
         slot="trigger"
         variant="ghost"
+        color="neutral"
         size={resolvedSize}
         {...dataAttrs({ 'icon-position': resolvedIconPosition })}
         className={pdClass(className, 'pd-disclosure-trigger')}

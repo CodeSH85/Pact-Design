@@ -19,13 +19,14 @@ import { dataAttrs, pdClass } from '../../internal/index.ts'
 import {
   resolveDisableableProps,
   resolveDisabled,
-  type DisableableProps
+  type DisableableProps,
+  type PactColor
 } from '../../utils/index.ts'
 import { Button } from '../Button/index.ts'
 import { PopoverContent } from '../Popover/index.ts'
 import { Separator, type SeparatorProps } from '../Separator/index.ts'
 
-export type MenuItemTone = 'default' | 'danger'
+export type MenuItemColor = Extract<PactColor, 'neutral' | 'danger'>
 
 export interface MenuIcons {
   chevron?: IconSlot
@@ -35,7 +36,7 @@ export interface MenuIcons {
 export interface MenuItemProps
   extends Omit<AriaMenuItemProps, 'children'>,
   DisableableProps {
-  tone?: MenuItemTone
+  color?: MenuItemColor
   icon?: ReactNode
   icons?: Pick<MenuIcons, 'check'>
   shortcut?: string
@@ -43,7 +44,7 @@ export interface MenuItemProps
 }
 
 export function MenuItem({
-  tone = 'default',
+  color = 'neutral',
   icon,
   icons,
   shortcut,
@@ -61,7 +62,7 @@ export function MenuItem({
 
   return (
     <AriaMenuItem
-      {...dataAttrs({ tone })}
+      {...dataAttrs({ color })}
       textValue={resolvedTextValue}
       className={pdClass(className, 'pd-collection-item')}
       {...ariaProps}
@@ -148,7 +149,7 @@ export interface MenuItemData extends DisableableProps {
   id?: string
   label?: string
   icon?: ReactNode
-  tone?: MenuItemTone
+  color?: MenuItemColor
   shortcut?: string
   onClick?: () => void
   items?: MenuItemData[]
@@ -197,7 +198,7 @@ export function Menu({
     return (
       <AriaMenuTrigger trigger={triggerType} {...props}>
         {trigger ?? (
-          <Button variant="secondary" size="md" isDisabled={resolvedDisabled}>
+          <Button variant="subtle" color="neutral" size="md" isDisabled={resolvedDisabled}>
             <span>{triggerLabel}</span>
             {renderIcon(icons?.chevron, 'chevronDown', 'pd-menu-trigger-icon')}
           </Button>
@@ -231,7 +232,7 @@ export function Menu({
                           icon={subItem.icon}
                           icons={icons}
                           isDisabled={resolveDisabled(subItem)}
-                          tone={subItem.tone}
+                          color={subItem.color}
                           shortcut={subItem.shortcut}
                           onAction={subItem.onClick}
                         >
@@ -251,7 +252,7 @@ export function Menu({
                   icon={item.icon}
                   icons={icons}
                   isDisabled={resolveDisabled(item)}
-                  tone={item.tone}
+                  color={item.color}
                   shortcut={item.shortcut}
                   onAction={item.onClick}
                 >

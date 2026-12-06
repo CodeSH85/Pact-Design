@@ -8,11 +8,14 @@ import {
 import { dataAttrs, pdClass } from '../../internal/index.ts'
 import {
   resolveDisableableProps,
-  type DisableableProps
+  type DisableableProps,
+  type PactColor,
+  type PactVariant
 } from '../../utils/index.ts'
 import type { ButtonRadius, ButtonSize } from '../Button/index.ts'
 
-export type ToggleButtonVariant = 'secondary' | 'ghost' | 'primary'
+export type ToggleButtonVariant = PactVariant
+export type ToggleButtonColor = PactColor
 export type ToggleButtonSize = ButtonSize
 export type ToggleButtonRadius = ButtonRadius
 
@@ -20,6 +23,7 @@ export interface ToggleButtonProps
   extends Omit<AriaToggleButtonProps, 'children'>,
   DisableableProps {
   variant?: ToggleButtonVariant
+  color?: ToggleButtonColor
   size?: ToggleButtonSize
   radius?: ToggleButtonRadius
   icon?: boolean
@@ -27,7 +31,8 @@ export interface ToggleButtonProps
 }
 
 export function ToggleButton({
-  variant = 'secondary',
+  variant = 'outline',
+  color = 'neutral',
   size = 'md',
   radius,
   icon = false,
@@ -39,7 +44,7 @@ export function ToggleButton({
 
   return (
     <AriaToggleButton
-      {...dataAttrs({ variant, size, radius, icon })}
+      {...dataAttrs({ variant, color, size, radius, icon })}
       className={pdClass(className, 'pd-reset', 'pd-toggle-button')}
       {...ariaProps}
     >

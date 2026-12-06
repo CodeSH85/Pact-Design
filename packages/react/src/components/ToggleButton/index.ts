@@ -1,6 +1,7 @@
 export {
   ToggleButton,
   ToggleButtonGroup,
+  type ToggleButtonColor,
   type ToggleButtonGroupProps,
   type ToggleButtonProps,
   type ToggleButtonRadius,
