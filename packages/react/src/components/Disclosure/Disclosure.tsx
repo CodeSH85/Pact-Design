@@ -1,7 +1,15 @@
-import { useContext, type ReactNode } from 'react'
+import {
+  Children,
+  isValidElement,
+  useContext,
+  type HTMLAttributes,
+  type ReactNode
+} from 'react'
+import { clsx } from 'clsx'
 import {
   Disclosure as AriaDisclosure,
   DisclosurePanel as AriaDisclosurePanel,
+  DisclosureStateContext,
   type DisclosurePanelProps as AriaDisclosurePanelProps,
   type DisclosureProps as AriaDisclosureProps,
   Heading as AriaHeading
@@ -32,6 +40,48 @@ function resolveIndentAttr(indent?: DisclosurePanelIndent): string | undefined {
   if (indent === true) return 'aligned'
   if (indent === 'sm' || indent === 'md' || indent === 'lg') return indent
   return undefined
+}
+
+export interface DisclosureIconRenderProps {
+  isExpanded: boolean
+}
+
+export interface DisclosureIconProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
+  rotate?: boolean
+  children?: ReactNode | ((state: DisclosureIconRenderProps) => ReactNode)
+}
+
+export function DisclosureIcon({
+  rotate,
+  className,
+  children,
+  ...props
+}: DisclosureIconProps) {
+  const disclosureState = useContext(DisclosureStateContext)
+  const disclosureContext = useContext(DisclosureContext)
+  const groupContext = useContext(DisclosureGroupContext)
+
+  const isExpanded = disclosureState?.isExpanded ?? false
+  const isRenderProp = typeof children === 'function'
+  const resolvedRotate = rotate ?? !isRenderProp
+  const resolvedIcons = disclosureContext.icons ?? groupContext.icons
+
+  const content = isRenderProp
+    ? children({ isExpanded })
+    : children !== undefined
+      ? children
+      : renderIcon(resolvedIcons?.chevron, 'chevronRight')
+
+  return (
+    <span
+      {...dataAttrs({ rotate: resolvedRotate ? 'true' : 'false' })}
+      aria-hidden="true"
+      className={clsx('pd-disclosure-icon', className)}
+      {...props}
+    >
+      {content}
+    </span>
+  )
 }
 
 export interface DisclosurePanelProps extends Omit<AriaDisclosurePanelProps, 'children'> {
@@ -68,9 +118,37 @@ export interface DisclosureHeaderProps {
   iconPosition?: DisclosureIconPosition
   hideIcon?: boolean
   size?: DisclosureSize
-  extra?: ReactNode
   className?: string
   children?: ReactNode
+}
+
+function renderCustomHeaderChildren(children: ReactNode): ReactNode[] {
+  const nodes = Children.toArray(children)
+  const output: ReactNode[] = []
+  let titleBuffer: ReactNode[] = []
+  let segmentIndex = 0
+
+  const flushTitleBuffer = () => {
+    if (titleBuffer.length === 0) return
+    output.push(
+      <span key={`title-${segmentIndex++}`} className="pd-disclosure-title">
+        {titleBuffer}
+      </span>
+    )
+    titleBuffer = []
+  }
+
+  for (const node of nodes) {
+    if (isValidElement(node) && node.type === DisclosureIcon) {
+      flushTitleBuffer()
+      output.push(node)
+    } else {
+      titleBuffer.push(node)
+    }
+  }
+  flushTitleBuffer()
+
+  return output
 }
 
 export function DisclosureHeader({
@@ -79,7 +157,6 @@ export function DisclosureHeader({
   iconPosition,
   hideIcon,
   size,
-  extra,
   className,
   children
 }: DisclosureHeaderProps) {
@@ -94,11 +171,15 @@ export function DisclosureHeader({
     size ?? disclosureContext.size ?? groupContext.size ?? 'md'
   const resolvedIcons = icons ?? disclosureContext.icons ?? groupContext.icons
 
+  const hasCustomIconSlot =
+    title === undefined &&
+    Children.toArray(children).some(
+      (child) => isValidElement(child) && child.type === DisclosureIcon
+    )
+
   const chevron = resolvedHideIcon
     ? null
     : renderIcon(resolvedIcons?.chevron, 'chevronRight', 'pd-disclosure-chevron')
-
-  const hasExtra = extra !== undefined && extra !== null && extra !== false
 
   return (
     <AriaHeading className="pd-disclosure-heading">
@@ -109,10 +190,15 @@ export function DisclosureHeader({
         {...dataAttrs({ 'icon-position': resolvedIconPosition })}
         className={pdClass(className, 'pd-disclosure-trigger')}
       >
-        {resolvedIconPosition === 'start' && chevron}
-        <span className="pd-disclosure-title">{title ?? children}</span>
-        {hasExtra && <span className="pd-disclosure-extra">{extra}</span>}
-        {resolvedIconPosition === 'end' && chevron}
+        {hasCustomIconSlot ? (
+          renderCustomHeaderChildren(children)
+        ) : (
+          <>
+            {resolvedIconPosition === 'start' && chevron}
+            <span className="pd-disclosure-title">{title ?? children}</span>
+            {resolvedIconPosition === 'end' && chevron}
+          </>
+        )}
       </Button>
     </AriaHeading>
   )
@@ -127,7 +213,6 @@ export interface DisclosureProps
   panelIndent?: DisclosurePanelIndent
   hideIcon?: boolean
   title?: ReactNode
-  extra?: ReactNode
   icons?: DisclosureIcons
   headerProps?: Omit<DisclosureHeaderProps, 'title' | 'children'>
   panelProps?: DisclosurePanelProps
@@ -141,7 +226,6 @@ export function Disclosure({
   iconPosition,
   panelIndent,
   hideIcon,
-  extra,
   icons,
   headerProps,
   panelProps,
@@ -185,7 +269,6 @@ export function Disclosure({
               iconPosition={resolvedIconPosition}
               hideIcon={resolvedHideIcon}
               size={resolvedSize}
-              extra={extra}
               {...headerProps}
             />
             <DisclosurePanel {...panelProps}>

@@ -80,12 +80,12 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'conte
   offset?: BadgeOffset
   badgeClassName?: string
   badgeProps?: HTMLAttributes<HTMLSpanElement>
-  children?: ReactNode
+  children: ReactNode
 }
 
 export function Badge({
   tone = 'default',
-  variant,
+  variant = 'solid',
   size = 'sm',
   content,
   dot = false,
@@ -102,28 +102,23 @@ export function Badge({
   children,
   ...props
 }: BadgeProps) {
-  const hasChildren = children !== undefined && children !== null && children !== false
-  const isAnchored = hasChildren && (content !== undefined || dot)
-  const resolvedVariant: BadgeVariant = variant ?? (isAnchored || dot ? 'solid' : 'subtle')
   const resolvedPlacement = resolveBadgePlacement(placement)
 
-  const rawContent = content !== undefined ? content : (isAnchored ? undefined : children)
-  const isNumericZero = typeof rawContent === 'number' && rawContent === 0
-  const isNonFiniteNumber = typeof rawContent === 'number' && !Number.isFinite(rawContent)
+  const isNumericZero = typeof content === 'number' && content === 0
+  const isNonFiniteNumber = typeof content === 'number' && !Number.isFinite(content)
   const isEmptyContent =
-    rawContent === undefined ||
-    rawContent === null ||
-    rawContent === false ||
-    rawContent === ''
+    content === undefined ||
+    content === null ||
+    content === false ||
+    content === ''
 
-  const autoHidden = !dot && content !== undefined && (
+  const autoHidden = !dot && (
     isNonFiniteNumber ||
     (isNumericZero && !showZero) ||
     isEmptyContent
   )
   const isInvisible = invisible || autoHidden
-
-  const displayContent = dot ? null : formatBadgeContent(rawContent, max)
+  const displayContent = dot ? null : formatBadgeContent(content, max)
 
   const offsetStyle: CSSProperties | undefined = offset
     ? ({
@@ -132,57 +127,36 @@ export function Badge({
     } as CSSProperties)
     : undefined
 
-  if (isAnchored) {
-    const {
-      className: innerClassName,
-      style: innerStyle,
-      ...restBadgeProps
-    } = badgeProps ?? {}
-
-    return (
-      <span
-        className={clsx('pd-badge-anchor', className)}
-        style={style}
-        {...props}
-      >
-        {children}
-        <span
-          {...dataAttrs({
-            tone,
-            variant: resolvedVariant,
-            size,
-            dot,
-            anchored: true,
-            placement: resolvedPlacement,
-            overlap,
-            invisible: isInvisible
-          })}
-          aria-hidden={isInvisible || undefined}
-          className={clsx('pd-badge', badgeClassName, innerClassName)}
-          style={offsetStyle || innerStyle ? { ...offsetStyle, ...innerStyle } : undefined}
-          {...restBadgeProps}
-        >
-          {displayContent}
-        </span>
-      </span>
-    )
-  }
+  const {
+    className: innerClassName,
+    style: innerStyle,
+    ...restBadgeProps
+  } = badgeProps ?? {}
 
   return (
     <span
-      {...dataAttrs({
-        tone,
-        variant: resolvedVariant,
-        size,
-        dot,
-        invisible: isInvisible
-      })}
-      aria-hidden={isInvisible || undefined}
-      className={clsx('pd-badge', badgeClassName, className)}
-      style={offsetStyle || style ? { ...offsetStyle, ...style } : undefined}
+      className={clsx('pd-badge-anchor', className)}
+      style={style}
       {...props}
     >
-      {displayContent}
+      {children}
+      <span
+        {...dataAttrs({
+          tone,
+          variant,
+          size,
+          dot,
+          placement: resolvedPlacement,
+          overlap,
+          invisible: isInvisible
+        })}
+        aria-hidden={isInvisible || undefined}
+        className={clsx('pd-badge', badgeClassName, innerClassName)}
+        style={offsetStyle || innerStyle ? { ...offsetStyle, ...innerStyle } : undefined}
+        {...restBadgeProps}
+      >
+        {displayContent}
+      </span>
     </span>
   )
 }

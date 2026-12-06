@@ -25,7 +25,6 @@ export interface DisclosureGroupItemData extends DisableableProps {
   id: Key
   title: ReactNode
   content: ReactNode
-  extra?: ReactNode
 }
 
 export interface DisclosureGroupProps
@@ -79,7 +78,6 @@ export function DisclosureGroup({
               key={item.id}
               id={item.id}
               title={item.title}
-              extra={item.extra}
               icons={icons}
               isDisabled={resolveDisabled(item)}
             >
