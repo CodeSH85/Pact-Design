@@ -1,6 +1,11 @@
 import type { ComponentPropsWithoutRef } from 'react'
 import type { useMDXComponents } from '@mdx-js/react'
 import {
+  Alert,
+  AlertActions,
+  AlertDescription,
+  AlertHeader,
+  AlertTitle,
   Autocomplete,
   AutocompleteItem,
   AutocompleteListBox,
@@ -131,6 +136,10 @@ import {
   TreeSection,
   Virtualizer
 } from '@pact-design/react'
+import {
+  AlertClosableDemo,
+  BadgeVisibilityDemo
+} from '../demos/FeedbackDemos'
 import {
   PaginationControlledDemo,
   TablePaginatedDemo,
@@ -271,6 +280,8 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   TypographyStylesDemo,
   TypographyTabularDemo,
   TypographyWeightsDemo,
+  AlertClosableDemo,
+  BadgeVisibilityDemo,
   PaginationControlledDemo,
   TablePaginatedDemo,
   TableResizableDemo,
@@ -280,6 +291,11 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   VirtualizerTableDemo,
   CodeDemo,
   ComponentPreview,
+  Alert,
+  AlertActions,
+  AlertDescription,
+  AlertHeader,
+  AlertTitle,
   Autocomplete,
   AutocompleteItem,
   AutocompleteListBox,

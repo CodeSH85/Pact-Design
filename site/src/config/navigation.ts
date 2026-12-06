@@ -43,6 +43,7 @@ export const navSections: NavSection[] = [
   {
     title: '元件',
     items: [
+      { id: 'alert', label: 'Alert 警示橫幅', title: 'Alert 警示橫幅', to: '/components/$id', params: { id: 'alert' } },
       { id: 'autocomplete', label: 'Autocomplete 自動完成', title: 'Autocomplete 自動完成', to: '/components/$id', params: { id: 'autocomplete' } },
       { id: 'badge', label: 'Badge 徽章', title: 'Badge 徽章', to: '/components/$id', params: { id: 'badge' } },
       { id: 'breadcrumbs', label: 'Breadcrumbs 麵包屑', title: 'Breadcrumbs 麵包屑', to: '/components/$id', params: { id: 'breadcrumbs' } },

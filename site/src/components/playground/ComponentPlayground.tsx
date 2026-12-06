@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { parseDate, type CalendarDate } from '@internationalized/date'
 import {
+  Alert,
   Autocomplete,
   AutocompleteItem,
   Badge,
@@ -58,7 +59,9 @@ import {
   RiCodeSSlashLine,
   RiComputerLine,
   RiGithubFill,
+  RiMailLine,
   RiMoonLine,
+  RiNotification3Line,
   RiSettings3Line,
   RiSunLine
 } from '@remixicon/react'
@@ -423,6 +426,22 @@ export function ComponentPlayground() {
             <Badge variant="outline" tone="info" size="sm">SM Outline</Badge>
             <Badge variant="subtle" tone="success" size="md">MD Subtle</Badge>
           </div>
+
+          <div className="flex flex-wrap items-center gap-md pt-xs">
+            <Badge content={4} tone="primary">
+              <Button variant="secondary" size="sm">Inbox</Button>
+            </Badge>
+            <Badge content={128} max={99} tone="danger">
+              <Button variant="secondary" size="sm" icon aria-label="128 unread messages">
+                <RiMailLine />
+              </Button>
+            </Badge>
+            <Badge dot tone="danger">
+              <Button variant="secondary" size="sm" icon aria-label="Notifications">
+                <RiNotification3Line />
+              </Button>
+            </Badge>
+          </div>
         </div>
 
         <div className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
@@ -677,8 +696,8 @@ export function ComponentPlayground() {
           </p>
         </div>
 
-        <DisclosureGroup defaultExpandedKeys={['tokens']}>
-          <Disclosure id="tokens" title="1. Design Token Architecture">
+        <DisclosureGroup iconPosition="start" panelIndent defaultExpandedKeys={['tokens']}>
+          <Disclosure id="tokens" title="1. Design Token Architecture" extra={<Badge size="xs">3 tiers</Badge>}>
             Pact Design organizes tokens into a three-tier hierarchy: Global (raw primitives), System (themeable semantic roles), and Component (scoped slot overrides).
           </Disclosure>
           <Disclosure id="contrast" title="2. Perceptual Contrast Standard">
@@ -688,6 +707,31 @@ export function ComponentPlayground() {
             Control heights range from 24px (xs) to 40px (xl), optimized for dense dashboards and enterprise data grids.
           </Disclosure>
         </DisclosureGroup>
+      </section>
+
+      {/* 5a. Alert */}
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-2xs">
+          <h2 className="text-heading-sm text-fg">Alert</h2>
+          <p className="text-body-sm text-fg-subtle m-0">
+            Inline semantic feedback banners with customizable icons, headers, variants, and closable states.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-sm">
+          <Alert tone="info" title="System Update">
+            New runtime version is staged for deployment.
+          </Alert>
+          <Alert tone="success" title="Deployment Complete" closable>
+            All edge regions synced with zero dropped requests.
+          </Alert>
+          <Alert tone="warning" variant="outline" title="High Latency">
+            Response times exceeded 200ms in ap-northeast-1.
+          </Alert>
+          <Alert tone="danger" variant="solid" title="Authentication Failed" closable>
+            API token expired. Rotate credentials to resume sync.
+          </Alert>
+        </div>
       </section>
 
       {/* 5b. Tree */}
