@@ -1,5 +1,6 @@
 export * from './Button/index.ts'
 export * from './ToggleButton/index.ts'
+export * from './Alert/index.ts'
 export * from './Badge/index.ts'
 export * from './Checkbox/index.ts'
 export * from './Switch/index.ts'

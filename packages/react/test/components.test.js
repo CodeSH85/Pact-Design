@@ -4,8 +4,14 @@ import { parseDate } from '@internationalized/date'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
+  Alert,
+  AlertActions,
+  AlertDescription,
+  AlertHeader,
+  AlertTitle,
   Autocomplete,
   AutocompleteItem,
+  Badge,
   Breadcrumbs,
   Button,
   Calendar,
@@ -15,8 +21,12 @@ import {
   DateField,
   DatePicker,
   Disclosure,
+  DisclosureGroup,
+  DisclosureHeader,
+  DisclosurePanel,
   FileTrigger,
   clampPage,
+  formatBadgeContent,
   getPaginationRange,
   GridLayout,
   ListBox,
@@ -25,6 +35,7 @@ import {
   ModalCloseButton,
   Pagination,
   ResizableTableContainer,
+  resolveBadgePlacement,
   resolveVirtualLayout,
   SearchField,
   Select,
@@ -586,5 +597,188 @@ describe('@pact-design/react component contracts (SSR)', () => {
     )
     assert.match(disabledHtml, /data-disabled=""/)
     assert.equal(disabledHtml, isDisabledHtml)
+  })
+
+  it('renders Alert with semantic tones, variants, ARIA roles, icon/header customization, and closable state', () => {
+    const infoHtml = renderToStaticMarkup(
+      h(Alert, { tone: 'info', title: 'Scheduled Maintenance' }, 'API writes pause at 02:00 UTC.')
+    )
+    assert.match(infoHtml, /role="status"/)
+    assert.match(infoHtml, /data-tone="info"/)
+    assert.match(infoHtml, /data-variant="subtle"/)
+    assert.match(infoHtml, /pd-alert-icon/)
+    assert.match(infoHtml, /pd-alert-title[^>]*>Scheduled Maintenance</)
+    assert.match(infoHtml, /pd-alert-description[^>]*>API writes pause at 02:00 UTC\.</)
+    assert.doesNotMatch(infoHtml, /pd-alert-close/)
+
+    const dangerHtml = renderToStaticMarkup(
+      h(Alert, {
+        tone: 'danger',
+        variant: 'solid',
+        title: 'Deployment Failed',
+        closable: true,
+        closeLabel: 'Dismiss alert',
+        icons: { danger: CustomSvgIcon }
+      }, 'Rolling back to previous revision.')
+    )
+    assert.match(dangerHtml, /role="alert"/)
+    assert.match(dangerHtml, /data-tone="danger"/)
+    assert.match(dangerHtml, /data-variant="solid"/)
+    assert.match(dangerHtml, /data-custom-icon="component"/)
+    assert.match(dangerHtml, /aria-label="Dismiss alert"/)
+    assert.match(dangerHtml, /pd-alert-close/)
+
+    const noIconCustomHeaderHtml = renderToStaticMarkup(
+      h(Alert, {
+        tone: 'success',
+        variant: 'outline',
+        icon: false,
+        header: h('span', { className: 'custom-hdr' }, 'Synced v2.4')
+      }, 'All regions updated.')
+    )
+    assert.doesNotMatch(noIconCustomHeaderHtml, /pd-alert-icon/)
+    assert.match(noIconCustomHeaderHtml, /pd-alert-header[^>]*><span class="custom-hdr">Synced v2\.4<\/span>/)
+    assert.match(noIconCustomHeaderHtml, /data-variant="outline"/)
+
+    const composedHtml = renderToStaticMarkup(
+      h(
+        Alert,
+        { tone: 'warning', role: 'region', 'aria-label': 'Quota alert' },
+        h(AlertHeader, null, h(AlertTitle, { as: 'h3' }, 'Storage at 90%')),
+        h(AlertDescription, null, 'Upgrade workspace quota soon.'),
+        h(AlertActions, null, h(Button, { size: 'xs' }, 'Upgrade'))
+      )
+    )
+    assert.match(composedHtml, /role="region"/)
+    assert.match(composedHtml, /<h3[^>]*class="pd-alert-title"[^>]*>Storage at 90%<\/h3>/)
+    assert.match(composedHtml, /pd-alert-actions/)
+
+    const closedHtml = renderToStaticMarkup(
+      h(Alert, { isOpen: false, title: 'Hidden' }, 'Not rendered')
+    )
+    assert.equal(closedHtml, '')
+  })
+
+  it('renders Badge in standalone, dot, and anchored modes with placement aliases, max formatting, and visibility', () => {
+    assert.equal(resolveBadgePlacement('top-right'), 'top-end')
+    assert.equal(resolveBadgePlacement('bottom-left'), 'bottom-start')
+    assert.equal(resolveBadgePlacement('left'), 'start')
+    assert.equal(resolveBadgePlacement('right'), 'end')
+    assert.equal(formatBadgeContent(120, 99), '99+')
+    assert.equal(formatBadgeContent(42, 99), 42)
+    assert.equal(formatBadgeContent(Number.NaN, 99), null)
+
+    // Backwards-compatible inline badge (including numeric 0)
+    const inlineHtml = renderToStaticMarkup(h(Badge, { tone: 'success' }, 'Active'))
+    assert.match(inlineHtml, /data-tone="success"/)
+    assert.match(inlineHtml, /data-variant="subtle"/)
+    assert.doesNotMatch(inlineHtml, /pd-badge-anchor/)
+    assert.doesNotMatch(inlineHtml, /data-anchored/)
+
+    const inlineZeroHtml = renderToStaticMarkup(h(Badge, { tone: 'default' }, 0))
+    assert.doesNotMatch(inlineZeroHtml, /data-invisible/)
+    assert.match(inlineZeroHtml, />0<\/span>/)
+
+    // Anchored counter badge on Button
+    const anchoredHtml = renderToStaticMarkup(
+      h(
+        Badge,
+        {
+          content: 120,
+          max: 99,
+          tone: 'danger',
+          placement: 'top-right',
+          overlap: 'circular',
+          offset: [2, -2]
+        },
+        h(Button, { variant: 'outline' }, 'Inbox')
+      )
+    )
+    assert.match(anchoredHtml, /pd-badge-anchor/)
+    assert.match(anchoredHtml, /data-anchored=""/)
+    assert.match(anchoredHtml, /data-variant="solid"/)
+    assert.match(anchoredHtml, /data-placement="top-end"/)
+    assert.match(anchoredHtml, /data-overlap="circular"/)
+    assert.match(anchoredHtml, /--pd-badge-offset-x:2px;--pd-badge-offset-y:-2px/)
+    assert.match(anchoredHtml, />99\+<\/span>/)
+
+    // Zero auto-hide vs showZero
+    const zeroHiddenHtml = renderToStaticMarkup(
+      h(Badge, { content: 0, tone: 'primary' }, h(Button, null, 'Messages'))
+    )
+    assert.match(zeroHiddenHtml, /data-invisible=""/)
+    assert.match(zeroHiddenHtml, /aria-hidden="true"/)
+
+    const zeroShownHtml = renderToStaticMarkup(
+      h(Badge, { content: 0, showZero: true, tone: 'primary' }, h(Button, null, 'Messages'))
+    )
+    assert.doesNotMatch(zeroShownHtml, /data-invisible/)
+    assert.match(zeroShownHtml, />0<\/span>/)
+
+    // Dot badge (anchored and standalone)
+    const anchoredDotHtml = renderToStaticMarkup(
+      h(Badge, { dot: true, tone: 'success', placement: 'bottom-left' }, h(Button, { icon: true }, 'N'))
+    )
+    assert.match(anchoredDotHtml, /data-dot=""/)
+    assert.match(anchoredDotHtml, /data-anchored=""/)
+    assert.match(anchoredDotHtml, /data-placement="bottom-start"/)
+
+    const standaloneDotHtml = renderToStaticMarkup(h(Badge, { dot: true, tone: 'warning', size: 'md' }))
+    assert.match(standaloneDotHtml, /data-dot=""/)
+    assert.match(standaloneDotHtml, /data-variant="solid"/)
+    assert.doesNotMatch(standaloneDotHtml, /pd-badge-anchor/)
+  })
+
+  it('renders Disclosure and DisclosureGroup with iconPosition, panelIndent, size, extra, and context propagation', () => {
+    const startIndentedHtml = renderToStaticMarkup(
+      h(
+        Disclosure,
+        {
+          id: 'd1',
+          title: 'Routing',
+          iconPosition: 'start',
+          panelIndent: true,
+          size: 'lg',
+          extra: h(Badge, { size: 'xs' }, 'Beta'),
+          defaultExpanded: true
+        },
+        'Route traffic across clusters.'
+      )
+    )
+    assert.match(startIndentedHtml, /data-size="lg"/)
+    assert.match(startIndentedHtml, /data-icon-position="start"/)
+    assert.match(startIndentedHtml, /data-indent="aligned"/)
+    assert.match(startIndentedHtml, /pd-disclosure-chevron[\s\S]*pd-disclosure-title[^>]*>Routing<[\s\S]*pd-disclosure-extra/)
+
+    const composedHtml = renderToStaticMarkup(
+      h(
+        Disclosure,
+        { id: 'd2', iconPosition: 'start', panelIndent: 'md', hideIcon: true, defaultExpanded: true },
+        h(DisclosureHeader, null, 'Custom Composed'),
+        h(DisclosurePanel, null, 'Panel body')
+      )
+    )
+    assert.match(composedHtml, /data-icon-position="start"/)
+    assert.match(composedHtml, /data-indent="md"/)
+    assert.doesNotMatch(composedHtml, /pd-disclosure-chevron/)
+
+    const groupHtml = renderToStaticMarkup(
+      h(
+        DisclosureGroup,
+        {
+          variant: 'grouped',
+          size: 'sm',
+          iconPosition: 'start',
+          panelIndent: 'lg',
+          defaultExpandedKeys: ['one']
+        },
+        h(Disclosure, { id: 'one', title: 'Inherited' }, 'Body 1'),
+        h(Disclosure, { id: 'two', title: 'Overridden', iconPosition: 'end', panelIndent: false }, 'Body 2')
+      )
+    )
+    assert.match(groupHtml, /data-size="sm"/)
+    assert.match(groupHtml, /data-icon-position="start"/)
+    assert.match(groupHtml, /data-indent="lg"/)
+    assert.match(groupHtml, /data-icon-position="end"/)
   })
 })
