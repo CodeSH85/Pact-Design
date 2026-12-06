@@ -85,7 +85,7 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'conte
 }
 
 export function Badge({
-  color = 'primary',
+  color = 'neutral',
   variant = 'solid',
   size = 'sm',
   content,

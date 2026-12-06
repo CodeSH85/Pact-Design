@@ -605,7 +605,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
   it('renders Button, ToggleButton, and Separator with unified variant, color, and emphasis attributes', () => {
     const defaultBtnHtml = renderToStaticMarkup(h(Button, null, 'Save'))
     assert.match(defaultBtnHtml, /data-variant="solid"/)
-    assert.match(defaultBtnHtml, /data-color="primary"/)
+    assert.match(defaultBtnHtml, /data-color="neutral"/)
 
     const ghostDangerBtnHtml = renderToStaticMarkup(
       h(Button, { variant: 'ghost', color: 'danger' }, 'Delete')
@@ -698,11 +698,11 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.equal(formatBadgeContent(42, 99), 42)
     assert.equal(formatBadgeContent(Number.NaN, 99), null)
 
-    // Default Badge uses solid + primary
+    // Default Badge uses solid + neutral
     const defaultBadgeHtml = renderToStaticMarkup(
       h(Badge, { content: 4 }, h(Button, { variant: 'subtle', color: 'neutral' }, 'Inbox'))
     )
-    assert.match(defaultBadgeHtml, /data-color="primary"/)
+    assert.match(defaultBadgeHtml, /data-color="neutral"/)
     assert.match(defaultBadgeHtml, /data-variant="solid"/)
 
     // Anchored counter badge on Button
