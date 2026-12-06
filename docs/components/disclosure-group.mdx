@@ -41,11 +41,17 @@ import { Disclosure, DisclosureGroup } from '@pact-design/react'
 
 ## 整合外觀與同時展開多項
 
-設定 `variant="grouped"` 將多個面板收整進單一外框內以細線區隔，搭配 `allowsMultipleExpanded` 讓多個面板能同時維持展開。
+設定 `variant="grouped"` 將多個面板收整進單一外框內以細線區隔，搭配 `allowsMultipleExpanded` 讓多個面板能同時維持展開。亦可於群組層級統一設定 `iconPosition`、`panelIndent` 與 `size` 套用至所有子面板。
 
 <ComponentPreview align="stretch">
-  <DisclosureGroup variant="grouped" allowsMultipleExpanded defaultExpandedKeys={['general', 'notifications']}>
-    <Disclosure id="general" title="General">
+  <DisclosureGroup
+    variant="grouped"
+    iconPosition="start"
+    panelIndent
+    allowsMultipleExpanded
+    defaultExpandedKeys={['general', 'notifications']}
+  >
+    <Disclosure id="general" title="General" extra={<Badge size="xs">3 settings</Badge>}>
       Workspace name, identifier, and default owner settings.
     </Disclosure>
     <Disclosure id="notifications" title="Notifications">
@@ -58,8 +64,14 @@ import { Disclosure, DisclosureGroup } from '@pact-design/react'
 </ComponentPreview>
 
 ```tsx
-<DisclosureGroup variant="grouped" allowsMultipleExpanded defaultExpandedKeys={['general', 'notifications']}>
-  <Disclosure id="general" title="General">
+<DisclosureGroup
+  variant="grouped"
+  iconPosition="start"
+  panelIndent
+  allowsMultipleExpanded
+  defaultExpandedKeys={['general', 'notifications']}
+>
+  <Disclosure id="general" title="General" extra={<Badge size="xs">3 settings</Badge>}>
     Workspace name, identifier, and default owner settings.
   </Disclosure>
   <Disclosure id="notifications" title="Notifications">
@@ -100,7 +112,12 @@ import { Disclosure, DisclosureGroup } from '@pact-design/react'
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
 | `variant` | `'separated' \| 'grouped'` | `'separated'` | `separated` 呈現帶間距的獨立外框項目，`grouped` 則合併為單一外框並以細線分隔。 |
-| `items` | `DisclosureGroupItemData[]` | `—` | 資料驅動陣列，每筆包含 `id`、`title`、`content` 與 `isDisabled`。 |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 統一設定群組內所有折疊面板的密度比例，個別項目可自行覆寫。 |
+| `iconPosition` | `'start' \| 'end'` | `'end'` | 統一設定群組內所有折疊面板的展開箭頭位置。 |
+| `panelIndent` | `boolean \| 'sm' \| 'md' \| 'lg'` | `false` | 統一設定群組內所有內容面板的起始端縮排。 |
+| `hideIcon` | `boolean` | `false` | 統一隱藏群組內所有展開箭頭圖示。 |
+| `icons` | `{ chevron?: IconSlot }` | `—` | 統一覆寫群組內所有折疊面板的展開箭頭圖示。 |
+| `items` | `DisclosureGroupItemData[]` | `—` | 資料驅動陣列，每筆包含 `id`、`title`、`content`、`extra` 與 `isDisabled`。 |
 | `allowsMultipleExpanded` | `boolean` | `false` | 是否允許同時展開多個折疊面板。 |
 | `expandedKeys` / `defaultExpandedKeys` | `Iterable<Key>` | `—` | 受控或預設展開的面板識別鍵集合。 |
 | `onExpandedChange` | `(keys: Set<Key>) => void` | `—` | 展開項目集合變更時觸發的回呼函式。 |

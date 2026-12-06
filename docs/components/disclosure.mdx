@@ -48,13 +48,103 @@ import { Disclosure } from '@pact-design/react'
 </Disclosure>
 ```
 
-## 自訂標頭與內容結構
+## 圖示位置與面板縮排
 
-省略 `title` 屬性即可自行組合 `DisclosureHeader` 與 `DisclosurePanel`，彈性調整標頭內容與面板背景樣式。
+透過 `iconPosition="start"` 將展開箭頭移至標題起始端，並搭配 `panelIndent` 讓展開內容與標題文字對齊，或傳入 `'sm'`、`'md'`、`'lg'` 指定固定縮排層級。若不需要箭頭指示器，可設定 `hideIcon`。
 
 <ComponentPreview align="stretch">
-  <Disclosure>
-    <DisclosureHeader>Custom Header</DisclosureHeader>
+  <div className="flex flex-col gap-md">
+    <Disclosure
+      variant="ghost"
+      title="Start Icon with Aligned Indent"
+      iconPosition="start"
+      panelIndent
+      defaultExpanded
+    >
+      Panel content aligns directly beneath the header title text for clean hierarchy.
+    </Disclosure>
+    <Disclosure
+      variant="bordered"
+      title="Explicit Indent Scale (lg)"
+      iconPosition="start"
+      panelIndent="lg"
+      defaultExpanded
+    >
+      Use sm, md, or lg when nested sections need deeper visual indentation.
+    </Disclosure>
+    <Disclosure
+      variant="bordered"
+      title="Hidden Chevron Icon"
+      hideIcon
+    >
+      Chevron indicator omitted via hideIcon for minimal headers.
+    </Disclosure>
+  </div>
+</ComponentPreview>
+
+```tsx
+<Disclosure
+  variant="ghost"
+  title="Start Icon with Aligned Indent"
+  iconPosition="start"
+  panelIndent
+  defaultExpanded
+>
+  Panel content aligns directly beneath the header title text for clean hierarchy.
+</Disclosure>
+<Disclosure
+  variant="bordered"
+  title="Explicit Indent Scale (lg)"
+  iconPosition="start"
+  panelIndent="lg"
+  defaultExpanded
+>
+  Use sm, md, or lg when nested sections need deeper visual indentation.
+</Disclosure>
+<Disclosure variant="bordered" title="Hidden Chevron Icon" hideIcon>
+  Chevron indicator omitted via hideIcon for minimal headers.
+</Disclosure>
+```
+
+## 尺寸與附屬資訊
+
+支援 `sm`、`md` 與 `lg` 三種高度密度，並可透過 `extra` 在標頭尾端放入狀態徽章或輔助標記。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col gap-md">
+    <Disclosure size="sm" title="Compact Density (sm)" extra={<Badge size="xs">3 rules</Badge>}>
+      Compact trigger height suited for inspector sidebars and dense panels.
+    </Disclosure>
+    <Disclosure size="md" title="Default Density (md)" extra={<Badge size="xs" tone="success">Active</Badge>}>
+      Standard trigger height matching form controls and toolbars.
+    </Disclosure>
+    <Disclosure size="lg" title="Spacious Density (lg)" extra={<Badge size="xs" tone="primary">Updated</Badge>}>
+      Roomier trigger height for prominent documentation or settings sections.
+    </Disclosure>
+  </div>
+</ComponentPreview>
+
+```tsx
+<Disclosure size="sm" title="Compact Density (sm)" extra={<Badge size="xs">3 rules</Badge>}>
+  Compact trigger height suited for inspector sidebars and dense panels.
+</Disclosure>
+<Disclosure size="md" title="Default Density (md)" extra={<Badge size="xs" tone="success">Active</Badge>}>
+  Standard trigger height matching form controls and toolbars.
+</Disclosure>
+<Disclosure size="lg" title="Spacious Density (lg)" extra={<Badge size="xs" tone="primary">Updated</Badge>}>
+  Roomier trigger height for prominent documentation or settings sections.
+</Disclosure>
+```
+
+## 自訂標頭與內容結構
+
+省略 `title` 屬性即可自行組合 `DisclosureHeader` 與 `DisclosurePanel`，外層 `Disclosure` 設定的 `iconPosition`、`panelIndent` 與 `size` 會自動傳遞至子元件，亦可於子元件單獨覆寫。
+
+<ComponentPreview align="stretch">
+  <Disclosure iconPosition="start" panelIndent defaultExpanded>
+    <DisclosureHeader extra={<Badge size="xs" tone="info">Custom</Badge>}>
+      Custom Header
+    </DisclosureHeader>
     <DisclosurePanel className="bg-layer-2">
       Custom panel styled independently via <code>DisclosurePanel</code>.
     </DisclosurePanel>
@@ -62,10 +152,12 @@ import { Disclosure } from '@pact-design/react'
 </ComponentPreview>
 
 ```tsx
-import { Disclosure, DisclosureHeader, DisclosurePanel } from '@pact-design/react'
+import { Badge, Disclosure, DisclosureHeader, DisclosurePanel } from '@pact-design/react'
 
-<Disclosure>
-  <DisclosureHeader>Custom Header</DisclosureHeader>
+<Disclosure iconPosition="start" panelIndent defaultExpanded>
+  <DisclosureHeader extra={<Badge size="xs" tone="info">Custom</Badge>}>
+    Custom Header
+  </DisclosureHeader>
   <DisclosurePanel className="bg-layer-2">
     Custom panel styled independently via <code>DisclosurePanel</code>.
   </DisclosurePanel>
@@ -80,13 +172,20 @@ import { Disclosure, DisclosureHeader, DisclosurePanel } from '@pact-design/reac
 | :--- | :--- | :--- | :--- |
 | `title` | `ReactNode` | `—` | 傳入標題時會自動渲染標頭並將子內容包入 `DisclosurePanel`。 |
 | `variant` | `'bordered' \| 'ghost'` | `'bordered'` | 外觀樣式，位於 `DisclosureGroup` 內時會自動繼承群組風格。 |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 標頭高度、字級與圖示的密度比例。 |
+| `iconPosition` | `'start' \| 'end'` | `'end'` | 展開箭頭圖示位於標頭起始端或尾端。 |
+| `panelIndent` | `boolean \| 'sm' \| 'md' \| 'lg'` | `false` | 控制內容面板起始端縮排；設為 `true` 時會自動對齊起始圖示後的標題文字。 |
+| `hideIcon` | `boolean` | `false` | 隱藏預設展開箭頭圖示。 |
+| `extra` | `ReactNode` | `—` | 顯示於標頭尾端的附屬內容，例如徽章或狀態提示。 |
+| `icons` | `{ chevron?: IconSlot }` | `—` | 自訂展開箭頭圖示元件或元素。 |
 | `isExpanded` / `defaultExpanded` | `boolean` | `false` | 受控或預設的展開狀態。 |
 | `onExpandedChange` | `(isExpanded: boolean) => void` | `—` | 展開或收合狀態改變時觸發的回呼函式。 |
 | `isDisabled` | `boolean` | `false` | 是否停用展開與收合操作。 |
+| `headerProps` | `Omit<DisclosureHeaderProps, 'title' \| 'children'>` | `—` | 使用 `title` 簡寫時傳遞至內層 `DisclosureHeader` 的額外屬性。 |
 | `panelProps` | `DisclosurePanelProps` | `—` | 使用 `title` 簡寫時傳遞至內層 `DisclosurePanel` 的額外屬性。 |
 | `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |
 
 ### 子元件
 
-- **`DisclosureHeader`**：包含標題文字與旋轉展開箭頭的觸發標頭。
-- **`DisclosurePanel`**：可收合的內容面板區域。
+- **`DisclosureHeader`**：包含標題文字、選用 `extra` 附屬內容與旋轉展開箭頭的觸發標頭，支援 `iconPosition`、`hideIcon`、`size` 與 `icons` 覆寫。
+- **`DisclosurePanel`**：可收合的內容面板區域，支援透過 `indent` 單獨覆寫縮排設定。
