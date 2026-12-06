@@ -3,7 +3,6 @@ import { clone, same } from '@pact-design/tokens/utils/helper.js'
 import * as T from '@pact-design/tokens/utils/token.js'
 import { loadTokenCatalog } from '../../utils/tokens-loader'
 import {
-  Badge,
   Button,
   ModalContent,
   ModalDialog,
@@ -15,6 +14,7 @@ import {
   toast,
   useBreakpoint
 } from '@pact-design/react'
+import { StatusPill } from '../ui/StatusPill'
 import { RiAlertLine, RiCodeLine, RiDownloadLine, RiRestartLine } from '@remixicon/react'
 import { CATEGORY_ORDER, TokenEditor } from './TokenEditor'
 import { TokenPreview } from './TokenPreview'
@@ -308,13 +308,13 @@ export function TokenPlayground() {
           )}
 
           {isDirty && (
-            <Badge
+            <StatusPill
               tone="warning"
               size="sm"
               title={derived.dirtyFilesList.join('\n')}
             >
               {derived.dirtyFilesList.length} 未儲存
-            </Badge>
+            </StatusPill>
           )}
 
           <Button

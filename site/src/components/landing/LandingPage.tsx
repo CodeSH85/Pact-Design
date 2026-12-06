@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import {
-  Badge,
   Button,
   Checkbox,
   Menu,
@@ -33,6 +32,7 @@ import {
   RiMoreLine
 } from '@remixicon/react'
 import type { ThemeMode } from '../../types/tokens'
+import { StatusPill } from '../ui/StatusPill'
 
 type SortDescriptor = NonNullable<TableProps['sortDescriptor']>
 
@@ -157,9 +157,9 @@ function TeamMembersCard() {
             </div>
 
             <div className="flex items-center gap-xs shrink-0">
-              <Badge size="xs" tone={ROLE_TONE[member.role]}>
+              <StatusPill size="xs" tone={ROLE_TONE[member.role]}>
                 {member.role}
-              </Badge>
+              </StatusPill>
               <Menu
                 trigger={(
                   <Button variant="ghost" size="xs" icon aria-label={`Actions for ${member.name}`}>
@@ -311,7 +311,7 @@ function ServicesTableCard() {
       id: 'status',
       header: 'Status',
       align: 'end',
-      renderCell: (row) => <Badge size="xs" tone={STATUS_TONE[row.status]}>{row.status}</Badge>
+      renderCell: (row) => <StatusPill size="xs" tone={STATUS_TONE[row.status]}>{row.status}</StatusPill>
     }
   ], [])
 
@@ -436,7 +436,7 @@ function ClusterConfigCard() {
             Runtime routing and concurrency thresholds.
           </p>
         </div>
-        <Badge size="xs" tone="success">Healthy</Badge>
+        <StatusPill size="xs" tone="success">Healthy</StatusPill>
       </div>
 
       <Tabs variant="segmented" defaultSelectedKey="runtime">

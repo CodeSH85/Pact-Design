@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import {
-  Badge,
   Button,
   Popover,
   Separator,
@@ -8,6 +7,7 @@ import {
   TooltipTrigger,
   toast
 } from '@pact-design/react'
+import { StatusPill } from '../ui/StatusPill'
 import {
   RiCheckLine,
   RiFileCopyLine,
@@ -194,8 +194,8 @@ export function ThemeCustomizer() {
         <div className="flex items-center justify-between">
           <span className="text-label-xs font-medium text-fg">Theme Variables</span>
           <div className="flex items-center gap-2xs">
-            <Badge tone="primary" variant="solid" size="xs">Primary</Badge>
-            <Badge tone="secondary" variant="solid" size="xs">Secondary</Badge>
+            <StatusPill tone="primary" variant="solid" size="xs">Primary</StatusPill>
+            <StatusPill tone="secondary" variant="solid" size="xs">Secondary</StatusPill>
           </div>
         </div>
 

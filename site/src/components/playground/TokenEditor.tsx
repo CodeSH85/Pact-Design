@@ -4,7 +4,6 @@ import { apcaContrast, apcaLevel, contrast, readableOn, wcagLevel } from '@pact-
 import { clone, round, same } from '@pact-design/tokens/utils/helper.js'
 import * as T from '@pact-design/tokens/utils/token.js'
 import {
-  Badge,
   Button,
   FieldGroup,
   Input,
@@ -20,9 +19,9 @@ import {
   Tabs,
   ToggleButton,
   Tooltip,
-  TooltipTrigger,
-  type BadgeTone
+  TooltipTrigger
 } from '@pact-design/react'
+import { StatusPill, type StatusPillTone } from '../ui/StatusPill'
 import {
   RiAlertLine,
   RiEqualizerLine,
@@ -105,7 +104,7 @@ function lchGradients(L: number, Cv: number, H: number): Record<'L' | 'C' | 'H',
   }
 }
 
-export function apcaTone(cssTier: string): BadgeTone {
+export function apcaTone(cssTier: string): StatusPillTone {
   switch (cssTier) {
     case 'Lc-90':
     case 'Lc-75':
@@ -619,8 +618,8 @@ function RowHeader({
         </Button>
         <Tooltip>{`${token.id} · 點擊複製 ${cssVar}`}</Tooltip>
       </TooltipTrigger>
-      <Badge size="xs">{token.type ?? '?'}</Badge>
-      {isAlias && <Badge tone="info" size="xs">alias</Badge>}
+      <StatusPill size="xs">{token.type ?? '?'}</StatusPill>
+      {isAlias && <StatusPill tone="info" size="xs">alias</StatusPill>}
       {users.length > 0 && (
         <TooltipTrigger>
           <span
@@ -970,10 +969,10 @@ function ShadeEditor({
           />
         </FieldGroup>
         {!inGamut && (
-          <Badge tone="warning" size="xs">
+          <StatusPill tone="warning" size="xs">
             <RiAlertLine aria-hidden="true" />
             超出 sRGB 色域，HEX 為裁切後的近似值
-          </Badge>
+          </StatusPill>
         )}
       </div>
 
@@ -996,9 +995,9 @@ function ShadeEditor({
                 {letter}
               </span>
               <span>Lc {Math.abs(lc).toFixed(1)}</span>
-              <Badge tone={apcaTone(apca.css)} size="xs">
+              <StatusPill tone={apcaTone(apca.css)} size="xs">
                 {apca.tier}
-              </Badge>
+              </StatusPill>
               <small className="text-fg-subtle">({ratio.toFixed(2)})</small>
             </span>
           )

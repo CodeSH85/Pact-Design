@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { apcaContrast, apcaLevel, contrast, wcagLevel } from '@pact-design/tokens/utils/contrast.js'
 import { categoryOf, cssName, formatValue, toPx, tryResolve } from '@pact-design/tokens/utils/token.js'
-import { Badge, toast, type BadgeTone } from '@pact-design/react'
+import { toast } from '@pact-design/react'
 import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
+import { StatusPill, type StatusPillTone } from '../ui/StatusPill'
 import { loadTokenCatalog } from '../../utils/tokens-loader'
 import type { ResolvedTokenEntry, ThemeMode, Token, TokenValue } from '../../types/tokens'
 
-export function apcaTone(css: string): BadgeTone {
+export function apcaTone(css: string): StatusPillTone {
   switch (css) {
     case 'aaa':
       return 'success'
@@ -191,7 +192,7 @@ export function ContrastBadge({ txtVal, bgVal }: ContrastBadgeProps) {
   const sign = lc > 0 ? `+${lc.toFixed(1)}` : lc.toFixed(1)
 
   return (
-    <Badge
+    <StatusPill
       tone={apcaTone(apca.css)}
       size="xs"
       title={`APCA: Lc ${sign} (${apca.usage}) · WCAG 2.1: ${ratio.toFixed(2)}:1 (${wcag})`}
@@ -199,7 +200,7 @@ export function ContrastBadge({ txtVal, bgVal }: ContrastBadgeProps) {
     >
       <span>Lc {Math.abs(lc).toFixed(1)} · {apca.tier}</span>
       <small className="opacity-75">({ratio.toFixed(1)}:1)</small>
-    </Badge>
+    </StatusPill>
   )
 }
 

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import {
-  Badge,
   Button,
   ListBox,
   ListBoxItem,
@@ -15,6 +14,7 @@ import {
   type TableColumnDef,
   type TableProps
 } from '@pact-design/react'
+import { StatusPill } from '../ui/StatusPill'
 
 type SortDescriptor = NonNullable<TableProps['sortDescriptor']>
 type Selection = Parameters<NonNullable<TableProps['onSelectionChange']>>[0]
@@ -116,7 +116,7 @@ export function TableSortableDemo() {
                 <span className="tabular-nums">{item.latencyMs} ms</span>
               </TableCell>
               <TableCell>
-                <Badge size="xs" tone={STATUS_TONE[item.status]}>{item.status}</Badge>
+                <StatusPill size="xs" tone={STATUS_TONE[item.status]}>{item.status}</StatusPill>
               </TableCell>
             </TableRow>
           )}
@@ -143,7 +143,7 @@ export function TableResizableDemo() {
       header: 'Status',
       defaultWidth: '20%',
       minWidth: 96,
-      renderCell: (item) => <Badge size="xs" tone={STATUS_TONE[item.status]}>{item.status}</Badge>
+      renderCell: (item) => <StatusPill size="xs" tone={STATUS_TONE[item.status]}>{item.status}</StatusPill>
     }
   ], [])
 
@@ -175,7 +175,7 @@ export function TableVirtualDemo() {
       id: 'status',
       header: 'Status',
       width: 112,
-      renderCell: (item) => <Badge size="xs" tone={STATUS_TONE[item.status]}>{item.status}</Badge>
+      renderCell: (item) => <StatusPill size="xs" tone={STATUS_TONE[item.status]}>{item.status}</StatusPill>
     }
   ], [])
 
@@ -221,7 +221,7 @@ export function TablePaginatedDemo() {
     {
       id: 'status',
       header: 'Status',
-      renderCell: (item) => <Badge size="xs" tone={STATUS_TONE[item.status]}>{item.status}</Badge>
+      renderCell: (item) => <StatusPill size="xs" tone={STATUS_TONE[item.status]}>{item.status}</StatusPill>
     }
   ], [])
 
