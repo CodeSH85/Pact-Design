@@ -45,7 +45,7 @@ export type ButtonProps = ButtonActionProps | ButtonLinkProps
 export function Button(props: ButtonProps) {
   const {
     variant = 'solid',
-    color = 'primary',
+    color = 'neutral',
     size = 'md',
     radius = 'sm',
     icon = false,
