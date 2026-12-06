@@ -213,7 +213,7 @@ export function ComponentPlayground() {
     { type: 'separator' },
     {
       label: 'Reset Playground State',
-      tone: 'danger',
+      color: 'danger',
       shortcut: '⌘⌫',
       onClick: () => {
         setChecks({ compact: true, apca: true, tokens: false, disabledChecked: true })
@@ -251,27 +251,30 @@ export function ComponentPlayground() {
         </div>
 
         <div className="flex flex-col gap-sm">
-          <span className="text-caption-sm text-fg-subtle font-medium">Variants (size=&quot;md&quot;)</span>
+          <span className="text-caption-sm text-fg-subtle font-medium">Variants & Colors (size=&quot;md&quot;)</span>
           <div className="flex flex-wrap items-center gap-sm">
-            <Button variant="primary" onPress={() => setLastAction('Clicked Primary Button')}>
-              Primary
+            <Button variant="solid" color="primary" onPress={() => setLastAction('Clicked Solid Primary Button')}>
+              Solid Primary
             </Button>
-            <Button variant="secondary" onPress={() => setLastAction('Clicked Secondary Button')}>
-              Secondary
+            <Button variant="subtle" color="neutral" onPress={() => setLastAction('Clicked Subtle Neutral Button')}>
+              Subtle Neutral
             </Button>
-            <Button variant="subtle" onPress={() => setLastAction('Clicked Subtle Button')}>
-              Subtle
+            <Button variant="outline" color="primary" onPress={() => setLastAction('Clicked Outline Primary Button')}>
+              Outline Primary
             </Button>
-            <Button variant="ghost" onPress={() => setLastAction('Clicked Ghost Button')}>
-              Ghost
+            <Button variant="ghost" color="neutral" onPress={() => setLastAction('Clicked Ghost Neutral Button')}>
+              Ghost Neutral
             </Button>
             <Button variant="link" onPress={() => setLastAction('Clicked Link Button')}>
               Link
             </Button>
-            <Button variant="danger" onPress={() => setLastAction('Clicked Danger Button')}>
+            <Button variant="solid" color="danger" onPress={() => setLastAction('Clicked Danger Button')}>
               Danger
             </Button>
-            <Button variant="primary" disabled>
+            <Button variant="ghost" color="danger" onPress={() => setLastAction('Clicked Ghost Danger Button')}>
+              Ghost Danger
+            </Button>
+            <Button disabled>
               Disabled
             </Button>
           </div>
@@ -280,13 +283,14 @@ export function ComponentPlayground() {
         <div className="flex flex-col gap-sm pt-xs border-t border-subtle">
           <span className="text-caption-sm text-fg-subtle font-medium">Icon & Link Buttons</span>
           <div className="flex flex-wrap items-center gap-sm">
-            <Button variant="primary" onPress={() => setLastAction('Clicked Icon + Label Button')}>
+            <Button onPress={() => setLastAction('Clicked Icon + Label Button')}>
               <RiAddLine />
               Create Token
             </Button>
             <TooltipTrigger>
               <Button
-                variant="secondary"
+                variant="subtle"
+                color="neutral"
                 size="sm"
                 icon
                 aria-label="Settings"
@@ -299,6 +303,7 @@ export function ComponentPlayground() {
             <TooltipTrigger>
               <Button
                 variant="ghost"
+                color="neutral"
                 size="sm"
                 icon
                 href="https://github.com/CodeSH85/Pact-UI"
@@ -316,19 +321,19 @@ export function ComponentPlayground() {
         <div className="flex flex-col gap-sm pt-xs border-t border-subtle">
           <span className="text-caption-sm text-fg-subtle font-medium">Control Height Scale (xs: 24px · sm: 28px · md: 32px · lg: 36px · xl: 40px)</span>
           <div className="flex flex-wrap items-end gap-sm">
-            <Button variant="secondary" size="xs" onPress={() => setLastAction('Size: xs (24px)')}>
+            <Button variant="subtle" color="neutral" size="xs" onPress={() => setLastAction('Size: xs (24px)')}>
               Control XS
             </Button>
-            <Button variant="secondary" size="sm" onPress={() => setLastAction('Size: sm (28px)')}>
+            <Button variant="subtle" color="neutral" size="sm" onPress={() => setLastAction('Size: sm (28px)')}>
               Control SM
             </Button>
-            <Button variant="secondary" size="md" onPress={() => setLastAction('Size: md (32px)')}>
+            <Button variant="subtle" color="neutral" size="md" onPress={() => setLastAction('Size: md (32px)')}>
               Control MD
             </Button>
-            <Button variant="secondary" size="lg" onPress={() => setLastAction('Size: lg (36px)')}>
+            <Button variant="subtle" color="neutral" size="lg" onPress={() => setLastAction('Size: lg (36px)')}>
               Control LG
             </Button>
-            <Button variant="secondary" size="xl" onPress={() => setLastAction('Size: xl (40px)')}>
+            <Button variant="subtle" color="neutral" size="xl" onPress={() => setLastAction('Size: xl (40px)')}>
               Control XL
             </Button>
           </div>
@@ -340,7 +345,8 @@ export function ComponentPlayground() {
             {(['none', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', 'full'] as const).map((radius) => (
               <Button
                 key={radius}
-                variant="secondary"
+                variant="subtle"
+                color="neutral"
                 size="sm"
                 radius={radius}
                 onPress={() => setLastAction(`Radius: ${radius}`)}
@@ -410,24 +416,24 @@ export function ComponentPlayground() {
           </div>
 
           <div className="flex flex-wrap items-center gap-x-3xl gap-y-xl py-xs">
-            <Badge content={4} tone="primary">
-              <Button variant="secondary" size="sm">Inbox</Button>
+            <Badge content={4} color="primary">
+              <Button variant="subtle" color="neutral" size="sm">Inbox</Button>
             </Badge>
-            <Badge content={128} max={99} tone="danger">
-              <Button variant="secondary" size="sm" icon aria-label="128 unread messages">
+            <Badge content={128} max={99} color="danger">
+              <Button variant="subtle" color="neutral" size="sm" icon aria-label="128 unread messages">
                 <RiMailLine />
               </Button>
             </Badge>
-            <Badge dot tone="danger">
-              <Button variant="secondary" size="sm" icon aria-label="Notifications">
+            <Badge dot color="danger">
+              <Button variant="subtle" color="neutral" size="sm" icon aria-label="Notifications">
                 <RiNotification3Line />
               </Button>
             </Badge>
-            <Badge content="New" tone="info">
-              <Button variant="secondary" size="sm">Releases</Button>
+            <Badge content="New" color="info">
+              <Button variant="subtle" color="neutral" size="sm">Releases</Button>
             </Badge>
-            <Badge dot tone="success" placement="bottom-end" overlap="circular">
-              <Button variant="secondary" size="sm" radius="full" icon aria-label="Active">
+            <Badge dot color="success" placement="bottom-end" overlap="circular">
+              <Button variant="subtle" color="neutral" size="sm" radius="full" icon aria-label="Active">
                 <RiSettings3Line />
               </Button>
             </Badge>
@@ -584,16 +590,16 @@ export function ComponentPlayground() {
 
           <div className="flex flex-col gap-sm">
             <span className="text-caption-sm text-fg-subtle font-medium">Horizontal (subtle · default · strong)</span>
-            <Separator tone="subtle" />
-            <Separator tone="default" />
-            <Separator tone="strong" />
+            <Separator emphasis="subtle" />
+            <Separator emphasis="default" />
+            <Separator emphasis="strong" />
           </div>
 
           <div className="flex items-center gap-sm h-control-md px-sm rounded-xs bg-layer-1 border border-subtle">
             <span className="text-label-sm text-fg">Tokens</span>
-            <Separator orientation="vertical" tone="default" />
+            <Separator orientation="vertical" emphasis="default" />
             <span className="text-label-sm text-fg">Components</span>
-            <Separator orientation="vertical" tone="default" />
+            <Separator orientation="vertical" emphasis="default" />
             <span className="text-label-sm text-fg-subtle">Docs</span>
           </div>
         </div>
@@ -621,14 +627,14 @@ export function ComponentPlayground() {
           />
 
           <TooltipTrigger delay={150}>
-            <Button variant="secondary" size="sm" icon aria-label="Tooltip Demo">
+            <Button variant="subtle" color="neutral" size="sm" icon aria-label="Tooltip Demo">
               <RiSettings3Line />
             </Button>
             <Tooltip showArrow>Anchored Tooltip</Tooltip>
           </TooltipTrigger>
 
           <Popover
-            trigger={<Button variant="secondary">Open Popover</Button>}
+            trigger={<Button variant="subtle" color="neutral">Open Popover</Button>}
           >
             <div className="flex flex-col gap-xs p-xs">
               <span className="text-label-sm font-bold text-fg">Floating Inspector</span>
@@ -639,15 +645,15 @@ export function ComponentPlayground() {
           </Popover>
 
           <Modal
-            trigger={<Button variant="primary">Launch Modal</Button>}
+            trigger={<Button>Launch Modal</Button>}
             title="Design System Calibration"
             description="Inspect system tokens and APCA contrast thresholds."
             footer={(
               <>
-                <Button variant="ghost" size="sm" onPress={() => setLastAction('Modal Cancel')}>
+                <Button variant="ghost" color="neutral" size="sm" onPress={() => setLastAction('Modal Cancel')}>
                   Cancel
                 </Button>
-                <Button variant="primary" size="sm" onPress={() => setLastAction('Modal Confirmed')}>
+                <Button size="sm" onPress={() => setLastAction('Modal Confirmed')}>
                   Confirm Changes
                 </Button>
               </>
@@ -659,13 +665,13 @@ export function ComponentPlayground() {
           </Modal>
 
           <Sheet
-            trigger={<Button variant="secondary">Open Sheet</Button>}
+            trigger={<Button variant="subtle" color="neutral">Open Sheet</Button>}
             position="right"
             size="md"
             title="Token Inspector Sheet"
             description="Swipeable edge drawer powered by React Aria Sheet."
             footer={(
-              <Button variant="primary" size="sm" onPress={() => setLastAction('Sheet Action')}>
+              <Button size="sm" onPress={() => setLastAction('Sheet Action')}>
                 Apply Tokens
               </Button>
             )}
@@ -709,16 +715,16 @@ export function ComponentPlayground() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-sm">
-          <Alert tone="info" title="System Update">
+          <Alert color="info" title="System Update">
             New runtime version is staged for deployment.
           </Alert>
-          <Alert tone="success" title="Deployment Complete" closable>
+          <Alert color="success" title="Deployment Complete" closable>
             All edge regions synced with zero dropped requests.
           </Alert>
-          <Alert tone="warning" variant="outline" title="High Latency">
+          <Alert color="warning" variant="outline" title="High Latency">
             Response times exceeded 200ms in ap-northeast-1.
           </Alert>
-          <Alert tone="danger" variant="solid" title="Authentication Failed" closable>
+          <Alert color="danger" variant="solid" title="Authentication Failed" closable>
             API token expired. Rotate credentials to resume sync.
           </Alert>
         </div>
@@ -962,6 +968,7 @@ export function ComponentPlayground() {
             <Button
               type="button"
               variant="subtle"
+              color="neutral"
               onPress={() => {
                 setSelectedFile(null)
                 setLastAction('Form: Reset')
@@ -969,7 +976,7 @@ export function ComponentPlayground() {
             >
               Reset
             </Button>
-            <Button type="submit" variant="primary">
+            <Button type="submit">
               Save Changes
             </Button>
           </FormActions>
@@ -980,24 +987,27 @@ export function ComponentPlayground() {
           <div className="flex flex-wrap gap-sm">
             <Button
               variant="subtle"
+              color="info"
               onPress={() => toast.info('Information', 'A new token version is available.')}
             >
               Info Toast
             </Button>
             <Button
               variant="subtle"
+              color="success"
               onPress={() => toast.success('Saved Successfully', 'Token variables synced.')}
             >
               Success Toast
             </Button>
             <Button
               variant="subtle"
+              color="warning"
               onPress={() => toast.warning('Low Contrast Warning', 'Subtle border requires check.')}
             >
               Warning Toast
             </Button>
             <Button
-              variant="danger"
+              color="danger"
               onPress={() => toast.danger('Action Failed', 'Could not export DTCG format.')}
             >
               Danger Toast

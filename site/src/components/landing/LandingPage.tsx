@@ -143,7 +143,7 @@ function TeamMembersCard() {
             onChange={setInviteEmail}
           />
         </div>
-        <Button variant="primary" size="sm" onPress={handleInvite}>
+        <Button variant="solid" size="sm" onPress={handleInvite}>
           Invite
         </Button>
       </div>
@@ -162,7 +162,7 @@ function TeamMembersCard() {
               </StatusPill>
               <Menu
                 trigger={(
-                  <Button variant="ghost" size="xs" icon aria-label={`Actions for ${member.name}`}>
+                  <Button variant="ghost" color="neutral" size="xs" icon aria-label={`Actions for ${member.name}`}>
                     <RiMoreLine />
                   </Button>
                 )}
@@ -181,7 +181,7 @@ function TeamMembersCard() {
                     <MenuItem id="Admin">Set as Admin</MenuItem>
                     <MenuItem id="Editor">Set as Editor</MenuItem>
                     <MenuItem id="Viewer">Set as Viewer</MenuItem>
-                    <MenuItem id="remove" tone="danger">Remove</MenuItem>
+                    <MenuItem id="remove" color="danger">Remove</MenuItem>
                   </MenuList>
                 </MenuPopover>
               </Menu>
@@ -403,7 +403,7 @@ function SignInCard() {
 
       <div className="flex items-center justify-end gap-xs pt-2xs">
         <Button
-          variant="secondary"
+          variant="subtle" color="neutral"
           size="sm"
           onPress={() => {
             setEmail('')
@@ -413,7 +413,7 @@ function SignInCard() {
         >
           Reset
         </Button>
-        <Button variant="primary" size="sm" onPress={handleSubmit}>
+        <Button variant="solid" size="sm" onPress={handleSubmit}>
           Sign in
         </Button>
       </div>
@@ -539,7 +539,7 @@ function ReleasePolicyCard() {
           Mode: <span className="text-fg">{strategy}</span>
         </span>
         <Button
-          variant="secondary"
+          variant="subtle" color="neutral"
           size="sm"
           onPress={() => toast.info('Policy applied', `Deployment strategy set to ${strategy}.`)}
         >
@@ -600,7 +600,7 @@ export function LandingPage() {
 
           <div className="flex items-center">
             <Button
-              variant="primary"
+              variant="solid"
               size="md"
               onPress={() => void navigate({ to: '/introduction' })}
             >

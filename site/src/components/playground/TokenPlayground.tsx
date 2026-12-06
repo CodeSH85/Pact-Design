@@ -298,7 +298,8 @@ export function TokenPlayground() {
         <div className="flex flex-wrap items-center gap-xs">
           {derived.allIssues.length > 0 && (
             <Button
-              variant="danger"
+              variant="solid"
+              color="danger"
               size="xs"
               onPress={() => setActiveModal('issues')}
             >
@@ -318,7 +319,8 @@ export function TokenPlayground() {
           )}
 
           <Button
-            variant="secondary"
+            variant="subtle"
+            color="neutral"
             size="xs"
             onPress={() => setActiveModal('css')}
           >
@@ -326,7 +328,8 @@ export function TokenPlayground() {
             檢視 CSS
           </Button>
           <Button
-            variant="secondary"
+            variant="subtle"
+            color="neutral"
             size="xs"
             disabled={!isDirty}
             onPress={handleResetAll}
@@ -335,7 +338,7 @@ export function TokenPlayground() {
             全部重設
           </Button>
           <Button
-            variant="primary"
+            variant="solid"
             size="xs"
             disabled={!isDirty}
             onPress={handleDownload}
@@ -421,7 +424,8 @@ export function TokenPlayground() {
           </pre>
           <ModalFooter>
             <Button
-              variant="secondary"
+              variant="subtle"
+              color="neutral"
               size="sm"
               onPress={async() => {
                 await navigator.clipboard?.writeText(derived.css)
@@ -431,7 +435,7 @@ export function TokenPlayground() {
               複製
             </Button>
             <Button
-              variant="primary"
+              variant="solid"
               size="sm"
               onPress={() => setActiveModal(null)}
             >
@@ -459,6 +463,7 @@ export function TokenPlayground() {
                 <div className="flex items-center gap-xs">
                   <Button
                     variant="ghost"
+                    color="neutral"
                     size="xs"
                     onPress={() => {
                       setActiveModal(null)
@@ -478,7 +483,8 @@ export function TokenPlayground() {
           </ul>
           <ModalFooter>
             <Button
-              variant="secondary"
+              variant="subtle"
+              color="neutral"
               size="sm"
               onPress={() => setActiveModal(null)}
             >
@@ -503,13 +509,15 @@ export function TokenPlayground() {
           <ModalFooter>
             <Button
               variant="ghost"
+              color="neutral"
               size="sm"
               onPress={() => setActiveModal(null)}
             >
               取消
             </Button>
             <Button
-              variant="danger"
+              variant="solid"
+              color="danger"
               size="sm"
               onPress={confirmResetAll}
             >
