@@ -143,7 +143,7 @@ function TeamMembersCard() {
             onChange={setInviteEmail}
           />
         </div>
-        <Button variant="solid" size="sm" onPress={handleInvite}>
+        <Button variant="solid" color="primary" size="sm" onPress={handleInvite}>
           Invite
         </Button>
       </div>
@@ -413,7 +413,7 @@ function SignInCard() {
         >
           Reset
         </Button>
-        <Button variant="solid" size="sm" onPress={handleSubmit}>
+        <Button variant="solid" color="primary" size="sm" onPress={handleSubmit}>
           Sign in
         </Button>
       </div>
@@ -601,6 +601,7 @@ export function LandingPage() {
           <div className="flex items-center">
             <Button
               variant="solid"
+              color="primary"
               size="md"
               onPress={() => void navigate({ to: '/introduction' })}
             >

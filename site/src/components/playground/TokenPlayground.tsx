@@ -339,6 +339,7 @@ export function TokenPlayground() {
           </Button>
           <Button
             variant="solid"
+            color="primary"
             size="xs"
             disabled={!isDirty}
             onPress={handleDownload}
@@ -436,6 +437,7 @@ export function TokenPlayground() {
             </Button>
             <Button
               variant="solid"
+              color="primary"
               size="sm"
               onPress={() => setActiveModal(null)}
             >
