@@ -189,7 +189,7 @@ export function TokenPreview({
     { type: 'separator' },
     {
       label: 'Inspect Danger Token',
-      tone: 'danger',
+      color: 'danger',
       onClick: () => onJump('pd.system.color.danger.$root')
     }
   ]
@@ -200,7 +200,8 @@ export function TokenPreview({
       <div className="flex flex-wrap items-center gap-xs sm:gap-sm px-sm sm:px-md py-xs bg-layer-1 border-b border-default shrink-0">
         <TooltipTrigger>
           <Button
-            variant="secondary"
+            variant="subtle"
+            color="neutral"
             size="xs"
             onPress={onToggleSidebar}
             aria-expanded={!sidebarCollapsed}
@@ -224,13 +225,13 @@ export function TokenPreview({
             }
           }}
         >
-          <ToggleButton id="light" size="xs" variant="primary">
+          <ToggleButton id="light" size="xs" variant="solid" color="primary">
             <RiSunLine />
             <span>
               淺色<span className="hidden sm:inline">主題 Light</span>
             </span>
           </ToggleButton>
-          <ToggleButton id="dark" size="xs" variant="primary">
+          <ToggleButton id="dark" size="xs" variant="solid" color="primary">
             <RiMoonLine />
             <span>
               深色<span className="hidden sm:inline">主題 Dark</span>
@@ -312,16 +313,16 @@ export function TokenPreview({
               </div>
 
               <div className="flex flex-wrap items-center gap-2xs pt-2xs">
-                <Button variant="primary" size="sm" onPress={() => onJump('pd.system.color.primary.$root')}>
+                <Button variant="solid" color="primary" size="sm" onPress={() => onJump('pd.system.color.primary.$root')}>
                   Primary
                 </Button>
-                <Button variant="secondary" size="sm" onPress={() => onJump('pd.system.color.surface.layer-1.$root')}>
-                  Secondary
+                <Button variant="subtle" color="neutral" size="sm" onPress={() => onJump('pd.system.color.surface.layer-1.$root')}>
+                  Subtle Neutral
                 </Button>
-                <Button variant="subtle" size="sm" onPress={() => onJump('pd.system.color.info.subtle')}>
-                  Subtle
+                <Button variant="subtle" color="info" size="sm" onPress={() => onJump('pd.system.color.info.subtle')}>
+                  Subtle Info
                 </Button>
-                <Button variant="danger" size="sm" onPress={() => onJump('pd.system.color.danger.$root')}>
+                <Button variant="solid" color="danger" size="sm" onPress={() => onJump('pd.system.color.danger.$root')}>
                   Danger
                 </Button>
                 <Menu triggerLabel="更多操作" items={sampleMenuItems} />

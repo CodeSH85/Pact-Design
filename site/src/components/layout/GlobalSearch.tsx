@@ -313,6 +313,7 @@ export function GlobalSearchModalTrigger() {
     <>
       <Button
         variant="ghost"
+        color="neutral"
         size="sm"
         icon
         aria-label="搜尋文件"
@@ -352,6 +353,7 @@ export function GlobalSearchModalTrigger() {
               />
               <Button
                 variant="ghost"
+                color="neutral"
                 size="sm"
                 icon
                 aria-label="關閉搜尋"

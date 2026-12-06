@@ -29,6 +29,7 @@ export function CodeBlockToolbar({
         <TooltipTrigger>
           <Button
             variant="ghost"
+            color="neutral"
             size="sm"
             icon
             aria-label={copyLabel}
@@ -43,6 +44,7 @@ export function CodeBlockToolbar({
         <TooltipTrigger>
           <ToggleButton
             variant="ghost"
+            color="neutral"
             size="sm"
             icon
             aria-label={expandLabel}

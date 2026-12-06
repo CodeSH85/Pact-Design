@@ -9,13 +9,13 @@ export function AlertClosableDemo() {
     <div className="flex flex-col gap-sm w-full">
       {open ? (
         <Alert
-          tone="warning"
+          color="warning"
           title="API Rate Limit Approaching"
           closable
           isOpen={open}
           onClose={() => setOpen(false)}
           action={
-            <Button size="xs" variant="secondary" onPress={() => setOpen(false)}>
+            <Button size="xs" variant="subtle" color="neutral" onPress={() => setOpen(false)}>
               Acknowledge
             </Button>
           }
@@ -25,7 +25,7 @@ export function AlertClosableDemo() {
       ) : (
         <div className="flex items-center justify-between gap-sm px-md py-sm rounded-sm border border-subtle bg-layer-1 text-body-sm text-fg-muted">
           <span>Alert dismissed.</span>
-          <Button size="xs" variant="secondary" onPress={() => setOpen(true)}>
+          <Button size="xs" variant="subtle" color="neutral" onPress={() => setOpen(true)}>
             Show Alert
           </Button>
         </div>
@@ -41,15 +41,16 @@ export function BadgeVisibilityDemo() {
   return (
     <div className="flex flex-wrap items-center gap-x-3xl gap-y-xl py-xs">
       <div className="flex items-center gap-xl">
-        <Badge content={count} tone="primary" invisible={!visible}>
-          <Button variant="secondary" icon aria-label={`${count} unread messages`}>
+        <Badge content={count} color="primary" invisible={!visible}>
+          <Button variant="subtle" color="neutral" icon aria-label={`${count} unread messages`}>
             <RiMailLine />
           </Button>
         </Badge>
 
         <div className="flex items-center gap-2xs">
           <Button
-            variant="secondary"
+            variant="subtle"
+            color="neutral"
             size="xs"
             icon
             aria-label="Decrease count"
@@ -58,7 +59,8 @@ export function BadgeVisibilityDemo() {
             <RiSubtractLine />
           </Button>
           <Button
-            variant="secondary"
+            variant="subtle"
+            color="neutral"
             size="xs"
             icon
             aria-label="Increase count"
@@ -69,8 +71,8 @@ export function BadgeVisibilityDemo() {
         </div>
       </div>
 
-      <Badge dot tone="danger" invisible={!visible}>
-        <Button variant="secondary" icon aria-label="Notifications">
+      <Badge dot color="danger" invisible={!visible}>
+        <Button variant="subtle" color="neutral" icon aria-label="Notifications">
           <RiNotification3Line />
         </Button>
       </Badge>

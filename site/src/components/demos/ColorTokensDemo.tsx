@@ -632,7 +632,7 @@ export function ColorGlobalPaletteDemo() {
               }}
             >
               {CONTRAST_MODES.map(([mode, label]) => (
-                <ToggleButton key={mode} id={mode} size="xs" variant="primary">
+                <ToggleButton key={mode} id={mode} size="xs" variant="solid" color="primary">
                   {label}
                 </ToggleButton>
               ))}

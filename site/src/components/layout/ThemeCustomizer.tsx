@@ -117,6 +117,7 @@ export function ThemeCustomizer() {
       trigger={(
         <Button
           variant="ghost"
+          color="neutral"
           size="sm"
           icon
           aria-label="預覽主題配色"
@@ -138,6 +139,7 @@ export function ThemeCustomizer() {
           <TooltipTrigger>
             <Button
               variant="ghost"
+              color="neutral"
               size="xs"
               icon
               isDisabled={isDefault}
@@ -151,6 +153,7 @@ export function ThemeCustomizer() {
           <TooltipTrigger>
             <Button
               variant="ghost"
+              color="neutral"
               size="xs"
               icon
               isDisabled={isDefault}

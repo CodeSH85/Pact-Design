@@ -92,7 +92,8 @@ export function MotionDurationDemo() {
           description="將滑鼠移至或點擊任一列，或點擊「同步預覽」同時比較各級轉場速度。"
           action={(
             <Button
-              variant="secondary"
+              variant="subtle"
+              color="neutral"
               size="xs"
               onPress={() => setPlayingSys((prev) => !prev)}
             >
@@ -126,7 +127,8 @@ export function MotionDurationDemo() {
           title="Global · 時間刻度原始尺度（pd.global.motion.duration.*）"
           action={(
             <Button
-              variant="secondary"
+              variant="subtle"
+              color="neutral"
               size="xs"
               onPress={() => setPlayingGlobal((prev) => !prev)}
             >
@@ -175,7 +177,8 @@ export function MotionEasingDemo() {
           description="以 320ms 統一時長比較各曲線的加減速體感（Hover 或點擊同步預覽）。"
           action={(
             <Button
-              variant="secondary"
+              variant="subtle"
+              color="neutral"
               size="xs"
               onPress={() => setPlayingSys((prev) => !prev)}
             >
@@ -209,7 +212,8 @@ export function MotionEasingDemo() {
           title="Global · 緩動曲線原始尺度（pd.global.motion.easing.*）"
           action={(
             <Button
-              variant="secondary"
+              variant="subtle"
+              color="neutral"
               size="xs"
               onPress={() => setPlayingGlobal((prev) => !prev)}
             >

@@ -610,6 +610,7 @@ function RowHeader({
       <TooltipTrigger>
         <Button
           variant="ghost"
+          color="neutral"
           size="xs"
           onPress={handleCopy}
           className="font-mono font-bold px-2xs"
@@ -635,7 +636,8 @@ function RowHeader({
         {linkable && !isAlias && token.type !== 'typography' && token.type !== 'shadow' && token.path[1] !== 'global' && (
           <TooltipTrigger>
             <Button
-              variant="secondary"
+              variant="subtle"
+              color="neutral"
               size="xs"
               icon
               aria-label="改為引用其他 token"
@@ -1170,7 +1172,8 @@ function PaletteWidget({
           </span>
         )}
         <ToggleButton
-          variant="secondary"
+          variant="subtle"
+          color="neutral"
           size="xs"
           isSelected={showTools}
           onChange={() => onToggleTools(parentId)}

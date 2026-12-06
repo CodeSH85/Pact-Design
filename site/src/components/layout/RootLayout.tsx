@@ -178,7 +178,7 @@ export function RootLayout() {
       <header className="flex items-center shrink-0 bg-layer-1 w-full justify-between gap-xs sm:gap-md py-sm px-sm sm:px-md lg:px-xl border-b border-default">
         <div className="flex items-center gap-xs sm:gap-md lg:gap-lg flex-1 min-w-0">
           <Button
-            variant="ghost"
+            variant="ghost" color="neutral"
             size="sm"
             icon
             aria-label="開啟導覽選單"
@@ -215,7 +215,7 @@ export function RootLayout() {
 
             {isFullWidthPage && (
               <Button
-                variant="ghost"
+                variant="ghost" color="neutral"
                 size="sm"
                 onPress={() => navigate({ to: '/introduction' })}
                 className="hidden sm:inline-flex"
@@ -225,7 +225,8 @@ export function RootLayout() {
             )}
 
             <Button
-              variant={isTokenPlayground ? 'primary' : 'secondary'}
+              variant={isTokenPlayground ? 'solid' : 'subtle'}
+              color={isTokenPlayground ? 'primary' : 'neutral'}
               size="sm"
               onPress={() => navigate({ to: isTokenPlayground ? '/introduction' : '/playground' })}
               className="hidden sm:inline-flex"
@@ -237,7 +238,7 @@ export function RootLayout() {
 
             <Menu
               trigger={(
-                <Button variant="ghost" size="sm" icon aria-label="切換全站主題">
+                <Button variant="ghost" color="neutral" size="sm" icon aria-label="切換全站主題">
                   <ActiveThemeIcon />
                 </Button>
               )}
@@ -268,7 +269,7 @@ export function RootLayout() {
                 href="https://github.com/CodeSH85/Pact-UI"
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="ghost"
+                variant="ghost" color="neutral"
                 size="sm"
                 icon
                 aria-label="GitHub"
@@ -294,7 +295,8 @@ export function RootLayout() {
         footer={(
           <div className="flex items-center justify-between gap-xs w-full">
             <Button
-              variant={isTokenPlayground ? 'primary' : 'secondary'}
+              variant={isTokenPlayground ? 'solid' : 'subtle'}
+              color={isTokenPlayground ? 'primary' : 'neutral'}
               size="sm"
               onPress={() => {
                 setMobileNavOpen(false)
@@ -308,7 +310,7 @@ export function RootLayout() {
               href="https://github.com/CodeSH85/Pact-UI"
               target="_blank"
               rel="noopener noreferrer"
-              variant="ghost"
+              variant="ghost" color="neutral"
               size="sm"
               aria-label="GitHub"
             >
