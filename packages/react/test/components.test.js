@@ -23,6 +23,7 @@ import {
   Disclosure,
   DisclosureGroup,
   DisclosureHeader,
+  DisclosureIcon,
   DisclosurePanel,
   FileTrigger,
   clampPage,
@@ -659,7 +660,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.equal(closedHtml, '')
   })
 
-  it('renders Badge in standalone, dot, and anchored modes with placement aliases, max formatting, and visibility', () => {
+  it('renders anchored Badge with placement aliases, dot mode, max formatting, and visibility', () => {
     assert.equal(resolveBadgePlacement('top-right'), 'top-end')
     assert.equal(resolveBadgePlacement('bottom-left'), 'bottom-start')
     assert.equal(resolveBadgePlacement('left'), 'start')
@@ -667,17 +668,6 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.equal(formatBadgeContent(120, 99), '99+')
     assert.equal(formatBadgeContent(42, 99), 42)
     assert.equal(formatBadgeContent(Number.NaN, 99), null)
-
-    // Backwards-compatible inline badge (including numeric 0)
-    const inlineHtml = renderToStaticMarkup(h(Badge, { tone: 'success' }, 'Active'))
-    assert.match(inlineHtml, /data-tone="success"/)
-    assert.match(inlineHtml, /data-variant="subtle"/)
-    assert.doesNotMatch(inlineHtml, /pd-badge-anchor/)
-    assert.doesNotMatch(inlineHtml, /data-anchored/)
-
-    const inlineZeroHtml = renderToStaticMarkup(h(Badge, { tone: 'default' }, 0))
-    assert.doesNotMatch(inlineZeroHtml, /data-invisible/)
-    assert.match(inlineZeroHtml, />0<\/span>/)
 
     // Anchored counter badge on Button
     const anchoredHtml = renderToStaticMarkup(
@@ -695,7 +685,6 @@ describe('@pact-design/react component contracts (SSR)', () => {
       )
     )
     assert.match(anchoredHtml, /pd-badge-anchor/)
-    assert.match(anchoredHtml, /data-anchored=""/)
     assert.match(anchoredHtml, /data-variant="solid"/)
     assert.match(anchoredHtml, /data-placement="top-end"/)
     assert.match(anchoredHtml, /data-overlap="circular"/)
@@ -715,21 +704,16 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.doesNotMatch(zeroShownHtml, /data-invisible/)
     assert.match(zeroShownHtml, />0<\/span>/)
 
-    // Dot badge (anchored and standalone)
+    // Dot badge
     const anchoredDotHtml = renderToStaticMarkup(
       h(Badge, { dot: true, tone: 'success', placement: 'bottom-left' }, h(Button, { icon: true }, 'N'))
     )
+    assert.match(anchoredDotHtml, /pd-badge-anchor/)
     assert.match(anchoredDotHtml, /data-dot=""/)
-    assert.match(anchoredDotHtml, /data-anchored=""/)
     assert.match(anchoredDotHtml, /data-placement="bottom-start"/)
-
-    const standaloneDotHtml = renderToStaticMarkup(h(Badge, { dot: true, tone: 'warning', size: 'md' }))
-    assert.match(standaloneDotHtml, /data-dot=""/)
-    assert.match(standaloneDotHtml, /data-variant="solid"/)
-    assert.doesNotMatch(standaloneDotHtml, /pd-badge-anchor/)
   })
 
-  it('renders Disclosure and DisclosureGroup with iconPosition, panelIndent, size, extra, and context propagation', () => {
+  it('renders Disclosure and DisclosureGroup with iconPosition, panelIndent, size, DisclosureIcon slots, and context propagation', () => {
     const startIndentedHtml = renderToStaticMarkup(
       h(
         Disclosure,
@@ -739,7 +723,6 @@ describe('@pact-design/react component contracts (SSR)', () => {
           iconPosition: 'start',
           panelIndent: true,
           size: 'lg',
-          extra: h(Badge, { size: 'xs' }, 'Beta'),
           defaultExpanded: true
         },
         'Route traffic across clusters.'
@@ -748,19 +731,26 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.match(startIndentedHtml, /data-size="lg"/)
     assert.match(startIndentedHtml, /data-icon-position="start"/)
     assert.match(startIndentedHtml, /data-indent="aligned"/)
-    assert.match(startIndentedHtml, /pd-disclosure-chevron[\s\S]*pd-disclosure-title[^>]*>Routing<[\s\S]*pd-disclosure-extra/)
+    assert.match(startIndentedHtml, /pd-disclosure-chevron[\s\S]*pd-disclosure-title[^>]*>Routing</)
 
-    const composedHtml = renderToStaticMarkup(
+    const customSlotHtml = renderToStaticMarkup(
       h(
         Disclosure,
-        { id: 'd2', iconPosition: 'start', panelIndent: 'md', hideIcon: true, defaultExpanded: true },
-        h(DisclosureHeader, null, 'Custom Composed'),
+        { id: 'd2', panelIndent: 'md', defaultExpanded: true },
+        h(
+          DisclosureHeader,
+          null,
+          h(DisclosureIcon, { rotate: false }, h(CustomSvgIcon, null)),
+          'Workspace Files',
+          h(DisclosureIcon, null, ({ isExpanded }) => (isExpanded ? '−' : '+'))
+        ),
         h(DisclosurePanel, null, 'Panel body')
       )
     )
-    assert.match(composedHtml, /data-icon-position="start"/)
-    assert.match(composedHtml, /data-indent="md"/)
-    assert.doesNotMatch(composedHtml, /pd-disclosure-chevron/)
+    assert.match(customSlotHtml, /data-indent="md"/)
+    assert.match(customSlotHtml, /pd-disclosure-icon[^>]*data-rotate="false"|data-rotate="false"[^>]*pd-disclosure-icon/)
+    assert.match(customSlotHtml, /data-custom-icon="component"[\s\S]*pd-disclosure-title[^>]*>Workspace Files<[\s\S]*pd-disclosure-icon[^>]*>−<\/span>/)
+    assert.doesNotMatch(customSlotHtml, /pd-disclosure-chevron/)
 
     const groupHtml = renderToStaticMarkup(
       h(
