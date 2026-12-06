@@ -265,7 +265,7 @@ export function ComponentPlayground() {
             <Button variant="ghost" color="neutral" onPress={() => setLastAction('Clicked Ghost Neutral Button')}>
               Ghost Neutral
             </Button>
-            <Button variant="link" onPress={() => setLastAction('Clicked Link Button')}>
+            <Button variant="link" color="primary" onPress={() => setLastAction('Clicked Link Button')}>
               Link
             </Button>
             <Button variant="solid" color="danger" onPress={() => setLastAction('Clicked Danger Button')}>
@@ -274,7 +274,7 @@ export function ComponentPlayground() {
             <Button variant="ghost" color="danger" onPress={() => setLastAction('Clicked Ghost Danger Button')}>
               Ghost Danger
             </Button>
-            <Button disabled>
+            <Button color="primary" disabled>
               Disabled
             </Button>
           </div>
@@ -283,7 +283,7 @@ export function ComponentPlayground() {
         <div className="flex flex-col gap-sm pt-xs border-t border-subtle">
           <span className="text-caption-sm text-fg-subtle font-medium">Icon & Link Buttons</span>
           <div className="flex flex-wrap items-center gap-sm">
-            <Button onPress={() => setLastAction('Clicked Icon + Label Button')}>
+            <Button color="primary" onPress={() => setLastAction('Clicked Icon + Label Button')}>
               <RiAddLine />
               Create Token
             </Button>
@@ -645,7 +645,7 @@ export function ComponentPlayground() {
           </Popover>
 
           <Modal
-            trigger={<Button>Launch Modal</Button>}
+            trigger={<Button color="primary">Launch Modal</Button>}
             title="Design System Calibration"
             description="Inspect system tokens and APCA contrast thresholds."
             footer={(
@@ -653,7 +653,7 @@ export function ComponentPlayground() {
                 <Button variant="ghost" color="neutral" size="sm" onPress={() => setLastAction('Modal Cancel')}>
                   Cancel
                 </Button>
-                <Button size="sm" onPress={() => setLastAction('Modal Confirmed')}>
+                <Button color="primary" size="sm" onPress={() => setLastAction('Modal Confirmed')}>
                   Confirm Changes
                 </Button>
               </>
@@ -671,7 +671,7 @@ export function ComponentPlayground() {
             title="Token Inspector Sheet"
             description="Swipeable edge drawer powered by React Aria Sheet."
             footer={(
-              <Button size="sm" onPress={() => setLastAction('Sheet Action')}>
+              <Button color="primary" size="sm" onPress={() => setLastAction('Sheet Action')}>
                 Apply Tokens
               </Button>
             )}
@@ -976,7 +976,7 @@ export function ComponentPlayground() {
             >
               Reset
             </Button>
-            <Button type="submit">
+            <Button type="submit" color="primary">
               Save Changes
             </Button>
           </FormActions>
