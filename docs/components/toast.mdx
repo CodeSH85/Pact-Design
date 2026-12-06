@@ -7,7 +7,7 @@ description: "於畫面角落短暫浮現的非侵入式通知訊息，用於即
 import { toast } from '@pact-design/react'
 
 <ComponentPreview>
-  <Button variant="primary" onPress={() => toast.info('Synced', 'Latest workspace changes have been applied.')}>
+  <Button onPress={() => toast.info('Synced', 'Latest workspace changes have been applied.')}>
     Show Toast
   </Button>
 </ComponentPreview>
@@ -20,7 +20,6 @@ import { Button, ToastRegion, toast } from '@pact-design/react'
 
 // 於任意事件中呼叫 toast 觸發通知
 <Button
-  variant="primary"
   onPress={() => toast.info('Synced', 'Latest workspace changes have been applied.')}
 >
   Show Toast
@@ -30,37 +29,41 @@ import { Button, ToastRegion, toast } from '@pact-design/react'
 ## 何時使用
 
 - 適合提供輕量、不中斷目前操作流程的即時回饋，例如「已儲存變更」、「已複製到剪貼簿」、「匯出失敗請重試」。
-- 提供標準、資訊、成功、警告與危險五種語意風格，並自動搭配對應狀態圖示與關閉按鈕。
+- 提供中性、資訊、成功、警告與危險五種語意色彩與 `subtle`、`solid`、`outline` 三種外觀樣式，並自動搭配對應狀態圖示與關閉按鈕。
 - 由於通知會在短時間後自動消失，請勿將需要使用者反覆查閱的重要資訊或必須立刻決策的警示僅放於通知中；重要決策應改用 **Modal 互動視窗**。
 
-## 語意風格
+## 語意色彩與外觀變體
 
-可透過 `toast.info`、`toast.success`、`toast.warning`、`toast.danger` 或預設的 `toast` 函式快速送出不同語意層級的通知。
+可透過 `toast.info`、`toast.success`、`toast.warning`、`toast.danger` 或預設的 `toast` 函式送出不同語意與視覺層級的通知。
 
 <ComponentPreview>
-  <Button variant="secondary" size="sm" onPress={() => toast({ title: 'Default', description: 'Copied item to clipboard.' }, { timeout: 2500 })}>
-    Default
+  <Button variant="subtle" color="neutral" size="sm" onPress={() => toast({ title: 'Neutral', description: 'Copied item to clipboard.' }, { timeout: 2500 })}>
+    Neutral
   </Button>
-  <Button variant="secondary" size="sm" onPress={() => toast.info('Info', 'A new workspace update is available.')}>
+  <Button variant="subtle" color="neutral" size="sm" onPress={() => toast.info('Info', 'A new workspace update is available.')}>
     Info
   </Button>
-  <Button variant="secondary" size="sm" onPress={() => toast.success('Success', 'All changes have been saved.')}>
+  <Button variant="subtle" color="neutral" size="sm" onPress={() => toast.success('Success', 'All changes have been saved.')}>
     Success
   </Button>
-  <Button variant="secondary" size="sm" onPress={() => toast.warning('Warning', 'High latency detected. Retrying automatically.')}>
+  <Button variant="subtle" color="neutral" size="sm" onPress={() => toast.warning('Warning', 'High latency detected. Retrying automatically.')}>
     Warning
   </Button>
-  <Button variant="danger" size="sm" onPress={() => toast.danger('Danger', 'Export failed. Please try again.')}>
+  <Button color="danger" size="sm" onPress={() => toast.danger('Danger', 'Export failed. Please try again.')}>
     Danger
+  </Button>
+  <Button variant="outline" color="info" size="sm" onPress={() => toast({ title: 'Solid Info', description: 'High-contrast solid toast.', color: 'info', variant: 'solid' })}>
+    Solid Variant
   </Button>
 </ComponentPreview>
 
 ```tsx
-toast({ title: 'Default', description: 'Copied item to clipboard.' }, { timeout: 2500 })
+toast({ title: 'Neutral', description: 'Copied item to clipboard.' }, { timeout: 2500 })
 toast.info('Info', 'A new workspace update is available.')
 toast.success('Success', 'All changes have been saved.')
 toast.warning('Warning', 'High latency detected. Retrying automatically.')
 toast.danger('Danger', 'Export failed. Please try again.')
+toast({ title: 'Solid Info', description: 'High-contrast solid toast.', color: 'info', variant: 'solid' })
 ```
 
 ## API 參考
@@ -79,7 +82,8 @@ toast.danger('Danger', 'Export failed. Please try again.')
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `tone` | `'default' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 通知的語意風格與對應狀態圖示。 |
+| `color` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 通知的語意色彩與對應狀態圖示。 |
+| `variant` | `'subtle' \| 'solid' \| 'outline'` | `'subtle'` | 通知的填充與邊框視覺樣式。 |
 | `toast` | `QueuedToast<T>` | 必填 | 由 `ToastRegion` 佇列傳入的通知資料物件。 |
 | `className` | `string` | `—` | 額外套用於通知卡片的自訂樣式類別。 |
 

@@ -12,23 +12,23 @@ import {
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-x-3xl gap-y-2xl py-xs">
-    <Badge content={4} tone="default">
-      <Button variant="secondary" size="sm">Default</Button>
+    <Badge content={4} color="neutral">
+      <Button variant="subtle" color="neutral" size="sm">Neutral</Button>
     </Badge>
-    <Badge content={4} tone="primary">
-      <Button variant="secondary" size="sm">Primary</Button>
+    <Badge content={4} color="primary">
+      <Button variant="subtle" color="neutral" size="sm">Primary</Button>
     </Badge>
-    <Badge content={4} tone="info">
-      <Button variant="secondary" size="sm">Info</Button>
+    <Badge content={4} color="info">
+      <Button variant="subtle" color="neutral" size="sm">Info</Button>
     </Badge>
-    <Badge content={4} tone="success">
-      <Button variant="secondary" size="sm">Success</Button>
+    <Badge content={4} color="success">
+      <Button variant="subtle" color="neutral" size="sm">Success</Button>
     </Badge>
-    <Badge content={4} tone="warning">
-      <Button variant="secondary" size="sm">Warning</Button>
+    <Badge content={4} color="warning">
+      <Button variant="subtle" color="neutral" size="sm">Warning</Button>
     </Badge>
-    <Badge content={4} tone="danger">
-      <Button variant="secondary" size="sm">Danger</Button>
+    <Badge content={4} color="danger">
+      <Button variant="subtle" color="neutral" size="sm">Danger</Button>
     </Badge>
   </div>
 </ComponentPreview>
@@ -36,23 +36,23 @@ import {
 ```tsx
 import { Badge, Button } from '@pact-design/react'
 
-<Badge content={4} tone="default">
-  <Button variant="secondary" size="sm">Default</Button>
+<Badge content={4} color="neutral">
+  <Button variant="subtle" color="neutral" size="sm">Neutral</Button>
 </Badge>
-<Badge content={4} tone="primary">
-  <Button variant="secondary" size="sm">Primary</Button>
+<Badge content={4} color="primary">
+  <Button variant="subtle" color="neutral" size="sm">Primary</Button>
 </Badge>
-<Badge content={4} tone="info">
-  <Button variant="secondary" size="sm">Info</Button>
+<Badge content={4} color="info">
+  <Button variant="subtle" color="neutral" size="sm">Info</Button>
 </Badge>
-<Badge content={4} tone="success">
-  <Button variant="secondary" size="sm">Success</Button>
+<Badge content={4} color="success">
+  <Button variant="subtle" color="neutral" size="sm">Success</Button>
 </Badge>
-<Badge content={4} tone="warning">
-  <Button variant="secondary" size="sm">Warning</Button>
+<Badge content={4} color="warning">
+  <Button variant="subtle" color="neutral" size="sm">Warning</Button>
 </Badge>
-<Badge content={4} tone="danger">
-  <Button variant="secondary" size="sm">Danger</Button>
+<Badge content={4} color="danger">
+  <Button variant="subtle" color="neutral" size="sm">Danger</Button>
 </Badge>
 ```
 
@@ -67,19 +67,19 @@ import { Badge, Button } from '@pact-design/react'
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-x-4xl gap-y-2xl py-xs">
-    <Badge content={4} tone="primary">
-      <Button variant="secondary">Inbox</Button>
+    <Badge content={4} color="primary">
+      <Button variant="subtle" color="neutral">Inbox</Button>
     </Badge>
-    <Badge content={128} max={99} tone="danger">
-      <Button variant="secondary" icon aria-label="128 unread messages">
+    <Badge content={128} max={99} color="danger">
+      <Button variant="subtle" color="neutral" icon aria-label="128 unread messages">
         <RiMailLine />
       </Button>
     </Badge>
-    <Badge content={0} showZero tone="default">
-      <Button variant="secondary">Archive</Button>
+    <Badge content={0} showZero color="neutral">
+      <Button variant="subtle" color="neutral">Archive</Button>
     </Badge>
-    <Badge content="New" tone="info">
-      <Button variant="secondary">Releases</Button>
+    <Badge content="New" color="info">
+      <Button variant="subtle" color="neutral">Releases</Button>
     </Badge>
   </div>
 </ComponentPreview>
@@ -88,19 +88,19 @@ import { Badge, Button } from '@pact-design/react'
 import { RiMailLine } from '@remixicon/react'
 import { Badge, Button } from '@pact-design/react'
 
-<Badge content={4} tone="primary">
-  <Button variant="secondary">Inbox</Button>
+<Badge content={4} color="primary">
+  <Button variant="subtle" color="neutral">Inbox</Button>
 </Badge>
-<Badge content={128} max={99} tone="danger">
-  <Button variant="secondary" icon aria-label="128 unread messages">
+<Badge content={128} max={99} color="danger">
+  <Button variant="subtle" color="neutral" icon aria-label="128 unread messages">
     <RiMailLine />
   </Button>
 </Badge>
-<Badge content={0} showZero tone="default">
-  <Button variant="secondary">Archive</Button>
+<Badge content={0} showZero color="neutral">
+  <Button variant="subtle" color="neutral">Archive</Button>
 </Badge>
-<Badge content="New" tone="info">
-  <Button variant="secondary">Releases</Button>
+<Badge content="New" color="info">
+  <Button variant="subtle" color="neutral">Releases</Button>
 </Badge>
 ```
 
@@ -110,18 +110,18 @@ import { Badge, Button } from '@pact-design/react'
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-x-3xl gap-y-2xl py-xs">
-    <Badge dot tone="danger">
-      <Button variant="secondary" icon aria-label="New notifications">
+    <Badge dot color="danger">
+      <Button variant="subtle" color="neutral" icon aria-label="New notifications">
         <RiNotification3Line />
       </Button>
     </Badge>
-    <Badge dot tone="success" placement="bottom-right">
-      <Button variant="secondary" icon aria-label="Online status">
+    <Badge dot color="success" placement="bottom-right">
+      <Button variant="subtle" color="neutral" icon aria-label="Online status">
         <RiUserLine />
       </Button>
     </Badge>
-    <Badge dot tone="primary" size="md">
-      <Button variant="secondary">Activity</Button>
+    <Badge dot color="primary" size="md">
+      <Button variant="subtle" color="neutral">Activity</Button>
     </Badge>
   </div>
 </ComponentPreview>
@@ -130,18 +130,18 @@ import { Badge, Button } from '@pact-design/react'
 import { RiNotification3Line, RiUserLine } from '@remixicon/react'
 import { Badge, Button } from '@pact-design/react'
 
-<Badge dot tone="danger">
-  <Button variant="secondary" icon aria-label="New notifications">
+<Badge dot color="danger">
+  <Button variant="subtle" color="neutral" icon aria-label="New notifications">
     <RiNotification3Line />
   </Button>
 </Badge>
-<Badge dot tone="success" placement="bottom-right">
-  <Button variant="secondary" icon aria-label="Online status">
+<Badge dot color="success" placement="bottom-right">
+  <Button variant="subtle" color="neutral" icon aria-label="Online status">
     <RiUserLine />
   </Button>
 </Badge>
-<Badge dot tone="primary" size="md">
-  <Button variant="secondary">Activity</Button>
+<Badge dot color="primary" size="md">
+  <Button variant="subtle" color="neutral">Activity</Button>
 </Badge>
 ```
 
@@ -151,26 +151,26 @@ import { Badge, Button } from '@pact-design/react'
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-x-4xl gap-y-2xl py-xs">
-    <Badge content={3} tone="primary" placement="top-right">
-      <Button variant="secondary" size="sm">Top Right</Button>
+    <Badge content={3} color="primary" placement="top-right">
+      <Button variant="subtle" color="neutral" size="sm">Top Right</Button>
     </Badge>
-    <Badge content={3} tone="primary" placement="top-left">
-      <Button variant="secondary" size="sm">Top Left</Button>
+    <Badge content={3} color="primary" placement="top-left">
+      <Button variant="subtle" color="neutral" size="sm">Top Left</Button>
     </Badge>
-    <Badge content={3} tone="primary" placement="bottom-right">
-      <Button variant="secondary" size="sm">Bottom Right</Button>
+    <Badge content={3} color="primary" placement="bottom-right">
+      <Button variant="subtle" color="neutral" size="sm">Bottom Right</Button>
     </Badge>
-    <Badge content={3} tone="primary" placement="bottom-left">
-      <Button variant="secondary" size="sm">Bottom Left</Button>
+    <Badge content={3} color="primary" placement="bottom-left">
+      <Button variant="subtle" color="neutral" size="sm">Bottom Left</Button>
     </Badge>
-    <Badge dot tone="danger" placement="top">
-      <Button variant="secondary" size="sm">Top</Button>
+    <Badge dot color="danger" placement="top">
+      <Button variant="subtle" color="neutral" size="sm">Top</Button>
     </Badge>
-    <Badge dot tone="danger" placement="right">
-      <Button variant="secondary" size="sm">Right</Button>
+    <Badge dot color="danger" placement="right">
+      <Button variant="subtle" color="neutral" size="sm">Right</Button>
     </Badge>
-    <Badge dot tone="success" placement="bottom-end" overlap="circular">
-      <Button variant="secondary" radius="full" icon aria-label="Circular user button">
+    <Badge dot color="success" placement="bottom-end" overlap="circular">
+      <Button variant="subtle" color="neutral" radius="full" icon aria-label="Circular user button">
         <RiUserLine />
       </Button>
     </Badge>
@@ -178,14 +178,14 @@ import { Badge, Button } from '@pact-design/react'
 </ComponentPreview>
 
 ```tsx
-<Badge content={3} tone="primary" placement="top-right">
-  <Button variant="secondary" size="sm">Top Right</Button>
+<Badge content={3} color="primary" placement="top-right">
+  <Button variant="subtle" color="neutral" size="sm">Top Right</Button>
 </Badge>
-<Badge content={3} tone="primary" placement="bottom-left">
-  <Button variant="secondary" size="sm">Bottom Left</Button>
+<Badge content={3} color="primary" placement="bottom-left">
+  <Button variant="subtle" color="neutral" size="sm">Bottom Left</Button>
 </Badge>
-<Badge dot tone="success" placement="bottom-end" overlap="circular">
-  <Button variant="secondary" radius="full" icon aria-label="Circular user button">
+<Badge dot color="success" placement="bottom-end" overlap="circular">
+  <Button variant="subtle" color="neutral" radius="full" icon aria-label="Circular user button">
     <RiUserLine />
   </Button>
 </Badge>
@@ -207,13 +207,13 @@ import { Badge, Button, Switch } from '@pact-design/react'
 const [count, setCount] = useState(4)
 const [visible, setVisible] = useState(true)
 
-<Badge content={count} tone="primary" invisible={!visible}>
-  <Button variant="secondary" icon aria-label="Unread messages">
+<Badge content={count} color="primary" invisible={!visible}>
+  <Button variant="subtle" color="neutral" icon aria-label="Unread messages">
     <RiMailLine />
   </Button>
 </Badge>
-<Badge dot tone="danger" invisible={!visible}>
-  <Button variant="secondary" icon aria-label="Notifications">
+<Badge dot color="danger" invisible={!visible}>
+  <Button variant="subtle" color="neutral" icon aria-label="Notifications">
     <RiNotification3Line />
   </Button>
 </Badge>
@@ -226,45 +226,45 @@ const [visible, setVisible] = useState(true)
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-x-4xl gap-y-2xl py-xs">
-    <Badge content={8} variant="solid" tone="primary">
-      <Button variant="secondary" size="sm">Solid</Button>
+    <Badge content={8} variant="solid" color="primary">
+      <Button variant="subtle" color="neutral" size="sm">Solid</Button>
     </Badge>
-    <Badge content={8} variant="subtle" tone="primary">
-      <Button variant="secondary" size="sm">Subtle</Button>
+    <Badge content={8} variant="subtle" color="primary">
+      <Button variant="subtle" color="neutral" size="sm">Subtle</Button>
     </Badge>
-    <Badge content={8} variant="outline" tone="primary">
-      <Button variant="secondary" size="sm">Outline</Button>
+    <Badge content={8} variant="outline" color="primary">
+      <Button variant="subtle" color="neutral" size="sm">Outline</Button>
     </Badge>
-    <Badge content={3} size="xs" tone="danger">
-      <Button variant="secondary" size="sm">XS</Button>
+    <Badge content={3} size="xs" color="danger">
+      <Button variant="subtle" color="neutral" size="sm">XS</Button>
     </Badge>
-    <Badge content={3} size="sm" tone="danger">
-      <Button variant="secondary" size="sm">SM</Button>
+    <Badge content={3} size="sm" color="danger">
+      <Button variant="subtle" color="neutral" size="sm">SM</Button>
     </Badge>
-    <Badge content={3} size="md" tone="danger">
-      <Button variant="secondary" size="sm">MD</Button>
+    <Badge content={3} size="md" color="danger">
+      <Button variant="subtle" color="neutral" size="sm">MD</Button>
     </Badge>
   </div>
 </ComponentPreview>
 
 ```tsx
-<Badge content={8} variant="solid" tone="primary">
-  <Button variant="secondary" size="sm">Solid</Button>
+<Badge content={8} variant="solid" color="primary">
+  <Button variant="subtle" color="neutral" size="sm">Solid</Button>
 </Badge>
-<Badge content={8} variant="subtle" tone="primary">
-  <Button variant="secondary" size="sm">Subtle</Button>
+<Badge content={8} variant="subtle" color="primary">
+  <Button variant="subtle" color="neutral" size="sm">Subtle</Button>
 </Badge>
-<Badge content={8} variant="outline" tone="primary">
-  <Button variant="secondary" size="sm">Outline</Button>
+<Badge content={8} variant="outline" color="primary">
+  <Button variant="subtle" color="neutral" size="sm">Outline</Button>
 </Badge>
-<Badge content={3} size="xs" tone="danger">
-  <Button variant="secondary" size="sm">XS</Button>
+<Badge content={3} size="xs" color="danger">
+  <Button variant="subtle" color="neutral" size="sm">XS</Button>
 </Badge>
-<Badge content={3} size="sm" tone="danger">
-  <Button variant="secondary" size="sm">SM</Button>
+<Badge content={3} size="sm" color="danger">
+  <Button variant="subtle" color="neutral" size="sm">SM</Button>
 </Badge>
-<Badge content={3} size="md" tone="danger">
-  <Button variant="secondary" size="sm">MD</Button>
+<Badge content={3} size="md" color="danger">
+  <Button variant="subtle" color="neutral" size="sm">MD</Button>
 </Badge>
 ```
 
@@ -274,7 +274,7 @@ const [visible, setVisible] = useState(true)
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `tone` | `'default' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 徽章的語意色彩角色。 |
+| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'primary'` | 徽章的語意色彩角色。 |
 | `variant` | `'solid' \| 'subtle' \| 'outline'` | `'solid'` | 徽章的填充與邊框視覺層級。 |
 | `size` | `'xs' \| 'sm' \| 'md'` | `'sm'` | 徽章與圓點的尺寸比例。 |
 | `content` | `ReactNode` | `—` | 徽章顯示的數值或簡短標籤文字。 |

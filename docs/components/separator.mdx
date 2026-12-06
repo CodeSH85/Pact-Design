@@ -7,7 +7,7 @@ description: "以細緻線條劃分相鄰內容區塊或工具列項目，在緊
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-sm">
     <span className="text-label-sm text-fg">Section Title</span>
-    <Separator tone="default" />
+    <Separator emphasis="default" />
     <span className="text-body-sm text-fg-subtle">
       Supporting description separated by a horizontal divider.
     </span>
@@ -19,7 +19,7 @@ import { Separator } from '@pact-design/react'
 
 <div className="flex flex-col gap-sm">
   <span>Section Title</span>
-  <Separator tone="default" />
+  <Separator emphasis="default" />
   <span>Supporting description separated by a horizontal divider.</span>
 </div>
 ```
@@ -33,29 +33,29 @@ import { Separator } from '@pact-design/react'
 
 ## 對比層級
 
-透過 `tone` 調整線條深淺，依區塊重要程度選擇柔和 `subtle`、標準 `default` 或強調 `strong`。
+透過 `emphasis` 調整線條深淺，依區塊重要程度選擇柔和 `subtle`、標準 `default` 或強調 `strong`。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
     <div className="flex flex-col gap-2xs">
       <span className="text-caption-sm text-fg-subtle">subtle</span>
-      <Separator tone="subtle" />
+      <Separator emphasis="subtle" />
     </div>
     <div className="flex flex-col gap-2xs">
       <span className="text-caption-sm text-fg-subtle">default</span>
-      <Separator tone="default" />
+      <Separator emphasis="default" />
     </div>
     <div className="flex flex-col gap-2xs">
       <span className="text-caption-sm text-fg-subtle">strong</span>
-      <Separator tone="strong" />
+      <Separator emphasis="strong" />
     </div>
   </div>
 </ComponentPreview>
 
 ```tsx
-<Separator tone="subtle" />
-<Separator tone="default" />
-<Separator tone="strong" />
+<Separator emphasis="subtle" />
+<Separator emphasis="default" />
+<Separator emphasis="strong" />
 ```
 
 ## 垂直工具列分隔
@@ -65,9 +65,9 @@ import { Separator } from '@pact-design/react'
 <ComponentPreview>
   <div className="inline-flex items-center gap-sm h-control-md px-sm rounded-xs bg-layer-1 border border-subtle">
     <span className="text-label-sm text-fg">Foundations</span>
-    <Separator orientation="vertical" tone="default" />
+    <Separator orientation="vertical" emphasis="default" />
     <span className="text-label-sm text-fg">Components</span>
-    <Separator orientation="vertical" tone="default" />
+    <Separator orientation="vertical" emphasis="default" />
     <span className="text-label-sm text-fg-subtle">API</span>
   </div>
 </ComponentPreview>
@@ -75,9 +75,9 @@ import { Separator } from '@pact-design/react'
 ```tsx
 <div className="inline-flex items-center gap-sm h-control-md px-sm">
   <span>Foundations</span>
-  <Separator orientation="vertical" tone="default" />
+  <Separator orientation="vertical" emphasis="default" />
   <span>Components</span>
-  <Separator orientation="vertical" tone="default" />
+  <Separator orientation="vertical" emphasis="default" />
   <span>API</span>
 </div>
 ```
@@ -89,6 +89,6 @@ import { Separator } from '@pact-design/react'
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 分隔線的排列方向，可選水平或垂直。 |
-| `tone` | `'subtle' \| 'default' \| 'strong'` | `'subtle'` | 分隔線的視覺對比強度。 |
+| `emphasis` | `'subtle' \| 'default' \| 'strong'` | `'subtle'` | 分隔線的視覺對比強度。 |
 | `elementType` | `string` | 水平為 `'hr'`，垂直為 `'div'` | 底層渲染的語意 HTML 元素。 |
 | `className` | `string` | `—` | 額外套用的自訂樣式類別。 |
