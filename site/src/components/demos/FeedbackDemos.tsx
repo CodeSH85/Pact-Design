@@ -39,8 +39,8 @@ export function BadgeVisibilityDemo() {
   const [visible, setVisible] = useState(true)
 
   return (
-    <div className="flex flex-wrap items-center gap-lg">
-      <div className="flex items-center gap-md">
+    <div className="flex flex-wrap items-center gap-x-3xl gap-y-xl py-xs">
+      <div className="flex items-center gap-xl">
         <Badge content={count} tone="primary" invisible={!visible}>
           <Button variant="secondary" icon aria-label={`${count} unread messages`}>
             <RiMailLine />

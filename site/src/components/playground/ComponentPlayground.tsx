@@ -55,7 +55,6 @@ import {
 } from '@pact-design/react'
 import {
   RiAddLine,
-  RiCheckLine,
   RiCodeSSlashLine,
   RiComputerLine,
   RiGithubFill,
@@ -65,6 +64,7 @@ import {
   RiSettings3Line,
   RiSunLine
 } from '@remixicon/react'
+import { StatusPill } from '../ui/StatusPill'
 
 interface CheckOptionsState {
   compact: boolean
@@ -186,7 +186,7 @@ export function ComponentPlayground() {
       allowsSorting: true,
       width: 112,
       minWidth: 92,
-      renderCell: (row) => <Badge size="xs" tone={TABLE_STATUS_TONE[row.status]}>{row.status}</Badge>
+      renderCell: (row) => <StatusPill size="xs" tone={TABLE_STATUS_TONE[row.status]}>{row.status}</StatusPill>
     }
   ], [])
 
@@ -405,29 +405,11 @@ export function ComponentPlayground() {
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Badge</h2>
             <p className="text-body-sm text-fg-subtle m-0">
-              Compact status tags with semantic tones, subtle/solid/outline variants, and auto-sized icons.
+              Anchored count and dot indicators mounted on buttons and icons with semantic tones and placements.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-xs">
-            <Badge tone="default">Default</Badge>
-            <Badge tone="primary">Primary</Badge>
-            <Badge tone="info">Info</Badge>
-            <Badge tone="success">
-              <RiCheckLine />
-              Synced
-            </Badge>
-            <Badge tone="warning">Warning</Badge>
-            <Badge tone="danger">Danger</Badge>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-xs">
-            <Badge variant="solid" tone="primary" size="xs">XS Solid</Badge>
-            <Badge variant="outline" tone="info" size="sm">SM Outline</Badge>
-            <Badge variant="subtle" tone="success" size="md">MD Subtle</Badge>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-md pt-xs">
+          <div className="flex flex-wrap items-center gap-x-3xl gap-y-xl py-xs">
             <Badge content={4} tone="primary">
               <Button variant="secondary" size="sm">Inbox</Button>
             </Badge>
@@ -439,6 +421,14 @@ export function ComponentPlayground() {
             <Badge dot tone="danger">
               <Button variant="secondary" size="sm" icon aria-label="Notifications">
                 <RiNotification3Line />
+              </Button>
+            </Badge>
+            <Badge content="New" tone="info">
+              <Button variant="secondary" size="sm">Releases</Button>
+            </Badge>
+            <Badge dot tone="success" placement="bottom-end" overlap="circular">
+              <Button variant="secondary" size="sm" radius="full" icon aria-label="Active">
+                <RiSettings3Line />
               </Button>
             </Badge>
           </div>
@@ -697,7 +687,7 @@ export function ComponentPlayground() {
         </div>
 
         <DisclosureGroup iconPosition="start" panelIndent defaultExpandedKeys={['tokens']}>
-          <Disclosure id="tokens" title="1. Design Token Architecture" extra={<Badge size="xs">3 tiers</Badge>}>
+          <Disclosure id="tokens" title="1. Design Token Architecture">
             Pact Design organizes tokens into a three-tier hierarchy: Global (raw primitives), System (themeable semantic roles), and Component (scoped slot overrides).
           </Disclosure>
           <Disclosure id="contrast" title="2. Perceptual Contrast Standard">
