@@ -1,3 +1,5 @@
+import { alertTokens } from './alert.ts'
+import { badgeTokens } from './badge.ts'
 import { buttonTokens } from './button.ts'
 import { checkboxTokens } from './checkbox.ts'
 import { disclosureTokens } from './disclosure.ts'
@@ -11,6 +13,8 @@ import { tableTokens } from './table.ts'
 import { toastTokens } from './toast.ts'
 
 export const componentTokens = {
+  alert: alertTokens,
+  badge: badgeTokens,
   button: buttonTokens,
   checkbox: checkboxTokens,
   disclosure: disclosureTokens,
