@@ -40,6 +40,6 @@
   }
 }
 
-.pd-collection-item:where([data-tone="danger"], [data-disabled]) .pd-menu-item-icon {
+.pd-collection-item:where([data-color="danger"], [data-disabled]) .pd-menu-item-icon {
   color: inherit;
 }
