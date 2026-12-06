@@ -77,7 +77,7 @@
     outline-offset: var(--pd-system-border-focus-offset-inset);
   }
 
-  &:where([data-tone="default"], :not([data-tone])) {
+  &:where([data-color="neutral"], :not([data-color])) {
     color: var(--pd-component-popover-item-text);
 
     &:where([data-hovered], :hover) {
@@ -94,7 +94,7 @@
     }
   }
 
-  &:where([data-tone="danger"]) {
+  &:where([data-color="danger"]) {
     color: var(--pd-component-popover-item-text-danger);
 
     &:where([data-focused], [data-hovered], :hover) {

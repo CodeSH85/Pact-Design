@@ -15,8 +15,8 @@
 }
 
 .pd-badge {
-  --_bg: var(--_tone-solid-bg);
-  --_fg: var(--_tone-solid-fg);
+  --_bg: var(--_color-solid-bg);
+  --_fg: var(--_color-solid-fg);
   --_border: transparent;
   --_inset-x: 0%;
   --_inset-y: 0%;
@@ -53,87 +53,87 @@
     flex-shrink: 0;
   }
 
-  /* Tones */
-  &:where([data-tone="default"], :not([data-tone])) {
-    --_tone-subtle-bg: var(--pd-system-color-surface-layer-1);
-    --_tone-subtle-fg: var(--pd-system-color-fg-muted);
-    --_tone-subtle-border: var(--pd-system-color-border);
-    --_tone-solid-bg: var(--pd-system-color-neutral);
-    --_tone-solid-fg: var(--pd-system-color-on-neutral);
-    --_tone-outline-fg: var(--pd-system-color-fg);
+  /* Semantic Colors */
+  &:where([data-color="primary"], :not([data-color])) {
+    --_color-subtle-bg: var(--pd-system-color-primary-subtle);
+    --_color-subtle-fg: var(--pd-system-color-on-primary-subtle);
+    --_color-subtle-border: var(--pd-system-color-primary-border);
+    --_color-solid-bg: var(--pd-system-color-primary);
+    --_color-solid-fg: var(--pd-system-color-on-primary);
+    --_color-outline-fg: var(--pd-system-color-primary-text);
   }
 
-  &:where([data-tone="primary"]) {
-    --_tone-subtle-bg: var(--pd-system-color-primary-subtle);
-    --_tone-subtle-fg: var(--pd-system-color-on-primary-subtle);
-    --_tone-subtle-border: var(--pd-system-color-primary-border);
-    --_tone-solid-bg: var(--pd-system-color-primary);
-    --_tone-solid-fg: var(--pd-system-color-on-primary);
-    --_tone-outline-fg: var(--pd-system-color-primary-text);
+  &:where([data-color="secondary"]) {
+    --_color-subtle-bg: var(--pd-system-color-secondary-subtle);
+    --_color-subtle-fg: var(--pd-system-color-on-secondary-subtle);
+    --_color-subtle-border: var(--pd-system-color-secondary-border);
+    --_color-solid-bg: var(--pd-system-color-secondary);
+    --_color-solid-fg: var(--pd-system-color-on-secondary);
+    --_color-outline-fg: var(--pd-system-color-secondary-text);
   }
 
-  &:where([data-tone="secondary"]) {
-    --_tone-subtle-bg: var(--pd-system-color-secondary-subtle);
-    --_tone-subtle-fg: var(--pd-system-color-on-secondary-subtle);
-    --_tone-subtle-border: var(--pd-system-color-secondary-border);
-    --_tone-solid-bg: var(--pd-system-color-secondary);
-    --_tone-solid-fg: var(--pd-system-color-on-secondary);
-    --_tone-outline-fg: var(--pd-system-color-secondary-text);
+  &:where([data-color="neutral"]) {
+    --_color-subtle-bg: var(--pd-system-color-surface-layer-1);
+    --_color-subtle-fg: var(--pd-system-color-fg-muted);
+    --_color-subtle-border: var(--pd-system-color-border);
+    --_color-solid-bg: var(--pd-system-color-neutral);
+    --_color-solid-fg: var(--pd-system-color-on-neutral);
+    --_color-outline-fg: var(--pd-system-color-fg);
   }
 
-  &:where([data-tone="info"]) {
-    --_tone-subtle-bg: var(--pd-system-color-info-subtle);
-    --_tone-subtle-fg: var(--pd-system-color-on-info-subtle);
-    --_tone-subtle-border: var(--pd-system-color-info-border);
-    --_tone-solid-bg: var(--pd-system-color-info);
-    --_tone-solid-fg: var(--pd-system-color-on-info);
-    --_tone-outline-fg: var(--pd-system-color-info-text);
+  &:where([data-color="info"]) {
+    --_color-subtle-bg: var(--pd-system-color-info-subtle);
+    --_color-subtle-fg: var(--pd-system-color-on-info-subtle);
+    --_color-subtle-border: var(--pd-system-color-info-border);
+    --_color-solid-bg: var(--pd-system-color-info);
+    --_color-solid-fg: var(--pd-system-color-on-info);
+    --_color-outline-fg: var(--pd-system-color-info-text);
   }
 
-  &:where([data-tone="success"]) {
-    --_tone-subtle-bg: var(--pd-system-color-success-subtle);
-    --_tone-subtle-fg: var(--pd-system-color-on-success-subtle);
-    --_tone-subtle-border: var(--pd-system-color-success-border);
-    --_tone-solid-bg: var(--pd-system-color-success);
-    --_tone-solid-fg: var(--pd-system-color-on-success);
-    --_tone-outline-fg: var(--pd-system-color-success-text);
+  &:where([data-color="success"]) {
+    --_color-subtle-bg: var(--pd-system-color-success-subtle);
+    --_color-subtle-fg: var(--pd-system-color-on-success-subtle);
+    --_color-subtle-border: var(--pd-system-color-success-border);
+    --_color-solid-bg: var(--pd-system-color-success);
+    --_color-solid-fg: var(--pd-system-color-on-success);
+    --_color-outline-fg: var(--pd-system-color-success-text);
   }
 
-  &:where([data-tone="warning"]) {
-    --_tone-subtle-bg: var(--pd-system-color-warning-subtle);
-    --_tone-subtle-fg: var(--pd-system-color-on-warning-subtle);
-    --_tone-subtle-border: var(--pd-system-color-warning-border);
-    --_tone-solid-bg: var(--pd-system-color-warning);
-    --_tone-solid-fg: var(--pd-system-color-on-warning);
-    --_tone-outline-fg: var(--pd-system-color-warning-text);
+  &:where([data-color="warning"]) {
+    --_color-subtle-bg: var(--pd-system-color-warning-subtle);
+    --_color-subtle-fg: var(--pd-system-color-on-warning-subtle);
+    --_color-subtle-border: var(--pd-system-color-warning-border);
+    --_color-solid-bg: var(--pd-system-color-warning);
+    --_color-solid-fg: var(--pd-system-color-on-warning);
+    --_color-outline-fg: var(--pd-system-color-warning-text);
   }
 
-  &:where([data-tone="danger"]) {
-    --_tone-subtle-bg: var(--pd-system-color-danger-subtle);
-    --_tone-subtle-fg: var(--pd-system-color-on-danger-subtle);
-    --_tone-subtle-border: var(--pd-system-color-danger-border);
-    --_tone-solid-bg: var(--pd-system-color-danger);
-    --_tone-solid-fg: var(--pd-system-color-on-danger);
-    --_tone-outline-fg: var(--pd-system-color-danger-text);
+  &:where([data-color="danger"]) {
+    --_color-subtle-bg: var(--pd-system-color-danger-subtle);
+    --_color-subtle-fg: var(--pd-system-color-on-danger-subtle);
+    --_color-subtle-border: var(--pd-system-color-danger-border);
+    --_color-solid-bg: var(--pd-system-color-danger);
+    --_color-solid-fg: var(--pd-system-color-on-danger);
+    --_color-outline-fg: var(--pd-system-color-danger-text);
   }
 
   /* Variants */
   &:where([data-variant="solid"], :not([data-variant])) {
-    --_bg: var(--_tone-solid-bg);
-    --_fg: var(--_tone-solid-fg);
+    --_bg: var(--_color-solid-bg);
+    --_fg: var(--_color-solid-fg);
     --_border: transparent;
   }
 
   &:where([data-variant="subtle"]) {
-    --_bg: var(--_tone-subtle-bg);
-    --_fg: var(--_tone-subtle-fg);
-    --_border: var(--_tone-subtle-border);
+    --_bg: var(--_color-subtle-bg);
+    --_fg: var(--_color-subtle-fg);
+    --_border: var(--_color-subtle-border);
   }
 
   &:where([data-variant="outline"]) {
     --_bg: var(--pd-system-color-surface-base);
-    --_fg: var(--_tone-outline-fg);
-    --_border: var(--_tone-subtle-border);
+    --_fg: var(--_color-outline-fg);
+    --_border: var(--_color-subtle-border);
   }
 
   /* Sizes */

@@ -52,7 +52,7 @@
     cursor: default;
 
     &:where(:not(:disabled, [data-disabled])):where(:hover, [data-hovered], :active, [data-pressed]) {
-      background-color: var(--pd-component-button-primary-bg);
+      background-color: var(--pd-component-button-color-primary-solid-bg);
     }
   }
 }

@@ -13,15 +13,15 @@
     align-self: stretch;
   }
 
-  &:where([data-tone="subtle"], :not([data-tone])) {
+  &:where([data-emphasis="subtle"], :not([data-emphasis])) {
     background-color: var(--pd-system-color-border-subtle);
   }
 
-  &:where([data-tone="default"]) {
+  &:where([data-emphasis="default"]) {
     background-color: var(--pd-system-color-border);
   }
 
-  &:where([data-tone="strong"]) {
+  &:where([data-emphasis="strong"]) {
     background-color: var(--pd-system-color-border-strong);
   }
 }

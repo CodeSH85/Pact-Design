@@ -1,9 +1,9 @@
 .pd-alert {
-  --_bg: var(--_tone-subtle-bg);
-  --_border: var(--_tone-subtle-border);
-  --_fg: var(--_tone-subtle-fg);
-  --_icon: var(--_tone-subtle-icon);
-  --_close-hover: var(--_tone-subtle-close-hover);
+  --_bg: var(--_color-subtle-bg);
+  --_border: var(--_color-subtle-border);
+  --_fg: var(--_color-subtle-fg);
+  --_icon: var(--_color-subtle-icon);
+  --_close-hover: var(--_color-subtle-close-hover);
 
   display: flex;
   align-items: flex-start;
@@ -19,74 +19,74 @@
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
 
-  /* Tones */
-  &:where([data-tone="info"], :not([data-tone])) {
-    --_tone-subtle-bg: var(--pd-component-alert-tone-info-bg);
-    --_tone-subtle-border: var(--pd-component-alert-tone-info-border);
-    --_tone-subtle-fg: var(--pd-component-alert-tone-info-text);
-    --_tone-subtle-icon: var(--pd-component-alert-tone-info-icon);
-    --_tone-subtle-close-hover: var(--pd-component-alert-tone-info-close-hover);
-    --_tone-solid-bg: var(--pd-component-alert-tone-info-solid-bg);
-    --_tone-solid-fg: var(--pd-component-alert-tone-info-solid-text);
-    --_tone-solid-close-hover: var(--pd-component-alert-tone-info-solid-close-hover);
-    --_tone-outline-fg: var(--pd-component-alert-tone-info-outline-text);
-    --_tone-outline-close-hover: var(--pd-component-alert-tone-info-outline-close-hover);
+  /* Semantic Colors */
+  &:where([data-color="info"], :not([data-color])) {
+    --_color-subtle-bg: var(--pd-component-alert-color-info-bg);
+    --_color-subtle-border: var(--pd-component-alert-color-info-border);
+    --_color-subtle-fg: var(--pd-component-alert-color-info-text);
+    --_color-subtle-icon: var(--pd-component-alert-color-info-icon);
+    --_color-subtle-close-hover: var(--pd-component-alert-color-info-close-hover);
+    --_color-solid-bg: var(--pd-component-alert-color-info-solid-bg);
+    --_color-solid-fg: var(--pd-component-alert-color-info-solid-text);
+    --_color-solid-close-hover: var(--pd-component-alert-color-info-solid-close-hover);
+    --_color-outline-fg: var(--pd-component-alert-color-info-outline-text);
+    --_color-outline-close-hover: var(--pd-component-alert-color-info-outline-close-hover);
   }
 
-  &:where([data-tone="success"]) {
-    --_tone-subtle-bg: var(--pd-component-alert-tone-success-bg);
-    --_tone-subtle-border: var(--pd-component-alert-tone-success-border);
-    --_tone-subtle-fg: var(--pd-component-alert-tone-success-text);
-    --_tone-subtle-icon: var(--pd-component-alert-tone-success-icon);
-    --_tone-subtle-close-hover: var(--pd-component-alert-tone-success-close-hover);
-    --_tone-solid-bg: var(--pd-component-alert-tone-success-solid-bg);
-    --_tone-solid-fg: var(--pd-component-alert-tone-success-solid-text);
-    --_tone-solid-close-hover: var(--pd-component-alert-tone-success-solid-close-hover);
-    --_tone-outline-fg: var(--pd-component-alert-tone-success-outline-text);
-    --_tone-outline-close-hover: var(--pd-component-alert-tone-success-outline-close-hover);
+  &:where([data-color="success"]) {
+    --_color-subtle-bg: var(--pd-component-alert-color-success-bg);
+    --_color-subtle-border: var(--pd-component-alert-color-success-border);
+    --_color-subtle-fg: var(--pd-component-alert-color-success-text);
+    --_color-subtle-icon: var(--pd-component-alert-color-success-icon);
+    --_color-subtle-close-hover: var(--pd-component-alert-color-success-close-hover);
+    --_color-solid-bg: var(--pd-component-alert-color-success-solid-bg);
+    --_color-solid-fg: var(--pd-component-alert-color-success-solid-text);
+    --_color-solid-close-hover: var(--pd-component-alert-color-success-solid-close-hover);
+    --_color-outline-fg: var(--pd-component-alert-color-success-outline-text);
+    --_color-outline-close-hover: var(--pd-component-alert-color-success-outline-close-hover);
   }
 
-  &:where([data-tone="warning"]) {
-    --_tone-subtle-bg: var(--pd-component-alert-tone-warning-bg);
-    --_tone-subtle-border: var(--pd-component-alert-tone-warning-border);
-    --_tone-subtle-fg: var(--pd-component-alert-tone-warning-text);
-    --_tone-subtle-icon: var(--pd-component-alert-tone-warning-icon);
-    --_tone-subtle-close-hover: var(--pd-component-alert-tone-warning-close-hover);
-    --_tone-solid-bg: var(--pd-component-alert-tone-warning-solid-bg);
-    --_tone-solid-fg: var(--pd-component-alert-tone-warning-solid-text);
-    --_tone-solid-close-hover: var(--pd-component-alert-tone-warning-solid-close-hover);
-    --_tone-outline-fg: var(--pd-component-alert-tone-warning-outline-text);
-    --_tone-outline-close-hover: var(--pd-component-alert-tone-warning-outline-close-hover);
+  &:where([data-color="warning"]) {
+    --_color-subtle-bg: var(--pd-component-alert-color-warning-bg);
+    --_color-subtle-border: var(--pd-component-alert-color-warning-border);
+    --_color-subtle-fg: var(--pd-component-alert-color-warning-text);
+    --_color-subtle-icon: var(--pd-component-alert-color-warning-icon);
+    --_color-subtle-close-hover: var(--pd-component-alert-color-warning-close-hover);
+    --_color-solid-bg: var(--pd-component-alert-color-warning-solid-bg);
+    --_color-solid-fg: var(--pd-component-alert-color-warning-solid-text);
+    --_color-solid-close-hover: var(--pd-component-alert-color-warning-solid-close-hover);
+    --_color-outline-fg: var(--pd-component-alert-color-warning-outline-text);
+    --_color-outline-close-hover: var(--pd-component-alert-color-warning-outline-close-hover);
   }
 
-  &:where([data-tone="danger"]) {
-    --_tone-subtle-bg: var(--pd-component-alert-tone-danger-bg);
-    --_tone-subtle-border: var(--pd-component-alert-tone-danger-border);
-    --_tone-subtle-fg: var(--pd-component-alert-tone-danger-text);
-    --_tone-subtle-icon: var(--pd-component-alert-tone-danger-icon);
-    --_tone-subtle-close-hover: var(--pd-component-alert-tone-danger-close-hover);
-    --_tone-solid-bg: var(--pd-component-alert-tone-danger-solid-bg);
-    --_tone-solid-fg: var(--pd-component-alert-tone-danger-solid-text);
-    --_tone-solid-close-hover: var(--pd-component-alert-tone-danger-solid-close-hover);
-    --_tone-outline-fg: var(--pd-component-alert-tone-danger-outline-text);
-    --_tone-outline-close-hover: var(--pd-component-alert-tone-danger-outline-close-hover);
+  &:where([data-color="danger"]) {
+    --_color-subtle-bg: var(--pd-component-alert-color-danger-bg);
+    --_color-subtle-border: var(--pd-component-alert-color-danger-border);
+    --_color-subtle-fg: var(--pd-component-alert-color-danger-text);
+    --_color-subtle-icon: var(--pd-component-alert-color-danger-icon);
+    --_color-subtle-close-hover: var(--pd-component-alert-color-danger-close-hover);
+    --_color-solid-bg: var(--pd-component-alert-color-danger-solid-bg);
+    --_color-solid-fg: var(--pd-component-alert-color-danger-solid-text);
+    --_color-solid-close-hover: var(--pd-component-alert-color-danger-solid-close-hover);
+    --_color-outline-fg: var(--pd-component-alert-color-danger-outline-text);
+    --_color-outline-close-hover: var(--pd-component-alert-color-danger-outline-close-hover);
   }
 
-  /* Variants */
+  /* Visual Variants */
   &:where([data-variant="solid"]) {
-    --_bg: var(--_tone-solid-bg);
+    --_bg: var(--_color-solid-bg);
     --_border: transparent;
-    --_fg: var(--_tone-solid-fg);
-    --_icon: var(--_tone-solid-fg);
-    --_close-hover: var(--_tone-solid-close-hover);
+    --_fg: var(--_color-solid-fg);
+    --_icon: var(--_color-solid-fg);
+    --_close-hover: var(--_color-solid-close-hover);
   }
 
   &:where([data-variant="outline"]) {
     --_bg: transparent;
-    --_border: var(--_tone-subtle-border);
-    --_fg: var(--_tone-outline-fg);
-    --_icon: var(--_tone-outline-fg);
-    --_close-hover: var(--_tone-outline-close-hover);
+    --_border: var(--_color-subtle-border);
+    --_fg: var(--_color-outline-fg);
+    --_icon: var(--_color-outline-fg);
+    --_close-hover: var(--_color-outline-close-hover);
   }
 }
 

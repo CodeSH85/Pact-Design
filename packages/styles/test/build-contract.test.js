@@ -90,10 +90,12 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
 
     const componentsCss = fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
     assert.match(componentsCss, /\.pd-button\s*\{/)
-    assert.match(componentsCss, /\.pd-button:where\(\[data-variant="?primary"?\]/)
+    assert.match(componentsCss, /\.pd-button:where\(\[data-color="?primary"?\]/)
+    assert.match(componentsCss, /\.pd-button:where\(\[data-variant="?solid"?\]/)
     assert.match(componentsCss, /\.pd-button:where\(\[data-radius="?full"?\]\)/)
     assert.match(componentsCss, /\.pd-toggle-button\s*\{/)
     assert.match(componentsCss, /\.pd-toggle-button-group\s*\{/)
+    assert.doesNotMatch(componentsCss, /data-tone=/, 'Expected data-tone to be retired in favor of data-color and data-emphasis')
     assert.match(componentsCss, /\.pd-alert\s*\{[^}]*--pd-component-alert-container-radius/)
     assert.match(componentsCss, /\.pd-badge-anchor\s*\{[^}]*isolation:\s*isolate/)
     assert.doesNotMatch(componentsCss, /--pd-component-badge-anchored-ring/)
