@@ -159,7 +159,6 @@ const COMPONENT_DIMENSION_RULES: Record<string, UnoRuleConfig> = {
   size: COMPONENT_SIZE_RULE,
   'icon-size': COMPONENT_SIZE_RULE,
   radius: { slots: ['borderRadius'], keyFrom: 'tier', stripSegment: 'radius' },
-  'ring-width': { slots: ['borderWidth', 'ringWidth'], keyFrom: 'tier', stripSegment: 'ring-width' },
   padding: COMPONENT_SPACING_RULE,
   'padding-x': COMPONENT_SPACING_RULE,
   'padding-y': COMPONENT_SPACING_RULE,

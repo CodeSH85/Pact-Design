@@ -96,6 +96,8 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
     assert.match(componentsCss, /\.pd-toggle-button-group\s*\{/)
     assert.match(componentsCss, /\.pd-alert\s*\{[^}]*--pd-component-alert-container-radius/)
     assert.match(componentsCss, /\.pd-badge-anchor\s*\{[^}]*isolation:\s*isolate/)
+    assert.doesNotMatch(componentsCss, /--pd-component-badge-anchored-ring/)
+    assert.match(componentsCss, /\.pd-disclosure-icon\s*\{[^}]*--pd-component-disclosure-chevron-size/)
     assert.match(componentsCss, /\.pd-disclosure-chevron\s*\{[^}]*--pd-component-disclosure-chevron-size/)
     assert.match(componentsCss, /--_disclosure-chevron-scale-x:\s*-1/)
     assert.match(componentsCss, /\.pd-disclosure-panel:where\(\[data-indent="?aligned"?\]\)/)
