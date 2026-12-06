@@ -1,51 +1,72 @@
 ---
 title: "Badge 徽章"
 eyebrow: "元件"
-description: "精簡的狀態標籤與數量標記元件，支援行內狀態顯示與掛載於按鈕、圖示上的計數或圓點提示。"
+description: "掛載於按鈕、圖示或其他控制項上的狀態與數量標記元件，透過語意色彩、圓點與方位配置傳達未讀數或即時狀態。"
 ---
 
 import {
-  RiCheckLine,
-  RiErrorWarningLine,
-  RiInformationLine,
   RiMailLine,
   RiNotification3Line,
-  RiSparklingLine,
   RiUserLine
 } from '@remixicon/react'
 
 <ComponentPreview>
-  <Badge tone="default">Default</Badge>
-  <Badge tone="primary">Primary</Badge>
-  <Badge tone="info">Info</Badge>
-  <Badge tone="success">Success</Badge>
-  <Badge tone="warning">Warning</Badge>
-  <Badge tone="danger">Danger</Badge>
+  <div className="flex flex-wrap items-center gap-x-3xl gap-y-2xl py-xs">
+    <Badge content={4} tone="default">
+      <Button variant="secondary" size="sm">Default</Button>
+    </Badge>
+    <Badge content={4} tone="primary">
+      <Button variant="secondary" size="sm">Primary</Button>
+    </Badge>
+    <Badge content={4} tone="info">
+      <Button variant="secondary" size="sm">Info</Button>
+    </Badge>
+    <Badge content={4} tone="success">
+      <Button variant="secondary" size="sm">Success</Button>
+    </Badge>
+    <Badge content={4} tone="warning">
+      <Button variant="secondary" size="sm">Warning</Button>
+    </Badge>
+    <Badge content={4} tone="danger">
+      <Button variant="secondary" size="sm">Danger</Button>
+    </Badge>
+  </div>
 </ComponentPreview>
 
 ```tsx
-import { Badge } from '@pact-design/react'
+import { Badge, Button } from '@pact-design/react'
 
-<Badge tone="default">Default</Badge>
-<Badge tone="primary">Primary</Badge>
-<Badge tone="info">Info</Badge>
-<Badge tone="success">Success</Badge>
-<Badge tone="warning">Warning</Badge>
-<Badge tone="danger">Danger</Badge>
+<Badge content={4} tone="default">
+  <Button variant="secondary" size="sm">Default</Button>
+</Badge>
+<Badge content={4} tone="primary">
+  <Button variant="secondary" size="sm">Primary</Button>
+</Badge>
+<Badge content={4} tone="info">
+  <Button variant="secondary" size="sm">Info</Button>
+</Badge>
+<Badge content={4} tone="success">
+  <Button variant="secondary" size="sm">Success</Button>
+</Badge>
+<Badge content={4} tone="warning">
+  <Button variant="secondary" size="sm">Warning</Button>
+</Badge>
+<Badge content={4} tone="danger">
+  <Button variant="secondary" size="sm">Danger</Button>
+</Badge>
 ```
 
 ## 何時使用
 
-- 作為行內狀態標籤時，適合標記資料列狀態如 `Active`、`Deprecated`、`Synced` 或輕量化分類標籤。
-- 掛載於按鈕、圖示或導覽項目上時，用於呈現未讀數量、待處理件數或精簡的圓點狀態提示。
-- 若標籤需要被使用者點擊切換狀態或篩選條件，請改用 **ToggleButton 切換按鈕**。
+- 掛載於按鈕、圖示按鈕或導覽項目角落，用來呈現未讀數量、待處理件數、新功能標記或即時狀態點。
+- 需要僅以極小視覺面積提醒有更新事件，而不必顯示具體數字時，可切換為 `dot` 圓點模式。
 
-## 掛載於元件上
+## 數值上限與零值顯示
 
-傳入 `content` 並包裹按鈕或圖示元件，即可將徽章自動定位於目標元件角落，預設採用高對比實心樣式並以 `max` 限制最大顯示數值。數值為 `0` 時預設自動隱藏，可透過 `showZero` 強制顯示。
+透過 `content` 傳入計數或精簡文字，並以 `max` 限制最大顯示數值。數值為 `0` 時預設自動隱藏，可開啟 `showZero` 強制顯示。
 
 <ComponentPreview>
-  <div className="flex flex-wrap items-center gap-lg">
+  <div className="flex flex-wrap items-center gap-x-4xl gap-y-2xl py-xs">
     <Badge content={4} tone="primary">
       <Button variant="secondary">Inbox</Button>
     </Badge>
@@ -85,10 +106,10 @@ import { Badge, Button } from '@pact-design/react'
 
 ## 圓點提示
 
-啟用 `dot` 可顯示不含文字的精簡圓點，適合在不需呈現具體數量的情境下提示有新通知或在線狀態；未包裹子元素時則作為獨立狀態點使用。
+啟用 `dot` 可顯示不含文字的精簡圓點，適合在不需呈現具體數量的情境下提示有新通知或在線狀態。
 
 <ComponentPreview>
-  <div className="flex flex-wrap items-center gap-lg">
+  <div className="flex flex-wrap items-center gap-x-3xl gap-y-2xl py-xs">
     <Badge dot tone="danger">
       <Button variant="secondary" icon aria-label="New notifications">
         <RiNotification3Line />
@@ -102,14 +123,6 @@ import { Badge, Button } from '@pact-design/react'
     <Badge dot tone="primary" size="md">
       <Button variant="secondary">Activity</Button>
     </Badge>
-    <span className="inline-flex items-center gap-xs text-body-sm text-fg">
-      <Badge dot tone="success" />
-      Operational
-    </span>
-    <span className="inline-flex items-center gap-xs text-body-sm text-fg">
-      <Badge dot tone="warning" />
-      Degraded
-    </span>
   </div>
 </ComponentPreview>
 
@@ -127,7 +140,9 @@ import { Badge, Button } from '@pact-design/react'
     <RiUserLine />
   </Button>
 </Badge>
-<Badge dot tone="success" />
+<Badge dot tone="primary" size="md">
+  <Button variant="secondary">Activity</Button>
+</Badge>
 ```
 
 ## 位置與形狀重疊
@@ -135,7 +150,7 @@ import { Badge, Button } from '@pact-design/react'
 透過 `placement` 調整掛載徽章的角落或邊緣位置，支援邏輯方向 `top-end`、`top-start`、`bottom-end`、`bottom-start`、`top`、`bottom`、`start`、`end` 與對應的實體別名 `top-right`、`top-left`、`bottom-right`、`bottom-left`、`right`、`left`。掛載於圓形按鈕或頭像時，可搭配 `overlap="circular"` 讓徽章貼齊圓周。
 
 <ComponentPreview>
-  <div className="flex flex-wrap items-center gap-lg">
+  <div className="flex flex-wrap items-center gap-x-4xl gap-y-2xl py-xs">
     <Badge content={3} tone="primary" placement="top-right">
       <Button variant="secondary" size="sm">Top Right</Button>
     </Badge>
@@ -205,46 +220,52 @@ const [visible, setVisible] = useState(true)
 <Switch isSelected={visible} onChange={setVisible}>Show badges</Switch>
 ```
 
-## 外觀變體
+## 外觀變體與尺寸
 
-透過 `variant` 切換柔和底色 `subtle`、實心高對比 `solid` 與細邊框 `outline` 三種層級。行內徽章預設為 `subtle`，掛載模式與圓點模式則預設為 `solid`。
+透過 `variant` 切換預設的實心高對比 `solid`、柔和底色 `subtle` 與細邊框 `outline` 三種層級，並以 `size` 調整 `xs`、`sm` 與 `md` 尺寸比例。
 
 <ComponentPreview>
-  <Badge variant="subtle" tone="primary">Subtle</Badge>
-  <Badge variant="solid" tone="primary">Solid</Badge>
-  <Badge variant="outline" tone="primary">Outline</Badge>
-  <Badge variant="subtle" tone="success">Subtle</Badge>
-  <Badge variant="solid" tone="success">Solid</Badge>
-  <Badge variant="outline" tone="success">Outline</Badge>
+  <div className="flex flex-wrap items-center gap-x-4xl gap-y-2xl py-xs">
+    <Badge content={8} variant="solid" tone="primary">
+      <Button variant="secondary" size="sm">Solid</Button>
+    </Badge>
+    <Badge content={8} variant="subtle" tone="primary">
+      <Button variant="secondary" size="sm">Subtle</Button>
+    </Badge>
+    <Badge content={8} variant="outline" tone="primary">
+      <Button variant="secondary" size="sm">Outline</Button>
+    </Badge>
+    <Badge content={3} size="xs" tone="danger">
+      <Button variant="secondary" size="sm">XS</Button>
+    </Badge>
+    <Badge content={3} size="sm" tone="danger">
+      <Button variant="secondary" size="sm">SM</Button>
+    </Badge>
+    <Badge content={3} size="md" tone="danger">
+      <Button variant="secondary" size="sm">MD</Button>
+    </Badge>
+  </div>
 </ComponentPreview>
 
 ```tsx
-<Badge variant="subtle" tone="primary">Subtle</Badge>
-<Badge variant="solid" tone="primary">Solid</Badge>
-<Badge variant="outline" tone="primary">Outline</Badge>
-<Badge variant="subtle" tone="success">Subtle</Badge>
-<Badge variant="solid" tone="success">Solid</Badge>
-<Badge variant="outline" tone="success">Outline</Badge>
-```
-
-## 尺寸與圖示
-
-提供 `xs`、`sm` 與 `md` 三種高度與字級比例，並自動將內嵌圖示縮放至合適大小。
-
-<ComponentPreview>
-  <Badge size="xs" tone="info"><RiInformationLine aria-hidden="true" />XS Badge</Badge>
-  <Badge size="sm" tone="success"><RiCheckLine aria-hidden="true" />SM Badge</Badge>
-  <Badge size="md" tone="warning"><RiErrorWarningLine aria-hidden="true" />MD Badge</Badge>
-  <Badge size="md" variant="solid" tone="primary"><RiSparklingLine aria-hidden="true" />New</Badge>
-</ComponentPreview>
-
-```tsx
-import { RiCheckLine, RiErrorWarningLine, RiInformationLine, RiSparklingLine } from '@remixicon/react'
-
-<Badge size="xs" tone="info"><RiInformationLine aria-hidden="true" />XS Badge</Badge>
-<Badge size="sm" tone="success"><RiCheckLine aria-hidden="true" />SM Badge</Badge>
-<Badge size="md" tone="warning"><RiErrorWarningLine aria-hidden="true" />MD Badge</Badge>
-<Badge size="md" variant="solid" tone="primary"><RiSparklingLine aria-hidden="true" />New</Badge>
+<Badge content={8} variant="solid" tone="primary">
+  <Button variant="secondary" size="sm">Solid</Button>
+</Badge>
+<Badge content={8} variant="subtle" tone="primary">
+  <Button variant="secondary" size="sm">Subtle</Button>
+</Badge>
+<Badge content={8} variant="outline" tone="primary">
+  <Button variant="secondary" size="sm">Outline</Button>
+</Badge>
+<Badge content={3} size="xs" tone="danger">
+  <Button variant="secondary" size="sm">XS</Button>
+</Badge>
+<Badge content={3} size="sm" tone="danger">
+  <Button variant="secondary" size="sm">SM</Button>
+</Badge>
+<Badge content={3} size="md" tone="danger">
+  <Button variant="secondary" size="sm">MD</Button>
+</Badge>
 ```
 
 ## API 參考
@@ -254,16 +275,17 @@ import { RiCheckLine, RiErrorWarningLine, RiInformationLine, RiSparklingLine } f
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
 | `tone` | `'default' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 徽章的語意色彩角色。 |
-| `variant` | `'subtle' \| 'solid' \| 'outline'` | 行內為 `'subtle'`，掛載或圓點為 `'solid'` | 徽章的填充與邊框視覺層級。 |
+| `variant` | `'solid' \| 'subtle' \| 'outline'` | `'solid'` | 徽章的填充與邊框視覺層級。 |
 | `size` | `'xs' \| 'sm' \| 'md'` | `'sm'` | 徽章與圓點的尺寸比例。 |
-| `content` | `ReactNode` | `—` | 徽章顯示的數值或標籤文字；搭配子元素使用時會進入掛載定位模式。 |
+| `content` | `ReactNode` | `—` | 徽章顯示的數值或簡短標籤文字。 |
 | `dot` | `boolean` | `false` | 以精簡圓點取代文字與數字顯示。 |
 | `max` | `number` | `99` | 當 `content` 為大於此值的數字時，自動格式化為 `max+`。 |
 | `showZero` | `boolean` | `false` | 當 `content` 為 `0` 時是否仍顯示徽章。 |
-| `invisible` | `boolean` | `false` | 強制隱藏徽章，掛載模式會以縮放動態收合。 |
-| `placement` | `'top-end' \| 'top-start' \| 'bottom-end' \| 'bottom-start' \| 'top' \| 'bottom' \| 'start' \| 'end' \| 'top-right' \| 'top-left' \| 'bottom-right' \| 'bottom-left' \| 'right' \| 'left'` | `'top-end'` | 掛載模式下徽章相對於目標元素的定位位置。 |
+| `invisible` | `boolean` | `false` | 強制隱藏徽章，並以縮放動態平滑收合。 |
+| `placement` | `'top-end' \| 'top-start' \| 'bottom-end' \| 'bottom-start' \| 'top' \| 'bottom' \| 'start' \| 'end' \| 'top-right' \| 'top-left' \| 'bottom-right' \| 'bottom-left' \| 'right' \| 'left'` | `'top-end'` | 徽章相對於目標元素的定位位置。 |
 | `overlap` | `'rectangular' \| 'circular'` | `'rectangular'` | 目標元素外框形狀，設為 `'circular'` 會將角落徽章內縮貼齊圓周。 |
-| `offset` | `[number \| string, number \| string]` | `—` | 微調掛載徽章的水平與垂直位移量。 |
-| `badgeClassName` | `string` | `—` | 掛載模式下額外套用於內層徽章本體的自訂樣式類別。 |
-| `badgeProps` | `HTMLAttributes<HTMLSpanElement>` | `—` | 掛載模式下傳遞至內層徽章元素的額外 HTML 屬性。 |
-| `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |
+| `offset` | `[number \| string, number \| string]` | `—` | 微調徽章的水平與垂直位移量。 |
+| `badgeClassName` | `string` | `—` | 額外套用於內層徽章本體的自訂樣式類別。 |
+| `badgeProps` | `HTMLAttributes<HTMLSpanElement>` | `—` | 傳遞至內層徽章元素的額外 HTML 屬性。 |
+| `className` | `string` | `—` | 額外套用於外層定位容器的自訂樣式類別。 |
+| `children` | `ReactNode` | 必填 | 供徽章掛載定位的目標元件。 |

@@ -149,7 +149,7 @@ const [open, setOpen] = useState(true)
       header={
         <>
           <AlertTitle as="h3">Release v2.14.0</AlertTitle>
-          <Badge size="xs" tone="info">Scheduled</Badge>
+          <span className="text-caption-sm opacity-75">Sunday 02:00 UTC</span>
         </>
       }
       closable
@@ -160,7 +160,7 @@ const [open, setOpen] = useState(true)
     <Alert tone="danger">
       <AlertHeader>
         <AlertTitle as="h3">Webhook Delivery Retries Exhausted</AlertTitle>
-        <Badge size="xs" tone="danger">3 failed</Badge>
+        <span className="text-caption-sm opacity-75">3 failed</span>
       </AlertHeader>
       <AlertDescription>
         Endpoint <code>https://hooks.workspace.dev/events</code> returned HTTP 503 for 15 minutes.
@@ -180,7 +180,6 @@ import {
   AlertDescription,
   AlertHeader,
   AlertTitle,
-  Badge,
   Button
 } from '@pact-design/react'
 
@@ -189,7 +188,7 @@ import {
   header={
     <>
       <AlertTitle as="h3">Release v2.14.0</AlertTitle>
-      <Badge size="xs" tone="info">Scheduled</Badge>
+      <span>Sunday 02:00 UTC</span>
     </>
   }
   closable
@@ -200,7 +199,7 @@ import {
 <Alert tone="danger">
   <AlertHeader>
     <AlertTitle as="h3">Webhook Delivery Retries Exhausted</AlertTitle>
-    <Badge size="xs" tone="danger">3 failed</Badge>
+    <span>3 failed</span>
   </AlertHeader>
   <AlertDescription>
     Endpoint returned HTTP 503 for 15 minutes.
