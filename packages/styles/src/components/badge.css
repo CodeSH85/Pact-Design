@@ -1,3 +1,19 @@
+:where([dir="rtl"]) {
+  --_badge-dir: -1;
+}
+
+:where([dir="ltr"]) {
+  --_badge-dir: 1;
+}
+
+.pd-badge-anchor {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+
 .pd-badge {
   --_bg: var(--_tone-subtle-bg);
   --_fg: var(--_tone-subtle-fg);
@@ -9,7 +25,7 @@
   flex-shrink: 0;
   white-space: nowrap;
   user-select: none;
-  border-radius: var(--pd-system-radius-2xs);
+  border-radius: var(--pd-component-badge-radius);
   border: var(--pd-system-border-width-sm) solid var(--_border);
   background-color: var(--_bg);
   color: var(--_fg);
@@ -99,14 +115,18 @@
 
   /* Sizes */
   &:where([data-size="xs"]) {
+    --_dot-size: var(--pd-component-badge-dot-size-xs);
+    --_anchored-min-size: var(--pd-component-badge-anchored-size-xs);
     padding-inline: var(--pd-system-spacing-2xs);
-    padding-block: 1px;
+    padding-block: var(--pd-system-spacing-3xs);
     gap: var(--pd-system-spacing-3xs);
     font: var(--pd-system-font-caption-sm);
     letter-spacing: var(--pd-system-font-caption-sm-letter-spacing);
   }
 
   &:where([data-size="sm"], :not([data-size])) {
+    --_dot-size: var(--pd-component-badge-dot-size-sm);
+    --_anchored-min-size: var(--pd-component-badge-anchored-size-sm);
     padding-inline: var(--pd-system-spacing-xs);
     padding-block: var(--pd-system-spacing-3xs);
     gap: var(--pd-system-spacing-2xs);
@@ -115,11 +135,122 @@
   }
 
   &:where([data-size="md"]) {
+    --_dot-size: var(--pd-component-badge-dot-size-md);
+    --_anchored-min-size: var(--pd-component-badge-anchored-size-md);
     padding-inline: var(--pd-system-spacing-sm);
     padding-block: var(--pd-system-spacing-2xs);
     gap: var(--pd-system-spacing-xs);
     font: var(--pd-system-font-label-xs);
     letter-spacing: var(--pd-system-font-label-xs-letter-spacing);
+  }
+
+  /* Dot mode */
+  &:where([data-dot]) {
+    width: var(--_dot-size, var(--pd-component-badge-dot-size-sm));
+    height: var(--_dot-size, var(--pd-component-badge-dot-size-sm));
+    min-width: 0;
+    padding: 0;
+    border-radius: var(--pd-component-badge-radius-pill);
+  }
+
+  /* Anchored (mounted) mode */
+  &:where([data-anchored]) {
+    --_inset-x: 0%;
+    --_inset-y: 0%;
+    --_tx: calc(50% * var(--_badge-dir, 1));
+    --_ty: -50%;
+    --_scale: 1;
+
+    position: absolute;
+    z-index: var(--pd-component-badge-anchored-z-index);
+    pointer-events: none;
+    border-radius: var(--pd-component-badge-radius-pill);
+    box-shadow: 0 0 0 var(--pd-component-badge-anchored-ring-width) var(--pd-component-badge-anchored-ring-color);
+    font-variant-numeric: tabular-nums;
+    transform: translate(
+      calc(var(--_tx) + var(--pd-badge-offset-x, 0px)),
+      calc(var(--_ty) + var(--pd-badge-offset-y, 0px))
+    ) scale(var(--_scale));
+    transition-property: transform, opacity;
+    transition-duration: var(--pd-system-motion-duration-fast);
+    transition-timing-function: var(--pd-system-motion-easing);
+
+    &:where(:not([data-dot])) {
+      min-width: var(--_anchored-min-size, var(--pd-component-badge-anchored-size-sm));
+      height: var(--_anchored-min-size, var(--pd-component-badge-anchored-size-sm));
+      padding-block: 0;
+      line-height: 1;
+    }
+
+    &:where([data-overlap="circular"]) {
+      --_inset-x: 14%;
+      --_inset-y: 14%;
+    }
+
+    &:where([data-placement="top-end"], :not([data-placement])) {
+      inset-block-start: var(--_inset-y);
+      inset-inline-end: var(--_inset-x);
+      --_tx: calc(50% * var(--_badge-dir, 1));
+      --_ty: -50%;
+    }
+
+    &:where([data-placement="top-start"]) {
+      inset-block-start: var(--_inset-y);
+      inset-inline-start: var(--_inset-x);
+      --_tx: calc(-50% * var(--_badge-dir, 1));
+      --_ty: -50%;
+    }
+
+    &:where([data-placement="bottom-end"]) {
+      inset-block-end: var(--_inset-y);
+      inset-inline-end: var(--_inset-x);
+      --_tx: calc(50% * var(--_badge-dir, 1));
+      --_ty: 50%;
+    }
+
+    &:where([data-placement="bottom-start"]) {
+      inset-block-end: var(--_inset-y);
+      inset-inline-start: var(--_inset-x);
+      --_tx: calc(-50% * var(--_badge-dir, 1));
+      --_ty: 50%;
+    }
+
+    &:where([data-placement="top"]) {
+      inset-block-start: 0%;
+      inset-inline-start: 50%;
+      --_tx: calc(-50% * var(--_badge-dir, 1));
+      --_ty: -50%;
+    }
+
+    &:where([data-placement="bottom"]) {
+      inset-block-end: 0%;
+      inset-inline-start: 50%;
+      --_tx: calc(-50% * var(--_badge-dir, 1));
+      --_ty: 50%;
+    }
+
+    &:where([data-placement="start"]) {
+      inset-block-start: 50%;
+      inset-inline-start: 0%;
+      --_tx: calc(-50% * var(--_badge-dir, 1));
+      --_ty: -50%;
+    }
+
+    &:where([data-placement="end"]) {
+      inset-block-start: 50%;
+      inset-inline-end: 0%;
+      --_tx: calc(50% * var(--_badge-dir, 1));
+      --_ty: -50%;
+    }
+
+    &:where([data-invisible]) {
+      --_scale: 0;
+      opacity: 0;
+    }
+  }
+
+  &:where(:not([data-anchored])[data-invisible]) {
+    display: none;
   }
 }
 

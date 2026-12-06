@@ -1,0 +1,173 @@
+.pd-alert {
+  --_bg: var(--_tone-subtle-bg);
+  --_border: var(--_tone-subtle-border);
+  --_fg: var(--_tone-subtle-fg);
+  --_icon: var(--_tone-subtle-icon);
+  --_close-hover: var(--_tone-subtle-close-hover);
+
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: var(--pd-component-alert-container-gap);
+  padding-inline: var(--pd-component-alert-container-padding-x);
+  padding-block: var(--pd-component-alert-container-padding-y);
+  border-radius: var(--pd-component-alert-container-radius);
+  border: var(--pd-system-border-width-sm) solid var(--_border);
+  background-color: var(--_bg);
+  color: var(--_fg);
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--pd-system-motion-duration-fast);
+  transition-timing-function: var(--pd-system-motion-easing);
+
+  /* Tones */
+  &:where([data-tone="info"], :not([data-tone])) {
+    --_tone-subtle-bg: var(--pd-component-alert-tone-info-bg);
+    --_tone-subtle-border: var(--pd-component-alert-tone-info-border);
+    --_tone-subtle-fg: var(--pd-component-alert-tone-info-text);
+    --_tone-subtle-icon: var(--pd-component-alert-tone-info-icon);
+    --_tone-subtle-close-hover: var(--pd-component-alert-tone-info-close-hover);
+    --_tone-solid-bg: var(--pd-component-alert-tone-info-solid-bg);
+    --_tone-solid-fg: var(--pd-component-alert-tone-info-solid-text);
+    --_tone-solid-close-hover: var(--pd-component-alert-tone-info-solid-close-hover);
+    --_tone-outline-fg: var(--pd-component-alert-tone-info-outline-text);
+    --_tone-outline-close-hover: var(--pd-component-alert-tone-info-outline-close-hover);
+  }
+
+  &:where([data-tone="success"]) {
+    --_tone-subtle-bg: var(--pd-component-alert-tone-success-bg);
+    --_tone-subtle-border: var(--pd-component-alert-tone-success-border);
+    --_tone-subtle-fg: var(--pd-component-alert-tone-success-text);
+    --_tone-subtle-icon: var(--pd-component-alert-tone-success-icon);
+    --_tone-subtle-close-hover: var(--pd-component-alert-tone-success-close-hover);
+    --_tone-solid-bg: var(--pd-component-alert-tone-success-solid-bg);
+    --_tone-solid-fg: var(--pd-component-alert-tone-success-solid-text);
+    --_tone-solid-close-hover: var(--pd-component-alert-tone-success-solid-close-hover);
+    --_tone-outline-fg: var(--pd-component-alert-tone-success-outline-text);
+    --_tone-outline-close-hover: var(--pd-component-alert-tone-success-outline-close-hover);
+  }
+
+  &:where([data-tone="warning"]) {
+    --_tone-subtle-bg: var(--pd-component-alert-tone-warning-bg);
+    --_tone-subtle-border: var(--pd-component-alert-tone-warning-border);
+    --_tone-subtle-fg: var(--pd-component-alert-tone-warning-text);
+    --_tone-subtle-icon: var(--pd-component-alert-tone-warning-icon);
+    --_tone-subtle-close-hover: var(--pd-component-alert-tone-warning-close-hover);
+    --_tone-solid-bg: var(--pd-component-alert-tone-warning-solid-bg);
+    --_tone-solid-fg: var(--pd-component-alert-tone-warning-solid-text);
+    --_tone-solid-close-hover: var(--pd-component-alert-tone-warning-solid-close-hover);
+    --_tone-outline-fg: var(--pd-component-alert-tone-warning-outline-text);
+    --_tone-outline-close-hover: var(--pd-component-alert-tone-warning-outline-close-hover);
+  }
+
+  &:where([data-tone="danger"]) {
+    --_tone-subtle-bg: var(--pd-component-alert-tone-danger-bg);
+    --_tone-subtle-border: var(--pd-component-alert-tone-danger-border);
+    --_tone-subtle-fg: var(--pd-component-alert-tone-danger-text);
+    --_tone-subtle-icon: var(--pd-component-alert-tone-danger-icon);
+    --_tone-subtle-close-hover: var(--pd-component-alert-tone-danger-close-hover);
+    --_tone-solid-bg: var(--pd-component-alert-tone-danger-solid-bg);
+    --_tone-solid-fg: var(--pd-component-alert-tone-danger-solid-text);
+    --_tone-solid-close-hover: var(--pd-component-alert-tone-danger-solid-close-hover);
+    --_tone-outline-fg: var(--pd-component-alert-tone-danger-outline-text);
+    --_tone-outline-close-hover: var(--pd-component-alert-tone-danger-outline-close-hover);
+  }
+
+  /* Variants */
+  &:where([data-variant="solid"]) {
+    --_bg: var(--_tone-solid-bg);
+    --_border: transparent;
+    --_fg: var(--_tone-solid-fg);
+    --_icon: var(--_tone-solid-fg);
+    --_close-hover: var(--_tone-solid-close-hover);
+  }
+
+  &:where([data-variant="outline"]) {
+    --_bg: transparent;
+    --_border: var(--_tone-subtle-border);
+    --_fg: var(--_tone-outline-fg);
+    --_icon: var(--_tone-outline-fg);
+    --_close-hover: var(--_tone-outline-close-hover);
+  }
+}
+
+.pd-alert-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--pd-component-alert-icon-size);
+  height: var(--pd-component-alert-icon-size);
+  flex-shrink: 0;
+  margin-block-start: var(--pd-system-spacing-2xs);
+  color: var(--_icon);
+}
+
+.pd-alert-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pd-system-spacing-2xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.pd-alert-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pd-system-spacing-sm);
+  min-width: 0;
+}
+
+.pd-alert-title {
+  margin: 0;
+  font: var(--pd-system-font-label-sm);
+  letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
+  font-weight: var(--pd-system-font-weight-medium);
+  color: inherit;
+}
+
+.pd-alert-description {
+  margin: 0;
+  font: var(--pd-system-font-body-sm);
+  letter-spacing: var(--pd-system-font-body-sm-letter-spacing);
+  color: inherit;
+  opacity: 0.92;
+}
+
+.pd-alert-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--pd-system-spacing-xs);
+  margin-block-start: var(--pd-system-spacing-xs);
+}
+
+.pd-alert-close {
+  --_bg-hover: var(--_close-hover);
+  margin-inline-start: auto;
+  margin-inline-end: calc(var(--pd-system-spacing-xs) * -1);
+  margin-block-start: calc(var(--pd-system-spacing-2xs) * -1);
+  color: inherit;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition-property: opacity, background-color;
+
+  &:where(:hover, [data-hovered]) {
+    opacity: 1;
+    background-color: var(--_close-hover);
+  }
+
+  &:where(:focus-visible, [data-focus-visible]) {
+    opacity: 1;
+  }
+}
+
+.pd-alert-close-icon {
+  width: var(--pd-system-size-icon-xs);
+  height: var(--pd-system-size-icon-xs);
+}
+
+@media (forced-colors: active) {
+  .pd-alert:where([data-variant="solid"]) {
+    border-color: CanvasText;
+  }
+}
