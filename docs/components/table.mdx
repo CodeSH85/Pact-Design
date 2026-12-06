@@ -145,9 +145,7 @@ function SortableTable({ rows }) {
             <TableCell>{item.name}</TableCell>
             <TableCell>{item.region}</TableCell>
             <TableCell align="end">{item.latencyMs} ms</TableCell>
-            <TableCell>
-              <Badge size="xs">{item.status}</Badge>
-            </TableCell>
+            <TableCell>{item.status}</TableCell>
           </TableRow>
         )}
       </TableBody>

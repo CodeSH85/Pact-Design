@@ -4,6 +4,8 @@ eyebrow: "元件"
 description: "可展開與收合的內容區塊，協助隱藏次要細節或進階選項，讓主畫面維持清爽俐落。"
 ---
 
+import { RiAddLine, RiFolderLine, RiSubtractLine } from '@remixicon/react'
+
 <ComponentPreview align="stretch">
   <Disclosure id="advanced" title="Advanced Options" defaultExpanded>
     Expandable panel content hidden when collapsed to keep layouts clean.
@@ -106,60 +108,100 @@ import { Disclosure } from '@pact-design/react'
 </Disclosure>
 ```
 
-## 尺寸與附屬資訊
+## 尺寸
 
-支援 `sm`、`md` 與 `lg` 三種高度密度，並可透過 `extra` 在標頭尾端放入狀態徽章或輔助標記。
+支援 `sm`、`md` 與 `lg` 三種高度與圖示密度，對應側邊屬性面板、標準表單與強調型區塊。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
-    <Disclosure size="sm" title="Compact Density (sm)" extra={<Badge size="xs">3 rules</Badge>}>
+    <Disclosure size="sm" title="Compact Density (sm)">
       Compact trigger height suited for inspector sidebars and dense panels.
     </Disclosure>
-    <Disclosure size="md" title="Default Density (md)" extra={<Badge size="xs" tone="success">Active</Badge>}>
+    <Disclosure size="md" title="Default Density (md)">
       Standard trigger height matching form controls and toolbars.
     </Disclosure>
-    <Disclosure size="lg" title="Spacious Density (lg)" extra={<Badge size="xs" tone="primary">Updated</Badge>}>
+    <Disclosure size="lg" title="Spacious Density (lg)">
       Roomier trigger height for prominent documentation or settings sections.
     </Disclosure>
   </div>
 </ComponentPreview>
 
 ```tsx
-<Disclosure size="sm" title="Compact Density (sm)" extra={<Badge size="xs">3 rules</Badge>}>
+<Disclosure size="sm" title="Compact Density (sm)">
   Compact trigger height suited for inspector sidebars and dense panels.
 </Disclosure>
-<Disclosure size="md" title="Default Density (md)" extra={<Badge size="xs" tone="success">Active</Badge>}>
+<Disclosure size="md" title="Default Density (md)">
   Standard trigger height matching form controls and toolbars.
 </Disclosure>
-<Disclosure size="lg" title="Spacious Density (lg)" extra={<Badge size="xs" tone="primary">Updated</Badge>}>
+<Disclosure size="lg" title="Spacious Density (lg)">
   Roomier trigger height for prominent documentation or settings sections.
 </Disclosure>
 ```
 
-## 自訂標頭與內容結構
+## 自訂標頭與圖示插槽
 
-省略 `title` 屬性即可自行組合 `DisclosureHeader` 與 `DisclosurePanel`，外層 `Disclosure` 設定的 `iconPosition`、`panelIndent` 與 `size` 會自動傳遞至子元件，亦可於子元件單獨覆寫。
+省略 `title` 屬性即可自行組合 `DisclosureHeader`、`DisclosureIcon` 與 `DisclosurePanel`。在 `DisclosureHeader` 內放入 `DisclosureIcon` 插槽時，可自由決定圖示位置、放置靜態裝飾圖示並透過 `rotate={false}` 關閉旋轉，或傳入狀態函式依展開狀態切換不同圖示。
 
 <ComponentPreview align="stretch">
-  <Disclosure iconPosition="start" panelIndent defaultExpanded>
-    <DisclosureHeader extra={<Badge size="xs" tone="info">Custom</Badge>}>
-      Custom Header
-    </DisclosureHeader>
-    <DisclosurePanel className="bg-layer-2">
-      Custom panel styled independently via <code>DisclosurePanel</code>.
-    </DisclosurePanel>
-  </Disclosure>
+  <div className="flex flex-col gap-md">
+    <Disclosure panelIndent defaultExpanded>
+      <DisclosureHeader>
+        <DisclosureIcon rotate={false}>
+          <RiFolderLine />
+        </DisclosureIcon>
+        Workspace Files
+        <DisclosureIcon />
+      </DisclosureHeader>
+      <DisclosurePanel>
+        Combine a static leading icon with the default rotating chevron slot.
+      </DisclosurePanel>
+    </Disclosure>
+
+    <Disclosure panelIndent>
+      <DisclosureHeader>
+        <DisclosureIcon>
+          {({ isExpanded }) => (isExpanded ? <RiSubtractLine /> : <RiAddLine />)}
+        </DisclosureIcon>
+        State-Aware Icon Slot
+      </DisclosureHeader>
+      <DisclosurePanel className="bg-layer-2">
+        Swap icons dynamically using the disclosure render state inside <code>DisclosureIcon</code>.
+      </DisclosurePanel>
+    </Disclosure>
+  </div>
 </ComponentPreview>
 
 ```tsx
-import { Badge, Disclosure, DisclosureHeader, DisclosurePanel } from '@pact-design/react'
+import { RiAddLine, RiFolderLine, RiSubtractLine } from '@remixicon/react'
+import {
+  Disclosure,
+  DisclosureHeader,
+  DisclosureIcon,
+  DisclosurePanel
+} from '@pact-design/react'
 
-<Disclosure iconPosition="start" panelIndent defaultExpanded>
-  <DisclosureHeader extra={<Badge size="xs" tone="info">Custom</Badge>}>
-    Custom Header
+<Disclosure panelIndent defaultExpanded>
+  <DisclosureHeader>
+    <DisclosureIcon rotate={false}>
+      <RiFolderLine />
+    </DisclosureIcon>
+    Workspace Files
+    <DisclosureIcon />
+  </DisclosureHeader>
+  <DisclosurePanel>
+    Combine a static leading icon with the default rotating chevron slot.
+  </DisclosurePanel>
+</Disclosure>
+
+<Disclosure panelIndent>
+  <DisclosureHeader>
+    <DisclosureIcon>
+      {({ isExpanded }) => (isExpanded ? <RiSubtractLine /> : <RiAddLine />)}
+    </DisclosureIcon>
+    State-Aware Icon Slot
   </DisclosureHeader>
   <DisclosurePanel className="bg-layer-2">
-    Custom panel styled independently via <code>DisclosurePanel</code>.
+    Swap icons dynamically using the disclosure render state inside DisclosureIcon.
   </DisclosurePanel>
 </Disclosure>
 ```
@@ -176,8 +218,7 @@ import { Badge, Disclosure, DisclosureHeader, DisclosurePanel } from '@pact-desi
 | `iconPosition` | `'start' \| 'end'` | `'end'` | 展開箭頭圖示位於標頭起始端或尾端。 |
 | `panelIndent` | `boolean \| 'sm' \| 'md' \| 'lg'` | `false` | 控制內容面板起始端縮排；設為 `true` 時會自動對齊起始圖示後的標題文字。 |
 | `hideIcon` | `boolean` | `false` | 隱藏預設展開箭頭圖示。 |
-| `extra` | `ReactNode` | `—` | 顯示於標頭尾端的附屬內容，例如徽章或狀態提示。 |
-| `icons` | `{ chevron?: IconSlot }` | `—` | 自訂展開箭頭圖示元件或元素。 |
+| `icons` | `{ chevron?: IconSlot }` | `—` | 使用 `title` 簡寫模式時自訂展開箭頭圖示元件或元素。 |
 | `isExpanded` / `defaultExpanded` | `boolean` | `false` | 受控或預設的展開狀態。 |
 | `onExpandedChange` | `(isExpanded: boolean) => void` | `—` | 展開或收合狀態改變時觸發的回呼函式。 |
 | `isDisabled` | `boolean` | `false` | 是否停用展開與收合操作。 |
@@ -187,5 +228,6 @@ import { Badge, Disclosure, DisclosureHeader, DisclosurePanel } from '@pact-desi
 
 ### 子元件
 
-- **`DisclosureHeader`**：包含標題文字、選用 `extra` 附屬內容與旋轉展開箭頭的觸發標頭，支援 `iconPosition`、`hideIcon`、`size` 與 `icons` 覆寫。
+- **`DisclosureHeader`**：觸發折疊面板的標頭按鈕容器，支援直接放入 `DisclosureIcon` 插槽自訂圖示區域，亦支援 `iconPosition`、`hideIcon`、`size` 與 `icons` 覆寫。
+- **`DisclosureIcon`**：用於 `DisclosureHeader` 內的圖示插槽元件；省略子元素時渲染預設旋轉箭頭，支援 `rotate` 控制展開旋轉，並可傳入 `({ isExpanded }) => ReactNode` 依展開狀態切換圖示。
 - **`DisclosurePanel`**：可收合的內容面板區域，支援透過 `indent` 單獨覆寫縮排設定。
