@@ -1,14 +1,20 @@
 import { colorMap, dim, shadowRef, zIndexRef } from './helpers.ts'
 
-type ToastSemanticTone = 'info' | 'success' | 'warning' | 'danger'
+type ToastSemanticColor = 'info' | 'success' | 'warning' | 'danger'
 
-function semanticTone(tone: ToastSemanticTone) {
+function semanticColor(color: ToastSemanticColor) {
   return colorMap({
-    bg: `pd.system.color.${tone}.subtle`,
-    border: `pd.system.color.${tone}.border.$root`,
-    text: `pd.system.color.on-${tone}.subtle`,
-    icon: `pd.system.color.${tone}.text.$root`,
-    'close-hover': `pd.system.color.${tone}.muted`
+    bg: `pd.system.color.${color}.subtle`,
+    border: `pd.system.color.${color}.border.$root`,
+    text: `pd.system.color.on-${color}.subtle`,
+    icon: `pd.system.color.${color}.text.$root`,
+    'close-hover': `pd.system.color.${color}.muted`,
+    'solid-bg': `pd.system.color.${color}.$root`,
+    'solid-text': `pd.system.color.on-${color}.$root`,
+    'solid-close-hover': `pd.system.color.${color}.strong`,
+    'outline-bg': 'pd.system.color.surface.elevated',
+    'outline-text': `pd.system.color.${color}.text.$root`,
+    'outline-close-hover': `pd.system.color.${color}.subtle`
   })
 }
 
@@ -21,17 +27,23 @@ export const toastTokens = {
     shadow: shadowRef('pd.system.elevation.lg'),
     'z-index': zIndexRef('pd.system.elevation.z.toast')
   },
-  tone: {
-    default: colorMap({
+  color: {
+    neutral: colorMap({
       bg: 'pd.system.color.surface.elevated',
       border: 'pd.system.color.border.$root',
       text: 'pd.system.color.fg.$root',
       icon: 'pd.system.color.fg.subtle',
-      'close-hover': 'pd.system.color.surface.layer-2.hover'
+      'close-hover': 'pd.system.color.surface.layer-2.hover',
+      'solid-bg': 'pd.system.color.neutral.$root',
+      'solid-text': 'pd.system.color.on-neutral.$root',
+      'solid-close-hover': 'pd.system.color.neutral.strong',
+      'outline-bg': 'pd.system.color.surface.elevated',
+      'outline-text': 'pd.system.color.fg.$root',
+      'outline-close-hover': 'pd.system.color.surface.layer-2.hover'
     }),
-    info: semanticTone('info'),
-    success: semanticTone('success'),
-    warning: semanticTone('warning'),
-    danger: semanticTone('danger')
+    info: semanticColor('info'),
+    success: semanticColor('success'),
+    warning: semanticColor('warning'),
+    danger: semanticColor('danger')
   }
 } as const
