@@ -21,7 +21,7 @@ import { RiComputerLine, RiMoonLine, RiSunLine } from '@remixicon/react'
       { type: 'separator' },
       { label: 'Disabled Item', disabled: true },
       { type: 'separator' },
-      { label: 'Delete All', tone: 'danger', shortcut: '⌘⌫' }
+      { label: 'Delete All', color: 'danger', shortcut: '⌘⌫' }
     ]}
   />
 </ComponentPreview>
@@ -43,7 +43,7 @@ import { Menu } from '@pact-design/react'
     { type: 'separator' },
     { label: 'Disabled Item', disabled: true },
     { type: 'separator' },
-    { label: 'Delete All', tone: 'danger', shortcut: '⌘⌫', onClick: () => {} }
+    { label: 'Delete All', color: 'danger', shortcut: '⌘⌫', onClick: () => {} }
   ]}
 />
 ```
@@ -59,7 +59,7 @@ import { Menu } from '@pact-design/react'
 透過組合 `Menu`、`MenuPopover`、`MenuList`、`MenuSection`、`MenuHeader`、`MenuItem` 與 `MenuSeparator`，可自由搭配任意觸發按鈕並控制展開對齊位置。
 
 <ComponentPreview>
-  <Menu trigger={<Button variant="primary">Custom Trigger</Button>}>
+  <Menu trigger={<Button>Custom Trigger</Button>}>
     <MenuPopover placement="bottom end">
       <MenuList>
         <MenuSection>
@@ -68,7 +68,7 @@ import { Menu } from '@pact-design/react'
           <MenuItem id="default" shortcut="⌘2">Default</MenuItem>
         </MenuSection>
         <MenuSeparator />
-        <MenuItem id="delete" tone="danger">Clear Cache</MenuItem>
+        <MenuItem id="delete" color="danger">Clear Cache</MenuItem>
       </MenuList>
     </MenuPopover>
   </Menu>
@@ -86,7 +86,7 @@ import {
   MenuSeparator
 } from '@pact-design/react'
 
-<Menu trigger={<Button variant="primary">Custom Trigger</Button>}>
+<Menu trigger={<Button>Custom Trigger</Button>}>
   <MenuPopover placement="bottom end">
     <MenuList>
       <MenuSection>
@@ -95,7 +95,7 @@ import {
         <MenuItem id="default" shortcut="⌘2">Default</MenuItem>
       </MenuSection>
       <MenuSeparator />
-      <MenuItem id="delete" tone="danger">Clear Cache</MenuItem>
+      <MenuItem id="delete" color="danger">Clear Cache</MenuItem>
     </MenuList>
   </MenuPopover>
 </Menu>
@@ -108,7 +108,7 @@ import {
 <ComponentPreview>
   <Menu
     trigger={(
-      <Button variant="secondary" size="sm" icon aria-label="切換主題">
+      <Button variant="subtle" color="neutral" size="sm" icon aria-label="切換主題">
         <RiSunLine />
       </Button>
     )}
@@ -129,7 +129,7 @@ import { RiComputerLine, RiMoonLine, RiSunLine } from '@remixicon/react'
 
 <Menu
   trigger={(
-    <Button variant="secondary" size="sm" icon aria-label="切換主題">
+    <Button variant="subtle" color="neutral" size="sm" icon aria-label="切換主題">
       <RiSunLine />
     </Button>
   )}
@@ -163,7 +163,7 @@ import { RiComputerLine, RiMoonLine, RiSunLine } from '@remixicon/react'
 | :--- | :--- | :--- | :--- |
 | `id` | `Key` | `—` | 項目識別鍵，搭配 `MenuList` 的 `selectionMode` 與 `selectedKeys` 使用。 |
 | `icon` | `ReactNode` | `—` | 顯示於項目文字左側的前置圖示（自動縮放至 `16px`）。 |
-| `tone` | `'default' \| 'danger'` | `'default'` | 設為 `danger` 時以危險語意色提示高風險操作。 |
+| `color` | `'neutral' \| 'danger'` | `'neutral'` | 設為 `danger` 時以危險語意色提示高風險操作。 |
 | `shortcut` | `string` | `—` | 顯示於項目右側的鍵盤快捷鍵提示。 |
 | `isDisabled` | `boolean` | `false` | 是否停用該選單項目。 |
 | `onAction` | `() => void` | `—` | 使用者點選該項目時觸發的回呼函式。 |

@@ -24,16 +24,16 @@ import { FileTrigger } from '@pact-design/react'
 
 ## 樣式與尺寸
 
-直接透過 `variant`、`size` 與 `label` 調整內建按鈕的外觀，並可搭配 `allowsMultiple` 開放一次選取多個檔案。
+直接透過 `variant`、`color`、`size` 與 `label` 調整內建按鈕的外觀，並可搭配 `allowsMultiple` 開放一次選取多個檔案。
 
 <ComponentPreview>
-  <FileTrigger variant="primary" size="sm" label="Primary (sm)" acceptedFileTypes={['.json']} />
-  <FileTrigger variant="subtle" size="md" label="Subtle (multiple)" allowsMultiple acceptedFileTypes={['image/*']} />
+  <FileTrigger variant="solid" color="primary" size="sm" label="Solid Primary (sm)" acceptedFileTypes={['.json']} />
+  <FileTrigger variant="subtle" color="info" size="md" label="Subtle Info (multiple)" allowsMultiple acceptedFileTypes={['image/*']} />
 </ComponentPreview>
 
 ```tsx
-<FileTrigger variant="primary" size="sm" label="Primary (sm)" acceptedFileTypes={['.json']} />
-<FileTrigger variant="subtle" size="md" label="Subtle (multiple)" allowsMultiple acceptedFileTypes={['image/*']} />
+<FileTrigger variant="solid" color="primary" size="sm" label="Solid Primary (sm)" acceptedFileTypes={['.json']} />
+<FileTrigger variant="subtle" color="info" size="md" label="Subtle Info (multiple)" allowsMultiple acceptedFileTypes={['image/*']} />
 ```
 
 ## 自訂觸發元件
@@ -42,7 +42,7 @@ import { FileTrigger } from '@pact-design/react'
 
 <ComponentPreview>
   <FileTrigger acceptedFileTypes={['.svg']}>
-    <Button variant="ghost" size="sm">Attach SVG</Button>
+    <Button variant="ghost" color="neutral" size="sm">Attach SVG</Button>
   </FileTrigger>
 </ComponentPreview>
 
@@ -50,7 +50,7 @@ import { FileTrigger } from '@pact-design/react'
 import { Button, FileTrigger } from '@pact-design/react'
 
 <FileTrigger acceptedFileTypes={['.svg']}>
-  <Button variant="ghost" size="sm">Attach SVG</Button>
+  <Button variant="ghost" color="neutral" size="sm">Attach SVG</Button>
 </FileTrigger>
 ```
 
@@ -61,7 +61,8 @@ import { Button, FileTrigger } from '@pact-design/react'
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `'Choose file'` | 使用內建按鈕時顯示的文字內容。 |
-| `variant` | `'primary' \| 'secondary' \| 'subtle' \| 'ghost' \| 'danger'` | `'secondary'` | 內建按鈕的視覺樣式。 |
+| `variant` | `'solid' \| 'subtle' \| 'outline' \| 'ghost' \| 'link'` | `'subtle'` | 內建按鈕的視覺樣式。 |
+| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 內建按鈕的語意色彩角色。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 內建按鈕的高度尺寸。 |
 | `icon` | `ReactNode` | 預設上傳圖示 | 替換內建按鈕左側的圖示。 |
 | `acceptedFileTypes` | `string[]` | `—` | 允許選擇的副檔名或 MIME 類型清單，例如 `['.json', 'image/*']`。 |

@@ -5,7 +5,7 @@ description: "依附於觸發按鈕周圍展開的輕量浮動容器，適合承
 ---
 
 <ComponentPreview>
-  <Popover trigger={<Button variant="secondary">Open Popover</Button>}>
+  <Popover trigger={<Button variant="subtle" color="neutral">Open Popover</Button>}>
     <div className="flex flex-col gap-xs p-xs max-w-64">
       <span className="text-label-sm font-bold text-fg">Popover Title</span>
       <p className="text-caption-md text-fg-subtle m-0">
@@ -18,7 +18,7 @@ description: "依附於觸發按鈕周圍展開的輕量浮動容器，適合承
 ```tsx
 import { Button, Popover } from '@pact-design/react'
 
-<Popover trigger={<Button variant="secondary">Open Popover</Button>}>
+<Popover trigger={<Button variant="subtle" color="neutral">Open Popover</Button>}>
   <div className="flex flex-col gap-xs p-xs">
     <span className="text-label-sm font-bold text-fg">Popover Title</span>
     <p>Contextual content anchored relative to its trigger element.</p>
@@ -38,13 +38,13 @@ import { Button, Popover } from '@pact-design/react'
 
 <ComponentPreview>
   <Popover
-    trigger={<Button variant="secondary" size="sm">Top + Arrow</Button>}
+    trigger={<Button variant="subtle" color="neutral" size="sm">Top + Arrow</Button>}
     contentProps={{ placement: 'top', showArrow: true, offset: 10 }}
   >
     <div className="p-xs text-caption-md text-fg">placement="top" showArrow</div>
   </Popover>
   <Popover
-    trigger={<Button variant="secondary" size="sm">Right</Button>}
+    trigger={<Button variant="subtle" color="neutral" size="sm">Right</Button>}
     contentProps={{ placement: 'right', offset: 8 }}
   >
     <div className="p-xs text-caption-md text-fg">placement="right"</div>
@@ -53,14 +53,14 @@ import { Button, Popover } from '@pact-design/react'
 
 ```tsx
 <Popover
-  trigger={<Button variant="secondary" size="sm">Top + Arrow</Button>}
+  trigger={<Button variant="subtle" color="neutral" size="sm">Top + Arrow</Button>}
   contentProps={{ placement: 'top', showArrow: true, offset: 10 }}
 >
   <div className="p-xs">placement="top" showArrow</div>
 </Popover>
 
 <Popover
-  trigger={<Button variant="secondary" size="sm">Right</Button>}
+  trigger={<Button variant="subtle" color="neutral" size="sm">Right</Button>}
   contentProps={{ placement: 'right', offset: 8 }}
 >
   <div className="p-xs">placement="right"</div>

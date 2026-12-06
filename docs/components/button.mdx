@@ -1,54 +1,91 @@
 ---
 title: "Button 按鈕"
 eyebrow: "元件"
-description: "按鈕用於觸發即時操作，協助使用者快速辨識畫面中的主要與次要行動。"
+description: "按鈕用於觸發即時操作，透過視覺樣式與語意色彩的組合，協助使用者快速辨識畫面中的主要與次要行動。"
 ---
 
 import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@remixicon/react'
 
 <ComponentPreview>
-  <Button variant="primary">Primary Button</Button>
+  <Button>Primary Button</Button>
 </ComponentPreview>
 
 ```tsx
 import { Button } from '@pact-design/react'
 
-<Button variant="primary">Primary Button</Button>
+<Button>Primary Button</Button>
 ```
 
 ## 何時使用
 
 按鈕用來標記單一明確的操作命令，當使用者點擊或透過鍵盤觸發時執行對應動作。
 
-Pact Design 提供六種視覺層級的按鈕，依操作重要性由高至低安排：
+Pact Design 將按鈕的外觀拆分為 `variant` 視覺樣式與 `color` 語意色彩兩個正交維度：
 
-- **主要按鈕 `primary`**：用於區域內最核心的行動點，同一操作區域建議只保留一個主要按鈕。
-- **次要按鈕 `secondary`**：用於一般輔助操作，或與主要按鈕並列呈現的取消、重設等動作。
-- **柔和按鈕 `subtle`**：以低對比底色呈現，適合工具列中不希望過度搶戲的常用動作。
-- **幽靈按鈕 `ghost`**：平時無邊框與底色，僅於互動時浮現回饋，適合高密度表格列或卡片角落的輕量操作。
-- **連結按鈕 `link`**：以文字連結樣式呈現，適合內嵌於段落或頁面角落的次要導覽操作。
-- **危險按鈕 `danger`**：用於刪除、停用權限或無法復原的風險操作，通常建議搭配二次確認流程。
+- **`solid`**：實心高對比填色，適合區域內最核心的行動點，同一操作區域建議只保留一個主要實心按鈕。
+- **`subtle`**：帶細邊框的柔和底色，適合次要操作、工具列按鈕或與主要按鈕並列的輔助動作。
+- **`outline`**：透明底色搭配清晰邊框，於懸停時浮現柔和底色回饋。
+- **`ghost`**：平時無邊框與底色，僅於互動時浮現回饋，適合高密度表格列或卡片角落的輕量操作。
+- **`link`**：以文字連結樣式呈現，適合內嵌於段落或頁面角落的次要導覽操作。
 
-## 視覺層級
+## 視覺樣式
 
-透過 `variant` 切換六種語意與視覺權重，協助使用者一眼分辨操作優先順序。
+透過 `variant` 切換 `solid`、`subtle`、`outline`、`ghost` 與 `link` 五種表面處理方式，預設為 `solid`。
 
 <ComponentPreview>
-  <Button variant="primary">Primary</Button>
-  <Button variant="secondary">Secondary</Button>
+  <Button variant="solid">Solid</Button>
   <Button variant="subtle">Subtle</Button>
+  <Button variant="outline">Outline</Button>
   <Button variant="ghost">Ghost</Button>
   <Button variant="link">Link</Button>
-  <Button variant="danger">Danger</Button>
 </ComponentPreview>
 
 ```tsx
-<Button variant="primary">Primary</Button>
-<Button variant="secondary">Secondary</Button>
+<Button variant="solid">Solid</Button>
 <Button variant="subtle">Subtle</Button>
+<Button variant="outline">Outline</Button>
 <Button variant="ghost">Ghost</Button>
 <Button variant="link">Link</Button>
-<Button variant="danger">Danger</Button>
+```
+
+## 語意色彩
+
+透過 `color` 指定 `primary`、`secondary`、`neutral`、`info`、`success`、`warning` 與 `danger` 七種語意色彩，預設為 `primary`，並可與任意 `variant` 自由組合。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col gap-sm">
+    <div className="flex flex-wrap items-center gap-xs">
+      <Button color="primary">Primary</Button>
+      <Button color="secondary">Secondary</Button>
+      <Button color="neutral">Neutral</Button>
+      <Button color="info">Info</Button>
+      <Button color="success">Success</Button>
+      <Button color="warning">Warning</Button>
+      <Button color="danger">Danger</Button>
+    </div>
+    <div className="flex flex-wrap items-center gap-xs">
+      <Button variant="subtle" color="neutral">Subtle Neutral</Button>
+      <Button variant="outline" color="neutral">Outline Neutral</Button>
+      <Button variant="ghost" color="neutral">Ghost Neutral</Button>
+      <Button variant="subtle" color="danger">Subtle Danger</Button>
+      <Button variant="outline" color="danger">Outline Danger</Button>
+      <Button variant="ghost" color="danger">Ghost Danger</Button>
+    </div>
+  </div>
+</ComponentPreview>
+
+```tsx
+<Button color="primary">Primary</Button>
+<Button color="secondary">Secondary</Button>
+<Button color="neutral">Neutral</Button>
+<Button color="info">Info</Button>
+<Button color="success">Success</Button>
+<Button color="warning">Warning</Button>
+<Button color="danger">Danger</Button>
+
+<Button variant="subtle" color="neutral">Subtle Neutral</Button>
+<Button variant="outline" color="neutral">Outline Neutral</Button>
+<Button variant="ghost" color="danger">Ghost Danger</Button>
 ```
 
 ## 尺寸
@@ -56,19 +93,19 @@ Pact Design 提供六種視覺層級的按鈕，依操作重要性由高至低�
 提供從超緊湊 `xs` 到寬大 `xl` 共五種高度尺寸，方便按鈕與同一列上的輸入框、下拉選單精準對齊。
 
 <ComponentPreview>
-  <Button variant="secondary" size="xs">XS</Button>
-  <Button variant="secondary" size="sm">SM</Button>
-  <Button variant="secondary" size="md">MD</Button>
-  <Button variant="secondary" size="lg">LG</Button>
-  <Button variant="secondary" size="xl">XL</Button>
+  <Button variant="subtle" color="neutral" size="xs">XS</Button>
+  <Button variant="subtle" color="neutral" size="sm">SM</Button>
+  <Button variant="subtle" color="neutral" size="md">MD</Button>
+  <Button variant="subtle" color="neutral" size="lg">LG</Button>
+  <Button variant="subtle" color="neutral" size="xl">XL</Button>
 </ComponentPreview>
 
 ```tsx
-<Button variant="secondary" size="xs">XS</Button>
-<Button variant="secondary" size="sm">SM</Button>
-<Button variant="secondary" size="md">MD</Button>
-<Button variant="secondary" size="lg">LG</Button>
-<Button variant="secondary" size="xl">XL</Button>
+<Button variant="subtle" color="neutral" size="xs">XS</Button>
+<Button variant="subtle" color="neutral" size="sm">SM</Button>
+<Button variant="subtle" color="neutral" size="md">MD</Button>
+<Button variant="subtle" color="neutral" size="lg">LG</Button>
+<Button variant="subtle" color="neutral" size="xl">XL</Button>
 ```
 
 ## 圓角
@@ -76,32 +113,32 @@ Pact Design 提供六種視覺層級的按鈕，依操作重要性由高至低�
 預設採用俐落小圓角 `sm`，亦可依版面需求調整為直角或完全圓角的膠囊外觀。
 
 <ComponentPreview>
-  <Button variant="secondary" radius="none">None</Button>
-  <Button variant="secondary" radius="sm">SM</Button>
-  <Button variant="secondary" radius="lg">LG</Button>
-  <Button variant="secondary" radius="full">Full</Button>
+  <Button variant="subtle" color="neutral" radius="none">None</Button>
+  <Button variant="subtle" color="neutral" radius="sm">SM</Button>
+  <Button variant="subtle" color="neutral" radius="lg">LG</Button>
+  <Button variant="subtle" color="neutral" radius="full">Full</Button>
 </ComponentPreview>
 
 ```tsx
-<Button variant="secondary" radius="none">None</Button>
-<Button variant="secondary" radius="sm">SM</Button>
-<Button variant="secondary" radius="lg">LG</Button>
-<Button variant="secondary" radius="full">Full</Button>
+<Button variant="subtle" color="neutral" radius="none">None</Button>
+<Button variant="subtle" color="neutral" radius="sm">SM</Button>
+<Button variant="subtle" color="neutral" radius="lg">LG</Button>
+<Button variant="subtle" color="neutral" radius="full">Full</Button>
 ```
 
-## 圖示與連結按鈕 (`icon` / `href`)
+## 圖示與連結按鈕
 
-按鈕內嵌 `<svg>` 圖示時會依 `size` 自動縮放尺寸；設定 `icon` 布林屬性即可呈現等寬高的正方形純圖示按鈕。若同時傳入 `href`，元件底層會改為渲染無障礙原生 `<a>` 連結。
+按鈕內嵌圖示時會依 `size` 自動縮放尺寸；設定 `icon` 布林屬性即可呈現等寬高的正方形純圖示按鈕。若同時傳入 `href`，元件底層會改為渲染無障礙原生連結。
 
 <ComponentPreview>
-  <Button variant="primary"><RiAddLine />新增項目</Button>
-  <Button variant="secondary" size="xs" icon aria-label="設定">
+  <Button><RiAddLine />新增項目</Button>
+  <Button variant="subtle" color="neutral" size="xs" icon aria-label="設定">
     <RiSettings3Line />
   </Button>
-  <Button variant="secondary" size="sm" icon aria-label="設定">
+  <Button variant="subtle" color="neutral" size="sm" icon aria-label="設定">
     <RiSettings3Line />
   </Button>
-  <Button variant="ghost" size="sm" icon href="https://github.com/CodeSH85/Pact-UI" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+  <Button variant="ghost" color="neutral" size="sm" icon href="https://github.com/CodeSH85/Pact-UI" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
     <RiGithubFill />
   </Button>
   <Button variant="link" href="https://github.com/CodeSH85/Pact-UI" target="_blank" rel="noopener noreferrer">GitHub<RiArrowRightUpLine /></Button>
@@ -111,18 +148,19 @@ Pact Design 提供六種視覺層級的按鈕，依操作重要性由高至低�
 import { Button } from '@pact-design/react'
 import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@remixicon/react'
 
-<Button variant="primary"><RiAddLine />新增項目</Button>
+<Button><RiAddLine />新增項目</Button>
 
-<Button variant="secondary" size="xs" icon aria-label="設定">
+<Button variant="subtle" color="neutral" size="xs" icon aria-label="設定">
   <RiSettings3Line />
 </Button>
 
-<Button variant="secondary" size="sm" icon aria-label="設定">
+<Button variant="subtle" color="neutral" size="sm" icon aria-label="設定">
   <RiSettings3Line />
 </Button>
 
 <Button
   variant="ghost"
+  color="neutral"
   size="sm"
   icon
   href="https://github.com/CodeSH85/Pact-UI"
@@ -149,15 +187,15 @@ import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@r
 當前置條件尚未滿足或權限不足時，設定 `disabled` 或 `isDisabled` 可讓按鈕進入停用狀態，阻止點擊與鍵盤觸發。
 
 <ComponentPreview>
-  <Button variant="primary" disabled>Primary</Button>
-  <Button variant="secondary" isDisabled>Secondary</Button>
-  <Button variant="danger" disabled>Danger</Button>
+  <Button disabled>Solid Primary</Button>
+  <Button variant="subtle" color="neutral" isDisabled>Subtle Neutral</Button>
+  <Button color="danger" disabled>Solid Danger</Button>
 </ComponentPreview>
 
 ```tsx
-<Button variant="primary" disabled>Primary</Button>
-<Button variant="secondary" isDisabled>Secondary</Button>
-<Button variant="danger" disabled>Danger</Button>
+<Button disabled>Solid Primary</Button>
+<Button variant="subtle" color="neutral" isDisabled>Subtle Neutral</Button>
+<Button color="danger" disabled>Solid Danger</Button>
 ```
 
 ## API 參考
@@ -166,11 +204,12 @@ import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@r
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `variant` | `'primary' \| 'secondary' \| 'subtle' \| 'ghost' \| 'link' \| 'danger'` | `'primary'` | 按鈕的視覺層級與語意風格。 |
+| `variant` | `'solid' \| 'subtle' \| 'outline' \| 'ghost' \| 'link'` | `'solid'` | 按鈕的表面視覺樣式。 |
+| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'primary'` | 按鈕的語意色彩角色。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 按鈕高度、內距與文字比例。 |
 | `radius` | `'none' \| '2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'sm'` | 按鈕邊框圓角大小。 |
-| `icon` | `boolean` | `false` | 設為 `true` 時將水平內距歸零並固定為等寬高正方形純圖示按鈕（建議搭配 `aria-label`）。 |
-| `href` | `string` | `—` | 傳入網址時底層改為渲染原生 `<a>` 連結，並支援 `target`、`rel` 等連結屬性。 |
+| `icon` | `boolean` | `false` | 設為 `true` 時將水平內距歸零並固定為等寬高正方形純圖示按鈕。 |
+| `href` | `string` | `—` | 傳入網址時底層改為渲染原生連結，並支援 `target`、`rel` 等連結屬性。 |
 | `isDisabled` | `boolean` | `false` | 是否停用互動與鍵盤聚焦。 |
 | `disabled` | `boolean` | `false` | 與 `isDisabled` 等效的停用屬性。 |
 | `onPress` | `(e: PressEvent) => void` | `—` | 滑鼠點擊、觸控或鍵盤觸發時的回呼函式。 |

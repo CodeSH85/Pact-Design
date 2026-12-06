@@ -6,15 +6,15 @@ description: "從螢幕邊緣滑出的抽屜式覆蓋面板，適合呈現詳細
 
 <ComponentPreview>
   <Sheet
-    trigger={<Button variant="secondary">Open Sheet</Button>}
+    trigger={<Button variant="subtle" color="neutral">Open Sheet</Button>}
     position="right"
     size="md"
     title="Item Inspector"
     description="Review and edit item properties without leaving the list."
     footer={(
       <>
-        <Button variant="ghost" size="sm" slot="close">Cancel</Button>
-        <Button variant="primary" size="sm" slot="close">Apply</Button>
+        <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
+        <Button variant="solid" size="sm" slot="close">Apply</Button>
       </>
     )}
   >
@@ -28,15 +28,15 @@ description: "從螢幕邊緣滑出的抽屜式覆蓋面板，適合呈現詳細
 import { Button, Sheet } from '@pact-design/react'
 
 <Sheet
-  trigger={<Button variant="secondary">Open Sheet</Button>}
+  trigger={<Button variant="subtle" color="neutral">Open Sheet</Button>}
   position="right"
   size="md"
   title="Item Inspector"
   description="Review and edit item properties without leaving the list."
   footer={(
     <>
-      <Button variant="ghost" size="sm" slot="close">Cancel</Button>
-      <Button variant="primary" size="sm" slot="close">Apply</Button>
+      <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
+      <Button variant="solid" size="sm" slot="close">Apply</Button>
     </>
   )}
 >
@@ -56,7 +56,7 @@ import { Button, Sheet } from '@pact-design/react'
 
 <ComponentPreview>
   <Sheet
-    trigger={<Button variant="secondary" size="sm">Left</Button>}
+    trigger={<Button variant="subtle" color="neutral" size="sm">Left</Button>}
     position="left"
     size="sm"
     title="Left Sheet"
@@ -64,16 +64,16 @@ import { Button, Sheet } from '@pact-design/react'
     <p className="text-body-sm text-fg m-0">Anchored to the left viewport edge.</p>
   </Sheet>
   <Sheet
-    trigger={<Button variant="secondary" size="sm">Bottom</Button>}
+    trigger={<Button variant="subtle" color="neutral" size="sm">Bottom</Button>}
     position="bottom"
     size="sm"
     title="Bottom Sheet"
-    footer={<Button variant="primary" size="sm" slot="close">Done</Button>}
+    footer={<Button variant="solid" size="sm" slot="close">Done</Button>}
   >
     <p className="text-body-sm text-fg m-0">Slides upward from the bottom edge.</p>
   </Sheet>
   <Sheet
-    trigger={<Button variant="secondary" size="sm">Top</Button>}
+    trigger={<Button variant="subtle" color="neutral" size="sm">Top</Button>}
     position="top"
     size="sm"
     title="Top Sheet"
@@ -84,7 +84,7 @@ import { Button, Sheet } from '@pact-design/react'
 
 ```tsx
 <Sheet
-  trigger={<Button variant="secondary" size="sm">Left</Button>}
+  trigger={<Button variant="subtle" color="neutral" size="sm">Left</Button>}
   position="left"
   size="sm"
   title="Left Sheet"
@@ -93,17 +93,17 @@ import { Button, Sheet } from '@pact-design/react'
 </Sheet>
 
 <Sheet
-  trigger={<Button variant="secondary" size="sm">Bottom</Button>}
+  trigger={<Button variant="subtle" color="neutral" size="sm">Bottom</Button>}
   position="bottom"
   size="sm"
   title="Bottom Sheet"
-  footer={<Button variant="primary" size="sm" slot="close">Done</Button>}
+  footer={<Button variant="solid" size="sm" slot="close">Done</Button>}
 >
   <p>Slides upward from the bottom edge.</p>
 </Sheet>
 
 <Sheet
-  trigger={<Button variant="secondary" size="sm">Top</Button>}
+  trigger={<Button variant="subtle" color="neutral" size="sm">Top</Button>}
   position="top"
   size="sm"
   title="Top Sheet"
@@ -129,7 +129,7 @@ import { Button, Sheet } from '@pact-design/react'
             </p>
           </SheetBody>
           <SheetFooter>
-            <Button variant="primary" size="sm" slot="close">Close</Button>
+            <Button variant="solid" size="sm" slot="close">Close</Button>
           </SheetFooter>
         </SheetContent>
       </SheetPanel>
@@ -159,7 +159,7 @@ import {
           <p>Control panel, overlay, and footer slots independently.</p>
         </SheetBody>
         <SheetFooter>
-          <Button variant="primary" size="sm" slot="close">Close</Button>
+          <Button variant="solid" size="sm" slot="close">Close</Button>
         </SheetFooter>
       </SheetContent>
     </SheetPanel>

@@ -8,16 +8,16 @@ import { RiRocketLine, RiShieldCheckLine } from '@remixicon/react'
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-sm w-full">
-    <Alert tone="info" title="System Update">
+    <Alert color="info" title="System Update">
       A new runtime version is ready to deploy across staging clusters.
     </Alert>
-    <Alert tone="success" title="Deployment Complete">
+    <Alert color="success" title="Deployment Complete">
       All edge regions synced cleanly with zero dropped requests.
     </Alert>
-    <Alert tone="warning" title="Elevated Latency">
+    <Alert color="warning" title="Elevated Latency">
       Response times in ap-northeast-1 are above the 200ms threshold.
     </Alert>
-    <Alert tone="danger" title="Authentication Failed">
+    <Alert color="danger" title="Authentication Failed">
       API token expired. Rotate credentials before retrying the sync.
     </Alert>
   </div>
@@ -26,16 +26,16 @@ import { RiRocketLine, RiShieldCheckLine } from '@remixicon/react'
 ```tsx
 import { Alert } from '@pact-design/react'
 
-<Alert tone="info" title="System Update">
+<Alert color="info" title="System Update">
   A new runtime version is ready to deploy across staging clusters.
 </Alert>
-<Alert tone="success" title="Deployment Complete">
+<Alert color="success" title="Deployment Complete">
   All edge regions synced cleanly with zero dropped requests.
 </Alert>
-<Alert tone="warning" title="Elevated Latency">
+<Alert color="warning" title="Elevated Latency">
   Response times in ap-northeast-1 are above the 200ms threshold.
 </Alert>
-<Alert tone="danger" title="Authentication Failed">
+<Alert color="danger" title="Authentication Failed">
   API token expired. Rotate credentials before retrying the sync.
 </Alert>
 ```
@@ -52,43 +52,43 @@ import { Alert } from '@pact-design/react'
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-sm w-full">
-    <Alert tone="info" variant="subtle" title="Subtle">
+    <Alert color="info" variant="subtle" title="Subtle">
       Balanced emphasis suited for inline banners and section notices.
     </Alert>
-    <Alert tone="info" variant="solid" title="Solid">
+    <Alert color="info" variant="solid" title="Solid">
       High-contrast fill for critical top-level announcements.
     </Alert>
-    <Alert tone="info" variant="outline" title="Outline">
+    <Alert color="info" variant="outline" title="Outline">
       Lightweight framed notice for dense workspaces and forms.
     </Alert>
   </div>
 </ComponentPreview>
 
 ```tsx
-<Alert tone="info" variant="subtle" title="Subtle">
+<Alert color="info" variant="subtle" title="Subtle">
   Balanced emphasis suited for inline banners and section notices.
 </Alert>
-<Alert tone="info" variant="solid" title="Solid">
+<Alert color="info" variant="solid" title="Solid">
   High-contrast fill for critical top-level announcements.
 </Alert>
-<Alert tone="info" variant="outline" title="Outline">
+<Alert color="info" variant="outline" title="Outline">
   Lightweight framed notice for dense workspaces and forms.
 </Alert>
 ```
 
 ## 自訂圖示與隱藏圖示
 
-預設會依據 `tone` 自動搭配對應的語意圖示。傳入自訂圖示元素或元件即可替換，傳入 `icon={false}` 則可隱藏左側圖示。
+預設會依據 `color` 自動搭配對應的語意圖示。傳入自訂圖示元素或元件即可替換，傳入 `icon={false}` 則可隱藏左側圖示。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-sm w-full">
-    <Alert tone="info" icon={RiRocketLine} title="Canary Rollout Active">
+    <Alert color="info" icon={RiRocketLine} title="Canary Rollout Active">
       Routing 10% of production traffic to revision v2.14.
     </Alert>
-    <Alert tone="success" icon={<RiShieldCheckLine />} title="Audit Passed">
+    <Alert color="success" icon={<RiShieldCheckLine />} title="Audit Passed">
       All token contrast pairs meet target readability thresholds.
     </Alert>
-    <Alert tone="warning" icon={false} title="Compact Notice">
+    <Alert color="warning" icon={false} title="Compact Notice">
       Icon omitted for narrow containers or concise inline summaries.
     </Alert>
   </div>
@@ -97,13 +97,13 @@ import { Alert } from '@pact-design/react'
 ```tsx
 import { RiRocketLine, RiShieldCheckLine } from '@remixicon/react'
 
-<Alert tone="info" icon={RiRocketLine} title="Canary Rollout Active">
+<Alert color="info" icon={RiRocketLine} title="Canary Rollout Active">
   Routing 10% of production traffic to revision v2.14.
 </Alert>
-<Alert tone="success" icon={<RiShieldCheckLine />} title="Audit Passed">
+<Alert color="success" icon={<RiShieldCheckLine />} title="Audit Passed">
   All token contrast pairs meet target readability thresholds.
 </Alert>
-<Alert tone="warning" icon={false} title="Compact Notice">
+<Alert color="warning" icon={false} title="Compact Notice">
   Icon omitted for narrow containers or concise inline summaries.
 </Alert>
 ```
@@ -123,13 +123,13 @@ import { Alert, Button } from '@pact-design/react'
 const [open, setOpen] = useState(true)
 
 <Alert
-  tone="warning"
+  color="warning"
   title="API Rate Limit Approaching"
   closable
   isOpen={open}
   onClose={() => setOpen(false)}
   action={
-    <Button size="xs" variant="secondary" onPress={() => setOpen(false)}>
+    <Button size="xs" variant="subtle" color="neutral" onPress={() => setOpen(false)}>
       Acknowledge
     </Button>
   }
@@ -140,12 +140,12 @@ const [open, setOpen] = useState(true)
 
 ## 自訂標頭結構
 
-除了以 `title` 快速顯示純文字標題外，可透過 `header` 屬性插入含狀態標籤的自訂標頭，或直接組合 `AlertHeader`、`AlertTitle`、`AlertDescription` 與 `AlertActions` 彈性編排內容。
+除了以 `title` 快速顯示純文字標題外，可透過 `header` 屬性插入含附屬文字的自訂標頭，或直接組合 `AlertHeader`、`AlertTitle`、`AlertDescription` 與 `AlertActions` 彈性編排內容。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-sm w-full">
     <Alert
-      tone="info"
+      color="info"
       header={
         <>
           <AlertTitle as="h3">Release v2.14.0</AlertTitle>
@@ -157,7 +157,7 @@ const [open, setOpen] = useState(true)
       Maintenance window begins Sunday at 02:00 UTC with read-only fallback enabled.
     </Alert>
 
-    <Alert tone="danger">
+    <Alert color="danger">
       <AlertHeader>
         <AlertTitle as="h3">Webhook Delivery Retries Exhausted</AlertTitle>
         <span className="text-caption-sm opacity-75">3 failed</span>
@@ -166,8 +166,8 @@ const [open, setOpen] = useState(true)
         Endpoint <code>https://hooks.workspace.dev/events</code> returned HTTP 503 for 15 minutes.
       </AlertDescription>
       <AlertActions>
-        <Button size="xs" variant="danger">Retry Now</Button>
-        <Button size="xs" variant="ghost">View Logs</Button>
+        <Button size="xs" color="danger">Retry Now</Button>
+        <Button size="xs" variant="ghost" color="neutral">View Logs</Button>
       </AlertActions>
     </Alert>
   </div>
@@ -184,7 +184,7 @@ import {
 } from '@pact-design/react'
 
 <Alert
-  tone="info"
+  color="info"
   header={
     <>
       <AlertTitle as="h3">Release v2.14.0</AlertTitle>
@@ -196,7 +196,7 @@ import {
   Maintenance window begins Sunday at 02:00 UTC with read-only fallback enabled.
 </Alert>
 
-<Alert tone="danger">
+<Alert color="danger">
   <AlertHeader>
     <AlertTitle as="h3">Webhook Delivery Retries Exhausted</AlertTitle>
     <span>3 failed</span>
@@ -205,8 +205,8 @@ import {
     Endpoint returned HTTP 503 for 15 minutes.
   </AlertDescription>
   <AlertActions>
-    <Button size="xs" variant="danger">Retry Now</Button>
-    <Button size="xs" variant="ghost">View Logs</Button>
+    <Button size="xs" color="danger">Retry Now</Button>
+    <Button size="xs" variant="ghost" color="neutral">View Logs</Button>
   </AlertActions>
 </Alert>
 ```
@@ -217,12 +217,12 @@ import {
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `tone` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | 警示的語意狀態與預設圖示角色。 |
+| `color` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | 警示的語意色彩與預設圖示角色。 |
 | `variant` | `'subtle' \| 'solid' \| 'outline'` | `'subtle'` | 警示的底色與邊框視覺層級。 |
 | `title` | `ReactNode` | `—` | 簡寫標題，會自動渲染於標頭區域。 |
 | `header` | `ReactNode` | `—` | 自訂標頭內容，優先於 `title` 並置於橫向排列的標頭列中。 |
 | `action` | `ReactNode` | `—` | 顯示於描述文字下方的操作按鈕區域。 |
-| `icon` | `IconSlot` | 依 `tone` 自動對應 | 覆寫左側狀態圖示，傳入 `false` 或 `null` 可隱藏圖示。 |
+| `icon` | `IconSlot` | 依 `color` 自動對應 | 覆寫左側狀態圖示，傳入 `false` 或 `null` 可隱藏圖示。 |
 | `icons` | `AlertIcons` | `—` | 批次覆寫各語意圖示與關閉按鈕圖示。 |
 | `closable` | `boolean` | `false` | 是否顯示右上角關閉按鈕。 |
 | `isOpen` | `boolean` | `—` | 受控顯示狀態。 |

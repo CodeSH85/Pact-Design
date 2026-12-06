@@ -6,13 +6,13 @@ description: "置中浮現於工作區之上的遮罩式對話視窗，讓使用
 
 <ComponentPreview>
   <Modal
-    trigger={<Button variant="primary">Open Modal</Button>}
+    trigger={<Button variant="solid">Open Modal</Button>}
     title="Publish Release"
     description="Notify all workspace subscribers about this update."
     footer={(
       <>
-        <Button variant="ghost" size="sm" slot="close">Cancel</Button>
-        <Button variant="primary" size="sm" slot="close">Confirm</Button>
+        <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
+        <Button variant="solid" size="sm" slot="close">Confirm</Button>
       </>
     )}
   >
@@ -26,13 +26,13 @@ description: "置中浮現於工作區之上的遮罩式對話視窗，讓使用
 import { Button, Modal } from '@pact-design/react'
 
 <Modal
-  trigger={<Button variant="primary">Open Modal</Button>}
+  trigger={<Button variant="solid">Open Modal</Button>}
   title="Publish Release"
   description="Notify all workspace subscribers about this update."
   footer={(
     <>
-      <Button variant="ghost" size="sm" slot="close">Cancel</Button>
-      <Button variant="primary" size="sm" slot="close">Confirm</Button>
+      <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
+      <Button variant="solid" size="sm" slot="close">Confirm</Button>
     </>
   )}
 >
@@ -53,18 +53,18 @@ import { Button, Modal } from '@pact-design/react'
 <ComponentPreview>
   <Modal
     size="sm"
-    trigger={<Button variant="secondary" size="sm">Size SM</Button>}
+    trigger={<Button variant="subtle" color="neutral" size="sm">Size SM</Button>}
     title="Delete Snapshot?"
     description="This action cannot be undone."
-    footer={<Button variant="danger" size="sm" slot="close">Delete</Button>}
+    footer={<Button color="danger" size="sm" slot="close">Delete</Button>}
   >
     <p className="text-body-sm text-fg m-0">Compact modal width for quick confirmations.</p>
   </Modal>
   <Modal
     size="lg"
-    trigger={<Button variant="secondary" size="sm">Size LG</Button>}
+    trigger={<Button variant="subtle" color="neutral" size="sm">Size LG</Button>}
     title="Change Summary"
-    footer={<Button variant="primary" size="sm" slot="close">Done</Button>}
+    footer={<Button variant="solid" size="sm" slot="close">Done</Button>}
   >
     <p className="text-body-sm text-fg m-0">
       Wider modal container suited for multi-column forms and detailed review checklists.
@@ -75,19 +75,19 @@ import { Button, Modal } from '@pact-design/react'
 ```tsx
 <Modal
   size="sm"
-  trigger={<Button variant="secondary" size="sm">Size SM</Button>}
+  trigger={<Button variant="subtle" color="neutral" size="sm">Size SM</Button>}
   title="Delete Snapshot?"
   description="This action cannot be undone."
-  footer={<Button variant="danger" size="sm" slot="close">Delete</Button>}
+  footer={<Button color="danger" size="sm" slot="close">Delete</Button>}
 >
   <p>Compact modal width for quick confirmations.</p>
 </Modal>
 
 <Modal
   size="lg"
-  trigger={<Button variant="secondary" size="sm">Size LG</Button>}
+  trigger={<Button variant="subtle" color="neutral" size="sm">Size LG</Button>}
   title="Change Summary"
-  footer={<Button variant="primary" size="sm" slot="close">Done</Button>}
+  footer={<Button variant="solid" size="sm" slot="close">Done</Button>}
 >
   <p>Wider modal container suited for multi-column forms and detailed review checklists.</p>
 </Modal>
@@ -108,8 +108,8 @@ import { Button, Modal } from '@pact-design/react'
           showCloseButton={false}
         />
         <ModalFooter>
-          <Button variant="ghost" size="sm" slot="close">Discard</Button>
-          <Button variant="primary" size="sm" slot="close">Save</Button>
+          <Button variant="ghost" color="neutral" size="sm" slot="close">Discard</Button>
+          <Button variant="solid" size="sm" slot="close">Save</Button>
         </ModalFooter>
       </ModalDialog>
     </ModalContent>
@@ -136,8 +136,8 @@ import {
         showCloseButton={false}
       />
       <ModalFooter>
-        <Button variant="ghost" size="sm" slot="close">Discard</Button>
-        <Button variant="primary" size="sm" slot="close">Save</Button>
+        <Button variant="ghost" color="neutral" size="sm" slot="close">Discard</Button>
+        <Button variant="solid" size="sm" slot="close">Save</Button>
       </ModalFooter>
     </ModalDialog>
   </ModalContent>

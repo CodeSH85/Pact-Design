@@ -23,22 +23,26 @@ import { ToggleButton } from '@pact-design/react'
 
 若操作對象屬於表單設定項目且需要搭配說明文字，建議改用 **Switch 開關**。
 
-## 視覺層級
+## 視覺樣式與語意色彩
 
-支援 `secondary`、`ghost` 與 `primary` 三種樣式，點擊即可觀察選取與未選取狀態的視覺差異。
+透過 `variant` 切換 `outline`、`subtle`、`ghost` 與 `solid` 四種外觀，並透過 `color` 設定選取狀態啟用的語意色彩。
 
 <ComponentPreview>
-  <ToggleButton variant="secondary" defaultSelected>Secondary</ToggleButton>
+  <ToggleButton variant="outline" defaultSelected>Outline</ToggleButton>
+  <ToggleButton variant="subtle" defaultSelected>Subtle</ToggleButton>
   <ToggleButton variant="ghost" defaultSelected>Ghost</ToggleButton>
-  <ToggleButton variant="primary" defaultSelected>Primary</ToggleButton>
-  <ToggleButton variant="secondary" disabled>Disabled</ToggleButton>
+  <ToggleButton variant="solid" color="primary" defaultSelected>Solid Primary</ToggleButton>
+  <ToggleButton variant="outline" color="primary" defaultSelected>Outline Primary</ToggleButton>
+  <ToggleButton variant="outline" disabled>Disabled</ToggleButton>
 </ComponentPreview>
 
 ```tsx
-<ToggleButton variant="secondary" defaultSelected>Secondary</ToggleButton>
+<ToggleButton variant="outline" defaultSelected>Outline</ToggleButton>
+<ToggleButton variant="subtle" defaultSelected>Subtle</ToggleButton>
 <ToggleButton variant="ghost" defaultSelected>Ghost</ToggleButton>
-<ToggleButton variant="primary" defaultSelected>Primary</ToggleButton>
-<ToggleButton variant="secondary" disabled>Disabled</ToggleButton>
+<ToggleButton variant="solid" color="primary" defaultSelected>Solid Primary</ToggleButton>
+<ToggleButton variant="outline" color="primary" defaultSelected>Outline Primary</ToggleButton>
+<ToggleButton variant="outline" disabled>Disabled</ToggleButton>
 ```
 
 ## 分段單選與多選
@@ -53,9 +57,9 @@ import { ToggleButton } from '@pact-design/react'
       disallowEmptySelection
       defaultSelectedKeys={['grid']}
     >
-      <ToggleButton id="list" size="sm" variant="primary">List</ToggleButton>
-      <ToggleButton id="grid" size="sm" variant="primary">Grid</ToggleButton>
-      <ToggleButton id="table" size="sm" variant="primary">Table</ToggleButton>
+      <ToggleButton id="list" size="sm" variant="solid" color="primary">List</ToggleButton>
+      <ToggleButton id="grid" size="sm" variant="solid" color="primary">Grid</ToggleButton>
+      <ToggleButton id="table" size="sm" variant="solid" color="primary">Table</ToggleButton>
     </ToggleButtonGroup>
 
     <ToggleButtonGroup
@@ -79,9 +83,9 @@ import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
   disallowEmptySelection
   defaultSelectedKeys={['grid']}
 >
-  <ToggleButton id="list" size="sm" variant="primary">List</ToggleButton>
-  <ToggleButton id="grid" size="sm" variant="primary">Grid</ToggleButton>
-  <ToggleButton id="table" size="sm" variant="primary">Table</ToggleButton>
+  <ToggleButton id="list" size="sm" variant="solid" color="primary">List</ToggleButton>
+  <ToggleButton id="grid" size="sm" variant="solid" color="primary">Grid</ToggleButton>
+  <ToggleButton id="table" size="sm" variant="solid" color="primary">Table</ToggleButton>
 </ToggleButtonGroup>
 
 <ToggleButtonGroup
@@ -95,7 +99,7 @@ import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
 </ToggleButtonGroup>
 ```
 
-## 純圖示切換 (`icon`)
+## 純圖示切換
 
 設定 `icon` 屬性可建立等寬高的工具列圖示切換按鈕，內嵌圖示會依 `size` 自動縮放；搭配 `TooltipTrigger` 使用即可提供明確的功能提示。
 
@@ -103,7 +107,7 @@ import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
   <ToggleButton variant="ghost" size="sm" icon defaultSelected aria-label="書籤">
     <RiBookmarkLine />
   </ToggleButton>
-  <ToggleButton variant="secondary" size="sm" icon aria-label="檢視原始碼">
+  <ToggleButton variant="subtle" size="sm" icon aria-label="檢視原始碼">
     <RiCodeSSlashLine />
   </ToggleButton>
   <ToggleButtonGroup aria-label="Layout" selectionMode="single" defaultSelectedKeys={['grid']}>
@@ -124,7 +128,7 @@ import { RiBookmarkLine, RiCodeSSlashLine, RiLayoutGridLine, RiListCheck } from 
   <RiBookmarkLine />
 </ToggleButton>
 
-<ToggleButton variant="secondary" size="sm" icon aria-label="檢視原始碼">
+<ToggleButton variant="subtle" size="sm" icon aria-label="檢視原始碼">
   <RiCodeSSlashLine />
 </ToggleButton>
 
@@ -144,7 +148,8 @@ import { RiBookmarkLine, RiCodeSSlashLine, RiLayoutGridLine, RiListCheck } from 
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `variant` | `'secondary' \| 'ghost' \| 'primary'` | `'secondary'` | 切換按鈕在未選取與選取狀態下的視覺樣式。 |
+| `variant` | `'outline' \| 'subtle' \| 'ghost' \| 'solid'` | `'outline'` | 切換按鈕在未選取與選取狀態下的視覺樣式。 |
+| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 選取狀態時啟用的語意色彩角色。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 控制項高度與內距大小。 |
 | `radius` | `'none' \| '2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `—` | 自訂邊框圓角，置於群組內時由群組自動銜接。 |
 | `icon` | `boolean` | `false` | 設為 `true` 時將水平內距歸零並固定為等寬高正方形純圖示切換按鈕。 |
