@@ -6,13 +6,13 @@ description: "置中浮現於工作區之上的遮罩式對話視窗，讓使用
 
 <ComponentPreview>
   <Modal
-    trigger={<Button variant="solid">Open Modal</Button>}
+    trigger={<Button variant="solid" color="primary">Open Modal</Button>}
     title="Publish Release"
     description="Notify all workspace subscribers about this update."
     footer={(
       <>
         <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
-        <Button variant="solid" size="sm" slot="close">Confirm</Button>
+        <Button variant="solid" color="primary" size="sm" slot="close">Confirm</Button>
       </>
     )}
   >
@@ -26,13 +26,13 @@ description: "置中浮現於工作區之上的遮罩式對話視窗，讓使用
 import { Button, Modal } from '@pact-design/react'
 
 <Modal
-  trigger={<Button variant="solid">Open Modal</Button>}
+  trigger={<Button variant="solid" color="primary">Open Modal</Button>}
   title="Publish Release"
   description="Notify all workspace subscribers about this update."
   footer={(
     <>
       <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
-      <Button variant="solid" size="sm" slot="close">Confirm</Button>
+      <Button variant="solid" color="primary" size="sm" slot="close">Confirm</Button>
     </>
   )}
 >
@@ -64,7 +64,7 @@ import { Button, Modal } from '@pact-design/react'
     size="lg"
     trigger={<Button variant="subtle" color="neutral" size="sm">Size LG</Button>}
     title="Change Summary"
-    footer={<Button variant="solid" size="sm" slot="close">Done</Button>}
+    footer={<Button variant="solid" color="primary" size="sm" slot="close">Done</Button>}
   >
     <p className="text-body-sm text-fg m-0">
       Wider modal container suited for multi-column forms and detailed review checklists.
@@ -87,7 +87,7 @@ import { Button, Modal } from '@pact-design/react'
   size="lg"
   trigger={<Button variant="subtle" color="neutral" size="sm">Size LG</Button>}
   title="Change Summary"
-  footer={<Button variant="solid" size="sm" slot="close">Done</Button>}
+  footer={<Button variant="solid" color="primary" size="sm" slot="close">Done</Button>}
 >
   <p>Wider modal container suited for multi-column forms and detailed review checklists.</p>
 </Modal>
@@ -109,7 +109,7 @@ import { Button, Modal } from '@pact-design/react'
         />
         <ModalFooter>
           <Button variant="ghost" color="neutral" size="sm" slot="close">Discard</Button>
-          <Button variant="solid" size="sm" slot="close">Save</Button>
+          <Button variant="solid" color="primary" size="sm" slot="close">Save</Button>
         </ModalFooter>
       </ModalDialog>
     </ModalContent>
@@ -137,7 +137,7 @@ import {
       />
       <ModalFooter>
         <Button variant="ghost" color="neutral" size="sm" slot="close">Discard</Button>
-        <Button variant="solid" size="sm" slot="close">Save</Button>
+        <Button variant="solid" color="primary" size="sm" slot="close">Save</Button>
       </ModalFooter>
     </ModalDialog>
   </ModalContent>
