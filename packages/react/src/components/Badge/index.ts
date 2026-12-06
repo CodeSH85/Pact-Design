@@ -1,5 +1,12 @@
 export {
   Badge,
+  formatBadgeContent,
+  resolveBadgePlacement,
+  type BadgeLogicalPlacement,
+  type BadgeOffset,
+  type BadgeOverlap,
+  type BadgePhysicalPlacement,
+  type BadgePlacement,
   type BadgeProps,
   type BadgeSize,
   type BadgeTone,

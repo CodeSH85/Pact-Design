@@ -19,6 +19,7 @@ const require = createRequire(import.meta.url)
 const COMPONENTS = [
   'Button',
   'ToggleButton',
+  'Alert',
   'Badge',
   'Checkbox',
   'Switch',
@@ -54,7 +55,7 @@ const COMPONENTS = [
 ]
 
 const PURE_DISPLAY_COMPONENTS = new Set(['Badge'])
-const CUSTOM_COMPOSED_COMPONENTS = new Set(['Pagination'])
+const CUSTOM_COMPOSED_COMPONENTS = new Set(['Alert', 'Pagination'])
 const HEADLESS_COMPONENTS = new Set(['Virtualizer'])
 
 const DISABLEABLE_COMPONENTS = [

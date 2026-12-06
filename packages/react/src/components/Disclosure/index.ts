@@ -7,9 +7,12 @@ export {
   type DisclosureGroupProps,
   type DisclosureGroupVariant,
   type DisclosureHeaderProps,
+  type DisclosureIconPosition,
   type DisclosureIcons,
+  type DisclosurePanelIndent,
   type DisclosurePanelProps,
   type DisclosureProps,
+  type DisclosureSize,
   type DisclosureVariant
 } from './Disclosure.tsx'
 
