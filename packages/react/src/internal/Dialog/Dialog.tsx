@@ -11,6 +11,7 @@ import {
 import {
   Button,
   type ButtonActionProps,
+  type ButtonColor,
   type ButtonRadius,
   type ButtonSize,
   type ButtonVariant
@@ -39,8 +40,9 @@ export interface DialogIcons {
 }
 
 export interface DialogCloseButtonProps
-  extends Omit<ButtonActionProps, 'variant' | 'size' | 'radius' | 'icon'> {
+  extends Omit<ButtonActionProps, 'variant' | 'color' | 'size' | 'radius' | 'icon'> {
   variant?: ButtonVariant
+  color?: ButtonColor
   size?: ButtonSize
   radius?: ButtonRadius
   icon?: boolean
@@ -50,6 +52,7 @@ export interface DialogCloseButtonProps
 export function DialogCloseButton({
   'aria-label': ariaLabel = 'Close',
   variant = 'ghost',
+  color = 'neutral',
   size = 'xs',
   radius = 'xs',
   icon = true,
@@ -62,6 +65,7 @@ export function DialogCloseButton({
     <Button
       slot="close"
       variant={variant}
+      color={color}
       size={size}
       radius={radius}
       icon={icon}

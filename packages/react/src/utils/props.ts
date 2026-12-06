@@ -4,6 +4,8 @@ import { type IconSlot } from '../icons/types.ts'
 
 export type ControlSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type SelectionMode = 'single' | 'multiple'
+export type PactColor = 'neutral' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger'
+export type PactVariant = 'solid' | 'subtle' | 'outline' | 'ghost'
 
 export function hasSelection(
   state: { value?: unknown, selectedKey?: unknown } | null | undefined

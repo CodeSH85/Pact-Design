@@ -134,7 +134,8 @@ export function Pagination({
   }) => {
     const href = !controlDisabled && !isCurrent && getPageHref ? getPageHref(targetPage) : undefined
     const sharedProps = {
-      variant: isCurrent ? ('primary' as const) : ('ghost' as const),
+      variant: isCurrent ? ('solid' as const) : ('ghost' as const),
+      color: isCurrent ? ('primary' as const) : ('neutral' as const),
       size,
       icon: iconOnly,
       isDisabled: controlDisabled,

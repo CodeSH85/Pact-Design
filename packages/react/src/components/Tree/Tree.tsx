@@ -77,6 +77,7 @@ export function TreeItemContent({ icons, children, ...props }: TreeItemContentPr
             <Button
               slot="chevron"
               variant="ghost"
+              color="neutral"
               size="xs"
               radius="2xs"
               icon

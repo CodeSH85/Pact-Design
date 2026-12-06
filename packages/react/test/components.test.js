@@ -41,6 +41,7 @@ import {
   SearchField,
   Select,
   SelectItem,
+  Separator,
   Switch,
   Table,
   TableBody,
@@ -51,6 +52,7 @@ import {
   TableLayout,
   TableRow,
   TextField,
+  ToggleButton,
   Virtualizer,
   WaterfallLayout
 } from '../dist/index.js'
@@ -600,12 +602,39 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.equal(disabledHtml, isDisabledHtml)
   })
 
-  it('renders Alert with semantic tones, variants, ARIA roles, icon/header customization, and closable state', () => {
+  it('renders Button, ToggleButton, and Separator with unified variant, color, and emphasis attributes', () => {
+    const defaultBtnHtml = renderToStaticMarkup(h(Button, null, 'Save'))
+    assert.match(defaultBtnHtml, /data-variant="solid"/)
+    assert.match(defaultBtnHtml, /data-color="primary"/)
+
+    const ghostDangerBtnHtml = renderToStaticMarkup(
+      h(Button, { variant: 'ghost', color: 'danger' }, 'Delete')
+    )
+    assert.match(ghostDangerBtnHtml, /data-variant="ghost"/)
+    assert.match(ghostDangerBtnHtml, /data-color="danger"/)
+
+    const defaultToggleHtml = renderToStaticMarkup(h(ToggleButton, null, 'Bold'))
+    assert.match(defaultToggleHtml, /data-variant="outline"/)
+    assert.match(defaultToggleHtml, /data-color="neutral"/)
+
+    const solidPrimaryToggleHtml = renderToStaticMarkup(
+      h(ToggleButton, { variant: 'solid', color: 'primary', isSelected: true }, 'Active')
+    )
+    assert.match(solidPrimaryToggleHtml, /data-variant="solid"/)
+    assert.match(solidPrimaryToggleHtml, /data-color="primary"/)
+    assert.match(solidPrimaryToggleHtml, /data-selected="true"/)
+
+    const sepHtml = renderToStaticMarkup(h(Separator, { emphasis: 'strong' }))
+    assert.match(sepHtml, /data-emphasis="strong"/)
+    assert.doesNotMatch(sepHtml, /data-tone=/)
+  })
+
+  it('renders Alert with semantic colors, variants, ARIA roles, icon/header customization, and closable state', () => {
     const infoHtml = renderToStaticMarkup(
-      h(Alert, { tone: 'info', title: 'Scheduled Maintenance' }, 'API writes pause at 02:00 UTC.')
+      h(Alert, { color: 'info', title: 'Scheduled Maintenance' }, 'API writes pause at 02:00 UTC.')
     )
     assert.match(infoHtml, /role="status"/)
-    assert.match(infoHtml, /data-tone="info"/)
+    assert.match(infoHtml, /data-color="info"/)
     assert.match(infoHtml, /data-variant="subtle"/)
     assert.match(infoHtml, /pd-alert-icon/)
     assert.match(infoHtml, /pd-alert-title[^>]*>Scheduled Maintenance</)
@@ -614,7 +643,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
 
     const dangerHtml = renderToStaticMarkup(
       h(Alert, {
-        tone: 'danger',
+        color: 'danger',
         variant: 'solid',
         title: 'Deployment Failed',
         closable: true,
@@ -623,7 +652,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
       }, 'Rolling back to previous revision.')
     )
     assert.match(dangerHtml, /role="alert"/)
-    assert.match(dangerHtml, /data-tone="danger"/)
+    assert.match(dangerHtml, /data-color="danger"/)
     assert.match(dangerHtml, /data-variant="solid"/)
     assert.match(dangerHtml, /data-custom-icon="component"/)
     assert.match(dangerHtml, /aria-label="Dismiss alert"/)
@@ -631,7 +660,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
 
     const noIconCustomHeaderHtml = renderToStaticMarkup(
       h(Alert, {
-        tone: 'success',
+        color: 'success',
         variant: 'outline',
         icon: false,
         header: h('span', { className: 'custom-hdr' }, 'Synced v2.4')
@@ -644,7 +673,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
     const composedHtml = renderToStaticMarkup(
       h(
         Alert,
-        { tone: 'warning', role: 'region', 'aria-label': 'Quota alert' },
+        { color: 'warning', role: 'region', 'aria-label': 'Quota alert' },
         h(AlertHeader, null, h(AlertTitle, { as: 'h3' }, 'Storage at 90%')),
         h(AlertDescription, null, 'Upgrade workspace quota soon.'),
         h(AlertActions, null, h(Button, { size: 'xs' }, 'Upgrade'))
@@ -669,6 +698,13 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.equal(formatBadgeContent(42, 99), 42)
     assert.equal(formatBadgeContent(Number.NaN, 99), null)
 
+    // Default Badge uses solid + primary
+    const defaultBadgeHtml = renderToStaticMarkup(
+      h(Badge, { content: 4 }, h(Button, { variant: 'subtle', color: 'neutral' }, 'Inbox'))
+    )
+    assert.match(defaultBadgeHtml, /data-color="primary"/)
+    assert.match(defaultBadgeHtml, /data-variant="solid"/)
+
     // Anchored counter badge on Button
     const anchoredHtml = renderToStaticMarkup(
       h(
@@ -676,15 +712,16 @@ describe('@pact-design/react component contracts (SSR)', () => {
         {
           content: 120,
           max: 99,
-          tone: 'danger',
+          color: 'danger',
           placement: 'top-right',
           overlap: 'circular',
           offset: [2, -2]
         },
-        h(Button, { variant: 'outline' }, 'Inbox')
+        h(Button, { variant: 'outline', color: 'neutral' }, 'Inbox')
       )
     )
     assert.match(anchoredHtml, /pd-badge-anchor/)
+    assert.match(anchoredHtml, /data-color="danger"/)
     assert.match(anchoredHtml, /data-variant="solid"/)
     assert.match(anchoredHtml, /data-placement="top-end"/)
     assert.match(anchoredHtml, /data-overlap="circular"/)
@@ -693,23 +730,24 @@ describe('@pact-design/react component contracts (SSR)', () => {
 
     // Zero auto-hide vs showZero
     const zeroHiddenHtml = renderToStaticMarkup(
-      h(Badge, { content: 0, tone: 'primary' }, h(Button, null, 'Messages'))
+      h(Badge, { content: 0, color: 'primary' }, h(Button, null, 'Messages'))
     )
     assert.match(zeroHiddenHtml, /data-invisible=""/)
     assert.match(zeroHiddenHtml, /aria-hidden="true"/)
 
     const zeroShownHtml = renderToStaticMarkup(
-      h(Badge, { content: 0, showZero: true, tone: 'primary' }, h(Button, null, 'Messages'))
+      h(Badge, { content: 0, showZero: true, color: 'primary' }, h(Button, null, 'Messages'))
     )
     assert.doesNotMatch(zeroShownHtml, /data-invisible/)
     assert.match(zeroShownHtml, />0<\/span>/)
 
     // Dot badge
     const anchoredDotHtml = renderToStaticMarkup(
-      h(Badge, { dot: true, tone: 'success', placement: 'bottom-left' }, h(Button, { icon: true }, 'N'))
+      h(Badge, { dot: true, color: 'success', placement: 'bottom-left' }, h(Button, { icon: true }, 'N'))
     )
     assert.match(anchoredDotHtml, /pd-badge-anchor/)
     assert.match(anchoredDotHtml, /data-dot=""/)
+    assert.match(anchoredDotHtml, /data-color="success"/)
     assert.match(anchoredDotHtml, /data-placement="bottom-start"/)
   })
 

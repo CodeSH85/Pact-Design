@@ -2,6 +2,7 @@ export {
   Badge,
   formatBadgeContent,
   resolveBadgePlacement,
+  type BadgeColor,
   type BadgeLogicalPlacement,
   type BadgeOffset,
   type BadgeOverlap,
@@ -9,7 +10,6 @@ export {
   type BadgePlacement,
   type BadgeProps,
   type BadgeSize,
-  type BadgeTone,
   type BadgeVariant
 } from './Badge.tsx'
 

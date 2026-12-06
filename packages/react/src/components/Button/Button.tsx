@@ -8,15 +8,19 @@ import {
 import { dataAttrs, pdClass } from '../../internal/index.ts'
 import {
   resolveDisabled,
-  type DisableableProps
+  type DisableableProps,
+  type PactColor,
+  type PactVariant
 } from '../../utils/index.ts'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'subtle' | 'link'
+export type ButtonVariant = PactVariant | 'link'
+export type ButtonColor = PactColor
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 export type ButtonRadius = 'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
 
 interface ButtonBaseProps extends DisableableProps {
   variant?: ButtonVariant
+  color?: ButtonColor
   size?: ButtonSize
   radius?: ButtonRadius
   icon?: boolean
@@ -40,7 +44,8 @@ export type ButtonProps = ButtonActionProps | ButtonLinkProps
 
 export function Button(props: ButtonProps) {
   const {
-    variant = 'primary',
+    variant = 'solid',
+    color = 'primary',
     size = 'md',
     radius = 'sm',
     icon = false,
@@ -48,11 +53,12 @@ export function Button(props: ButtonProps) {
     isDisabled
   } = props
   const resolvedDisabled = resolveDisabled({ disabled, isDisabled })
-  const attrs = dataAttrs({ variant, size, radius, icon })
+  const attrs = dataAttrs({ variant, color, size, radius, icon })
 
   if (props.href !== undefined) {
     const {
       variant: _variant,
+      color: _color,
       size: _size,
       radius: _radius,
       icon: _icon,
@@ -77,6 +83,7 @@ export function Button(props: ButtonProps) {
 
   const {
     variant: _variant,
+    color: _color,
     size: _size,
     radius: _radius,
     icon: _icon,

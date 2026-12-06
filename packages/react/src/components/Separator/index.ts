@@ -1,8 +1,8 @@
 export {
   Separator,
+  type SeparatorEmphasis,
   type SeparatorOrientation,
-  type SeparatorProps,
-  type SeparatorTone
+  type SeparatorProps
 } from './Separator.tsx'
 
 export { default } from './Separator.tsx'

@@ -13,9 +13,11 @@ import {
 } from 'react-aria-components'
 import { renderIcon, type IconSlot, type PactIconName } from '../../icons/index.ts'
 import { dataAttrs, pdClass } from '../../internal/index.ts'
+import { type PactColor, type PactVariant } from '../../utils/index.ts'
 import { Button } from '../Button/index.ts'
 
-export type ToastTone = 'default' | 'info' | 'success' | 'warning' | 'danger'
+export type ToastColor = Extract<PactColor, 'neutral' | 'info' | 'success' | 'warning' | 'danger'>
+export type ToastVariant = Extract<PactVariant, 'subtle' | 'solid' | 'outline'>
 export type ToastPlacement =
   | 'top'
   | 'top-start'
@@ -25,7 +27,7 @@ export type ToastPlacement =
   | 'bottom-end'
 
 export interface ToastIcons {
-  default?: IconSlot
+  neutral?: IconSlot
   info?: IconSlot
   success?: IconSlot
   warning?: IconSlot
@@ -36,12 +38,13 @@ export interface ToastIcons {
 export interface ToastData {
   title?: ReactNode
   description?: ReactNode
-  tone?: ToastTone
+  color?: ToastColor
+  variant?: ToastVariant
   icon?: IconSlot
 }
 
-const toastToneIconNames: Record<ToastTone, PactIconName> = {
-  default: 'info',
+const toastColorIconNames: Record<ToastColor, PactIconName> = {
+  neutral: 'info',
   info: 'info',
   success: 'success',
   warning: 'warning',
@@ -49,29 +52,31 @@ const toastToneIconNames: Record<ToastTone, PactIconName> = {
 }
 
 export interface ToastProps<T extends object = ToastData> extends Omit<AriaToastProps<T>, 'children'> {
-  tone?: ToastTone
+  color?: ToastColor
+  variant?: ToastVariant
   icon?: IconSlot
   icons?: ToastIcons
   children?: ReactNode
 }
 
 export function Toast<T extends object = ToastData>({
-  tone = 'default',
+  color = 'neutral',
+  variant = 'subtle',
   icon,
   icons,
   className,
   children,
   ...props
 }: ToastProps<T>) {
-  const toneIconSlot = icon ?? icons?.[tone]
+  const colorIconSlot = icon ?? icons?.[color]
 
   return (
     <AriaToast
-      {...dataAttrs({ tone })}
+      {...dataAttrs({ color, variant })}
       className={pdClass(className, 'pd-toast')}
       {...props}
     >
-      {renderIcon(toneIconSlot, toastToneIconNames[tone], 'pd-toast-icon')}
+      {renderIcon(colorIconSlot, toastColorIconNames[color], 'pd-toast-icon')}
 
       <div className="pd-toast-content">
         {children}
@@ -80,6 +85,7 @@ export function Toast<T extends object = ToastData>({
       <Button
         slot="close"
         variant="ghost"
+        color="neutral"
         size="xs"
         radius="2xs"
         icon
@@ -115,16 +121,16 @@ export function toast(content: ToastData | string, options?: ToastOptions) {
 }
 
 toast.info = (title: string, description?: string, options?: ToastOptions) =>
-  toastQueue.add({ title, description, tone: 'info' }, options)
+  toastQueue.add({ title, description, color: 'info' }, options)
 
 toast.success = (title: string, description?: string, options?: ToastOptions) =>
-  toastQueue.add({ title, description, tone: 'success' }, options)
+  toastQueue.add({ title, description, color: 'success' }, options)
 
 toast.warning = (title: string, description?: string, options?: ToastOptions) =>
-  toastQueue.add({ title, description, tone: 'warning' }, options)
+  toastQueue.add({ title, description, color: 'warning' }, options)
 
 toast.danger = (title: string, description?: string, options?: ToastOptions) =>
-  toastQueue.add({ title, description, tone: 'danger' }, options)
+  toastQueue.add({ title, description, color: 'danger' }, options)
 
 export interface ToastRegionProps<T extends object = ToastData>
   extends Partial<Omit<AriaToastRegionProps<T>, 'children' | 'queue'>> {
@@ -155,7 +161,8 @@ export function ToastRegion<T extends object = ToastData>({
           return (
             <Toast
               toast={renderProps.toast}
-              tone={toastData?.tone}
+              color={toastData?.color}
+              variant={toastData?.variant}
               icon={toastData?.icon}
               icons={icons}
             >
