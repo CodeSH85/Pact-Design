@@ -7,13 +7,13 @@ description: "按鈕用於觸發即時操作，透過視覺樣式與語意色彩
 import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@remixicon/react'
 
 <ComponentPreview>
-  <Button>Primary Button</Button>
+  <Button color="primary">Primary Button</Button>
 </ComponentPreview>
 
 ```tsx
 import { Button } from '@pact-design/react'
 
-<Button>Primary Button</Button>
+<Button color="primary">Primary Button</Button>
 ```
 
 ## 何時使用
@@ -50,7 +50,7 @@ Pact Design 將按鈕的外觀拆分為 `variant` 視覺樣式與 `color` 語意
 
 ## 語意色彩
 
-透過 `color` 指定 `primary`、`secondary`、`neutral`、`info`、`success`、`warning` 與 `danger` 七種語意色彩，預設為 `primary`，並可與任意 `variant` 自由組合。
+透過 `color` 指定 `neutral`、`primary`、`secondary`、`info`、`success`、`warning` 與 `danger` 七種語意色彩，預設為 `neutral`，並可與任意 `variant` 自由組合。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-sm">
@@ -131,36 +131,35 @@ Pact Design 將按鈕的外觀拆分為 `variant` 視覺樣式與 `color` 語意
 按鈕內嵌圖示時會依 `size` 自動縮放尺寸；設定 `icon` 布林屬性即可呈現等寬高的正方形純圖示按鈕。若同時傳入 `href`，元件底層會改為渲染無障礙原生連結。
 
 <ComponentPreview>
-  <Button><RiAddLine />新增項目</Button>
-  <Button variant="subtle" color="neutral" size="xs" icon aria-label="設定">
+  <Button color="primary"><RiAddLine />新增項目</Button>
+  <Button variant="subtle" size="xs" icon aria-label="設定">
     <RiSettings3Line />
   </Button>
-  <Button variant="subtle" color="neutral" size="sm" icon aria-label="設定">
+  <Button variant="subtle" size="sm" icon aria-label="設定">
     <RiSettings3Line />
   </Button>
-  <Button variant="ghost" color="neutral" size="sm" icon href="https://github.com/CodeSH85/Pact-UI" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+  <Button variant="ghost" size="sm" icon href="https://github.com/CodeSH85/Pact-UI" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
     <RiGithubFill />
   </Button>
-  <Button variant="link" href="https://github.com/CodeSH85/Pact-UI" target="_blank" rel="noopener noreferrer">GitHub<RiArrowRightUpLine /></Button>
+  <Button variant="link" color="primary" href="https://github.com/CodeSH85/Pact-UI" target="_blank" rel="noopener noreferrer">GitHub<RiArrowRightUpLine /></Button>
 </ComponentPreview>
 
 ```tsx
 import { Button } from '@pact-design/react'
 import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@remixicon/react'
 
-<Button><RiAddLine />新增項目</Button>
+<Button color="primary"><RiAddLine />新增項目</Button>
 
-<Button variant="subtle" color="neutral" size="xs" icon aria-label="設定">
+<Button variant="subtle" size="xs" icon aria-label="設定">
   <RiSettings3Line />
 </Button>
 
-<Button variant="subtle" color="neutral" size="sm" icon aria-label="設定">
+<Button variant="subtle" size="sm" icon aria-label="設定">
   <RiSettings3Line />
 </Button>
 
 <Button
   variant="ghost"
-  color="neutral"
   size="sm"
   icon
   href="https://github.com/CodeSH85/Pact-UI"
@@ -173,6 +172,7 @@ import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@r
 
 <Button
   variant="link"
+  color="primary"
   href="https://github.com/CodeSH85/Pact-UI"
   target="_blank"
   rel="noopener noreferrer"
@@ -187,14 +187,14 @@ import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@r
 當前置條件尚未滿足或權限不足時，設定 `disabled` 或 `isDisabled` 可讓按鈕進入停用狀態，阻止點擊與鍵盤觸發。
 
 <ComponentPreview>
-  <Button disabled>Solid Primary</Button>
-  <Button variant="subtle" color="neutral" isDisabled>Subtle Neutral</Button>
+  <Button color="primary" disabled>Solid Primary</Button>
+  <Button variant="subtle" isDisabled>Subtle Neutral</Button>
   <Button color="danger" disabled>Solid Danger</Button>
 </ComponentPreview>
 
 ```tsx
-<Button disabled>Solid Primary</Button>
-<Button variant="subtle" color="neutral" isDisabled>Subtle Neutral</Button>
+<Button color="primary" disabled>Solid Primary</Button>
+<Button variant="subtle" isDisabled>Subtle Neutral</Button>
 <Button color="danger" disabled>Solid Danger</Button>
 ```
 
@@ -205,7 +205,7 @@ import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@r
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
 | `variant` | `'solid' \| 'subtle' \| 'outline' \| 'ghost' \| 'link'` | `'solid'` | 按鈕的表面視覺樣式。 |
-| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'primary'` | 按鈕的語意色彩角色。 |
+| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 按鈕的語意色彩角色。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 按鈕高度、內距與文字比例。 |
 | `radius` | `'none' \| '2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'sm'` | 按鈕邊框圓角大小。 |
 | `icon` | `boolean` | `false` | 設為 `true` 時將水平內距歸零並固定為等寬高正方形純圖示按鈕。 |

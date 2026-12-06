@@ -7,7 +7,7 @@ description: "於畫面角落短暫浮現的非侵入式通知訊息，用於即
 import { toast } from '@pact-design/react'
 
 <ComponentPreview>
-  <Button onPress={() => toast.info('Synced', 'Latest workspace changes have been applied.')}>
+  <Button color="primary" onPress={() => toast.info('Synced', 'Latest workspace changes have been applied.')}>
     Show Toast
   </Button>
 </ComponentPreview>
@@ -20,6 +20,7 @@ import { Button, ToastRegion, toast } from '@pact-design/react'
 
 // 於任意事件中呼叫 toast 觸發通知
 <Button
+  color="primary"
   onPress={() => toast.info('Synced', 'Latest workspace changes have been applied.')}
 >
   Show Toast

@@ -14,7 +14,7 @@ description: "從螢幕邊緣滑出的抽屜式覆蓋面板，適合呈現詳細
     footer={(
       <>
         <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
-        <Button variant="solid" size="sm" slot="close">Apply</Button>
+        <Button variant="solid" color="primary" size="sm" slot="close">Apply</Button>
       </>
     )}
   >
@@ -36,7 +36,7 @@ import { Button, Sheet } from '@pact-design/react'
   footer={(
     <>
       <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
-      <Button variant="solid" size="sm" slot="close">Apply</Button>
+      <Button variant="solid" color="primary" size="sm" slot="close">Apply</Button>
     </>
   )}
 >
@@ -68,7 +68,7 @@ import { Button, Sheet } from '@pact-design/react'
     position="bottom"
     size="sm"
     title="Bottom Sheet"
-    footer={<Button variant="solid" size="sm" slot="close">Done</Button>}
+    footer={<Button variant="solid" color="primary" size="sm" slot="close">Done</Button>}
   >
     <p className="text-body-sm text-fg m-0">Slides upward from the bottom edge.</p>
   </Sheet>
@@ -97,7 +97,7 @@ import { Button, Sheet } from '@pact-design/react'
   position="bottom"
   size="sm"
   title="Bottom Sheet"
-  footer={<Button variant="solid" size="sm" slot="close">Done</Button>}
+  footer={<Button variant="solid" color="primary" size="sm" slot="close">Done</Button>}
 >
   <p>Slides upward from the bottom edge.</p>
 </Sheet>
@@ -129,7 +129,7 @@ import { Button, Sheet } from '@pact-design/react'
             </p>
           </SheetBody>
           <SheetFooter>
-            <Button variant="solid" size="sm" slot="close">Close</Button>
+            <Button variant="solid" color="primary" size="sm" slot="close">Close</Button>
           </SheetFooter>
         </SheetContent>
       </SheetPanel>
@@ -159,7 +159,7 @@ import {
           <p>Control panel, overlay, and footer slots independently.</p>
         </SheetBody>
         <SheetFooter>
-          <Button variant="solid" size="sm" slot="close">Close</Button>
+          <Button variant="solid" color="primary" size="sm" slot="close">Close</Button>
         </SheetFooter>
       </SheetContent>
     </SheetPanel>
