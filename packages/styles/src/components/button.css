@@ -51,7 +51,26 @@
   }
 
   /* Semantic Colors */
-  &:where([data-color="primary"], :not([data-color])) {
+  &:where([data-color="neutral"], :not([data-color])) {
+    --_solid-bg: var(--pd-component-button-color-neutral-solid-bg);
+    --_solid-bg-hover: var(--pd-component-button-color-neutral-solid-bg-hover);
+    --_solid-bg-active: var(--pd-component-button-color-neutral-solid-bg-active);
+    --_solid-fg: var(--pd-component-button-color-neutral-solid-text);
+    --_solid-border: var(--pd-component-button-color-neutral-solid-border);
+    --_subtle-bg: var(--pd-component-button-color-neutral-subtle-bg);
+    --_subtle-bg-hover: var(--pd-component-button-color-neutral-subtle-bg-hover);
+    --_subtle-bg-active: var(--pd-component-button-color-neutral-subtle-bg-active);
+    --_subtle-fg: var(--pd-component-button-color-neutral-subtle-text);
+    --_subtle-border: var(--pd-component-button-color-neutral-subtle-border);
+    --_ghost-bg-hover: var(--pd-component-button-color-neutral-ghost-bg-hover);
+    --_ghost-bg-active: var(--pd-component-button-color-neutral-ghost-bg-active);
+    --_text: var(--pd-component-button-color-neutral-text);
+    --_text-hover: var(--pd-component-button-color-neutral-text-hover);
+    --_text-active: var(--pd-component-button-color-neutral-text-active);
+    --_border-color: var(--pd-component-button-color-neutral-border);
+  }
+
+  &:where([data-color="primary"]) {
     --_solid-bg: var(--pd-component-button-color-primary-solid-bg);
     --_solid-bg-hover: var(--pd-component-button-color-primary-solid-bg-hover);
     --_solid-bg-active: var(--pd-component-button-color-primary-solid-bg-active);
@@ -87,25 +106,6 @@
     --_text-hover: var(--pd-component-button-color-secondary-text-hover);
     --_text-active: var(--pd-component-button-color-secondary-text-active);
     --_border-color: var(--pd-component-button-color-secondary-border);
-  }
-
-  &:where([data-color="neutral"]) {
-    --_solid-bg: var(--pd-component-button-color-neutral-solid-bg);
-    --_solid-bg-hover: var(--pd-component-button-color-neutral-solid-bg-hover);
-    --_solid-bg-active: var(--pd-component-button-color-neutral-solid-bg-active);
-    --_solid-fg: var(--pd-component-button-color-neutral-solid-text);
-    --_solid-border: var(--pd-component-button-color-neutral-solid-border);
-    --_subtle-bg: var(--pd-component-button-color-neutral-subtle-bg);
-    --_subtle-bg-hover: var(--pd-component-button-color-neutral-subtle-bg-hover);
-    --_subtle-bg-active: var(--pd-component-button-color-neutral-subtle-bg-active);
-    --_subtle-fg: var(--pd-component-button-color-neutral-subtle-text);
-    --_subtle-border: var(--pd-component-button-color-neutral-subtle-border);
-    --_ghost-bg-hover: var(--pd-component-button-color-neutral-ghost-bg-hover);
-    --_ghost-bg-active: var(--pd-component-button-color-neutral-ghost-bg-active);
-    --_text: var(--pd-component-button-color-neutral-text);
-    --_text-hover: var(--pd-component-button-color-neutral-text-hover);
-    --_text-active: var(--pd-component-button-color-neutral-text-active);
-    --_border-color: var(--pd-component-button-color-neutral-border);
   }
 
   &:where([data-color="info"]) {
