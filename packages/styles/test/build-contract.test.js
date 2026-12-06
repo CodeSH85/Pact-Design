@@ -90,7 +90,7 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
 
     const componentsCss = fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
     assert.match(componentsCss, /\.pd-button\s*\{/)
-    assert.match(componentsCss, /\.pd-button:where\(\[data-color="?primary"?\]/)
+    assert.match(componentsCss, /\.pd-button:where\(\[data-color="?neutral"?\]/)
     assert.match(componentsCss, /\.pd-button:where\(\[data-variant="?solid"?\]/)
     assert.match(componentsCss, /\.pd-button:where\(\[data-radius="?full"?\]\)/)
     assert.match(componentsCss, /\.pd-toggle-button\s*\{/)

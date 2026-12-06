@@ -54,7 +54,16 @@
   }
 
   /* Semantic Colors */
-  &:where([data-color="primary"], :not([data-color])) {
+  &:where([data-color="neutral"], :not([data-color])) {
+    --_color-subtle-bg: var(--pd-system-color-surface-layer-1);
+    --_color-subtle-fg: var(--pd-system-color-fg-muted);
+    --_color-subtle-border: var(--pd-system-color-border);
+    --_color-solid-bg: var(--pd-system-color-neutral);
+    --_color-solid-fg: var(--pd-system-color-on-neutral);
+    --_color-outline-fg: var(--pd-system-color-fg);
+  }
+
+  &:where([data-color="primary"]) {
     --_color-subtle-bg: var(--pd-system-color-primary-subtle);
     --_color-subtle-fg: var(--pd-system-color-on-primary-subtle);
     --_color-subtle-border: var(--pd-system-color-primary-border);
@@ -70,15 +79,6 @@
     --_color-solid-bg: var(--pd-system-color-secondary);
     --_color-solid-fg: var(--pd-system-color-on-secondary);
     --_color-outline-fg: var(--pd-system-color-secondary-text);
-  }
-
-  &:where([data-color="neutral"]) {
-    --_color-subtle-bg: var(--pd-system-color-surface-layer-1);
-    --_color-subtle-fg: var(--pd-system-color-fg-muted);
-    --_color-subtle-border: var(--pd-system-color-border);
-    --_color-solid-bg: var(--pd-system-color-neutral);
-    --_color-solid-fg: var(--pd-system-color-on-neutral);
-    --_color-outline-fg: var(--pd-system-color-fg);
   }
 
   &:where([data-color="info"]) {
