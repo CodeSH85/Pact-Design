@@ -1,0 +1,242 @@
+---
+title: "Alert 警示橫幅"
+eyebrow: "元件"
+description: "嵌入於頁面或表單內的靜態狀態提示區塊，以明確語意層級呈現系統通知、操作結果、警告與錯誤資訊。"
+---
+
+import { RiRocketLine, RiShieldCheckLine } from '@remixicon/react'
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col gap-sm w-full">
+    <Alert tone="info" title="System Update">
+      A new runtime version is ready to deploy across staging clusters.
+    </Alert>
+    <Alert tone="success" title="Deployment Complete">
+      All edge regions synced cleanly with zero dropped requests.
+    </Alert>
+    <Alert tone="warning" title="Elevated Latency">
+      Response times in ap-northeast-1 are above the 200ms threshold.
+    </Alert>
+    <Alert tone="danger" title="Authentication Failed">
+      API token expired. Rotate credentials before retrying the sync.
+    </Alert>
+  </div>
+</ComponentPreview>
+
+```tsx
+import { Alert } from '@pact-design/react'
+
+<Alert tone="info" title="System Update">
+  A new runtime version is ready to deploy across staging clusters.
+</Alert>
+<Alert tone="success" title="Deployment Complete">
+  All edge regions synced cleanly with zero dropped requests.
+</Alert>
+<Alert tone="warning" title="Elevated Latency">
+  Response times in ap-northeast-1 are above the 200ms threshold.
+</Alert>
+<Alert tone="danger" title="Authentication Failed">
+  API token expired. Rotate credentials before retrying the sync.
+</Alert>
+```
+
+## 何時使用
+
+- 用於需要在畫面中持續保留、讓使用者在閱讀或操作過程中隨時參照的狀態說明，例如表單送出錯誤摘要、權限限制提醒、系統維護公告或設定套用成功提示。
+- 內建資訊、成功、警告與危險四種語意狀態，並依緊急程度自動套用對應的無障礙角色，確保螢幕報讀器能正確朗讀。
+- 若只需於操作完成後短暫回報結果而不佔據版面空間，請改用 **Toast 訊息通知**；若需要使用者立即確認或中斷流程進行決策，請改用 **Modal 互動視窗**。
+
+## 外觀變體
+
+透過 `variant` 切換柔和底色 `subtle`、實心高對比 `solid` 與細邊框 `outline` 三種視覺層級，對應不同重要程度的版面配置。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col gap-sm w-full">
+    <Alert tone="info" variant="subtle" title="Subtle">
+      Balanced emphasis suited for inline banners and section notices.
+    </Alert>
+    <Alert tone="info" variant="solid" title="Solid">
+      High-contrast fill for critical top-level announcements.
+    </Alert>
+    <Alert tone="info" variant="outline" title="Outline">
+      Lightweight framed notice for dense workspaces and forms.
+    </Alert>
+  </div>
+</ComponentPreview>
+
+```tsx
+<Alert tone="info" variant="subtle" title="Subtle">
+  Balanced emphasis suited for inline banners and section notices.
+</Alert>
+<Alert tone="info" variant="solid" title="Solid">
+  High-contrast fill for critical top-level announcements.
+</Alert>
+<Alert tone="info" variant="outline" title="Outline">
+  Lightweight framed notice for dense workspaces and forms.
+</Alert>
+```
+
+## 自訂圖示與隱藏圖示
+
+預設會依據 `tone` 自動搭配對應的語意圖示。傳入自訂圖示元素或元件即可替換，傳入 `icon={false}` 則可隱藏左側圖示。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col gap-sm w-full">
+    <Alert tone="info" icon={RiRocketLine} title="Canary Rollout Active">
+      Routing 10% of production traffic to revision v2.14.
+    </Alert>
+    <Alert tone="success" icon={<RiShieldCheckLine />} title="Audit Passed">
+      All token contrast pairs meet target readability thresholds.
+    </Alert>
+    <Alert tone="warning" icon={false} title="Compact Notice">
+      Icon omitted for narrow containers or concise inline summaries.
+    </Alert>
+  </div>
+</ComponentPreview>
+
+```tsx
+import { RiRocketLine, RiShieldCheckLine } from '@remixicon/react'
+
+<Alert tone="info" icon={RiRocketLine} title="Canary Rollout Active">
+  Routing 10% of production traffic to revision v2.14.
+</Alert>
+<Alert tone="success" icon={<RiShieldCheckLine />} title="Audit Passed">
+  All token contrast pairs meet target readability thresholds.
+</Alert>
+<Alert tone="warning" icon={false} title="Compact Notice">
+  Icon omitted for narrow containers or concise inline summaries.
+</Alert>
+```
+
+## 可關閉與附屬操作
+
+開啟 `closable` 後會在右上角顯示關閉按鈕，可採非受控自動收合，或搭配 `isOpen` 與 `onClose` 由外部狀態控制。亦可透過 `action` 加入後續操作按鈕。
+
+<ComponentPreview align="stretch">
+  <AlertClosableDemo />
+</ComponentPreview>
+
+```tsx
+import { useState } from 'react'
+import { Alert, Button } from '@pact-design/react'
+
+const [open, setOpen] = useState(true)
+
+<Alert
+  tone="warning"
+  title="API Rate Limit Approaching"
+  closable
+  isOpen={open}
+  onClose={() => setOpen(false)}
+  action={
+    <Button size="xs" variant="secondary" onPress={() => setOpen(false)}>
+      Acknowledge
+    </Button>
+  }
+>
+  Workspace requests have reached 85% of the hourly quota.
+</Alert>
+```
+
+## 自訂標頭結構
+
+除了以 `title` 快速顯示純文字標題外，可透過 `header` 屬性插入含狀態標籤的自訂標頭，或直接組合 `AlertHeader`、`AlertTitle`、`AlertDescription` 與 `AlertActions` 彈性編排內容。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col gap-sm w-full">
+    <Alert
+      tone="info"
+      header={
+        <>
+          <AlertTitle as="h3">Release v2.14.0</AlertTitle>
+          <Badge size="xs" tone="info">Scheduled</Badge>
+        </>
+      }
+      closable
+    >
+      Maintenance window begins Sunday at 02:00 UTC with read-only fallback enabled.
+    </Alert>
+
+    <Alert tone="danger">
+      <AlertHeader>
+        <AlertTitle as="h3">Webhook Delivery Retries Exhausted</AlertTitle>
+        <Badge size="xs" tone="danger">3 failed</Badge>
+      </AlertHeader>
+      <AlertDescription>
+        Endpoint <code>https://hooks.workspace.dev/events</code> returned HTTP 503 for 15 minutes.
+      </AlertDescription>
+      <AlertActions>
+        <Button size="xs" variant="danger">Retry Now</Button>
+        <Button size="xs" variant="ghost">View Logs</Button>
+      </AlertActions>
+    </Alert>
+  </div>
+</ComponentPreview>
+
+```tsx
+import {
+  Alert,
+  AlertActions,
+  AlertDescription,
+  AlertHeader,
+  AlertTitle,
+  Badge,
+  Button
+} from '@pact-design/react'
+
+<Alert
+  tone="info"
+  header={
+    <>
+      <AlertTitle as="h3">Release v2.14.0</AlertTitle>
+      <Badge size="xs" tone="info">Scheduled</Badge>
+    </>
+  }
+  closable
+>
+  Maintenance window begins Sunday at 02:00 UTC with read-only fallback enabled.
+</Alert>
+
+<Alert tone="danger">
+  <AlertHeader>
+    <AlertTitle as="h3">Webhook Delivery Retries Exhausted</AlertTitle>
+    <Badge size="xs" tone="danger">3 failed</Badge>
+  </AlertHeader>
+  <AlertDescription>
+    Endpoint returned HTTP 503 for 15 minutes.
+  </AlertDescription>
+  <AlertActions>
+    <Button size="xs" variant="danger">Retry Now</Button>
+    <Button size="xs" variant="ghost">View Logs</Button>
+  </AlertActions>
+</Alert>
+```
+
+## API 參考
+
+### Alert
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `tone` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | 警示的語意狀態與預設圖示角色。 |
+| `variant` | `'subtle' \| 'solid' \| 'outline'` | `'subtle'` | 警示的底色與邊框視覺層級。 |
+| `title` | `ReactNode` | `—` | 簡寫標題，會自動渲染於標頭區域。 |
+| `header` | `ReactNode` | `—` | 自訂標頭內容，優先於 `title` 並置於橫向排列的標頭列中。 |
+| `action` | `ReactNode` | `—` | 顯示於描述文字下方的操作按鈕區域。 |
+| `icon` | `IconSlot` | 依 `tone` 自動對應 | 覆寫左側狀態圖示，傳入 `false` 或 `null` 可隱藏圖示。 |
+| `icons` | `AlertIcons` | `—` | 批次覆寫各語意圖示與關閉按鈕圖示。 |
+| `closable` | `boolean` | `false` | 是否顯示右上角關閉按鈕。 |
+| `isOpen` | `boolean` | `—` | 受控顯示狀態。 |
+| `defaultOpen` | `boolean` | `true` | 非受控模式的初始顯示狀態。 |
+| `onClose` | `() => void` | `—` | 點擊關閉按鈕時觸發的回呼函式。 |
+| `onOpenChange` | `(isOpen: boolean) => void` | `—` | 顯示狀態變更時觸發的回呼函式。 |
+| `closeLabel` | `string` | `'Close'` | 關閉按鈕的無障礙標籤文字。 |
+| `role` | `AriaRole` | `warning`/`danger` 為 `'alert'`，其餘為 `'status'` | 覆寫外層容器的 ARIA 語意角色。 |
+| `className` | `string` | `—` | 額外套用於警示容器的自訂樣式類別。 |
+
+### 子元件
+
+- **`AlertHeader`**：橫向排列標題與附屬標籤的標頭列容器。
+- **`AlertTitle`**：警示標題元素，支援透過 `as` 指定語意標籤層級，預設為 `'div'`。
+- **`AlertDescription`**：警示內文說明容器。
+- **`AlertActions`**：排列操作按鈕的底部動作列容器。
