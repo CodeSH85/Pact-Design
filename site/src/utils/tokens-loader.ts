@@ -1,4 +1,3 @@
-import { tokens } from '@pact-design/tokens/src/index.ts'
 import {
   colorValueToCss,
   colorValueToHex,
@@ -10,7 +9,6 @@ import {
   calculateContrast,
   readableOn
 } from '@pact-design/tokens/utils/contrast.js'
-import { splitModes } from '@pact-design/tokens/utils/theme.js'
 import {
   categoryOf,
   cssName,
@@ -29,27 +27,34 @@ export interface TokenCatalog {
   darkTokens: Map<string, Token>
 }
 
-const DOMAIN_TO_CATEGORY: Record<string, string> = {
-  color: 'color',
-  opacity: 'opacity',
-  font: 'typography',
-  spacing: 'spacing',
-  size: 'sizing',
-  layout: 'layout',
-  border: 'border',
-  radius: 'border',
-  elevation: 'elevation',
-  motion: 'motion'
+const EMITTED_TOKEN_MODULES = import.meta.glob<TokenGroupJson>(
+  '../../../packages/tokens/build/**/*.json',
+  { eager: true, import: 'default' }
+)
+
+const STEM_TO_CATEGORY: Record<string, string> = {
+  radius: 'border'
 }
 
-function groupDomainsByCategory(tierTree: Record<string, unknown>): Record<string, Record<string, unknown>> {
-  const grouped: Record<string, Record<string, unknown>> = {}
-  for (const [domain, value] of Object.entries(tierTree)) {
-    const category = DOMAIN_TO_CATEGORY[domain] ?? domain
-    grouped[category] ??= {}
-    grouped[category][domain] = value
+function mergeTokenGroup(target: TokenGroupJson, source: TokenGroupJson): TokenGroupJson {
+  for (const [key, val] of Object.entries(source)) {
+    const existing = target[key]
+    if (
+      existing &&
+      typeof existing === 'object' &&
+      !Array.isArray(existing) &&
+      !('$value' in existing) &&
+      val &&
+      typeof val === 'object' &&
+      !Array.isArray(val) &&
+      !('$value' in val)
+    ) {
+      mergeTokenGroup(existing as TokenGroupJson, val as TokenGroupJson)
+    } else {
+      target[key] = val
+    }
   }
-  return grouped
+  return target
 }
 
 let cachedData: TokenCatalog | null = null
@@ -59,25 +64,22 @@ export function loadTokenCatalog(): TokenCatalog {
 
   const files: TokenFiles = {}
 
-  for (const [category, domains] of Object.entries(groupDomainsByCategory(tokens.pd.global))) {
-    const { base, light, dark } = splitModes({ pd: { global: domains } })
-    if (base) files[`tokens/global/${category}.json`] = base as TokenGroupJson
-    if (light) files[`tokens/global/${category}.light.json`] = light as TokenGroupJson
-    if (dark) files[`tokens/global/${category}.dark.json`] = dark as TokenGroupJson
-  }
+  for (const [rawPath, json] of Object.entries(EMITTED_TOKEN_MODULES)) {
+    const rel = rawPath.replace(/^.*\/packages\/tokens\/build\//, '')
+    const parts = rel.split('/')
+    if (parts.length !== 2) continue
 
-  for (const [category, domains] of Object.entries(groupDomainsByCategory(tokens.pd.system))) {
-    const { base, light, dark } = splitModes({ pd: { system: domains } })
-    if (base) files[`tokens/system/${category}.json`] = base as TokenGroupJson
-    if (light) files[`tokens/system/${category}.light.json`] = light as TokenGroupJson
-    if (dark) files[`tokens/system/${category}.dark.json`] = dark as TokenGroupJson
-  }
+    const [tier, fileName] = parts
+    const modeMatch = fileName.match(/^(.+?)(\.(?:light|dark))?\.json$/)
+    if (!modeMatch) continue
 
-  for (const [compName, compTree] of Object.entries(tokens.pd.component)) {
-    const { base, light, dark } = splitModes({ pd: { component: { [compName]: compTree } } })
-    if (base) files[`tokens/component/${compName}.json`] = base as TokenGroupJson
-    if (light) files[`tokens/component/${compName}.light.json`] = light as TokenGroupJson
-    if (dark) files[`tokens/component/${compName}.dark.json`] = dark as TokenGroupJson
+    const stem = modeMatch[1]
+    const modeSuffix = modeMatch[2] ?? ''
+    const groupedStem = tier === 'component' ? stem : (STEM_TO_CATEGORY[stem] ?? stem)
+    const key = `tokens/${tier}/${groupedStem}${modeSuffix}.json`
+
+    const cloned = structuredClone(json)
+    files[key] = files[key] ? mergeTokenGroup(files[key], cloned) : cloned
   }
 
   const light = flatten(files, 'light')

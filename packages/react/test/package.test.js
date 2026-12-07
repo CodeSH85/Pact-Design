@@ -165,13 +165,15 @@ describe('@pact-design/react package integrity', () => {
     }
   })
 
-  it('tree-shakes @remixicon/react at build time and excludes it from published runtime dependencies', () => {
+  it('bundles build-time @remixicon/react and @pact-design/tokens and excludes them from runtime dependencies', () => {
     assert.ok(packageJson.dependencies['@pact-design/styles'], 'must depend on @pact-design/styles')
     assert.ok(packageJson.dependencies['react-aria-components'], 'must depend on react-aria-components')
     assert.ok(packageJson.dependencies.clsx, 'must depend on clsx')
     assert.ok(packageJson.dependencies['@internationalized/date'], 'must depend on @internationalized/date')
     assert.equal(packageJson.dependencies['@remixicon/react'], undefined, 'must not list @remixicon/react in runtime dependencies')
     assert.ok(packageJson.devDependencies['@remixicon/react'], 'must keep @remixicon/react in devDependencies for build-time icon tree-shaking')
+    assert.equal(packageJson.dependencies['@pact-design/tokens'], undefined, 'must not list @pact-design/tokens in runtime dependencies')
+    assert.ok(packageJson.devDependencies['@pact-design/tokens'], 'must keep @pact-design/tokens in devDependencies for build-time breakpoint inlining')
     assert.equal(packageJson.dependencies['tailwind-merge'], undefined, 'must not depend on tailwind-merge')
     assert.equal(packageJson.dependencies['class-variance-authority'], undefined, 'must not depend on class-variance-authority')
     assert.ok(packageJson.peerDependencies.react, 'must declare react peerDependency')
@@ -188,6 +190,11 @@ describe('@pact-design/react package integrity', () => {
         content,
         /from\s+['"]@remixicon\/react['"]/,
         `${path.relative(distRoot, filePath)} must not import @remixicon/react at runtime or in declarations`
+      )
+      assert.doesNotMatch(
+        content,
+        /from\s+['"]@pact-design\/tokens(?:\/[^'"]*)?['"]/,
+        `${path.relative(distRoot, filePath)} must not import @pact-design/tokens at runtime or in declarations`
       )
     }
   })

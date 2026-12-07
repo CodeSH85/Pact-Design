@@ -76,18 +76,17 @@ Previously, the root `package.json` acted as both the monorepo root and the publ
 Rather than mixing web-specific theme rules and UnoCSS presets into the pure design-token compiler, responsibilities are cleanly split across two foundation packages:
 
 - **`@pact-design/tokens` (`packages/tokens`)**:
-  - TypeScript token DSL definitions (`src/dsl/`, `src/global/`, `src/system/`, `src/component/`)
-  - Style Dictionary v5 build pipeline (`scripts/build.ts`, `scripts/sd.config.ts`)
-  - Isomorphic utilities (`utils/color.js`, `utils/contrast.js`, `utils/token.js`, `utils/helper.js`)
-  - Automated verification gates (`test/contrast.test.js`, `test/build-contract.test.js`)
-  - Raw distribution (`build/css/_variables.css`, `build/meta/tokens.json`) exported via `@pact-design/tokens/css`, `@pact-design/tokens/meta`, `@pact-design/tokens/src/*`, and `@pact-design/tokens/utils/*`
+  - TypeScript token factory definitions (`src/factory.ts`, `src/global/`, `src/system/`, `src/component/`)
+  - Pure W3C DTCG 2025.10 JSON emitter (`scripts/build.ts`) mirroring `src/` with Primer-style `*.light.json` / `*.dark.json` theme files
+  - Isomorphic utilities (`utils/color.js`, `utils/contrast.js`, `utils/token.js`, `utils/theme.js`, `utils/helper.js`)
+  - Automated DTCG contract and APCA/WCAG verification gates (`test/contrast.test.js`, `test/build-contract.test.js`)
+  - Pure DTCG JSON distribution (`build/{global,system,component}/*.json`) exported via `@pact-design/tokens/{global,system,component}/*` and `@pact-design/tokens/utils/*`
 - **`@pact-design/styles` (`packages/styles`)**:
-  - Web theme stylesheet (`src/css/theme.css`) setting `color-scheme: light` / `dark`
-  - UnoCSS theme rules and generator (`src/uno/rules.ts`, `src/uno/preset.ts`)
-  - Build script (`scripts/build.ts`) and build-contract tests (`test/build-contract.test.js`)
-  - Compiled web outputs (`build/css/index.css`, `build/css/theme.css`, `build/uno/preset.{js,d.ts}`) exported via `@pact-design/styles/css`, `@pact-design/styles/css/theme`, and `@pact-design/styles/uno`
+  - Style Dictionary v5 + Lightning CSS build pipeline (`scripts/build.ts`, `scripts/sd.config.ts`, `scripts/transforms/`, `scripts/formats/`)
+  - Web theme/reset/component stylesheets (`src/css/theme.css`, `src/css/reset.css`, `src/components/*.css`) and UnoCSS preset rules (`src/uno/rules.ts`, `src/uno/preset.ts`)
+  - Compiled CSS outputs (`build/css/tokens/{global,system,component,index}.css`, `build/css/tokens/themes/{light,dark}.css`, `build/css/{theme,reset,components,index,layered}.css`) and split UnoCSS preset (`build/uno/{theme,preset}.js`, `preset.d.ts`)
 
-This allows `@pact-design/react`, `@pact-design/vue`, and `pact-site` to consume layered CSS and UnoCSS presets from `@pact-design/styles` while keeping `@pact-design/tokens` framework- and bundler-agnostic.
+This allows `@pact-design/react`, `@pact-design/vue`, and `pact-site` to consume compiled standard CSS and UnoCSS presets from `@pact-design/styles` while keeping `@pact-design/tokens` 100% platform-agnostic W3C DTCG JSON.
 
 ### 3.4 Single Git Repository vs. Multi-Repo / Submodules
 
@@ -154,16 +153,17 @@ The root `package.json` is strictly an orchestrator:
   "type": "module",
   "scripts": {
     "prepare": "husky",
-    "build": "pnpm build:tokens && pnpm build:styles && pnpm --filter pact-site build",
+    "build": "pnpm build:packages && pnpm --filter pact-site build",
+    "build:packages": "pnpm build:tokens && pnpm build:styles && pnpm build:react",
     "build:tokens": "pnpm --filter @pact-design/tokens build",
     "build:styles": "pnpm --filter @pact-design/styles build",
-    "build:sd": "pnpm --filter @pact-design/tokens build:sd",
-    "pretest": "pnpm build:tokens && pnpm build:styles",
+    "build:react": "pnpm --filter @pact-design/react build",
+    "pretest": "pnpm build:packages",
     "test": "pnpm -r test",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",
     "site:dev": "pnpm --filter pact-site dev",
-    "site:build": "pnpm build:tokens && pnpm build:styles && pnpm --filter pact-site build",
+    "site:build": "pnpm build:packages && pnpm --filter pact-site build",
     "site:preview": "pnpm --filter pact-site preview"
   },
   "devDependencies": {

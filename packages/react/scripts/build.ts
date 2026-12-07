@@ -51,6 +51,29 @@ async function bundleDefaultIcons(): Promise<void> {
   }
 }
 
+async function bundleBreakpoints(): Promise<void> {
+  const breakpointsJsPath = path.join(DIST_DIR, 'hooks', 'breakpoints.js')
+  if (!fs.existsSync(breakpointsJsPath)) return
+
+  const bundle = await rolldown({
+    input: breakpointsJsPath,
+    treeshake: true
+  })
+
+  await bundle.write({
+    file: breakpointsJsPath,
+    format: 'es',
+    sourcemap: false
+  })
+
+  await bundle.close()
+
+  const mapPath = `${breakpointsJsPath}.map`
+  if (fs.existsSync(mapPath)) {
+    fs.rmSync(mapPath)
+  }
+}
+
 export async function buildReact(): Promise<void> {
   fs.rmSync(DIST_DIR, { recursive: true, force: true })
 
@@ -62,6 +85,9 @@ export async function buildReact(): Promise<void> {
 
   // Tree-shake @remixicon/react down to only the default icons used by Pact Design
   await bundleDefaultIcons()
+
+  // Inline canonical DTCG layout JSON into dist/hooks/breakpoints.js
+  await bundleBreakpoints()
 
   // Emit self-contained compiled stylesheet for zero-config consumer imports
   const stylesCssPath = require.resolve('@pact-design/styles/css')

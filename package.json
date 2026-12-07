@@ -10,7 +10,6 @@
     "build:tokens": "pnpm --filter @pact-design/tokens build",
     "build:styles": "pnpm --filter @pact-design/styles build",
     "build:react": "pnpm --filter @pact-design/react build",
-    "build:sd": "pnpm --filter @pact-design/tokens build:sd",
     "pretest": "pnpm build:packages",
     "test": "pnpm -r test",
     "lint": "eslint .",
