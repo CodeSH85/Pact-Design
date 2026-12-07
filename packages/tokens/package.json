@@ -1,33 +1,24 @@
 {
   "name": "@pact-design/tokens",
   "version": "1.0.0",
-  "description": "Domain-neutral design token system engineered for dense, compact, and straightforward user interfaces",
+  "description": "Domain-neutral W3C DTCG 2025.10 design token system engineered for dense, compact, and straightforward user interfaces",
   "type": "module",
   "exports": {
-    "./css": "./build/css/_variables.css",
-    "./meta": "./build/meta/tokens.json",
-    "./breakpoints": {
-      "types": "./build/js/breakpoints.d.ts",
-      "default": "./build/js/breakpoints.js"
-    },
-    "./src/*": "./src/*",
+    "./global/*": "./build/global/*",
+    "./system/*": "./build/system/*",
+    "./component/*": "./build/component/*",
     "./utils/*": "./utils/*"
   },
   "files": [
     "build",
-    "src",
     "utils"
   ],
   "scripts": {
-    "build": "pnpm build:sd",
-    "build:sd": "node ./scripts/build.ts && pnpm test",
+    "build": "node ./scripts/build.ts && pnpm test",
     "typecheck": "tsc --noEmit",
     "test": "node --test 'test/**/*.test.js'"
   },
   "dependencies": {
     "chroma-js": "^3.1.2"
-  },
-  "devDependencies": {
-    "style-dictionary": "^5.5.0"
   }
 }

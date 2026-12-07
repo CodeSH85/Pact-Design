@@ -49,6 +49,7 @@ export interface DtcgToken<T extends DtcgType = DtcgType, V = unknown> {
   $value: V
   $type: T
   $description?: string
+  $extensions?: Record<string, unknown>
 }
 
 export interface ThemedToken<T extends DtcgToken = DtcgToken> {
@@ -183,12 +184,17 @@ export function oklchPalette<K extends string>(
 
 export function ref<T extends DtcgType, P extends string = string>(
   type: T,
-  path: P
+  path: P,
+  extensions?: Record<string, unknown>
 ): DtcgToken<T, `{${P}}`> {
-  return {
+  const token: DtcgToken<T, `{${P}}`> = {
     $value: `{${path}}`,
     $type: type
   }
+  if (extensions) {
+    token.$extensions = extensions
+  }
+  return token
 }
 
 export function refMap<T extends DtcgType, K extends string, P extends string>(

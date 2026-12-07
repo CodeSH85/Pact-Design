@@ -1,12 +1,10 @@
 import {
-  colorLiteral,
   ref,
   themed,
   type DtcgToken,
   type ThemedToken
 } from '../factory.ts'
-import { globalOpacity } from '../global/opacity.ts'
-import type { GlobalColorKey, GlobalOpacityKey, GlobalRefPath } from '../global/index.ts'
+import type { GlobalColorKey, GlobalRefPath } from '../global/index.ts'
 
 const ROLE_STOPS = ['100', '200', '300', '400', '500', '600', '700', '800', '900', '1000'] as const
 const SURFACE_STOPS = [
@@ -37,15 +35,6 @@ function resolveColorRef(path: SystemColorRef): ResolvedColorRef {
 
 function toColorToken(input: SystemColorInput): DtcgToken<'color', string> {
   return typeof input === 'string' ? ref('color', resolveColorRef(input)) : input
-}
-
-/**
- * Derives a runtime `color-mix(in oklch, ...)` token backed by `globalOpacity` so
- * translucent focus halos automatically track brand palette overrides.
- */
-function colorMix(cssVar: string, opacityKey: GlobalOpacityKey): DtcgToken<'color', string> {
-  const pct = Math.round(globalOpacity[opacityKey].$value * 100)
-  return colorLiteral(`color-mix(in oklch, var(${cssVar}) ${pct}%, transparent)`)
 }
 
 export function color({ light, dark }: { light: SystemColorInput, dark: SystemColorInput }):
@@ -171,13 +160,11 @@ export const systemColor = {
     focus: {
       $root: toColorToken('pd.system.color.primary.border.strong'),
       danger: toColorToken('pd.system.color.danger.border.strong'),
-      halo: color({
-        light: colorMix('--pd-system-color-border-focus', '20'),
-        dark: colorMix('--pd-system-color-border-focus', '28')
+      halo: ref('color', 'pd.system.color.border.focus.$root', {
+        'org.pact.alpha': '{pd.system.opacity.halo}'
       }),
-      'danger-halo': color({
-        light: colorMix('--pd-system-color-border-focus-danger', '20'),
-        dark: colorMix('--pd-system-color-border-focus-danger', '28')
+      'danger-halo': ref('color', 'pd.system.color.border.focus.danger', {
+        'org.pact.alpha': '{pd.system.opacity.halo}'
       })
     }
   },
