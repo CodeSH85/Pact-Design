@@ -6,11 +6,15 @@
   "exports": {
     "./css": "./build/css/index.css",
     "./css/layered": "./build/css/layered.css",
-    "./css/tokens": "./build/css/tokens.css",
+    "./css/tokens": "./build/css/tokens/index.css",
+    "./css/tokens/global": "./build/css/tokens/global.css",
+    "./css/tokens/system": "./build/css/tokens/system.css",
+    "./css/tokens/component": "./build/css/tokens/component.css",
+    "./css/tokens/themes/light": "./build/css/tokens/themes/light.css",
+    "./css/tokens/themes/dark": "./build/css/tokens/themes/dark.css",
     "./css/theme": "./build/css/theme.css",
     "./css/reset": "./build/css/reset.css",
     "./css/components": "./build/css/components.css",
-    "./css/components/*": "./build/css/components/*.css",
     "./uno": {
       "types": "./build/uno/preset.d.ts",
       "default": "./build/uno/preset.js"
@@ -32,6 +36,7 @@
     "@pact-design/tokens": "workspace:*"
   },
   "devDependencies": {
-    "lightningcss": "^1.33.0"
+    "lightningcss": "^1.33.0",
+    "style-dictionary": "^5.5.0"
   }
 }
