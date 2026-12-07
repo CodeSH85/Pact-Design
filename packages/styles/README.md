@@ -1,18 +1,38 @@
-# @pact-design/styles
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../site/public/PD_Logo_text_dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../../site/public/PD_Logo_text_light.png" />
+    <img alt="Pact Design" src="../../site/public/PD_Logo_text_light.png" width="260" />
+  </picture>
+</p>
 
-**Framework-agnostic Style Dictionary v5 + Lightning CSS styling layer, Primer-style CSS token/theme files, scoped component stylesheets, and optional UnoCSS preset for Pact Design.**
+<h1 align="center">@pact-design/styles</h1>
+
+<p align="center">
+  <strong>Framework-agnostic Style Dictionary v5 + Lightning CSS styling layer, Primer-style CSS token/theme files, 28 component stylesheets, and an optional UnoCSS preset for Pact Design.</strong>
+</p>
+
+<p align="center">
+  <code>v0.1.0 · Active</code>
+  &nbsp;·&nbsp;
+  <a href="../../README.md">Monorepo README</a>
+  &nbsp;·&nbsp;
+  <a href="../tokens/README.md">@pact-design/tokens</a>
+  &nbsp;·&nbsp;
+  <a href="../react/README.md">@pact-design/react</a>
+</p>
 
 ---
 
 ## Overview
 
-`@pact-design/styles` consumes the pure W3C DTCG 2025.10 JSON from [`@pact-design/tokens`](../tokens/README.md) and compiles web-ready outputs via **Style Dictionary v5** and **Lightning CSS** (internal `drafts.customMedia: true`):
+`@pact-design/styles` consumes the pure W3C DTCG 2025.10 JSON from [`@pact-design/tokens`](../tokens/README.md) and compiles readable, standard CSS outputs via **Style Dictionary v5** and **Lightning CSS** (with internal `drafts.customMedia: true` and `minify: false`):
 
-- Atomic CSS token & theme files (`tokens/global.css`, `tokens/system.css`, `tokens/themes/light.css`, `tokens/themes/dark.css`, `tokens/component.css`, `tokens/index.css`)
-- Theme `color-scheme`, shared `--pd-dir` RTL multiplier, reduced-motion overrides, and shared overlay keyframes (`theme.css`)
-- Scoped `:where(.pd-reset)` (`reset.css`) and compiled `.pd-*` component stylesheets (`components.css`)
-- All-in-one standard CSS bundles (`index.css`, `layered.css`)—no Lightning CSS or PostCSS required by consumers
-- Optional UnoCSS preset (`uno/theme.js`, `uno/preset.js`, `uno/preset.d.ts`)
+- **Primer-Style Atomic CSS Token & Theme Files**: `tokens/global.css`, `tokens/system.css`, `tokens/themes/light.css`, `tokens/themes/dark.css`, `tokens/component.css`, and `tokens/index.css` (including dynamic `color-mix()` focus halos and omitting compile-time breakpoints from `:root`).
+- **Shared Theme & Accessibility Layer (`theme.css`)**: Light/Dark `color-scheme`, centralized `--pd-dir` RTL multiplier, `prefers-reduced-motion` overrides, and shared overlay keyframes.
+- **Scoped Reset & 28 Component Stylesheets**: Zero-specificity `:where(.pd-reset)` (`reset.css`) and pre-compiled `.pd-*` component styles (`components.css`) structured around unified `data-variant`, `data-color`, and `data-emphasis` attributes.
+- **All-in-One Standard CSS Bundles (`index.css`, `layered.css`)**: Internal `@custom-media` rules are resolved at build time so external consumers only need standard CSS—no Lightning CSS or PostCSS setup required.
+- **Optional UnoCSS Preset (`./uno`)**: Exposes `pactPreset`, `pactTheme`, and `pactThemeCss` derived directly from Style Dictionary's in-memory token set.
 
 ---
 
@@ -84,7 +104,7 @@ Pass `pactPreset({ preflights: true })` when using UnoCSS **without** importing 
 
 ---
 
-## Package Structure & Exports
+## Package Exports
 
 | Export | Subpath | Target | Description |
 | :--- | :--- | :--- | :--- |
@@ -97,9 +117,13 @@ Pass `pactPreset({ preflights: true })` when using UnoCSS **without** importing 
 | `@pact-design/styles/css/tokens/themes/dark` | `./css/tokens/themes/dark` | `./build/css/tokens/themes/dark.css` | Dark theme + `prefers-color-scheme: dark` overrides |
 | `@pact-design/styles/css/tokens/component` | `./css/tokens/component` | `./build/css/tokens/component.css` | Component `--pd-component-*` variables |
 | `@pact-design/styles/css/theme` | `./css/theme` | `./build/css/theme.css` | `color-scheme`, `--pd-dir`, reduced-motion, and shared keyframes |
-| `@pact-design/styles/css/reset` | `./css/reset` | `./build/css/reset.css` | Scoped `.pd-reset` rules |
-| `@pact-design/styles/css/components` | `./css/components` | `./build/css/components.css` | All compiled component stylesheets |
+| `@pact-design/styles/css/reset` | `./css/reset` | `./build/css/reset.css` | Scoped `:where(.pd-reset)` rules |
+| `@pact-design/styles/css/components` | `./css/components` | `./build/css/components.css` | All 28 compiled component stylesheets |
 | `@pact-design/styles/uno` | `./uno` | `./build/uno/preset.js` (+ `theme.js`, `preset.d.ts`) | `pactPreset`, `pactTheme`, and `pactThemeCss` |
+
+---
+
+## Package Structure
 
 ```txt
 packages/styles/
@@ -117,7 +141,7 @@ packages/styles/
 │   ├── transforms/dtcg.ts     # Custom DTCG transforms (OKLCH, duration, typography)
 │   └── formats/               # css.ts (Primer-style CSS splits) & custom-media.ts
 ├── test/
-│   └── build-contract.test.js
+│   └── build-contract.test.js # CSS token/theme/component & UnoCSS contract tests
 └── build/                     # Generated CSS & UnoCSS preset (gitignored)
 ```
 
@@ -128,6 +152,9 @@ packages/styles/
 ```bash
 # Compile DTCG JSON -> CSS + UnoCSS preset and run contract tests
 pnpm --filter @pact-design/styles build
+
+# Run tests only
+pnpm --filter @pact-design/styles test
 
 # Typecheck
 pnpm --filter @pact-design/styles typecheck

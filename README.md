@@ -1,34 +1,77 @@
-# Pact Design
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./site/public/PD_Logo_text_dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./site/public/PD_Logo_text_light.png" />
+    <img alt="Pact Design" src="./site/public/PD_Logo_text_light.png" width="320" />
+  </picture>
+</p>
 
-**Pact Design** is a domain-neutral design token system engineered for **dense, compact, and straightforward** user interfaces.
+<p align="center">
+  <strong>A domain-neutral W3C DTCG design token system, framework-agnostic CSS styling layer, and accessible React component library engineered for dense, compact, and straightforward interfaces.</strong>
+</p>
 
-Built strictly on the **W3C Design Tokens Community Group (DTCG) 2025.10** specification and authored in a strongly typed **TypeScript token DSL**, Pact Design prioritizes high information density, crisp structural hierarchy, and perceptual contrast precision—without unnecessary whitespace, decorative visual noise, or flashy animations.
+<p align="center">
+  &nbsp;·&nbsp;
+  <a href="./packages/tokens/README.md">@pact-design/tokens</a>
+  &nbsp;·&nbsp;
+  <a href="./packages/styles/README.md">@pact-design/styles</a>
+  &nbsp;·&nbsp;
+  <a href="./packages/react/README.md">@pact-design/react</a>
+</p>
+
+---
+
+## Project Status
+
+Pact Design is actively developed as a `pnpm` monorepo with three core packages and an interactive documentation site. All packages build cleanly and are covered by automated DTCG contract, APCA/WCAG contrast, CSS build-contract, SSR, and package-integrity tests.
+
+| Package | Version | Status | Summary |
+| :--- | :---: | :---: | :--- |
+| [`@pact-design/tokens`](./packages/tokens/README.md) | `1.0.0` | Stable | Pure W3C DTCG 2025.10 JSON across 3 tiers (`global`, `system`, `component`) + isomorphic OKLCH & APCA/WCAG contrast utilities |
+| [`@pact-design/styles`](./packages/styles/README.md) | `0.1.0` | Active | Style Dictionary v5 + Lightning CSS compiler emitting Primer-style CSS token/theme files, 28 component stylesheets, layered/unlayered bundles, and a UnoCSS preset |
+| [`@pact-design/react`](./packages/react/README.md) | `0.1.0` | Active | 35 accessible React Aria UI components, responsive breakpoint hooks, and zero-config static CSS |
+| [`pact-site`](./site) | `0.1.0` | Private | Interactive landing page, 10 foundation specs, 35 component MDX guides with live demos, and Token & Component Playgrounds |
 
 ---
 
 ## Design Philosophy
 
-- **Dense & Compact**: Engineered around compact sizing and tight spatial rhythm (`24px`–`28px` compact controls, `0px`–`4px` sharp corner radii) to maximize information visibility in data-heavy workspaces, tables, and multi-pane layouts.
-- **Straightforward & Functional**: Every token serves a clear structural or interactive purpose. Motion is strictly functional (`0ms`–`200ms` with linear and crisp easing curves—no bouncy spring overshoot or decorative flourishes).
-- **Domain-Neutral**: Designed as a general-purpose foundation that adapts cleanly to any professional web application without domain-specific coupling.
+- **Dense & Compact**: Engineered around compact sizing and tight spatial rhythm (`24px`–`40px` control heights, `0px`–`4px` crisp radii) to maximize information visibility in data-heavy workspaces, tables, and multi-pane layouts.
+- **Straightforward & Functional**: Every token and component serves a clear structural or interactive purpose. Motion is strictly functional (`0ms`–`200ms` with linear and crisp easing curves—no bouncy spring overshoot or decorative flourishes).
+- **Domain-Neutral**: Built as a general-purpose foundation that adapts cleanly to any professional web application without domain-specific coupling.
+- **Accessible by Default**: Combines **APCA** perceptual contrast verification across Light and Dark themes with **React Aria** keyboard navigation, focus management, and WAI-ARIA compliance.
 
 ---
 
 ## Key Features
 
-- **W3C DTCG 2025.10 Compliant TypeScript DSL**: Authored in TypeScript (`src/dsl/`) with compile-time path validation and assembled in-memory into structured `$value` and `$type` schemas (`color`, `dimension`, `duration`, `fontFamily`, `fontWeight`, `number`, `strokeStyle`, `cubicBezier`, `typography`, `shadow`) across 7 foundation categories (`color`, `typography`, `spacing`, `sizing`, `border`, `elevation`, `motion`).
-- **3-Tier Token Hierarchy**:
-  - **`global`**: Raw primitives (12-step OKLCH color palettes `100`–`1200`, scrims, modular spacing/sizing/border/elevation/motion scales, typographic primitives).
-  - **`system`**: Semantic and theme-aware tokens (`light` & `dark` modes modeled via `themed(light, dark)`) for surfaces (`background`), foregrounds (`on-surface`), borders (`border`, `focus`), semantic roles (`semantic.*`), elevation, and typography.
-  - **`component`**: Scoped tokens for compact UI primitives (`button`, `checkbox`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `toast`).
-- **Perceptually Uniform Color & APCA Contrast**:
-  - Global palettes authored in **OKLCH** with synchronized lightness steps (`600` anchored at `L = 0.600`), 100% within the sRGB gamut.
-  - Audited against **APCA (Accessible Perceptual Contrast Algorithm, WCAG 3.0 candidate)** as the primary readability metric across both `:root, [data-theme="light"]` and `[data-theme="dark"]` themes.
-- **Decoupled Token & Web Styling Pipeline (Primer-Inspired)**:
-  - **`@pact-design/tokens`**: Authors 3-tier tokens in a strongly typed TypeScript factory (`src/factory.ts`) and emits pure, platform-agnostic W3C DTCG 2025.10 JSON mirroring `src/` (`build/{global,system,component}/*.json`, with self-contained `*.light.json` / `*.dark.json` theme files).
-  - **`@pact-design/styles`**: Consumes `@pact-design/tokens` DTCG JSON via Style Dictionary v5 and Lightning CSS (internal `drafts.customMedia: true`) to emit atomic CSS token/theme files (`tokens/global.css`, `tokens/system.css`, `tokens/themes/{light,dark}.css`, `tokens/component.css`), self-contained bundles (`index.css`, `layered.css`), and a split UnoCSS preset (`uno/theme.js`, `uno/preset.js`, `uno/preset.d.ts`).
-- **Precision Typography**: Pairs proportional sans-serif scales (`tabular-nums` ready for numeric alignment) with dedicated monospace tokens (`system.font.mono.*`) for technical identifiers, hashes, and version tags.
-- **3-Tier Monorepo Architecture**: Managed via `pnpm` workspaces separating pure design tokens (`@pact-design/tokens`), the web styling layer (`@pact-design/styles`), React Aria component primitives (`@pact-design/react`), and the documentation app (`pact-site`).
+### W3C DTCG 2025.10 Token System (`@pact-design/tokens`)
+- **Typed TypeScript Token Factory (`src/factory.ts`)**: Authors tokens with compile-time path validation across 10 foundation categories (`color`, `typography`, `spacing`, `sizing`, `layout`, `radius`, `border`, `elevation`, `opacity`, `motion`) and all core DTCG `$type` schemas (`color`, `dimension`, `duration`, `fontFamily`, `fontWeight`, `number`, `strokeStyle`, `cubicBezier`, `typography`, `shadow`).
+- **3-Tier Token Architecture**:
+  - **`global`**: 13 perceptually uniform **OKLCH** color palettes (`gray` `50`–`1200`; `coolGray`, `warmGray`, and 10 chromatic hues `100`–`1200`, step `600` anchored at `L = 0.55`, 100% sRGB in-gamut), scrims, shadow alphas, modular spacing/sizing/layout/radius/border/elevation/opacity/motion scales, and typography primitives.
+  - **`system`**: Semantic and theme-aware tokens modeled with `themed(light, dark)` and emitted as self-contained `*.light.json` / `*.dark.json` snapshots (surfaces, foregrounds, borders, dynamic `color-mix()` focus halos, semantic roles, elevation, typography, and layout breakpoints).
+  - **`component`**: 13 scoped component token modules (`alert`, `badge`, `button`, `checkbox`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `table`, `toast`).
+- **Automated APCA & WCAG Contrast Gates**: Verifies semantic foreground/background pairs across Light and Dark themes directly against emitted DTCG JSON on every build.
+- **Precision Typography**: Pairs proportional sans-serif scales (`tabular-nums` ready) with dedicated monospace tokens (`system.font.mono.*`) for IDs, version strings, hashes, and numerical columns.
+
+### Decoupled Web Styling Pipeline (`@pact-design/styles`)
+- **Style Dictionary v5 + Lightning CSS**: Consumes `@pact-design/tokens` DTCG JSON and compiles readable, standard CSS with internal `@custom-media` resolution—consumers never need Lightning CSS or PostCSS.
+- **Primer-Style Granular & All-in-One CSS Exports**:
+  - Atomic CSS token & theme splits (`tokens/global`, `tokens/system`, `tokens/themes/light`, `tokens/themes/dark`, `tokens/component`, `tokens`)
+  - Shared theme layer (`theme`: `color-scheme`, `--pd-dir` RTL multiplier, `prefers-reduced-motion`, overlay keyframes)
+  - Scoped `:where(.pd-reset)` (`reset`) and 28 compiled `.pd-*` component stylesheets (`components`)
+  - Self-contained default bundle (`./css`) and Tailwind v4–compatible fully layered bundle (`./css/layered`)
+- **Optional UnoCSS Preset (`./uno`)**: Exposes `pactPreset`, `pactTheme`, and `pactThemeCss` generated directly from the token dictionary without locking components into utility CSS.
+
+### Accessible React Components & Hooks (`@pact-design/react`)
+- **35 React Aria–Backed Components** with unified `variant`, `color`, and `emphasis` props (`neutral` default for `Button` and `Badge`), subpath exports, and zero utility-CSS lock-in:
+  - **Actions & Selection**: `Button`, `ToggleButton`, `Checkbox`, `Radio`, `Switch`, `Slider`
+  - **Feedback & Status**: `Alert`, `Badge`, `Toast`, `Tooltip`
+  - **Navigation & Layout**: `Breadcrumbs`, `Disclosure`, `DisclosureGroup`, `Pagination`, `Separator`, `Tab` (`Tabs`), `Tree`
+  - **Overlays & Menus**: `Menu`, `Modal`, `Popover`, `Sheet`
+  - **Data Entry & Forms**: `Autocomplete`, `Calendar`, `ComboBox`, `DateField`, `DatePicker`, `Field`, `FileTrigger`, `Form`, `ListBox`, `SearchField`, `Select`, `TextField`
+  - **Data Display & Performance**: `Table`, `Virtualizer`
+- **Responsive Breakpoint Hooks (`./hooks`)**: `useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`, and `breakpoints` / `containers` helpers derived from `@pact-design/tokens` layout JSON and inlined at build time (zero runtime token dependency).
 
 ---
 
@@ -37,26 +80,27 @@ Built strictly on the **W3C Design Tokens Community Group (DTCG) 2025.10** speci
 ```txt
 Pact-Design/
 ├── packages/
-│   ├── tokens/              # @pact-design/tokens (pure W3C DTCG 2025.10 JSON package)
-│   │   ├── src/             # TypeScript token factory & 3-tier definitions (global, system, component)
+│   ├── tokens/              # @pact-design/tokens — pure W3C DTCG 2025.10 JSON & color/contrast utils
+│   │   ├── src/             # Typed token factory & 3-tier definitions (global, system, component)
 │   │   ├── scripts/         # Pure W3C DTCG JSON emitter mirroring src/
-│   │   ├── utils/           # Isomorphic color, APCA/WCAG contrast, token & theme utilities
+│   │   ├── utils/           # Isomorphic color, APCA/WCAG contrast, token, theme & string utilities
 │   │   ├── test/            # Automated DTCG contract & APCA/WCAG contrast tests
 │   │   └── build/           # Emitted W3C DTCG JSON (global/*.json, system/*.json, component/*.json)
-│   ├── styles/              # @pact-design/styles (Style Dictionary v5 + Lightning CSS compiler)
+│   ├── styles/              # @pact-design/styles — Style Dictionary v5 + Lightning CSS compiler
 │   │   ├── src/             # Theme/reset CSS, 28 component stylesheets & UnoCSS rules (uno/)
 │   │   ├── scripts/         # Style Dictionary v5 formats/transforms & Lightning CSS build runner
 │   │   ├── test/            # CSS token/theme/component & UnoCSS build-contract tests
 │   │   └── build/           # Compiled CSS layers (css/tokens/*, css/{index,layered}.css) & UnoCSS (uno/)
-│   └── react/               # @pact-design/react (React Aria + Pact Design components)
-│       ├── src/             # Accessible React components, hooks & style utilities
-│       └── test/            # SSR, hook & package integrity tests
-├── site/                    # pact-site (Interactive documentation & Token Playground)
-│   ├── src/                 # React 19 + Vite + TanStack Router + UnoCSS
-│   └── public/              # Static assets
-└── docs/                    # Design specifications & architecture decisions
-    ├── spec/                # Specification MDX documents
-    ├── components/          # Component reference MDX documentation
+│   └── react/               # @pact-design/react — 35 React Aria components & responsive hooks
+│       ├── src/             # Accessible components, hooks, icons & prop utilities
+│       ├── scripts/         # TypeScript + Rolldown build script (inlines breakpoints)
+│       └── test/            # SSR, hook & package-integrity tests
+├── site/                    # pact-site — Interactive Docs, Landing Page & Playgrounds
+│   ├── src/                 # React 19 + Vite 8 + TanStack Router + UnoCSS + MDX
+│   └── public/              # Static assets & Pact Design logos
+└── docs/                    # Design specifications & architecture docs
+    ├── spec/                # 10 foundation specification MDX documents
+    ├── components/          # 35 component reference MDX documents
     ├── token.md             # Token specification & architecture reference
     ├── roadmap.md           # Implementation milestones & roadmap
     └── repo-structure.md    # Monorepo architecture decision record
@@ -70,31 +114,60 @@ Pact-Design/
 # 1. Install workspace dependencies
 pnpm install
 
-# 2. Build design tokens (CSS custom properties + metadata manifest) & run token tests
-pnpm build:tokens
+# 2. Build all packages (tokens -> styles -> react)
+pnpm build:packages
 
-# 3. Build web styles (layered CSS + theme color-scheme + UnoCSS preset) & run style tests
-pnpm build:styles
+# Or build individual packages
+pnpm build:tokens            # Emit W3C DTCG JSON & run DTCG/APCA contrast tests
+pnpm build:styles            # Compile CSS layers & UnoCSS preset & run contract tests
+pnpm build:react             # Build React components, hooks & TypeScript declarations
 
-# 4. Run automated test suites across all packages
+# 3. Run automated test suites across all packages (builds packages first)
 pnpm test
 
-# 5. Run TypeScript type checks across all workspace packages
+# 4. Run TypeScript type checks and ESLint across the monorepo
 pnpm typecheck
-
-# 6. Launch the Documentation & Token Playground site locally (http://localhost:5173)
-pnpm site:dev
-
-# 7. Run ESLint across the monorepo
 pnpm lint
 
-# 8. Build tokens, styles, and bundle the Documentation Site (site/dist)
-pnpm site:build
+# 5. Launch the Documentation & Playground site locally (http://localhost:5173)
+pnpm site:dev
+
+# 6. Build all packages and bundle the Documentation Site (site/dist)
+pnpm build
 ```
 
 ---
 
 ## Consuming Pact Design
+
+### React Components (`@pact-design/react`)
+
+```bash
+pnpm add @pact-design/react @pact-design/styles react-aria-components
+```
+
+```tsx
+import '@pact-design/react/styles.css' // or '@pact-design/styles/css'
+import { Button, Alert } from '@pact-design/react'
+import { useBreakpoint } from '@pact-design/react/hooks'
+
+export function Example() {
+  const isCompact = !useBreakpoint('md')
+  return (
+    <Alert
+      color="info"
+      title="Ready"
+      action={(
+        <Button variant="solid" color="primary" size={isCompact ? 'sm' : 'md'}>
+          Continue
+        </Button>
+      )}
+    >
+      Tokens and styles are loaded.
+    </Alert>
+  )
+}
+```
 
 ### Styles & UnoCSS (`@pact-design/styles`)
 
@@ -103,15 +176,22 @@ pnpm add @pact-design/styles
 ```
 
 ```css
-/* Self-contained layered CSS: @layer pact.tokens, pact.theme;
-   Includes all --pd-* CSS variables and Light/Dark color-scheme rules */
+/* Default self-contained bundle:
+   @layer pact.tokens, pact.theme + unlayered :where(.pd-reset) and .pd-* components */
 @import '@pact-design/styles/css';
 
-/* Or import only the Light/Dark color-scheme rules if loading @pact-design/styles/css/tokens separately */
+/* For Tailwind CSS v4 or layer-native apps (wraps reset & components in @layer too): */
+/* @import '@pact-design/styles/css/layered'; */
+
+/* Or import granularly:
+@import '@pact-design/styles/css/tokens';
 @import '@pact-design/styles/css/theme';
+@import '@pact-design/styles/css/reset';
+@import '@pact-design/styles/css/components';
+*/
 ```
 
-```javascript
+```ts
 // uno.config.ts
 import { defineConfig, presetWind3 } from 'unocss'
 import { pactPreset } from '@pact-design/styles/uno'
@@ -119,7 +199,7 @@ import { pactPreset } from '@pact-design/styles/uno'
 export default defineConfig({
   presets: [
     presetWind3(),
-    // Pass { preflights: true } to inject color-scheme via UnoCSS when not importing @pact-design/styles/css
+    // Pass { preflights: true } to inject color-scheme & --pd-dir when not importing @pact-design/styles/css
     pactPreset()
   ]
 })
@@ -131,28 +211,18 @@ export default defineConfig({
 pnpm add @pact-design/tokens
 ```
 
-```javascript
+```ts
 import systemLayout from '@pact-design/tokens/system/layout.json' with { type: 'json' }
+import lightColor from '@pact-design/tokens/system/color.light.json' with { type: 'json' }
 import { colorValueToCss, oklchToRgb } from '@pact-design/tokens/utils/color.js'
 import { calculateAPCA } from '@pact-design/tokens/utils/contrast.js'
-```
-
-### React Components (`@pact-design/react`)
-
-```bash
-pnpm add @pact-design/react @pact-design/styles react-aria-components
-```
-
-```tsx
-import '@pact-design/styles/css'
-import { Button } from '@pact-design/react'
 ```
 
 ---
 
 ## Documentation
 
-- [**Documentation & Playground Site**](https://codesh85.github.io/Pact-UI/) — Interactive foundation showcase (Color, APCA contrast, Typography, Sizing & Spacing, Elevation & Motion) and live Token Playground.
+- [**Documentation & Playground Site**](https://codesh85.github.io/Pact-UI/) — Interactive landing page, foundation specifications (Color, APCA contrast, Typography, Sizing, Spacing, Layout, Elevation, Motion, Design Token), 35 live component demos, and Token & Component Playgrounds.
 - [**Design Token Architecture (`docs/token.md`)**](./docs/token.md) — Detailed specification of token tiers, naming conventions, OKLCH scales, and CSS variable output.
 - [**Monorepo Architecture Decision (`docs/repo-structure.md`)**](./docs/repo-structure.md) — Multi-package workspace layout, dependency graph, and migration rationale.
-- [**Improvement Roadmap (`docs/roadmap.md`)**](./docs/roadmap.md) — Completed phases and upcoming milestones (component token tier, component packages).
+- [**Improvement Roadmap (`docs/roadmap.md`)**](./docs/roadmap.md) — Completed phases and upcoming milestones.
