@@ -40,8 +40,6 @@
 }
 
 .pd-switch-thumb {
-  --_switch-dir: 1;
-
   pointer-events: none;
   display: block;
   border-radius: var(--pd-component-switch-thumb-radius);
@@ -62,20 +60,12 @@
   }
 }
 
-:where([dir="rtl"]) .pd-switch-thumb {
-  --_switch-dir: -1;
-}
-
-:where([dir="ltr"]) .pd-switch-thumb {
-  --_switch-dir: 1;
-}
-
 :where(.pd-switch[data-selected]) .pd-switch-thumb:where([data-size="sm"]) {
-  transform: translateX(calc(var(--pd-component-switch-thumb-translate-sm) * var(--_switch-dir)));
+  transform: translateX(calc(var(--pd-component-switch-thumb-translate-sm) * var(--pd-dir, 1)));
 }
 
 :where(.pd-switch[data-selected]) .pd-switch-thumb:where([data-size="md"], :not([data-size])) {
-  transform: translateX(calc(var(--pd-component-switch-thumb-translate-md) * var(--_switch-dir)));
+  transform: translateX(calc(var(--pd-component-switch-thumb-translate-md) * var(--pd-dir, 1)));
 }
 
 @media (forced-colors: active) {

@@ -1,4 +1,3 @@
-import { globalColor } from '@pact-design/tokens/src/global/color.ts'
 import { kebab } from '@pact-design/tokens/utils/helper.js'
 
 export type RolePaletteId =
@@ -148,7 +147,7 @@ export const SURFACE_PRESETS: ReadonlyArray<SurfacePresetOption> = [
     id: 'gray',
     label: 'Neutral',
     swatchColor: 'var(--pd-global-color-gray-500)',
-    stops: buildGlobalSurfaceStops('gray', 'var(--pd-global-color-white)', 'oklch(0.984 0 0)')
+    stops: buildGlobalSurfaceStops('gray', 'var(--pd-global-color-white)', 'var(--pd-global-color-gray-50)')
   },
   {
     id: 'coolGray',
@@ -222,30 +221,17 @@ function buildRoleAliasLines(role: 'primary' | 'secondary', paletteId: RolePalet
   )
 }
 
-function buildHaloOklch(paletteId: RolePaletteId, stop: '600' | '400', alpha: number): string {
-  const [l, c, h] = globalColor[paletteId][stop].$value.components
-  return `oklch(${l} ${c} ${h} / ${alpha})`
-}
-
 /**
- * Generates CSS overriding `:root` palette aliases (and Light/Dark focus halos when `primary` changes).
- * Returns an empty string when the selection matches Pact Design's defaults.
+ * Generates CSS overriding `:root` palette aliases when the selection differs from Pact Design's defaults.
+ * Focus halos derive dynamically via `color-mix()` so no theme-specific halo overrides are needed.
  */
 export function buildSiteThemeCss(theme: SiteThemeSelection): string {
   if (isDefaultSiteTheme(theme)) return ''
 
   const rootLines: string[] = []
-  const lightLines: string[] = []
-  const darkLines: string[] = []
 
   if (theme.primary !== DEFAULT_SITE_THEME.primary) {
     rootLines.push(...buildRoleAliasLines('primary', theme.primary))
-    lightLines.push(
-      `  --pd-system-color-border-focus-halo: ${buildHaloOklch(theme.primary, '600', 0.2)};`
-    )
-    darkLines.push(
-      `  --pd-system-color-border-focus-halo: ${buildHaloOklch(theme.primary, '400', 0.28)};`
-    )
   }
 
   if (theme.secondary !== DEFAULT_SITE_THEME.secondary) {
@@ -261,17 +247,8 @@ export function buildSiteThemeCss(theme: SiteThemeSelection): string {
     }
   }
 
-  const blocks: string[] = []
-  if (rootLines.length > 0 || lightLines.length > 0) {
-    blocks.push(`:root, [data-theme="light"] {\n${[...rootLines, ...lightLines].join('\n')}\n}`)
-  }
-  if (darkLines.length > 0) {
-    blocks.push(`[data-theme="dark"] {\n${darkLines.join('\n')}\n}`)
-    const indented = darkLines.map((line) => `  ${line}`).join('\n')
-    blocks.push(`@media (prefers-color-scheme: dark) {\n  [data-theme="system"] {\n${indented}\n  }\n}`)
-  }
-
-  return blocks.join('\n\n')
+  if (rootLines.length === 0) return ''
+  return `:root, [data-theme="light"] {\n${rootLines.join('\n')}\n}`
 }
 
 export function applySiteTheme(theme: SiteThemeSelection): void {

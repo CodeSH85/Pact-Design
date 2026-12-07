@@ -1,6 +1,6 @@
 import type { Dictionary, FormatFnArguments, TransformedToken } from 'style-dictionary/types'
 import { createPropertyFormatter, fileHeader } from 'style-dictionary/utils'
-import { dimensionToCss, refOf, SHADOW_PROPS, TYPOGRAPHY_PROPS } from '../../utils/token.js'
+import { dimensionToCss, refOf, TYPOGRAPHY_PROPS } from '../../utils/token.js'
 import { getTokenType, getTokenValue } from '../transforms/dtcg.ts'
 
 interface CompositePropMeta {
@@ -14,9 +14,10 @@ interface CompositePropMeta {
  * @link https://github.com/style-dictionary/style-dictionary/issues/1600
  */
 const COMPOSITE_SUBPROPS: Record<string, Record<string, CompositePropMeta>> = {
-  typography: TYPOGRAPHY_PROPS,
-  shadow: SHADOW_PROPS
+  typography: TYPOGRAPHY_PROPS
 }
+
+const SHADOW_SHORTHAND_KEYS = ['offsetX', 'offsetY', 'blur', 'spread', 'color'] as const
 
 /**
  * Fix JS integer-key hoisting (e.g. "10" appearing before "01") when sibling
@@ -121,13 +122,34 @@ export function expandAndFormatTokens(
 
       if (outputReferences) {
         const shorthand =
-          type === 'typography'
-            ? `var(--${token.name}-font-weight) var(--${token.name}-font-size)/var(--${token.name}-line-height) var(--${token.name}-font-family)`
-            : `var(--${token.name}-offset-x) var(--${token.name}-offset-y) var(--${token.name}-blur) var(--${token.name}-spread) var(--${token.name}-color)`
+          `var(--${token.name}-font-weight) var(--${token.name}-font-size)/var(--${token.name}-line-height) var(--${token.name}-font-family)`
         lines.push(`  --${token.name}: ${shorthand};`)
       } else {
         lines.push(`  --${token.name}: ${getTokenValue(token)};`)
       }
+      continue
+    }
+
+    if (type === 'shadow') {
+      const origVal = usesDtcg ? token.original?.$value : token.original?.value
+      const aliasTarget = outputReferences ? lookupRefToken(origVal, dictionary) : null
+      if (aliasTarget) {
+        lines.push(`  --${token.name}: var(--${aliasTarget.name});`)
+        continue
+      }
+      if (outputReferences && origVal && typeof origVal === 'object') {
+        const parts = SHADOW_SHORTHAND_KEYS
+          .map((key) => {
+            const rawSub = (origVal as Record<string, unknown>)[key]
+            if (rawSub === undefined) return null
+            const refTarget = lookupRefToken(rawSub, dictionary)
+            return refTarget ? `var(--${refTarget.name})` : dimensionToCss(rawSub)
+          })
+          .filter(Boolean)
+        lines.push(`  --${token.name}: ${parts.join(' ')};`)
+        continue
+      }
+      lines.push(`  --${token.name}: ${getTokenValue(token)};`)
       continue
     }
 
@@ -163,7 +185,11 @@ export async function formatThemedCss({ dictionary, file, options }: FormatFnArg
     ...darkDictionary,
     allTokens: darkDictionary.allTokens.filter((t) => themedPaths.has(t.path.join('.')))
   }
+  const lightLineSet = new Set(lightVars.split('\n').map((line) => line.trim()))
   const darkVars = expandAndFormatTokens(darkOnlyDict, { outputReferences, usesDtcg })
+    .split('\n')
+    .filter((line) => !lightLineSet.has(line.trim()))
+    .join('\n')
   const indentedDarkVars = darkVars
     .split('\n')
     .map((line) => (line.length > 0 ? `  ${line}` : line))

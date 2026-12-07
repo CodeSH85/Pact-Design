@@ -1,21 +1,4 @@
-import { colorMap, dim } from './helpers.ts'
-
-type AlertSemanticColor = 'info' | 'success' | 'warning' | 'danger'
-
-function semanticColor(color: AlertSemanticColor) {
-  return colorMap({
-    bg: `pd.system.color.${color}.subtle`,
-    border: `pd.system.color.${color}.border.$root`,
-    text: `pd.system.color.on-${color}.subtle`,
-    icon: `pd.system.color.${color}.text.$root`,
-    'close-hover': `pd.system.color.${color}.muted`,
-    'solid-bg': `pd.system.color.${color}.$root`,
-    'solid-text': `pd.system.color.on-${color}.$root`,
-    'solid-close-hover': `pd.system.color.${color}.strong`,
-    'outline-text': `pd.system.color.${color}.text.$root`,
-    'outline-close-hover': `pd.system.color.${color}.subtle`
-  })
-}
+import { dim } from './helpers.ts'
 
 export const alertTokens = {
   container: {
@@ -26,11 +9,5 @@ export const alertTokens = {
   },
   icon: {
     size: dim('pd.system.size.icon.sm')
-  },
-  color: {
-    info: semanticColor('info'),
-    success: semanticColor('success'),
-    warning: semanticColor('warning'),
-    danger: semanticColor('danger')
   }
 } as const

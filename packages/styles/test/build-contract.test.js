@@ -67,8 +67,10 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
   const tokensCss = fs.readFileSync(TOKENS_CSS_PATH, 'utf-8')
   const { lightRaw } = parseCssVariables(tokensCss)
 
-  it('emits build/css/theme.css with light/dark/system color-scheme, reduced-motion, and shared overlay keyframes', () => {
+  it('emits build/css/theme.css with light/dark/system color-scheme, shared --pd-dir, reduced-motion, and shared overlay keyframes', () => {
     const themeCss = fs.readFileSync(THEME_CSS_PATH, 'utf-8')
+    assert.match(themeCss, /:where\(:root,\s*\[dir="ltr"\]\)\s*\{[\s\S]*?--pd-dir:\s*1;[\s\S]*?\}/)
+    assert.match(themeCss, /:where\(\[dir="rtl"\]\)\s*\{[\s\S]*?--pd-dir:\s*-1;[\s\S]*?\}/)
     assert.match(themeCss, /:root,\s*\[data-theme="light"\],\s*\[data-theme="system"\]\s*\{[\s\S]*?color-scheme:\s*light;[\s\S]*?\}/)
     assert.match(themeCss, /\[data-theme="dark"\]\s*\{[\s\S]*?color-scheme:\s*dark;[\s\S]*?\}/)
     assert.match(themeCss, /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{[\s\S]*?\[data-theme="system"\]\s*\{[\s\S]*?color-scheme:\s*dark;[\s\S]*?\}[\s\S]*?\}/)
@@ -101,11 +103,11 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
     assert.doesNotMatch(componentsCss, /--pd-component-badge-anchored-ring/)
     assert.match(componentsCss, /\.pd-disclosure-icon\s*\{[^}]*--pd-component-disclosure-chevron-size/)
     assert.match(componentsCss, /\.pd-disclosure-chevron\s*\{[^}]*--pd-component-disclosure-chevron-size/)
-    assert.match(componentsCss, /--_disclosure-chevron-scale-x:\s*-1/)
+    assert.match(componentsCss, /scaleX\(var\(--pd-dir,\s*1\)\)/)
     assert.match(componentsCss, /\.pd-disclosure-panel:where\(\[data-indent="?aligned"?\]\)/)
     assert.match(componentsCss, /\.pd-selection-control-label\s*\{[^}]*--pd-system-font-label-sm/)
-    assert.match(componentsCss, /\.pd-field-button\s*\{[^}]*--_field-action-size/)
-    assert.match(componentsCss, /\.pd-table\s*\{[^}]*--pd-component-table-row-height-md/)
+    assert.match(componentsCss, /\.pd-field-button\s*\{[^}]*--pd-component-field-height-md/)
+    assert.match(componentsCss, /\.pd-table-cell\s*\{[^}]*--pd-component-table-row-height-md/)
     assert.match(componentsCss, /\.pd-table\s*\{[^}]*isolation:\s*isolate/)
     assert.match(componentsCss, /div\.pd-table-header\s*\{[^}]*width:\s*100%[^}]*height:\s*100%/)
     assert.match(componentsCss, /div\.pd-table-row\s*\{[^}]*width:\s*100%[^}]*height:\s*100%/)
@@ -114,8 +116,13 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
     assert.match(componentsCss, /div\.pd-table-cell:not\(\[aria-colindex="?1"?\]\)/)
     assert.match(componentsCss, /\.pd-table-container:where\(\[data-bordered\]\)/)
     assert.match(componentsCss, /\.pd-table-visually-hidden\s*\{/)
-    assert.match(componentsCss, /--_pagination-icon-transform:\s*scaleX\(-1\)/)
-    assert.match(componentsCss, /\.pd-pagination\s*\{[^}]*--pd-component-button-height-sm/)
+    assert.match(componentsCss, /\.pd-pagination-icon\s*\{[^}]*scaleX\(var\(--pd-dir,\s*1\)\)/)
+    assert.match(componentsCss, /\.pd-pagination-button\s*\{[^}]*--pd-component-button-height-sm/)
+    assert.doesNotMatch(
+      componentsCss,
+      /--_(?:bg|fg|border|height|icon-size|color-|sel-|solid-|subtle-|ghost-|text|focus-color)\b/,
+      'Expected all remaining private CSS variables to be namespaced by component (--_btn-*, --_toggle-*, --_alert-*, --_badge-*, --_toast-*)'
+    )
     assert.match(componentsCss, /\.pd-listbox:where\(\[data-virtual\]\)/)
     assert.match(componentsCss, /@media\s*\(forced-colors:\s*active\)/)
     assert.match(componentsCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/)
@@ -198,6 +205,25 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
     )
   })
 
+  it('ensures every component token in @pact-design/tokens/css is referenced by compiled CSS', () => {
+    const combinedCss = [
+      fs.readFileSync(RESET_CSS_PATH, 'utf-8'),
+      fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
+    ].join('\n')
+    const usedRefs = new Set(extractCssVarRefs(combinedCss))
+    const selfRefs = new Set(extractCssVarRefs(tokensCss))
+
+    const orphans = [...lightRaw.keys()].filter(
+      (name) => name.startsWith('--pd-component-') && !usedRefs.has(name) && !selfRefs.has(name)
+    )
+
+    assert.deepEqual(
+      orphans,
+      [],
+      `Unused component tokens in @pact-design/tokens/css:\n${orphans.join('\n')}`
+    )
+  })
+
   it('exports pactTheme, pactThemeCss, pactPreset (opt-in preflights), and default preset', async() => {
     const mod = await import(`${pathToFileURL(UNO_PRESET_PATH).href}?t=${Date.now()}`)
     assert.ok(mod.pactTheme && typeof mod.pactTheme === 'object', 'Expected pactTheme export')
@@ -220,43 +246,16 @@ describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCS
       assert.ok(slot in mod.pactTheme, `Expected pactTheme.${slot} to exist`)
     }
 
-    // Component shadow and z-index rules preserve full keys while adding stripped aliases
-    assert.equal(
-      mod.pactTheme.boxShadow['tab-trigger-segmented-shadow-selected'],
-      'var(--pd-component-tab-trigger-segmented-shadow-selected)'
-    )
-    assert.equal(
-      mod.pactTheme.boxShadow['tab-trigger-segmented-selected'],
-      'var(--pd-component-tab-trigger-segmented-shadow-selected)'
-    )
-    assert.equal(
-      mod.pactTheme.boxShadow['modal-content'],
-      'var(--pd-component-modal-content-shadow)'
-    )
-    assert.equal(
-      mod.pactTheme.zIndex['modal-overlay-z-index'],
-      'var(--pd-component-modal-overlay-z-index)'
-    )
-    assert.equal(
-      mod.pactTheme.zIndex['modal-overlay'],
-      'var(--pd-component-modal-overlay-z-index)'
-    )
-    assert.equal(
-      mod.pactTheme.zIndex['popover-surface'],
-      'var(--pd-component-popover-surface-z-index)'
-    )
-    assert.equal(
-      mod.pactTheme.zIndex['toast-container'],
-      'var(--pd-component-toast-container-z-index)'
-    )
-    assert.equal(
-      mod.pactTheme.zIndex['table-header'],
-      'var(--pd-component-table-header-z-index)'
-    )
-    assert.equal(
-      mod.pactTheme.zIndex['table-resizer'],
-      'var(--pd-component-table-resizer-z-index)'
-    )
+    // Component-tier tokens are intentionally omitted from UnoCSS utility theme slots
+    for (const [slot, entries] of Object.entries(mod.pactTheme)) {
+      for (const [key, val] of Object.entries(entries)) {
+        const serialized = typeof val === 'string' ? val : JSON.stringify(val)
+        assert.ok(
+          !serialized.includes('--pd-component-'),
+          `Expected pactTheme.${slot}.${key} to omit component-tier token reference: ${serialized}`
+        )
+      }
+    }
 
     // System semantic font families and weights map to UnoCSS typography utilities
     assert.equal(mod.pactTheme.fontFamily.sans, 'var(--pd-system-font-family-sans)')

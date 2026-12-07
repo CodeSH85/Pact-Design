@@ -4,48 +4,103 @@
   align-items: center;
   width: 100%;
 
-  --_select-pad-x: var(--pd-component-field-padding-x-md);
-  --_field-action-size: calc(var(--pd-component-field-height-md) - var(--pd-system-spacing-sm));
-  --_field-icon-size: var(--pd-system-size-icon-sm);
-
   &:where([data-size="xs"]) {
-    --_select-pad-x: var(--pd-component-field-padding-x-xs);
-    --_field-action-size: calc(var(--pd-component-field-height-xs) - var(--pd-system-spacing-sm));
-    --_field-icon-size: var(--pd-system-size-icon-xs);
+    & .pd-select-trigger:where([data-has-clear]) {
+      gap: calc(var(--pd-component-field-height-xs) + var(--pd-system-spacing-2xs));
+    }
+
+    & .pd-select-clear {
+      inset-inline-end: calc(var(--pd-component-field-height-xs) - var(--pd-system-spacing-sm) + var(--pd-system-spacing-xs));
+    }
+
+    & .pd-select-chevron-slot,
+    & .pd-field-button {
+      width: calc(var(--pd-component-field-height-xs) - var(--pd-system-spacing-sm));
+      height: calc(var(--pd-component-field-height-xs) - var(--pd-system-spacing-sm));
+    }
+
+    & .pd-select-chevron,
+    & .pd-field-button :where(svg),
+    & .pd-field-icon {
+      width: var(--pd-system-size-icon-xs);
+      height: var(--pd-system-size-icon-xs);
+    }
   }
 
   &:where([data-size="sm"]) {
-    --_select-pad-x: var(--pd-component-field-padding-x-sm);
-    --_field-action-size: calc(var(--pd-component-field-height-sm) - var(--pd-system-spacing-sm));
-    --_field-icon-size: var(--pd-system-size-icon-sm);
-  }
+    & .pd-select-trigger:where([data-has-clear]) {
+      gap: calc(var(--pd-component-field-height-sm) + var(--pd-system-spacing-2xs));
+    }
 
-  &:where([data-size="md"]) {
-    --_select-pad-x: var(--pd-component-field-padding-x-md);
-    --_field-action-size: calc(var(--pd-component-field-height-md) - var(--pd-system-spacing-sm));
-    --_field-icon-size: var(--pd-system-size-icon-sm);
+    & .pd-select-clear {
+      inset-inline-end: calc(var(--pd-component-field-height-sm) - var(--pd-system-spacing-sm) + var(--pd-system-spacing-xs));
+    }
+
+    & .pd-select-chevron-slot,
+    & .pd-field-button {
+      width: calc(var(--pd-component-field-height-sm) - var(--pd-system-spacing-sm));
+      height: calc(var(--pd-component-field-height-sm) - var(--pd-system-spacing-sm));
+    }
+
+    & .pd-select-chevron,
+    & .pd-field-button :where(svg),
+    & .pd-field-icon {
+      width: var(--pd-system-size-icon-sm);
+      height: var(--pd-system-size-icon-sm);
+    }
   }
 
   &:where([data-size="lg"]) {
-    --_select-pad-x: var(--pd-component-field-padding-x-lg);
-    --_field-action-size: calc(var(--pd-component-field-height-lg) - var(--pd-system-spacing-sm));
-    --_field-icon-size: var(--pd-system-size-icon-md);
+    & .pd-select-trigger:where([data-has-clear]) {
+      gap: calc(var(--pd-component-field-height-lg) + var(--pd-system-spacing-2xs));
+    }
+
+    & .pd-select-clear {
+      inset-inline-end: calc(var(--pd-component-field-height-lg) - var(--pd-system-spacing-sm) + var(--pd-system-spacing-xs));
+    }
+
+    & .pd-select-chevron-slot,
+    & .pd-field-button {
+      width: calc(var(--pd-component-field-height-lg) - var(--pd-system-spacing-sm));
+      height: calc(var(--pd-component-field-height-lg) - var(--pd-system-spacing-sm));
+    }
+
+    & .pd-select-chevron,
+    & .pd-field-button :where(svg),
+    & .pd-field-icon {
+      width: var(--pd-system-size-icon-md);
+      height: var(--pd-system-size-icon-md);
+    }
   }
 
   &:where([data-size="xl"]) {
-    --_select-pad-x: var(--pd-component-field-padding-x-xl);
-    --_field-action-size: calc(var(--pd-component-field-height-xl) - var(--pd-system-spacing-sm));
-    --_field-icon-size: var(--pd-system-size-icon-md);
+    & .pd-select-trigger:where([data-has-clear]) {
+      gap: calc(var(--pd-component-field-height-xl) + var(--pd-system-spacing-2xs));
+    }
+
+    & .pd-select-clear {
+      inset-inline-end: calc(var(--pd-component-field-height-xl) - var(--pd-system-spacing-sm) + var(--pd-system-spacing-xs));
+    }
+
+    & .pd-select-chevron-slot,
+    & .pd-field-button {
+      width: calc(var(--pd-component-field-height-xl) - var(--pd-system-spacing-sm));
+      height: calc(var(--pd-component-field-height-xl) - var(--pd-system-spacing-sm));
+    }
+
+    & .pd-select-chevron,
+    & .pd-field-button :where(svg),
+    & .pd-field-icon {
+      width: var(--pd-system-size-icon-md);
+      height: var(--pd-system-size-icon-md);
+    }
   }
 }
 
 .pd-select-trigger {
-  --_bg: var(--pd-component-field-bg);
-  --_bg-hover: var(--pd-component-field-bg);
-  --_bg-active: var(--pd-component-field-bg);
-  --_fg: var(--pd-component-field-text);
-  --_border: var(--pd-component-field-border);
-
+  background-color: var(--pd-component-field-bg);
+  color: var(--pd-component-field-text);
+  border-color: var(--pd-component-field-border);
   justify-content: space-between;
   cursor: pointer;
   outline: none;
@@ -83,13 +138,13 @@
   }
 
   &:where([data-has-clear]) {
-    gap: calc(var(--_field-action-size) + var(--pd-system-spacing-sm) + var(--pd-system-spacing-2xs));
+    gap: calc(var(--pd-component-field-height-md) + var(--pd-system-spacing-2xs));
   }
 }
 
 .pd-select-clear {
   position: absolute;
-  inset-inline-end: calc(var(--pd-system-spacing-2xs) + var(--_field-action-size) + var(--pd-system-spacing-2xs));
+  inset-inline-end: calc(var(--pd-component-field-height-md) - var(--pd-system-spacing-sm) + var(--pd-system-spacing-xs));
   top: 50%;
   transform: translateY(-50%);
   z-index: 1;
@@ -99,8 +154,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--_field-action-size);
-  height: var(--_field-action-size);
+  width: calc(var(--pd-component-field-height-md) - var(--pd-system-spacing-sm));
+  height: calc(var(--pd-component-field-height-md) - var(--pd-system-spacing-sm));
   flex-shrink: 0;
 }
 
@@ -116,8 +171,8 @@
 }
 
 .pd-select-chevron {
-  width: var(--_field-icon-size, var(--pd-system-size-icon-sm));
-  height: var(--_field-icon-size, var(--pd-system-size-icon-sm));
+  width: var(--pd-system-size-icon-sm);
+  height: var(--pd-system-size-icon-sm);
   color: var(--pd-component-field-text-muted);
   flex-shrink: 0;
   transition-property: transform;

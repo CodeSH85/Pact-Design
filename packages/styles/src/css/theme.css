@@ -1,3 +1,11 @@
+:where(:root, [dir="ltr"]) {
+  --pd-dir: 1;
+}
+
+:where([dir="rtl"]) {
+  --pd-dir: -1;
+}
+
 :root, [data-theme="light"], [data-theme="system"] {
   color-scheme: light;
 }

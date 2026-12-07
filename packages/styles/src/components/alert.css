@@ -1,9 +1,9 @@
 .pd-alert {
-  --_bg: var(--_color-subtle-bg);
-  --_border: var(--_color-subtle-border);
-  --_fg: var(--_color-subtle-fg);
-  --_icon: var(--_color-subtle-icon);
-  --_close-hover: var(--_color-subtle-close-hover);
+  --_alert-bg: var(--_alert-subtle-bg);
+  --_alert-border: var(--_alert-subtle-border);
+  --_alert-fg: var(--_alert-subtle-fg);
+  --_alert-icon: var(--_alert-subtle-icon);
+  --_alert-close-hover: var(--_alert-subtle-close-hover);
 
   display: flex;
   align-items: flex-start;
@@ -12,81 +12,81 @@
   padding-inline: var(--pd-component-alert-container-padding-x);
   padding-block: var(--pd-component-alert-container-padding-y);
   border-radius: var(--pd-component-alert-container-radius);
-  border: var(--pd-system-border-width-sm) solid var(--_border);
-  background-color: var(--_bg);
-  color: var(--_fg);
+  border: var(--pd-system-border-width-sm) solid var(--_alert-border);
+  background-color: var(--_alert-bg);
+  color: var(--_alert-fg);
   transition-property: color, background-color, border-color;
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
 
   /* Semantic Colors */
   &:where([data-color="info"], :not([data-color])) {
-    --_color-subtle-bg: var(--pd-component-alert-color-info-bg);
-    --_color-subtle-border: var(--pd-component-alert-color-info-border);
-    --_color-subtle-fg: var(--pd-component-alert-color-info-text);
-    --_color-subtle-icon: var(--pd-component-alert-color-info-icon);
-    --_color-subtle-close-hover: var(--pd-component-alert-color-info-close-hover);
-    --_color-solid-bg: var(--pd-component-alert-color-info-solid-bg);
-    --_color-solid-fg: var(--pd-component-alert-color-info-solid-text);
-    --_color-solid-close-hover: var(--pd-component-alert-color-info-solid-close-hover);
-    --_color-outline-fg: var(--pd-component-alert-color-info-outline-text);
-    --_color-outline-close-hover: var(--pd-component-alert-color-info-outline-close-hover);
+    --_alert-subtle-bg: var(--pd-system-color-info-subtle);
+    --_alert-subtle-border: var(--pd-system-color-info-border);
+    --_alert-subtle-fg: var(--pd-system-color-on-info-subtle);
+    --_alert-subtle-icon: var(--pd-system-color-info-text);
+    --_alert-subtle-close-hover: var(--pd-system-color-info-muted);
+    --_alert-solid-bg: var(--pd-system-color-info);
+    --_alert-solid-fg: var(--pd-system-color-on-info);
+    --_alert-solid-close-hover: var(--pd-system-color-info-strong);
+    --_alert-outline-fg: var(--pd-system-color-info-text);
+    --_alert-outline-close-hover: var(--pd-system-color-info-subtle);
   }
 
   &:where([data-color="success"]) {
-    --_color-subtle-bg: var(--pd-component-alert-color-success-bg);
-    --_color-subtle-border: var(--pd-component-alert-color-success-border);
-    --_color-subtle-fg: var(--pd-component-alert-color-success-text);
-    --_color-subtle-icon: var(--pd-component-alert-color-success-icon);
-    --_color-subtle-close-hover: var(--pd-component-alert-color-success-close-hover);
-    --_color-solid-bg: var(--pd-component-alert-color-success-solid-bg);
-    --_color-solid-fg: var(--pd-component-alert-color-success-solid-text);
-    --_color-solid-close-hover: var(--pd-component-alert-color-success-solid-close-hover);
-    --_color-outline-fg: var(--pd-component-alert-color-success-outline-text);
-    --_color-outline-close-hover: var(--pd-component-alert-color-success-outline-close-hover);
+    --_alert-subtle-bg: var(--pd-system-color-success-subtle);
+    --_alert-subtle-border: var(--pd-system-color-success-border);
+    --_alert-subtle-fg: var(--pd-system-color-on-success-subtle);
+    --_alert-subtle-icon: var(--pd-system-color-success-text);
+    --_alert-subtle-close-hover: var(--pd-system-color-success-muted);
+    --_alert-solid-bg: var(--pd-system-color-success);
+    --_alert-solid-fg: var(--pd-system-color-on-success);
+    --_alert-solid-close-hover: var(--pd-system-color-success-strong);
+    --_alert-outline-fg: var(--pd-system-color-success-text);
+    --_alert-outline-close-hover: var(--pd-system-color-success-subtle);
   }
 
   &:where([data-color="warning"]) {
-    --_color-subtle-bg: var(--pd-component-alert-color-warning-bg);
-    --_color-subtle-border: var(--pd-component-alert-color-warning-border);
-    --_color-subtle-fg: var(--pd-component-alert-color-warning-text);
-    --_color-subtle-icon: var(--pd-component-alert-color-warning-icon);
-    --_color-subtle-close-hover: var(--pd-component-alert-color-warning-close-hover);
-    --_color-solid-bg: var(--pd-component-alert-color-warning-solid-bg);
-    --_color-solid-fg: var(--pd-component-alert-color-warning-solid-text);
-    --_color-solid-close-hover: var(--pd-component-alert-color-warning-solid-close-hover);
-    --_color-outline-fg: var(--pd-component-alert-color-warning-outline-text);
-    --_color-outline-close-hover: var(--pd-component-alert-color-warning-outline-close-hover);
+    --_alert-subtle-bg: var(--pd-system-color-warning-subtle);
+    --_alert-subtle-border: var(--pd-system-color-warning-border);
+    --_alert-subtle-fg: var(--pd-system-color-on-warning-subtle);
+    --_alert-subtle-icon: var(--pd-system-color-warning-text);
+    --_alert-subtle-close-hover: var(--pd-system-color-warning-muted);
+    --_alert-solid-bg: var(--pd-system-color-warning);
+    --_alert-solid-fg: var(--pd-system-color-on-warning);
+    --_alert-solid-close-hover: var(--pd-system-color-warning-strong);
+    --_alert-outline-fg: var(--pd-system-color-warning-text);
+    --_alert-outline-close-hover: var(--pd-system-color-warning-subtle);
   }
 
   &:where([data-color="danger"]) {
-    --_color-subtle-bg: var(--pd-component-alert-color-danger-bg);
-    --_color-subtle-border: var(--pd-component-alert-color-danger-border);
-    --_color-subtle-fg: var(--pd-component-alert-color-danger-text);
-    --_color-subtle-icon: var(--pd-component-alert-color-danger-icon);
-    --_color-subtle-close-hover: var(--pd-component-alert-color-danger-close-hover);
-    --_color-solid-bg: var(--pd-component-alert-color-danger-solid-bg);
-    --_color-solid-fg: var(--pd-component-alert-color-danger-solid-text);
-    --_color-solid-close-hover: var(--pd-component-alert-color-danger-solid-close-hover);
-    --_color-outline-fg: var(--pd-component-alert-color-danger-outline-text);
-    --_color-outline-close-hover: var(--pd-component-alert-color-danger-outline-close-hover);
+    --_alert-subtle-bg: var(--pd-system-color-danger-subtle);
+    --_alert-subtle-border: var(--pd-system-color-danger-border);
+    --_alert-subtle-fg: var(--pd-system-color-on-danger-subtle);
+    --_alert-subtle-icon: var(--pd-system-color-danger-text);
+    --_alert-subtle-close-hover: var(--pd-system-color-danger-muted);
+    --_alert-solid-bg: var(--pd-system-color-danger);
+    --_alert-solid-fg: var(--pd-system-color-on-danger);
+    --_alert-solid-close-hover: var(--pd-system-color-danger-strong);
+    --_alert-outline-fg: var(--pd-system-color-danger-text);
+    --_alert-outline-close-hover: var(--pd-system-color-danger-subtle);
   }
 
   /* Visual Variants */
   &:where([data-variant="solid"]) {
-    --_bg: var(--_color-solid-bg);
-    --_border: transparent;
-    --_fg: var(--_color-solid-fg);
-    --_icon: var(--_color-solid-fg);
-    --_close-hover: var(--_color-solid-close-hover);
+    --_alert-bg: var(--_alert-solid-bg);
+    --_alert-border: transparent;
+    --_alert-fg: var(--_alert-solid-fg);
+    --_alert-icon: var(--_alert-solid-fg);
+    --_alert-close-hover: var(--_alert-solid-close-hover);
   }
 
   &:where([data-variant="outline"]) {
-    --_bg: transparent;
-    --_border: var(--_color-subtle-border);
-    --_fg: var(--_color-outline-fg);
-    --_icon: var(--_color-outline-fg);
-    --_close-hover: var(--_color-outline-close-hover);
+    --_alert-bg: transparent;
+    --_alert-border: var(--_alert-subtle-border);
+    --_alert-fg: var(--_alert-outline-fg);
+    --_alert-icon: var(--_alert-outline-fg);
+    --_alert-close-hover: var(--_alert-outline-close-hover);
   }
 }
 
@@ -98,7 +98,7 @@
   height: var(--pd-component-alert-icon-size);
   flex-shrink: 0;
   margin-block-start: var(--pd-system-spacing-2xs);
-  color: var(--_icon);
+  color: var(--_alert-icon);
 }
 
 .pd-alert-content {
@@ -142,7 +142,6 @@
 }
 
 .pd-alert-close {
-  --_bg-hover: var(--_close-hover);
   margin-inline-start: auto;
   margin-inline-end: calc(var(--pd-system-spacing-xs) * -1);
   margin-block-start: calc(var(--pd-system-spacing-2xs) * -1);
@@ -153,7 +152,7 @@
 
   &:where(:hover, [data-hovered]) {
     opacity: 1;
-    background-color: var(--_close-hover);
+    background-color: var(--_alert-close-hover);
   }
 
   &:where(:focus-visible, [data-focus-visible]) {

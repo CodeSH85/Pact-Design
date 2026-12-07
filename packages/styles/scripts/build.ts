@@ -16,13 +16,13 @@ const FILE_HEADER = `/**
 `
 
 /**
- * Browser targets where @layer and :where() are natively supported while CSS nesting
- * is flattened to standard selectors and vendor prefixes (e.g. -webkit-user-select) are emitted.
+ * Browser targets where @layer, :where(), and color-mix(in oklch, ...) are natively supported
+ * while CSS nesting is flattened to standard selectors and vendor prefixes are emitted.
  */
 const CSS_TARGETS = {
-  chrome: 109 << 16,
+  chrome: 111 << 16,
   firefox: 115 << 16,
-  safari: 16 << 16
+  safari: (16 << 16) | (2 << 8)
 }
 
 function stripLeadingComment(css: string): string {

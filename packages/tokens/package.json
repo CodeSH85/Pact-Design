@@ -22,8 +22,7 @@
     "build": "pnpm build:sd",
     "build:sd": "node ./scripts/build.ts && pnpm test",
     "typecheck": "tsc --noEmit",
-    "test": "node --test 'test/**/*.test.js'",
-    "check:tokens": "node utils/color.js"
+    "test": "node --test 'test/**/*.test.js'"
   },
   "dependencies": {
     "chroma-js": "^3.1.2"

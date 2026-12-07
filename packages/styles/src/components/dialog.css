@@ -49,7 +49,7 @@
 }
 
 .pd-dialog-close {
-  --_fg: var(--pd-system-color-fg-subtle);
+  color: var(--pd-system-color-fg-subtle);
 
   &:where(:hover, [data-hovered]) {
     color: var(--pd-system-color-fg);

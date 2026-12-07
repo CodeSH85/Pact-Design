@@ -1,17 +1,9 @@
 .pd-slider {
-  --_track-size: 6px;
-  --_thumb-size: 16px;
-
   display: flex;
   flex-direction: column;
   gap: var(--pd-system-spacing-xs);
   width: 100%;
   user-select: none;
-
-  &:where([data-size="sm"]) {
-    --_track-size: 6px;
-    --_thumb-size: 14px;
-  }
 
   &:where([data-orientation="vertical"]) {
     width: auto;
@@ -47,24 +39,24 @@
     content: "";
     position: absolute;
     inset-inline: 0;
-    inset-block: calc((var(--_thumb-size) - var(--_track-size)) / -2);
+    inset-block: -5px;
   }
 
   &:where([data-orientation="horizontal"], :not([data-orientation])) {
     width: 100%;
-    height: var(--_track-size);
-    margin-block: calc((var(--_thumb-size) - var(--_track-size)) / 2);
+    height: 6px;
+    margin-block: 5px;
   }
 
   &:where([data-orientation="vertical"]) {
-    width: var(--_track-size);
+    width: 6px;
     height: 100%;
     min-height: 8rem;
-    margin-inline: calc((var(--_thumb-size) - var(--_track-size)) / 2);
+    margin-inline: 5px;
 
     &::after {
       inset-block: 0;
-      inset-inline: calc((var(--_thumb-size) - var(--_track-size)) / -2);
+      inset-inline: -5px;
     }
   }
 
@@ -72,6 +64,25 @@
     background-color: var(--pd-system-color-surface-disabled);
     border-color: var(--pd-system-color-border-subtle);
     cursor: not-allowed;
+  }
+}
+
+.pd-slider:where([data-size="sm"]) .pd-slider-track {
+  &::after {
+    inset-block: -4px;
+  }
+
+  &:where([data-orientation="horizontal"], :not([data-orientation])) {
+    margin-block: 4px;
+  }
+
+  &:where([data-orientation="vertical"]) {
+    margin-inline: 4px;
+
+    &::after {
+      inset-block: 0;
+      inset-inline: -4px;
+    }
   }
 }
 
@@ -86,8 +97,8 @@
 }
 
 .pd-slider-thumb {
-  width: var(--_thumb-size);
-  height: var(--_thumb-size);
+  width: 16px;
+  height: 16px;
   border-radius: var(--pd-system-radius-full);
   background-color: var(--pd-system-color-surface-layer-1);
   border: var(--pd-system-border-width-md) solid var(--pd-system-color-primary-border-strong);
@@ -128,6 +139,11 @@
     cursor: not-allowed;
     scale: 1;
   }
+}
+
+.pd-slider:where([data-size="sm"]) .pd-slider-thumb {
+  width: 14px;
+  height: 14px;
 }
 
 @media (prefers-reduced-motion: reduce) {
