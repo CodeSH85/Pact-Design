@@ -67,7 +67,7 @@ export const systemColor = {
 ### 語意色彩角色、透明度與混合式焦點狀態
 
 - **色階與互動狀態解耦**：所有 7 組語意角色（`primary`、`secondary`、`success`、`danger`、`warning`、`info`、`neutral`）在 System 層提供主題自適應的純色階變體——實心填色（`$root` / `strong` / `stronger`）、非文字高對比強調色（`vivid`）、柔和容器（`subtle` / `muted` / `soft`）、中性表面前景（`text.$root` / `strong` / `stronger`）以及邊框（`border.$root` / `strong`），再由 Component 層將 `hover` / `active` 狀態對應至合適色階；同時提供 `surface.control` 供 Switch 與 Slider 靜止軌道使用，避免誤借狀態色。
-- **透明度領域與型別安全的 `alpha()`**：透過 `pd.global.opacity.*` 與 `pd.system.opacity.*` 提供標準化透明度階梯；在 `system/color.ts` 中使用 `alpha('indigo.600', '20')` 於建置期解析為標準 DTCG OKLCH 透明度色彩（`oklch(L C H / alpha)`），相容舊版瀏覽器目標與對比測試工具（注意：建置期固化的透明度色值不會隨執行期覆寫 `--pd-global-color-*` 連動，需直接覆寫語意光暈變數）。
+- **透明度領域與動態 `color-mix()` 焦點光暈**：透過 `pd.global.opacity.*` 與 `pd.system.opacity.*` 提供標準化透明度階梯；在 `system/color.ts` 中使用 `colorMix()` 以 `color-mix(in oklch, var(--pd-system-color-border-focus[-danger]) <pct>%, transparent)`（Light `20%` / Dark `28%`）於執行期動態計算焦點光暈，覆寫品牌色盤（`--pd-system-color-palette-primary-*`）時光暈會自動連動變色。
 - **混合式焦點規範**：鍵盤 `:focus-visible` 在按鈕、分頁、清單與核取元件上維持高對比 `outline`（並提供 `border.focus.danger` 危險焦點色）；表單輸入框與 `SelectTrigger` 則採用 `--pd-system-elevation-focus` / `focus-danger` 柔和焦點光暈，並搭配 `@media (forced-colors: active)` 高對比模式備援外框。
 
 ---

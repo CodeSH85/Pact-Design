@@ -5,7 +5,6 @@ export const popoverTokens = {
     'min-width': dim('pd.global.size.14'),
     padding: dim('pd.system.spacing.xs'),
     radius: dim('pd.system.radius.md'),
-    offset: dim('pd.system.spacing.sm'),
     bg: colorRef('pd.system.color.surface.elevated'),
     text: colorRef('pd.system.color.fg.$root'),
     border: colorRef('pd.system.color.border.$root'),

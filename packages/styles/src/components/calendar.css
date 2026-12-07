@@ -21,7 +21,7 @@
 }
 
 .pd-calendar-nav-btn {
-  --_fg: var(--pd-system-color-fg-muted);
+  color: var(--pd-system-color-fg-muted);
 
   &:where(:hover, [data-hovered]) {
     color: var(--pd-system-color-fg);
@@ -38,14 +38,7 @@
 .pd-calendar-nav-icon {
   width: var(--pd-system-size-icon-sm);
   height: var(--pd-system-size-icon-sm);
-}
-
-:where([dir="rtl"]) .pd-calendar-nav-icon {
-  transform: scaleX(-1);
-}
-
-:where([dir="ltr"]) .pd-calendar-nav-icon {
-  transform: none;
+  transform: scaleX(var(--pd-dir, 1));
 }
 
 .pd-calendar-grid {

@@ -13,12 +13,6 @@
 }
 
 .pd-table {
-  --_table-cell-px: var(--pd-component-table-cell-padding-x-md);
-  --_table-cell-py: var(--pd-component-table-cell-padding-y-md);
-  --_table-header-py: var(--pd-component-table-header-padding-y-md);
-  --_table-row-height: var(--pd-component-table-row-height-md);
-  --_table-header-height: var(--pd-component-table-header-height-md);
-
   isolation: isolate;
   width: 100%;
   border-collapse: separate;
@@ -30,27 +24,40 @@
   outline: none;
 
   &:where([data-size="sm"]) {
-    --_table-cell-px: var(--pd-component-table-cell-padding-x-sm);
-    --_table-cell-py: var(--pd-component-table-cell-padding-y-sm);
-    --_table-header-py: var(--pd-component-table-header-padding-y-sm);
-    --_table-row-height: var(--pd-component-table-row-height-sm);
-    --_table-header-height: var(--pd-component-table-header-height-sm);
     font: var(--pd-system-font-label-sm);
     letter-spacing: var(--pd-system-font-label-sm-letter-spacing);
+
+    & .pd-table-column {
+      height: var(--pd-component-table-header-height-sm);
+      padding-inline: var(--pd-component-table-cell-padding-x-sm);
+      padding-block: var(--pd-component-table-header-padding-y-sm);
+    }
+
+    & .pd-table-cell {
+      height: var(--pd-component-table-row-height-sm);
+      padding-inline: var(--pd-component-table-cell-padding-x-sm);
+      padding-block: var(--pd-component-table-cell-padding-y-sm);
+    }
   }
 
   &:where([data-size="lg"]) {
-    --_table-cell-px: var(--pd-component-table-cell-padding-x-lg);
-    --_table-cell-py: var(--pd-component-table-cell-padding-y-lg);
-    --_table-header-py: var(--pd-component-table-header-padding-y-lg);
-    --_table-row-height: var(--pd-component-table-row-height-lg);
-    --_table-header-height: var(--pd-component-table-header-height-lg);
     font: var(--pd-system-font-body-md);
     letter-spacing: var(--pd-system-font-body-md-letter-spacing);
+
+    & .pd-table-column {
+      height: var(--pd-component-table-header-height-lg);
+      padding-inline: var(--pd-component-table-cell-padding-x-lg);
+      padding-block: var(--pd-component-table-header-padding-y-lg);
+    }
+
+    & .pd-table-cell {
+      height: var(--pd-component-table-row-height-lg);
+      padding-inline: var(--pd-component-table-cell-padding-x-lg);
+      padding-block: var(--pd-component-table-cell-padding-y-lg);
+    }
   }
 
   &:where([data-bordered]) {
-    --_table-inner-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
     border: var(--pd-system-border-width-sm) solid var(--pd-component-table-container-border);
     border-radius: var(--pd-component-table-container-radius);
   }
@@ -62,27 +69,44 @@
 }
 
 .pd-table-container .pd-table:where([data-bordered]) {
-  --_table-inner-radius: 0;
   border: 0;
   border-radius: 0;
 }
 
 table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:first-child {
-  border-start-start-radius: var(--_table-inner-radius);
+  border-start-start-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
 }
 
 table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:last-child {
-  border-start-end-radius: var(--_table-inner-radius);
+  border-start-end-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
 }
 
 table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:first-child,
 table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :first-child {
-  border-end-start-radius: var(--_table-inner-radius);
+  border-end-start-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
 }
 
 table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:last-child,
 table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :last-child {
-  border-end-end-radius: var(--_table-inner-radius);
+  border-end-end-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
+}
+
+.pd-table-container table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:first-child {
+  border-start-start-radius: 0;
+}
+
+.pd-table-container table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:last-child {
+  border-start-end-radius: 0;
+}
+
+.pd-table-container table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:first-child,
+.pd-table-container table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :first-child {
+  border-end-start-radius: 0;
+}
+
+.pd-table-container table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:last-child,
+.pd-table-container table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :last-child {
+  border-end-end-radius: 0;
 }
 
 div.pd-table,
@@ -114,9 +138,9 @@ div.pd-table-header {
 .pd-table-column {
   position: relative;
   box-sizing: border-box;
-  height: var(--_table-header-height);
-  padding-inline: var(--_table-cell-px);
-  padding-block: var(--_table-header-py);
+  height: var(--pd-component-table-header-height-md);
+  padding-inline: var(--pd-component-table-cell-padding-x-md);
+  padding-block: var(--pd-component-table-header-padding-y-md);
   text-align: start;
   vertical-align: middle;
   font: var(--pd-system-font-label-sm);
@@ -267,23 +291,10 @@ div.pd-table-body {
 }
 
 .pd-table-row {
-  --_table-row-bg: var(--pd-component-table-row-bg);
   outline: none;
   transition-property: background-color;
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
-
-  &:where(:hover, [data-hovered]) {
-    --_table-row-bg: var(--pd-component-table-row-bg-hover);
-  }
-
-  &:where([data-selected]) {
-    --_table-row-bg: var(--pd-component-table-row-bg-selected);
-
-    &:where(:hover, [data-hovered]) {
-      --_table-row-bg: var(--pd-component-table-row-bg-selected-hover);
-    }
-  }
 
   &:where(:focus-visible, [data-focus-visible]) {
     outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
@@ -293,34 +304,6 @@ div.pd-table-body {
   &:where([data-disabled]) {
     color: var(--pd-component-table-row-text-disabled);
     cursor: not-allowed;
-
-    &:where(:hover, [data-hovered]) {
-      --_table-row-bg: var(--pd-component-table-row-bg);
-    }
-  }
-}
-
-.pd-table:where([data-striped]) tr.pd-table-row:nth-child(even),
-.pd-table:where([data-striped]) .pd-table-row.pd-table-row-even,
-.pd-table:where([data-striped]) div.pd-table-row:where([data-even]) {
-  --_table-row-bg: var(--pd-component-table-row-striped-bg);
-
-  &:where(:hover, [data-hovered]) {
-    --_table-row-bg: var(--pd-component-table-row-striped-bg-hover);
-  }
-
-  &:where([data-selected]) {
-    --_table-row-bg: var(--pd-component-table-row-striped-bg-selected);
-
-    &:where(:hover, [data-hovered]) {
-      --_table-row-bg: var(--pd-component-table-row-striped-bg-selected-hover);
-    }
-  }
-
-  &:where([data-disabled]) {
-    &:where(:hover, [data-hovered]) {
-      --_table-row-bg: var(--pd-component-table-row-striped-bg);
-    }
   }
 }
 
@@ -328,8 +311,12 @@ tr.pd-table-row {
   background-color: transparent;
 }
 
+tr.pd-table-row > .pd-table-cell,
+div.pd-table-row {
+  background-color: var(--pd-component-table-row-bg);
+}
+
 tr.pd-table-row > .pd-table-cell {
-  background-color: var(--_table-row-bg);
   transition-property: background-color;
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
@@ -338,16 +325,72 @@ tr.pd-table-row > .pd-table-cell {
 div.pd-table-row {
   width: 100%;
   height: 100%;
-  background-color: var(--_table-row-bg);
   box-sizing: border-box;
   border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-row-border);
 }
 
+tr.pd-table-row:where(:hover, [data-hovered]) > .pd-table-cell,
+div.pd-table-row:where(:hover, [data-hovered]) {
+  background-color: var(--pd-component-table-row-bg-hover);
+}
+
+tr.pd-table-row:where([data-selected]) > .pd-table-cell,
+div.pd-table-row:where([data-selected]) {
+  background-color: var(--pd-component-table-row-bg-selected);
+}
+
+tr.pd-table-row:where([data-selected]):where(:hover, [data-hovered]) > .pd-table-cell,
+div.pd-table-row:where([data-selected]):where(:hover, [data-hovered]) {
+  background-color: var(--pd-component-table-row-bg-selected-hover);
+}
+
+tr.pd-table-row:where([data-disabled]):where(:hover, [data-hovered]) > .pd-table-cell,
+div.pd-table-row:where([data-disabled]):where(:hover, [data-hovered]) {
+  background-color: var(--pd-component-table-row-bg);
+}
+
+.pd-table:where([data-striped]) {
+  & tr.pd-table-row:nth-child(even) > .pd-table-cell,
+  & tr.pd-table-row.pd-table-row-even > .pd-table-cell,
+  & div.pd-table-row.pd-table-row-even,
+  & div.pd-table-row:where([data-even]) {
+    background-color: var(--pd-component-table-row-striped-bg);
+  }
+
+  & tr.pd-table-row:nth-child(even):where(:hover, [data-hovered]) > .pd-table-cell,
+  & tr.pd-table-row.pd-table-row-even:where(:hover, [data-hovered]) > .pd-table-cell,
+  & div.pd-table-row.pd-table-row-even:where(:hover, [data-hovered]),
+  & div.pd-table-row:where([data-even]):where(:hover, [data-hovered]) {
+    background-color: var(--pd-component-table-row-striped-bg-hover);
+  }
+
+  & tr.pd-table-row:nth-child(even):where([data-selected]) > .pd-table-cell,
+  & tr.pd-table-row.pd-table-row-even:where([data-selected]) > .pd-table-cell,
+  & div.pd-table-row.pd-table-row-even:where([data-selected]),
+  & div.pd-table-row:where([data-even]):where([data-selected]) {
+    background-color: var(--pd-component-table-row-striped-bg-selected);
+  }
+
+  & tr.pd-table-row:nth-child(even):where([data-selected]):where(:hover, [data-hovered]) > .pd-table-cell,
+  & tr.pd-table-row.pd-table-row-even:where([data-selected]):where(:hover, [data-hovered]) > .pd-table-cell,
+  & div.pd-table-row.pd-table-row-even:where([data-selected]):where(:hover, [data-hovered]),
+  & div.pd-table-row:where([data-even]):where([data-selected]):where(:hover, [data-hovered]) {
+    background-color: var(--pd-component-table-row-striped-bg-selected-hover);
+  }
+
+  & tr.pd-table-row:nth-child(even):where([data-disabled]):where(:hover, [data-hovered]) > .pd-table-cell,
+  & tr.pd-table-row.pd-table-row-even:where([data-disabled]):where(:hover, [data-hovered]) > .pd-table-cell,
+  & div.pd-table-row.pd-table-row-even:where([data-disabled]):where(:hover, [data-hovered]),
+  & div.pd-table-row:where([data-even]):where([data-disabled]):where(:hover, [data-hovered]) {
+    background-color: var(--pd-component-table-row-striped-bg);
+  }
+}
+
 .pd-table-cell {
   box-sizing: border-box;
-  height: var(--_table-row-height);
-  padding-inline: var(--_table-cell-px);
-  padding-block: var(--_table-cell-py);
+  height: var(--pd-component-table-row-height-md);
+  padding-inline: var(--pd-component-table-cell-padding-x-md);
+  padding-block: var(--pd-component-table-cell-padding-y-md);
   text-align: start;
   vertical-align: middle;
   border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-row-border);
@@ -426,11 +469,11 @@ tfoot.pd-table-footer > tr > :where(td, th) {
 
 @media (forced-colors: active) {
   .pd-table-row:where([data-selected]) {
-    --_table-row-bg: Highlight;
     forced-color-adjust: none;
     color: HighlightText;
   }
 
+  div.pd-table-row:where([data-selected]),
   tr.pd-table-row:where([data-selected]) > .pd-table-cell {
     forced-color-adjust: none;
     background-color: Highlight;

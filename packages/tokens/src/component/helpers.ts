@@ -47,13 +47,11 @@ export function controlGeometry() {
       xl: 'pd.system.spacing.sm'
     }),
     radius: dimMap({
-      none: 'pd.system.radius.none',
       xs: 'pd.system.radius.2xs',
       sm: 'pd.system.radius.xs',
       md: 'pd.system.radius.sm',
       lg: 'pd.system.radius.md',
-      xl: 'pd.system.radius.lg',
-      full: 'pd.system.radius.full'
+      xl: 'pd.system.radius.lg'
     })
   }
 }

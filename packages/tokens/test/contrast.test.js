@@ -63,6 +63,15 @@ describe('CSS Variables Build Output (build/css/_variables.css)', () => {
       assert.ok(!val.includes('undefined'), `${name} has undefined in value: ${val}`)
       assert.ok(!val.includes('NaN'), `${name} has NaN in value: ${val}`)
     }
+
+    const redundantDark = [...darkOverrides.entries()]
+      .filter(([name, val]) => lightRaw.get(name) === val)
+      .map(([name]) => name)
+    assert.deepEqual(
+      redundantDark,
+      [],
+      `Redundant dark overrides identical to light values:\n${redundantDark.join('\n')}`
+    )
   })
 
   it('resolves every var(--*) reference cleanly in both Light and Dark themes', () => {

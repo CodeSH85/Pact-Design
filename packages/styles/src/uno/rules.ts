@@ -38,8 +38,6 @@ export interface UnoRule {
   slots: UnoSlot[]
   keyFrom?: 'tier' | 'category' | 'category-sub' | 'sub-kebab' | 'self'
   prefix?: string
-  stripSegment?: string | string[]
-  defaultAlias?: 'strip' | 'DEFAULT'
   defaultFor?: string
   extraKeys?: string[]
   typographyTuple?: boolean
@@ -75,8 +73,7 @@ const GLOBAL_FONT_RULES: Record<string, UnoRuleConfig | false> = {
 const SYSTEM_COLOR_RULES: Record<string, UnoRuleConfig | false> = {
   palette: false,
   surface: { slots: ['colors'], keyFrom: 'category-sub' },
-  shadow: false,
-  util: false
+  shadow: false
 }
 
 const SYSTEM_SUB_RULES: Record<string, UnoRuleConfig | false> = {
@@ -117,60 +114,6 @@ const SYSTEM_RULES: Record<string, UnoRuleConfig | false> = {
   opacity: { slots: ['opacity'], keyFrom: 'category' }
 }
 
-const COMPONENT_COLOR_RULE: UnoRuleConfig = {
-  slots: ['colors'],
-  keyFrom: 'tier'
-}
-
-const COMPONENT_SHADOW_RULE: UnoRuleConfig = [
-  { slots: ['boxShadow'], keyFrom: 'tier', stripSegment: 'shadow' },
-  { slots: ['boxShadow'], keyFrom: 'tier', prefix: 'elevation-' }
-]
-
-const COMPONENT_ZINDEX_RULE: UnoRuleConfig = {
-  slots: ['zIndex'],
-  keyFrom: 'tier',
-  stripSegment: 'z-index'
-}
-
-const COMPONENT_SPACING_RULE: UnoRuleConfig = {
-  slots: ['spacing'],
-  keyFrom: 'tier'
-}
-
-const COMPONENT_SIZE_RULE: UnoRuleConfig = [
-  { slots: ['width', 'height'], keyFrom: 'tier', stripSegment: ['size', 'icon-size'] },
-  { slots: ['spacing'], keyFrom: 'tier' }
-]
-
-const COMPONENT_DIMENSION_RULES: Record<string, UnoRuleConfig> = {
-  height: [
-    { slots: ['height'], keyFrom: 'tier', stripSegment: 'height' },
-    { slots: ['spacing'], keyFrom: 'tier' }
-  ],
-  'max-height': { slots: ['maxHeight'], keyFrom: 'tier', stripSegment: 'max-height' },
-  'min-height': { slots: ['minHeight'], keyFrom: 'tier', stripSegment: 'min-height' },
-  width: [
-    { slots: ['width'], keyFrom: 'tier', stripSegment: 'width' },
-    { slots: ['spacing'], keyFrom: 'tier' }
-  ],
-  'min-width': { slots: ['minWidth'], keyFrom: 'tier', stripSegment: 'min-width' },
-  'max-width': { slots: ['maxWidth'], keyFrom: 'tier', stripSegment: 'max-width' },
-  size: COMPONENT_SIZE_RULE,
-  'icon-size': COMPONENT_SIZE_RULE,
-  radius: { slots: ['borderRadius'], keyFrom: 'tier', stripSegment: 'radius' },
-  padding: COMPONENT_SPACING_RULE,
-  'padding-x': COMPONENT_SPACING_RULE,
-  'padding-y': COMPONENT_SPACING_RULE,
-  'padding-top': COMPONENT_SPACING_RULE,
-  'padding-bottom': COMPONENT_SPACING_RULE,
-  'margin-y': COMPONENT_SPACING_RULE,
-  gap: COMPONENT_SPACING_RULE,
-  indent: COMPONENT_SPACING_RULE,
-  offset: COMPONENT_SPACING_RULE,
-  translate: COMPONENT_SPACING_RULE
-}
-
 /**
  * Strips the leading `pd` root namespace from canonical token paths.
  */
@@ -186,7 +129,6 @@ export function normalizeTokenPath(path: string[]): string[] {
 export function resolveUnoRule(token: TokenMetaEntry): UnoRuleResolution {
   const path = normalizeTokenPath(token.path)
   const [tier, category, sub, ...tail] = path
-  const type = token.$type
 
   if (tier === 'global') {
     if (category === 'font') return GLOBAL_FONT_RULES[sub]
@@ -226,18 +168,9 @@ export function resolveUnoRule(token: TokenMetaEntry): UnoRuleResolution {
     return SYSTEM_RULES[category]
   }
 
+  // Component tokens are CSS implementation details for @pact-design/styles, not utility-class API.
   if (tier === 'component') {
-    if (type === 'color') return COMPONENT_COLOR_RULE
-    if (type === 'shadow') return COMPONENT_SHADOW_RULE
-    if (type === 'number' && path.includes('z-index')) return COMPONENT_ZINDEX_RULE
-    if (type === 'dimension') {
-      const rest = path.slice(2)
-      for (const segment of rest) {
-        const matched = COMPONENT_DIMENSION_RULES[segment]
-        if (matched) return matched
-      }
-    }
-    return undefined
+    return false
   }
 
   return undefined

@@ -78,15 +78,15 @@ export type TokenPath<T, Prefix extends string = ''> = {
  * Extracts only leaf dot-paths whose `$type` matches `TargetType`.
  */
 export type TypedTokenPath<T, TargetType extends DtcgType, Prefix extends string = ''> = {
-  [K in keyof T & string]: T[K] extends DtcgToken<TargetType, unknown>
+  [K in keyof T & string]: T[K] extends
+    | DtcgToken<TargetType, unknown>
+    | ThemedToken<DtcgToken<TargetType, unknown>>
     ? `${Prefix}${K}`
-    : T[K] extends ThemedToken<DtcgToken<TargetType, unknown>>
-      ? `${Prefix}${K}`
-      : T[K] extends TokenLeaf
-        ? never
-        : T[K] extends Record<string, unknown>
-          ? TypedTokenPath<T[K], TargetType, `${Prefix}${K}.`>
-          : never
+    : T[K] extends TokenLeaf
+      ? never
+      : T[K] extends Record<string, unknown>
+        ? TypedTokenPath<T[K], TargetType, `${Prefix}${K}.`>
+        : never
 }[keyof T & string]
 
 export const oklch = (

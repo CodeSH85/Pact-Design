@@ -93,21 +93,9 @@ function resolveBaseKey(rawPath: string[], keyFrom: UnoRule['keyFrom'] = 'catego
 }
 
 function resolveKeys(rawPath: string[], rule: UnoRule): string[] {
-  const [, category, ...rest] = normalizeTokenPath(rawPath)
   const baseKey = resolveBaseKey(rawPath, rule.keyFrom)
   const primary = `${rule.prefix ?? ''}${baseKey}`
   const keys: string[] = primary ? [primary] : []
-
-  if (rule.stripSegment) {
-    const stripList = Array.isArray(rule.stripSegment) ? rule.stripSegment : [rule.stripSegment]
-    const stripped = `${category}-${rest.filter((seg) => !stripList.includes(seg)).join('-')}`
-    keys.push(stripped)
-    if (rule.defaultAlias === 'strip' && stripped.endsWith('-default')) {
-      keys.push(stripped.replace(/-default$/, ''))
-    }
-  } else if (rule.defaultAlias === 'strip' && primary.endsWith('-default')) {
-    keys.push(primary.replace(/-default$/, ''))
-  }
 
   if (rule.defaultFor && baseKey === rule.defaultFor) {
     keys.push('DEFAULT')

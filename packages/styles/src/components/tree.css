@@ -73,7 +73,7 @@
 }
 
 .pd-tree-chevron-btn {
-  --_fg: var(--pd-system-color-fg-subtle);
+  color: var(--pd-system-color-fg-subtle);
   margin-inline-start: calc(var(--pd-system-spacing-2xs) * -1);
 
   &:where(:hover, [data-hovered]) {
@@ -90,28 +90,13 @@
 .pd-tree-chevron-icon {
   width: var(--pd-system-size-icon-xs);
   height: var(--pd-system-size-icon-xs);
+  transform: scaleX(var(--pd-dir, 1)) rotate(0deg);
   transition-property: transform;
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
 
   &:where([data-expanded]) {
-    transform: rotate(90deg);
-  }
-}
-
-:where([dir="rtl"]) .pd-tree-chevron-icon {
-  transform: scaleX(-1) rotate(0deg);
-
-  &:where([data-expanded]) {
-    transform: scaleX(-1) rotate(90deg);
-  }
-}
-
-:where([dir="ltr"]) .pd-tree-chevron-icon {
-  transform: none;
-
-  &:where([data-expanded]) {
-    transform: rotate(90deg);
+    transform: scaleX(var(--pd-dir, 1)) rotate(90deg);
   }
 }
 
