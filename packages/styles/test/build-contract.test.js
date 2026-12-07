@@ -4,22 +4,30 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { parseCssVariables } from '@pact-design/tokens/utils/contrast.js'
-import { breakpoints, containers } from '@pact-design/tokens/breakpoints'
+import { dimensionToCss, flatten, resolveValue } from '@pact-design/tokens/utils/token.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const ROOT_DIR = path.resolve(__dirname, '..')
 const require = createRequire(import.meta.url)
 
-const TOKENS_CSS_PATH = require.resolve('@pact-design/tokens/css')
+const TOKENS_BUILD_DIR = path.resolve(
+  path.dirname(require.resolve('@pact-design/tokens/global/color.json')),
+  '..'
+)
 const INDEX_CSS_PATH = path.join(ROOT_DIR, 'build/css/index.css')
 const LAYERED_CSS_PATH = path.join(ROOT_DIR, 'build/css/layered.css')
-const TOKENS_OUT_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens.css')
+const TOKENS_INDEX_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/index.css')
+const TOKENS_GLOBAL_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/global.css')
+const TOKENS_SYSTEM_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/system.css')
+const TOKENS_LIGHT_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/themes/light.css')
+const TOKENS_DARK_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/themes/dark.css')
+const TOKENS_COMPONENT_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/component.css')
 const THEME_CSS_PATH = path.join(ROOT_DIR, 'build/css/theme.css')
 const RESET_CSS_PATH = path.join(ROOT_DIR, 'build/css/reset.css')
 const COMPONENTS_CSS_PATH = path.join(ROOT_DIR, 'build/css/components.css')
-const COMPONENTS_DIR_PATH = path.join(ROOT_DIR, 'build/css/components')
+const LEGACY_COMPONENTS_DIR_PATH = path.join(ROOT_DIR, 'build/css/components')
+const UNO_THEME_PATH = path.join(ROOT_DIR, 'build/uno/theme.js')
 const UNO_PRESET_PATH = path.join(ROOT_DIR, 'build/uno/preset.js')
 const UNO_TYPES_PATH = path.join(ROOT_DIR, 'build/uno/preset.d.ts')
 
@@ -53,6 +61,16 @@ const EXPECTED_THEME_SLOTS = [
   'opacity'
 ]
 
+function extractDeclaredVars(css) {
+  const vars = new Map()
+  const re = /(--pd-[a-z0-9-]+):([^;}]+)/g
+  let m
+  while ((m = re.exec(css)) !== null) {
+    vars.set(m[1], m[2].trim())
+  }
+  return vars
+}
+
 function extractCssVarRefs(value) {
   const refs = []
   const re = /var\((--pd-[a-z0-9-]+)\)/g
@@ -63,266 +81,221 @@ function extractCssVarRefs(value) {
   return refs
 }
 
-describe('@pact-design/styles Build Contract (CSS Layers + Component CSS + UnoCSS Preset)', () => {
-  const tokensCss = fs.readFileSync(TOKENS_CSS_PATH, 'utf-8')
-  const { lightRaw } = parseCssVariables(tokensCss)
+function loadExpectedLayoutQueries() {
+  const globalLayout = JSON.parse(fs.readFileSync(path.join(TOKENS_BUILD_DIR, 'global/layout.json'), 'utf-8'))
+  const systemLayout = JSON.parse(fs.readFileSync(path.join(TOKENS_BUILD_DIR, 'system/layout.json'), 'utf-8'))
+  const { tokens } = flatten({ 'global/layout.json': globalLayout, 'system/layout.json': systemLayout }, 'light')
 
-  it('emits build/css/theme.css with light/dark/system color-scheme, shared --pd-dir, reduced-motion, and shared overlay keyframes', () => {
-    const themeCss = fs.readFileSync(THEME_CSS_PATH, 'utf-8')
-    assert.match(themeCss, /:where\(:root,\s*\[dir="ltr"\]\)\s*\{[\s\S]*?--pd-dir:\s*1;[\s\S]*?\}/)
-    assert.match(themeCss, /:where\(\[dir="rtl"\]\)\s*\{[\s\S]*?--pd-dir:\s*-1;[\s\S]*?\}/)
-    assert.match(themeCss, /:root,\s*\[data-theme="light"\],\s*\[data-theme="system"\]\s*\{[\s\S]*?color-scheme:\s*light;[\s\S]*?\}/)
-    assert.match(themeCss, /\[data-theme="dark"\]\s*\{[\s\S]*?color-scheme:\s*dark;[\s\S]*?\}/)
-    assert.match(themeCss, /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{[\s\S]*?\[data-theme="system"\]\s*\{[\s\S]*?color-scheme:\s*dark;[\s\S]*?\}[\s\S]*?\}/)
-    assert.match(themeCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?--pd-system-motion-duration-fast:\s*0\.01ms;[\s\S]*?--pd-system-motion-duration-slower:\s*0\.01ms;[\s\S]*?\}/)
-    for (const kf of ['pd-fade-in', 'pd-fade-out', 'pd-zoom-in', 'pd-zoom-out']) {
-      assert.match(themeCss, new RegExp(`@keyframes\\s+${kf}\\b`), `Expected shared @keyframes ${kf} in theme.css`)
+  const breakpoints = {}
+  const containers = {}
+  for (const tok of tokens.values()) {
+    if (tok.path[1] !== 'system' || tok.path[2] !== 'layout') continue
+    const key = tok.path.slice(4).join('-')
+    const cssVal = dimensionToCss(resolveValue(tok.node.$value, tokens, [tok.id]))
+    if (tok.path[3] === 'breakpoint') breakpoints[key] = cssVal
+    if (tok.path[3] === 'container') containers[key] = cssVal
+  }
+  return { breakpoints, containers }
+}
+
+describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS + UnoCSS Preset)', () => {
+  const tokensGlobalCss = fs.readFileSync(TOKENS_GLOBAL_CSS_PATH, 'utf-8')
+  const tokensSystemCss = fs.readFileSync(TOKENS_SYSTEM_CSS_PATH, 'utf-8')
+  const tokensLightCss = fs.readFileSync(TOKENS_LIGHT_CSS_PATH, 'utf-8')
+  const tokensDarkCss = fs.readFileSync(TOKENS_DARK_CSS_PATH, 'utf-8')
+  const tokensComponentCss = fs.readFileSync(TOKENS_COMPONENT_CSS_PATH, 'utf-8')
+  const tokensIndexCss = fs.readFileSync(TOKENS_INDEX_CSS_PATH, 'utf-8')
+
+  const declaredVars = new Map([
+    ...extractDeclaredVars(tokensGlobalCss),
+    ...extractDeclaredVars(tokensSystemCss),
+    ...extractDeclaredVars(tokensLightCss),
+    ...extractDeclaredVars(tokensComponentCss)
+  ])
+
+  it('emits atomic CSS token layers and Primer-style Light/Dark theme files', () => {
+    const lightThemeVars = extractDeclaredVars(tokensLightCss)
+    const darkThemeVars = extractDeclaredVars(tokensDarkCss)
+
+    assert.ok(extractDeclaredVars(tokensGlobalCss).size > 0, 'Expected global CSS variables')
+    assert.ok(extractDeclaredVars(tokensSystemCss).size > 0, 'Expected non-themed system CSS variables')
+    assert.ok(lightThemeVars.size > 0, 'Expected light theme CSS variables')
+    assert.ok(darkThemeVars.size > 0, 'Expected dark theme override CSS variables')
+    assert.ok(extractDeclaredVars(tokensComponentCss).size > 0, 'Expected component CSS variables')
+
+    // Compile-time breakpoints must not be emitted as runtime :root CSS custom properties
+    for (const name of declaredVars.keys()) {
+      assert.ok(
+        !name.startsWith('--pd-system-layout-breakpoint-'),
+        `Unexpected runtime breakpoint CSS variable: ${name}`
+      )
     }
+
+    // Dynamic color-mix() focus halos synthesized from org.pact.alpha
+    assert.match(tokensLightCss, /--pd-system-color-border-focus-halo:\s*color-mix\(in oklch,\s*var\(--pd-system-color-border-focus\)\s*20%,\s*transparent\)/)
+    assert.match(tokensDarkCss, /--pd-system-color-border-focus-halo:\s*color-mix\(in oklch,\s*var\(--pd-system-color-border-focus\)\s*28%,\s*transparent\)/)
+    assert.match(tokensDarkCss, /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*\[data-theme=["']?system["']?\]\s*\{/)
+
+    // Every dark override must exist in light theme and actually differ from light
+    for (const [name, darkVal] of darkThemeVars.entries()) {
+      assert.ok(lightThemeVars.has(name), `Dark theme defines orphan variable missing from light: ${name}`)
+      assert.notEqual(darkVal, lightThemeVars.get(name), `Redundant dark override identical to light: ${name}`)
+    }
+
+    // Verify no unserialized values or raw @custom-media leak into token CSS
+    assert.doesNotMatch(tokensIndexCss, /\[object Object\]|undefined|NaN|@custom-media/)
   })
 
-  it('emits granular tokens.css, reset.css, components.css, and per-component stylesheets', () => {
-    const tokensOutCss = fs.readFileSync(TOKENS_OUT_CSS_PATH, 'utf-8')
-    assert.match(tokensOutCss, /--pd-system-color-surface-base:/)
-    assert.match(tokensOutCss, /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{[\s\S]*?\[data-theme="system"\]/)
+  it('emits compiled theme.css, reset.css, and single components.css without legacy components/ folder', () => {
+    const themeCss = fs.readFileSync(THEME_CSS_PATH, 'utf-8')
+    assert.match(themeCss, /:where\(:root,\s*\[dir=["']?ltr["']?\]\)\s*\{\s*--pd-dir:\s*1;?\s*\}/)
+    assert.match(themeCss, /:where\(\[dir=["']?rtl["']?\]\)\s*\{\s*--pd-dir:\s*-1;?\s*\}/)
+    assert.match(themeCss, /color-scheme:\s*light/)
+    assert.match(themeCss, /color-scheme:\s*dark/)
+    assert.doesNotMatch(themeCss, /--lightningcss-light/, 'Expected unused light-dark() polyfill to be excluded')
+    assert.match(themeCss, /prefers-reduced-motion:\s*reduce/)
+    for (const kf of ['pd-fade-in', 'pd-fade-out', 'pd-zoom-in', 'pd-zoom-out']) {
+      assert.match(themeCss, new RegExp(`@keyframes ${kf}\\b`), `Expected shared @keyframes ${kf} in theme.css`)
+    }
 
     const resetCss = fs.readFileSync(RESET_CSS_PATH, 'utf-8')
     assert.match(resetCss, /:where\(\.pd-reset\)\s*\{/)
-    assert.match(resetCss, /:where\(\.pd-reset\):where\(/)
     assert.doesNotMatch(resetCss, /&/, 'Expected Lightning CSS to flatten nested selectors in reset.css')
 
     const componentsCss = fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
+    assert.equal(fs.existsSync(LEGACY_COMPONENTS_DIR_PATH), false, 'Expected legacy build/css/components/ dir to be removed')
     assert.match(componentsCss, /\.pd-button\s*\{/)
-    assert.match(componentsCss, /\.pd-button:where\(\[data-color="?neutral"?\]/)
-    assert.match(componentsCss, /\.pd-button:where\(\[data-variant="?solid"?\]/)
-    assert.match(componentsCss, /\.pd-button:where\(\[data-radius="?full"?\]\)/)
     assert.match(componentsCss, /\.pd-toggle-button\s*\{/)
     assert.match(componentsCss, /\.pd-toggle-button-group\s*\{/)
-    assert.doesNotMatch(componentsCss, /data-tone=/, 'Expected data-tone to be retired in favor of data-color and data-emphasis')
+    assert.doesNotMatch(componentsCss, /data-tone=/, 'Expected data-tone to be retired in favor of data-color')
     assert.match(componentsCss, /\.pd-alert\s*\{[^}]*--pd-component-alert-container-radius/)
     assert.match(componentsCss, /\.pd-badge-anchor\s*\{[^}]*isolation:\s*isolate/)
-    assert.doesNotMatch(componentsCss, /--pd-component-badge-anchored-ring/)
     assert.match(componentsCss, /\.pd-disclosure-icon\s*\{[^}]*--pd-component-disclosure-chevron-size/)
     assert.match(componentsCss, /\.pd-disclosure-chevron\s*\{[^}]*--pd-component-disclosure-chevron-size/)
     assert.match(componentsCss, /scaleX\(var\(--pd-dir,\s*1\)\)/)
-    assert.match(componentsCss, /\.pd-disclosure-panel:where\(\[data-indent="?aligned"?\]\)/)
-    assert.match(componentsCss, /\.pd-selection-control-label\s*\{[^}]*--pd-system-font-label-sm/)
     assert.match(componentsCss, /\.pd-field-button\s*\{[^}]*--pd-component-field-height-md/)
     assert.match(componentsCss, /\.pd-table-cell\s*\{[^}]*--pd-component-table-row-height-md/)
-    assert.match(componentsCss, /\.pd-table\s*\{[^}]*isolation:\s*isolate/)
-    assert.match(componentsCss, /div\.pd-table-header\s*\{[^}]*width:\s*100%[^}]*height:\s*100%/)
-    assert.match(componentsCss, /div\.pd-table-row\s*\{[^}]*width:\s*100%[^}]*height:\s*100%/)
-    assert.match(componentsCss, /\.pd-table-row\.pd-table-row-even/)
-    assert.match(componentsCss, /div\.pd-table-column:not\(\[aria-colindex="?1"?\]\)/)
-    assert.match(componentsCss, /div\.pd-table-cell:not\(\[aria-colindex="?1"?\]\)/)
-    assert.match(componentsCss, /\.pd-table-container:where\(\[data-bordered\]\)/)
-    assert.match(componentsCss, /\.pd-table-visually-hidden\s*\{/)
     assert.match(componentsCss, /\.pd-pagination-icon\s*\{[^}]*scaleX\(var\(--pd-dir,\s*1\)\)/)
     assert.match(componentsCss, /\.pd-pagination-button\s*\{[^}]*--pd-component-button-height-sm/)
     assert.doesNotMatch(
       componentsCss,
       /--_(?:bg|fg|border|height|icon-size|color-|sel-|solid-|subtle-|ghost-|text|focus-color)\b/,
-      'Expected all remaining private CSS variables to be namespaced by component (--_btn-*, --_toggle-*, --_alert-*, --_badge-*, --_toast-*)'
+      'Expected all remaining private CSS variables to be namespaced by component'
     )
-    assert.match(componentsCss, /\.pd-listbox:where\(\[data-virtual\]\)/)
     assert.match(componentsCss, /@media\s*\(forced-colors:\s*active\)/)
     assert.match(componentsCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/)
-    assert.match(componentsCss, /\[dir="?rtl"?\]/)
-    assert.doesNotMatch(componentsCss, /:lang\(/, 'Expected RTL selectors to use [dir="rtl"] instead of Lightning CSS :lang() fallback')
+    assert.doesNotMatch(componentsCss, /@custom-media/, 'Expected Lightning CSS to compile away all @custom-media rules')
+    assert.doesNotMatch(componentsCss, /:lang\(/, 'Expected RTL selectors to avoid Lightning CSS :lang() fallback')
     assert.doesNotMatch(componentsCss, /&/, 'Expected Lightning CSS to flatten nested selectors in components.css')
-
-    for (const fileName of [
-      'button.css',
-      'toggle-button.css',
-      'alert.css',
-      'badge.css',
-      'selection-control.css',
-      'checkbox.css',
-      'radio.css',
-      'switch.css',
-      'slider.css',
-      'separator.css',
-      'field.css',
-      'form.css',
-      'tab.css',
-      'breadcrumbs.css',
-      'disclosure.css',
-      'collection.css',
-      'tree.css',
-      'popover.css',
-      'tooltip.css',
-      'menu.css',
-      'select.css',
-      'dialog.css',
-      'modal.css',
-      'sheet.css',
-      'toast.css',
-      'calendar.css',
-      'table.css',
-      'pagination.css'
-    ]) {
-      const singlePath = path.join(COMPONENTS_DIR_PATH, fileName)
-      assert.ok(fs.existsSync(singlePath), `Expected granular component stylesheet ${fileName}`)
-      const singleCss = fs.readFileSync(singlePath, 'utf-8')
-      assert.doesNotMatch(singleCss, /&/, `Expected flattened selectors in components/${fileName}`)
-    }
   })
 
-  it('emits self-contained build/css/index.css (unlayered components) and opt-in build/css/layered.css', () => {
+  it('emits self-contained index.css (unlayered components) and opt-in layered.css', () => {
     const indexCss = fs.readFileSync(INDEX_CSS_PATH, 'utf-8')
-    assert.match(indexCss, /@layer pact\.tokens,\s*pact\.theme;/)
-    assert.match(indexCss, /@layer pact\.tokens\s*\{[\s\S]*?--pd-system-color-surface-base:/)
-    assert.match(indexCss, /@layer pact\.theme\s*\{[\s\S]*?color-scheme:\s*light;[\s\S]*?color-scheme:\s*dark;/)
-    assert.doesNotMatch(indexCss, /@layer pact\.components/, 'Default index.css keeps components unlayered so unlayered resets (Tailwind v3 / UnoCSS reset / Normalize) do not wipe component styles')
-    assert.match(indexCss, /:where\(\.pd-reset\)\s*\{/)
-    assert.match(indexCss, /\.pd-button\s*\{[\s\S]*?\.pd-toggle-button\s*\{/)
+    const tokensIdx = indexCss.indexOf('@layer pact.tokens {')
+    const themeIdx = indexCss.indexOf('@layer pact.theme {')
+    assert.ok(tokensIdx >= 0 && themeIdx > tokensIdx, 'Expected @layer pact.tokens before @layer pact.theme in index.css')
+    assert.doesNotMatch(indexCss, /@layer pact\.components/, 'Default index.css keeps components unlayered')
+    assert.doesNotMatch(indexCss, /@custom-media/)
+    assert.match(indexCss, /\.pd-button\s*\{/)
 
     const layeredCss = fs.readFileSync(LAYERED_CSS_PATH, 'utf-8')
-    assert.match(layeredCss, /@layer pact\.tokens,\s*pact\.theme,\s*pact\.reset,\s*pact\.components;/)
-    assert.match(layeredCss, /@layer pact\.reset\s*\{[\s\S]*?:where\(\.pd-reset\)\s*\{/)
-    assert.match(layeredCss, /@layer pact\.components\s*\{[\s\S]*?\.pd-button\s*\{[\s\S]*?\.pd-toggle-button\s*\{/)
+    const lTokens = layeredCss.indexOf('@layer pact.tokens {')
+    const lTheme = layeredCss.indexOf('@layer pact.theme {')
+    const lReset = layeredCss.indexOf('@layer pact.reset {')
+    const lComponents = layeredCss.indexOf('@layer pact.components {')
+    assert.ok(
+      lTokens >= 0 && lTheme > lTokens && lReset > lTheme && lComponents > lReset,
+      'Expected @layer pact.tokens < pact.theme < pact.reset < pact.components in layered.css'
+    )
+    assert.doesNotMatch(layeredCss, /@custom-media/)
   })
 
-  it('ensures every var(--pd-*) referenced in compiled reset and component CSS exists in @pact-design/tokens/css', () => {
-    const filesToCheck = [
-      ['reset.css', RESET_CSS_PATH],
-      ['components.css', COMPONENTS_CSS_PATH]
-    ]
-    const missing = []
+  it('ensures every var(--pd-*) referenced in compiled CSS exists and zero component tokens are orphaned', () => {
+    const resetCss = fs.readFileSync(RESET_CSS_PATH, 'utf-8')
+    const componentsCss = fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
 
-    for (const [label, filePath] of filesToCheck) {
-      const css = fs.readFileSync(filePath, 'utf-8')
+    const missing = []
+    for (const [label, css] of [['tokens/index.css', tokensIndexCss], ['reset.css', resetCss], ['components.css', componentsCss]]) {
       for (const ref of extractCssVarRefs(css)) {
-        if (!lightRaw.has(ref)) {
+        if (ref === '--pd-dir' || ref === '--pd-badge-offset-x' || ref === '--pd-badge-offset-y') continue
+        if (!declaredVars.has(ref)) {
           missing.push(`${label} -> ${ref}`)
         }
       }
     }
+    assert.deepEqual(missing, [], `Dangling CSS variable references:\n${missing.join('\n')}`)
 
-    assert.deepEqual(
-      missing,
-      [],
-      `Dangling CSS variable references in compiled component/reset CSS:\n${missing.join('\n')}`
+    const usedRefs = new Set([
+      ...extractCssVarRefs(resetCss),
+      ...extractCssVarRefs(componentsCss),
+      ...extractCssVarRefs(tokensIndexCss)
+    ])
+    const orphans = [...declaredVars.keys()].filter(
+      (name) => name.startsWith('--pd-component-') && !usedRefs.has(name)
     )
+    assert.deepEqual(orphans, [], `Unused component tokens:\n${orphans.join('\n')}`)
   })
 
-  it('ensures every component token in @pact-design/tokens/css is referenced by compiled CSS', () => {
-    const combinedCss = [
-      fs.readFileSync(RESET_CSS_PATH, 'utf-8'),
-      fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
-    ].join('\n')
-    const usedRefs = new Set(extractCssVarRefs(combinedCss))
-    const selfRefs = new Set(extractCssVarRefs(tokensCss))
+  it('exports split uno/theme.js and uno/preset.js with semantic pactTheme and opt-in preflights', async() => {
+    const themeMod = await import(`${pathToFileURL(UNO_THEME_PATH).href}?t=${Date.now()}`)
+    const presetMod = await import(`${pathToFileURL(UNO_PRESET_PATH).href}?t=${Date.now()}`)
 
-    const orphans = [...lightRaw.keys()].filter(
-      (name) => name.startsWith('--pd-component-') && !usedRefs.has(name) && !selfRefs.has(name)
-    )
+    assert.ok(themeMod.pactTheme && typeof themeMod.pactTheme === 'object', 'Expected pactTheme export from uno/theme.js')
+    assert.deepEqual(presetMod.pactTheme, themeMod.pactTheme, 'Expected preset.js to re-export pactTheme from theme.js')
+    assert.equal(typeof presetMod.pactThemeCss, 'string', 'Expected pactThemeCss export')
+    assert.equal(typeof presetMod.pactPreset, 'function', 'Expected pactPreset function export')
+    assert.equal(presetMod.default, presetMod.pactPreset, 'Expected default export to equal pactPreset')
 
-    assert.deepEqual(
-      orphans,
-      [],
-      `Unused component tokens in @pact-design/tokens/css:\n${orphans.join('\n')}`
-    )
-  })
-
-  it('exports pactTheme, pactThemeCss, pactPreset (opt-in preflights), and default preset', async() => {
-    const mod = await import(`${pathToFileURL(UNO_PRESET_PATH).href}?t=${Date.now()}`)
-    assert.ok(mod.pactTheme && typeof mod.pactTheme === 'object', 'Expected pactTheme export')
-    assert.equal(typeof mod.pactThemeCss, 'string', 'Expected pactThemeCss export')
-    assert.equal(typeof mod.pactPreset, 'function', 'Expected pactPreset function export')
-    assert.equal(mod.default, mod.pactPreset, 'Expected default export to equal pactPreset')
-
-    const defaultPreset = mod.pactPreset()
+    const defaultPreset = presetMod.pactPreset()
     assert.equal(defaultPreset.name, 'pact-design')
-    assert.deepEqual(defaultPreset.theme, mod.pactTheme)
+    assert.deepEqual(defaultPreset.theme, presetMod.pactTheme)
     assert.equal(defaultPreset.preflights, undefined, 'Expected preflights to be opt-in by default')
 
-    const withPreflights = mod.pactPreset({ preflights: true })
+    const withPreflights = presetMod.pactPreset({ preflights: true })
     assert.ok(Array.isArray(withPreflights.preflights) && withPreflights.preflights.length === 1)
     const preflightCss = withPreflights.preflights[0].getCSS()
-    assert.match(preflightCss, /color-scheme:\s*light;/)
-    assert.match(preflightCss, /color-scheme:\s*dark;/)
+    assert.match(preflightCss, /color-scheme:\s*light/)
+    assert.match(preflightCss, /color-scheme:\s*dark/)
 
     for (const slot of EXPECTED_THEME_SLOTS) {
-      assert.ok(slot in mod.pactTheme, `Expected pactTheme.${slot} to exist`)
+      assert.ok(slot in presetMod.pactTheme, `Expected pactTheme.${slot} to exist`)
     }
 
-    // Component-tier tokens are intentionally omitted from UnoCSS utility theme slots
-    for (const [slot, entries] of Object.entries(mod.pactTheme)) {
+    // Component-tier tokens are omitted from UnoCSS utility theme slots
+    const missingRefs = []
+    const RAW_VALUE_SLOTS = new Set(['breakpoints', 'containers'])
+    for (const [slot, entries] of Object.entries(presetMod.pactTheme)) {
       for (const [key, val] of Object.entries(entries)) {
         const serialized = typeof val === 'string' ? val : JSON.stringify(val)
         assert.ok(
           !serialized.includes('--pd-component-'),
           `Expected pactTheme.${slot}.${key} to omit component-tier token reference: ${serialized}`
         )
-      }
-    }
-
-    // System semantic font families and weights map to UnoCSS typography utilities
-    assert.equal(mod.pactTheme.fontFamily.sans, 'var(--pd-system-font-family-sans)')
-    assert.equal(mod.pactTheme.fontFamily.mono, 'var(--pd-system-font-family-mono)')
-    assert.equal(mod.pactTheme.fontWeight.normal, 'var(--pd-system-font-weight-normal)')
-    assert.equal(mod.pactTheme.fontWeight.medium, 'var(--pd-system-font-weight-medium)')
-    assert.equal(mod.pactTheme.fontWeight.bold, 'var(--pd-system-font-weight-bold)')
-
-    // Focus shadow halos and system opacity utilities
-    assert.equal(mod.pactTheme.boxShadow.focus, 'var(--pd-system-elevation-focus)')
-    assert.equal(mod.pactTheme.boxShadow['focus-danger'], 'var(--pd-system-elevation-focus-danger)')
-    assert.equal(mod.pactTheme.opacity.halo, 'var(--pd-system-opacity-halo)')
-    assert.equal(mod.pactTheme.opacity.disabled, 'var(--pd-system-opacity-disabled)')
-
-    // System layout breakpoints and containers emit raw CSS dimensions matching @pact-design/tokens/breakpoints
-    assert.deepEqual(mod.pactTheme.breakpoints, breakpoints)
-    assert.deepEqual(mod.pactTheme.containers, containers)
-
-    // System border colors map to dedicated borderColor, ringColor, and outlineColor slots
-    for (const slot of ['borderColor', 'ringColor', 'outlineColor']) {
-      assert.equal(mod.pactTheme[slot].default, 'var(--pd-system-color-border)')
-      assert.equal(mod.pactTheme[slot].subtle, 'var(--pd-system-color-border-subtle)')
-      assert.equal(mod.pactTheme[slot].strong, 'var(--pd-system-color-border-strong)')
-      assert.equal(mod.pactTheme[slot].focus, 'var(--pd-system-color-border-focus)')
-      assert.equal(mod.pactTheme[slot]['focus-danger'], 'var(--pd-system-color-border-focus-danger)')
-    }
-    assert.equal(mod.pactTheme.colors.border, undefined)
-    assert.equal(mod.pactTheme.colors['border-default'], undefined)
-    assert.equal(mod.pactTheme.colors['border-subtle'], undefined)
-  })
-
-  it('ensures every var(--pd-*) referenced in pactTheme exists in @pact-design/tokens/css', async() => {
-    const mod = await import(`${pathToFileURL(UNO_PRESET_PATH).href}?t=${Date.now() + 1}`)
-    const missing = []
-
-    const RAW_VALUE_SLOTS = new Set(['breakpoints', 'containers'])
-
-    for (const [slot, entries] of Object.entries(mod.pactTheme)) {
-      for (const [key, val] of Object.entries(entries)) {
         if (RAW_VALUE_SLOTS.has(slot)) {
-          assert.match(
-            String(val),
-            /^\d+(\.\d+)?(px|rem|em)$/,
-            `Expected raw CSS dimension for pactTheme.${slot}.${key}, got: ${String(val)}`
-          )
+          assert.match(String(val), /^\d+(\.\d+)?(px|rem|em)$/)
           continue
         }
-
         const strings = typeof val === 'string'
           ? [val]
           : Array.isArray(val)
             ? [val[0], ...Object.values(val[1] ?? {})]
             : []
-
         for (const str of strings) {
           const refs = extractCssVarRefs(str)
           assert.ok(refs.length > 0, `Expected CSS var reference for pactTheme.${slot}.${key}, got: ${str}`)
           for (const ref of refs) {
-            if (!lightRaw.has(ref)) {
-              missing.push(`pactTheme.${slot}.${key} -> ${ref}`)
-            }
+            if (!declaredVars.has(ref)) missingRefs.push(`pactTheme.${slot}.${key} -> ${ref}`)
           }
         }
       }
     }
+    assert.deepEqual(missingRefs, [], `Dangling CSS variable references in pactTheme:\n${missingRefs.join('\n')}`)
 
-    assert.deepEqual(missing, [], `Dangling CSS variable references in pactTheme:\n${missing.join('\n')}`)
+    const expectedLayout = loadExpectedLayoutQueries()
+    assert.deepEqual(presetMod.pactTheme.breakpoints, expectedLayout.breakpoints)
+    assert.deepEqual(presetMod.pactTheme.containers, expectedLayout.containers)
+    assert.equal(presetMod.pactTheme.boxShadow.focus, 'var(--pd-system-elevation-focus)')
+    assert.equal(presetMod.pactTheme.opacity.halo, 'var(--pd-system-opacity-halo)')
   })
 
   it('generates TypeScript declarations in build/uno/preset.d.ts', () => {

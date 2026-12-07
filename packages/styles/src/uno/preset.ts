@@ -168,17 +168,25 @@ export function extractUnoTheme(tokens: TokenMetaEntry[]): UnoTheme {
   return theme
 }
 
-export function formatUnoPreset(tokens: TokenMetaEntry[], themeCss: string): string {
+export function formatUnoTheme(tokens: TokenMetaEntry[]): string {
   const dynamicTheme = extractUnoTheme(tokens)
-  const trimmedThemeCss = themeCss.trim()
 
   return `${FILE_HEADER}
 /**
- * Pact Design Token Preset for UnoCSS & Tailwind CSS
- * Dynamically generated from @pact-design/tokens metadata and theme styles.
+ * Pact Design Token Theme for UnoCSS & Tailwind CSS
+ * Dynamically generated from @pact-design/tokens DTCG JSON.
  * Maps semantic tokens directly to CSS Custom Properties (var(--*)).
  */
 export const pactTheme = ${JSON.stringify(dynamicTheme, null, 2)}
+`
+}
+
+export function formatUnoPreset(themeCss: string): string {
+  const trimmedThemeCss = themeCss.trim()
+
+  return `${FILE_HEADER}import { pactTheme } from './theme.js'
+
+export { pactTheme }
 
 export const pactThemeCss = ${JSON.stringify(trimmedThemeCss)}
 
