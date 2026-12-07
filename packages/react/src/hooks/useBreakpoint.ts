@@ -4,7 +4,7 @@ import {
   breakpointPx,
   minWidth,
   type BreakpointKey
-} from '@pact-design/tokens/breakpoints'
+} from './breakpoints.ts'
 import { useMediaQuery, type UseMediaQueryOptions } from './useMediaQuery.ts'
 
 export type ActiveBreakpoint = BreakpointKey | 'base'
@@ -32,7 +32,7 @@ export function resolveActiveBreakpoint(widthPx: number): ActiveBreakpoint {
 
 /**
  * Returns `true` when the viewport width is at or above the given Pact Design breakpoint.
- * Backed by canonical tokens in `@pact-design/tokens/breakpoints`.
+ * Backed by canonical layout tokens in `@pact-design/tokens`.
  */
 export function useBreakpoint(
   breakpoint: BreakpointKey,

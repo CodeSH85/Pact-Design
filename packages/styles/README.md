@@ -1,12 +1,18 @@
 # @pact-design/styles
 
-**Framework-agnostic CSS layers, scoped component stylesheets, Light/Dark `color-scheme` theming, and optional UnoCSS preset for Pact Design.**
+**Framework-agnostic Style Dictionary v5 + Lightning CSS styling layer, Primer-style CSS token/theme files, scoped component stylesheets, and optional UnoCSS preset for Pact Design.**
 
 ---
 
 ## Overview
 
-`@pact-design/styles` provides the web styling layer on top of [`@pact-design/tokens`](../tokens/README.md). It compiles framework-agnostic CSS layers (tokens, theme `color-scheme`, scoped `.pd-reset`, and semantic `.pd-*` component stylesheets via Lightning CSS) alongside an optional UnoCSS preset for application-level utility styling.
+`@pact-design/styles` consumes the pure W3C DTCG 2025.10 JSON from [`@pact-design/tokens`](../tokens/README.md) and compiles web-ready outputs via **Style Dictionary v5** and **Lightning CSS** (internal `drafts.customMedia: true`):
+
+- Atomic CSS token & theme files (`tokens/global.css`, `tokens/system.css`, `tokens/themes/light.css`, `tokens/themes/dark.css`, `tokens/component.css`, `tokens/index.css`)
+- Theme `color-scheme`, shared `--pd-dir` RTL multiplier, reduced-motion overrides, and shared overlay keyframes (`theme.css`)
+- Scoped `:where(.pd-reset)` (`reset.css`) and compiled `.pd-*` component stylesheets (`components.css`)
+- All-in-one standard CSS bundles (`index.css`, `layered.css`)—no Lightning CSS or PostCSS required by consumers
+- Optional UnoCSS preset (`uno/theme.js`, `uno/preset.js`, `uno/preset.d.ts`)
 
 ---
 
@@ -15,8 +21,6 @@
 ```bash
 pnpm add @pact-design/styles
 ```
-
-> `@pact-design/tokens` is a dependency of `@pact-design/styles`, so installing `@pact-design/styles` is sufficient when consuming layered CSS, component stylesheets, or the UnoCSS preset.
 
 ---
 
@@ -37,30 +41,31 @@ Or in JavaScript/TypeScript:
 import '@pact-design/styles/css'
 ```
 
-- **`@layer pact.tokens`**: All `--pd-*` CSS custom properties for `:root, [data-theme="light"]` and `[data-theme="dark"]` (inlined from `@pact-design/tokens/css`).
-- **`@layer pact.theme`**: Sets `color-scheme: light` on `:root, [data-theme="light"]` and `color-scheme: dark` on `[data-theme="dark"]` so native scrollbars and browser controls automatically adapt to the active theme.
+- **`@layer pact.tokens`**: All `--pd-*` CSS custom properties for global, system, Light/Dark themes (with dynamic `color-mix()` focus halos), and component tokens.
+- **`@layer pact.theme`**: Sets `color-scheme: light` / `dark`, shared `--pd-dir`, `prefers-reduced-motion`, and shared overlay keyframes.
 - **`:where(.pd-reset)`** *(specificity `0,0,0`)*: Scoped reset neutralizing browser user-agent styles without polluting unclassed page elements.
-- **`.pd-*` components** *(specificity `0,1,0` via `:where()`)*: Pre-compiled semantic component stylesheets kept **unlayered** in `./css` so unlayered consumer resets (`@unocss/reset/tailwind.css`, Tailwind v3 Preflight, Normalize.css) do not override component styles. Load your app utilities/custom CSS after `@pact-design/styles/css` so `className` overrides win cleanly at equal specificity.
+- **`.pd-*` components** *(specificity `0,1,0` via `:where()`)*: Pre-compiled semantic component stylesheets kept **unlayered** in `./css` so unlayered consumer resets (`@unocss/reset/tailwind.css`, Tailwind v3 Preflight, Normalize.css) do not override component styles.
 
-> **Using Tailwind CSS v4 (layered `@layer utilities`)?** Import `@pact-design/styles/css/layered` instead, which wraps all four sections in `@layer pact.tokens, pact.theme, pact.reset, pact.components;` so Tailwind v4's `@layer utilities` overrides component rules natively.
+> **Using Tailwind CSS v4 (layered `@layer utilities`)?** Import `@pact-design/styles/css/layered` instead, which wraps all four sections in `@layer pact.tokens`, `@layer pact.theme`, `@layer pact.reset`, and `@layer pact.components`.
 
 ### 2. Granular Stylesheet Imports
 
-Import individual layers or per-component stylesheets when you want fine-grained control:
+Import individual token tiers, theme files, or layers when you want fine-grained control:
 
 ```css
-@import '@pact-design/styles/css/tokens';
+@import '@pact-design/styles/css/tokens/global';
+@import '@pact-design/styles/css/tokens/system';
+@import '@pact-design/styles/css/tokens/themes/light';
+@import '@pact-design/styles/css/tokens/themes/dark';
+@import '@pact-design/styles/css/tokens/component';
+/* Or combined tokens: @import '@pact-design/styles/css/tokens'; */
+
 @import '@pact-design/styles/css/theme';
 @import '@pact-design/styles/css/reset';
 @import '@pact-design/styles/css/components';
-
-/* Or import a single component stylesheet */
-@import '@pact-design/styles/css/components/button.css';
 ```
 
 ### 3. Optional UnoCSS / Tailwind Preset (`./uno`)
-
-For apps that want to style their own layouts using Pact Design tokens via UnoCSS:
 
 ```ts
 // uno.config.ts
@@ -75,17 +80,7 @@ export default defineConfig({
 })
 ```
 
-#### Opt-In `color-scheme` Preflight
-
-When using UnoCSS **without** importing `@pact-design/styles/css` (or `@pact-design/styles/css/theme`), opt in to injecting the theme `color-scheme` preflight via UnoCSS:
-
-```ts
-pactPreset({ preflights: true })
-```
-
-`preflights` defaults to `false` so `@layer pact.theme` rules are not duplicated when `@pact-design/styles/css` is imported.
-
-The `./uno` entrypoint also exports `pactTheme` (typed via `PactTheme`) and `pactThemeCss`.
+Pass `pactPreset({ preflights: true })` when using UnoCSS **without** importing `@pact-design/styles/css` (or `@pact-design/styles/css/theme`) to inject theme `color-scheme` and `--pd-dir` rules via UnoCSS preflights.
 
 ---
 
@@ -93,33 +88,37 @@ The `./uno` entrypoint also exports `pactTheme` (typed via `PactTheme`) and `pac
 
 | Export | Subpath | Target | Description |
 | :--- | :--- | :--- | :--- |
-| `@pact-design/styles/css` | `./css` | `./build/css/index.css` | Default bundle (`@layer pact.tokens, pact.theme;` + unlayered `:where(.pd-reset)` & `.pd-*` components) |
-| `@pact-design/styles/css/layered` | `./css/layered` | `./build/css/layered.css` | Fully layered bundle (`@layer pact.tokens, pact.theme, pact.reset, pact.components;`) for Tailwind v4 / layer-native apps |
-| `@pact-design/styles/css/tokens` | `./css/tokens` | `./build/css/tokens.css` | `--pd-*` custom properties only |
-| `@pact-design/styles/css/theme` | `./css/theme` | `./build/css/theme.css` | Light/Dark `color-scheme` rules only |
-| `@pact-design/styles/css/reset` | `./css/reset` | `./build/css/reset.css` | Scoped `.pd-reset` rules only |
+| `@pact-design/styles/css` | `./css` | `./build/css/index.css` | Default self-contained bundle (`@layer pact.tokens, pact.theme` + unlayered reset & components) |
+| `@pact-design/styles/css/layered` | `./css/layered` | `./build/css/layered.css` | Fully layered bundle for Tailwind v4 / layer-native apps |
+| `@pact-design/styles/css/tokens` | `./css/tokens` | `./build/css/tokens/index.css` | All `--pd-*` custom properties (global + system + light/dark themes + component) |
+| `@pact-design/styles/css/tokens/global` | `./css/tokens/global` | `./build/css/tokens/global.css` | Global primitive `--pd-global-*` variables |
+| `@pact-design/styles/css/tokens/system` | `./css/tokens/system` | `./build/css/tokens/system.css` | Non-themed semantic `--pd-system-*` variables |
+| `@pact-design/styles/css/tokens/themes/light` | `./css/tokens/themes/light` | `./build/css/tokens/themes/light.css` | Light theme `--pd-system-*` variables |
+| `@pact-design/styles/css/tokens/themes/dark` | `./css/tokens/themes/dark` | `./build/css/tokens/themes/dark.css` | Dark theme + `prefers-color-scheme: dark` overrides |
+| `@pact-design/styles/css/tokens/component` | `./css/tokens/component` | `./build/css/tokens/component.css` | Component `--pd-component-*` variables |
+| `@pact-design/styles/css/theme` | `./css/theme` | `./build/css/theme.css` | `color-scheme`, `--pd-dir`, reduced-motion, and shared keyframes |
+| `@pact-design/styles/css/reset` | `./css/reset` | `./build/css/reset.css` | Scoped `.pd-reset` rules |
 | `@pact-design/styles/css/components` | `./css/components` | `./build/css/components.css` | All compiled component stylesheets |
-| `@pact-design/styles/css/components/*` | `./css/components/*` | `./build/css/components/*.css` | Individual compiled component stylesheets |
-| `@pact-design/styles/uno` | `./uno` | `./build/uno/preset.js` (+ `preset.d.ts`) | `pactPreset`, `pactTheme`, and `pactThemeCss` |
+| `@pact-design/styles/uno` | `./uno` | `./build/uno/preset.js` (+ `theme.js`, `preset.d.ts`) | `pactPreset`, `pactTheme`, and `pactThemeCss` |
 
 ```txt
 packages/styles/
 ├── src/
 │   ├── css/
-│   │   ├── theme.css          # Source Light/Dark color-scheme rules
+│   │   ├── theme.css          # Source Light/Dark color-scheme, --pd-dir, reduced-motion, keyframes
 │   │   └── reset.css          # Scoped .pd-reset rules
-│   ├── components/
-│   │   ├── index.css          # Component stylesheet barrel
-│   │   ├── button.css         # .pd-button styles
-│   │   └── toggle-button.css  # .pd-toggle-button & group styles
+│   ├── components/            # 28 semantic .pd-* component stylesheets + index.css barrel
 │   └── uno/
-│       ├── preset.ts          # UnoCSS theme extractor & preset formatter
+│       ├── preset.ts          # UnoCSS theme & preset formatters
 │       └── rules.ts           # Declarative token-path-to-UnoCSS slot rules
 ├── scripts/
-│   └── build.ts               # Compiles CSS layers (Lightning CSS) & UnoCSS preset
+│   ├── build.ts               # Style Dictionary v5 + Lightning CSS build runner
+│   ├── sd.config.ts           # Light/Dark DTCG JSON loaders
+│   ├── transforms/dtcg.ts     # Custom DTCG transforms (OKLCH, duration, typography)
+│   └── formats/               # css.ts (Primer-style CSS splits) & custom-media.ts
 ├── test/
 │   └── build-contract.test.js
-└── build/                     # Generated artifacts (gitignored)
+└── build/                     # Generated CSS & UnoCSS preset (gitignored)
 ```
 
 ---
@@ -127,7 +126,7 @@ packages/styles/
 ## Development
 
 ```bash
-# Build CSS layers + component CSS + UnoCSS preset and run contract tests
+# Compile DTCG JSON -> CSS + UnoCSS preset and run contract tests
 pnpm --filter @pact-design/styles build
 
 # Typecheck

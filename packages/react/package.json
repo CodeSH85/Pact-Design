@@ -48,11 +48,11 @@
   "dependencies": {
     "@internationalized/date": "^3.12.4",
     "@pact-design/styles": "workspace:*",
-    "@pact-design/tokens": "workspace:*",
     "clsx": "^2.1.1",
     "react-aria-components": "^1.22.1"
   },
   "devDependencies": {
+    "@pact-design/tokens": "workspace:*",
     "@remixicon/react": "^4.9.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

@@ -24,9 +24,9 @@ Built strictly on the **W3C Design Tokens Community Group (DTCG) 2025.10** speci
 - **Perceptually Uniform Color & APCA Contrast**:
   - Global palettes authored in **OKLCH** with synchronized lightness steps (`600` anchored at `L = 0.600`), 100% within the sRGB gamut.
   - Audited against **APCA (Accessible Perceptual Contrast Algorithm, WCAG 3.0 candidate)** as the primary readability metric across both `:root, [data-theme="light"]` and `[data-theme="dark"]` themes.
-- **Decoupled Token & Web Styling Pipeline**:
-  - **`@pact-design/tokens`**: Compiles TypeScript DSL tokens via Style Dictionary v5 into raw `--pd-*` CSS custom properties (`build/css/_variables.css`) and a pure token metadata manifest (`build/meta/tokens.json`), keeping source tokens free of target-specific `$extensions`.
-  - **`@pact-design/styles`**: Consumes `@pact-design/tokens` to bundle self-contained layered CSS (`@layer pact.tokens, pact.theme;` with Light/Dark `color-scheme` support for native scrollbars and controls) and a typed UnoCSS preset (`build/uno/preset.js`, `preset.d.ts`) driven by declarative rules (`src/uno/rules.ts`).
+- **Decoupled Token & Web Styling Pipeline (Primer-Inspired)**:
+  - **`@pact-design/tokens`**: Authors 3-tier tokens in a strongly typed TypeScript factory (`src/factory.ts`) and emits pure, platform-agnostic W3C DTCG 2025.10 JSON mirroring `src/` (`build/{global,system,component}/*.json`, with self-contained `*.light.json` / `*.dark.json` theme files).
+  - **`@pact-design/styles`**: Consumes `@pact-design/tokens` DTCG JSON via Style Dictionary v5 and Lightning CSS (internal `drafts.customMedia: true`) to emit atomic CSS token/theme files (`tokens/global.css`, `tokens/system.css`, `tokens/themes/{light,dark}.css`, `tokens/component.css`), self-contained bundles (`index.css`, `layered.css`), and a split UnoCSS preset (`uno/theme.js`, `uno/preset.js`, `uno/preset.d.ts`).
 - **Precision Typography**: Pairs proportional sans-serif scales (`tabular-nums` ready for numeric alignment) with dedicated monospace tokens (`system.font.mono.*`) for technical identifiers, hashes, and version tags.
 - **3-Tier Monorepo Architecture**: Managed via `pnpm` workspaces separating pure design tokens (`@pact-design/tokens`), the web styling layer (`@pact-design/styles`), React Aria component primitives (`@pact-design/react`), and the documentation app (`pact-site`).
 
@@ -37,20 +37,20 @@ Built strictly on the **W3C Design Tokens Community Group (DTCG) 2025.10** speci
 ```txt
 Pact-Design/
 ├── packages/
-│   ├── tokens/              # @pact-design/tokens (publishable DTCG token package)
-│   │   ├── src/             # TypeScript token DSL (dsl/) & 3-tier definitions (global, system, component)
-│   │   ├── scripts/         # Style Dictionary v5 build, DTCG transforms, CSS & metadata formats
-│   │   ├── utils/           # Isomorphic color, APCA/WCAG contrast & token utilities
-│   │   ├── test/            # Automated APCA contrast & build-contract tests
-│   │   └── build/           # Generated CSS variables (css/_variables.css) & metadata (meta/tokens.json)
-│   ├── styles/              # @pact-design/styles (publishable web styling layer)
-│   │   ├── src/             # Theme CSS (css/theme.css) & UnoCSS preset rules/generator (uno/)
-│   │   ├── scripts/         # Composed CSS layer & UnoCSS preset builder
-│   │   ├── test/            # CSS layer, color-scheme & UnoCSS build-contract tests
-│   │   └── build/           # Generated CSS layers (css/index.css, css/theme.css) & UnoCSS preset (uno/)
+│   ├── tokens/              # @pact-design/tokens (pure W3C DTCG 2025.10 JSON package)
+│   │   ├── src/             # TypeScript token factory & 3-tier definitions (global, system, component)
+│   │   ├── scripts/         # Pure W3C DTCG JSON emitter mirroring src/
+│   │   ├── utils/           # Isomorphic color, APCA/WCAG contrast, token & theme utilities
+│   │   ├── test/            # Automated DTCG contract & APCA/WCAG contrast tests
+│   │   └── build/           # Emitted W3C DTCG JSON (global/*.json, system/*.json, component/*.json)
+│   ├── styles/              # @pact-design/styles (Style Dictionary v5 + Lightning CSS compiler)
+│   │   ├── src/             # Theme/reset CSS, 28 component stylesheets & UnoCSS rules (uno/)
+│   │   ├── scripts/         # Style Dictionary v5 formats/transforms & Lightning CSS build runner
+│   │   ├── test/            # CSS token/theme/component & UnoCSS build-contract tests
+│   │   └── build/           # Compiled CSS layers (css/tokens/*, css/{index,layered}.css) & UnoCSS (uno/)
 │   └── react/               # @pact-design/react (React Aria + Pact Design components)
-│       ├── src/             # 29 accessible React components & style utilities
-│       └── test/            # Package export & structure contract tests
+│       ├── src/             # Accessible React components, hooks & style utilities
+│       └── test/            # SSR, hook & package integrity tests
 ├── site/                    # pact-site (Interactive documentation & Token Playground)
 │   ├── src/                 # React 19 + Vite + TanStack Router + UnoCSS
 │   └── public/              # Static assets
@@ -107,7 +107,7 @@ pnpm add @pact-design/styles
    Includes all --pd-* CSS variables and Light/Dark color-scheme rules */
 @import '@pact-design/styles/css';
 
-/* Or import only the Light/Dark color-scheme rules if loading @pact-design/tokens/css separately */
+/* Or import only the Light/Dark color-scheme rules if loading @pact-design/styles/css/tokens separately */
 @import '@pact-design/styles/css/theme';
 ```
 
@@ -131,13 +131,8 @@ export default defineConfig({
 pnpm add @pact-design/tokens
 ```
 
-```css
-/* Raw --pd-* CSS variables only (without CSS layers or color-scheme rules) */
-@import '@pact-design/tokens/css';
-```
-
 ```javascript
-import { tokenModules } from '@pact-design/tokens/src/index.ts'
+import systemLayout from '@pact-design/tokens/system/layout.json' with { type: 'json' }
 import { colorValueToCss, oklchToRgb } from '@pact-design/tokens/utils/color.js'
 import { calculateAPCA } from '@pact-design/tokens/utils/contrast.js'
 ```

@@ -21,7 +21,7 @@ const __dirname = path.dirname(__filename)
 const DIST_HOOKS_DIR = path.resolve(__dirname, '../dist/hooks')
 
 describe('@pact-design/react Breakpoint & Media Query Hooks', () => {
-  it('re-exports canonical breakpoint and container helpers from @pact-design/tokens/breakpoints', () => {
+  it('derives canonical breakpoint and container helpers from @pact-design/tokens layout JSON', () => {
     assert.equal(breakpoints.sm, '640px')
     assert.equal(breakpoints.md, '768px')
     assert.equal(breakpoints.lg, '1024px')
@@ -65,7 +65,7 @@ describe('@pact-design/react Breakpoint & Media Query Hooks', () => {
   })
 
   it('prepends "use client" directive to compiled hook files for RSC compatibility', () => {
-    for (const fileName of ['index.js', 'useMediaQuery.js', 'useBreakpoint.js']) {
+    for (const fileName of ['index.js', 'breakpoints.js', 'useMediaQuery.js', 'useBreakpoint.js']) {
       const content = fs.readFileSync(path.join(DIST_HOOKS_DIR, fileName), 'utf-8')
       assert.ok(
         content.startsWith('\'use client\'\n'),

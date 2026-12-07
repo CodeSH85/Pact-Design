@@ -21,4 +21,4 @@ export {
   minWidth,
   type BreakpointKey,
   type ContainerKey
-} from '@pact-design/tokens/breakpoints'
+} from './breakpoints.ts'
