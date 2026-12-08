@@ -1,6 +1,6 @@
 # Pact Design — Monorepo Structure & Architecture Decision
 
-This document records the repository structure decision for **Pact Design** as it expands from a design-token library with a documentation site into a multi-package design system (`tokens`, `styles`, `react`, `vue`, and `site`).
+This document records the repository structure decision for **Pact Design** as a multi-package design system (`tokens`, `styles`, `react`, future `vue`, and `site`).
 
 ---
 
@@ -8,51 +8,54 @@ This document records the repository structure decision for **Pact Design** as i
 
 We adopt the **Standard `packages/*` Monorepo Layout** managed by **`pnpm` workspaces** inside a **single Git repository**:
 
-- **Root directory (`Pact-Design/`)**: Strictly a private workspace orchestrator (`"private": true`) managing repo-wide scripts, linting, and lockfiles—never published to npm.
-- **`packages/*`**: Contains all **publishable** npm packages (`@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react`, `@pact-design/vue`).
-- **`site/` & `docs/`**: Contains **internal/non-published** documentation specifications (`docs/`) and the interactive web application (`site/`).
+- **Root directory (`Pact-Design/`)**: Strictly a private workspace orchestrator (`"private": true`) managing repo-wide scripts, linting, commit hooks, and the unified lockfile—never published to npm.
+- **`packages/*`**: Contains all **publishable** npm packages (`@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react`, and future `@pact-design/vue`).
+- **`site/` & `docs/`**: Contains **internal/non-published** documentation specifications (`docs/`) and the interactive documentation & playground application (`site/`).
 
 ---
 
-## 2. Target Repository Structure
+## 2. Repository Structure
 
 ```txt
 Pact-Design/
-├── package.json                 # {"private": true} — Workspace scripts & shared devDependencies (ESLint)
+├── package.json                 # {"private": true} — Workspace scripts & shared devDependencies
 ├── pnpm-workspace.yaml          # Workspace package discovery: ['site', 'packages/*']
 ├── pnpm-lock.yaml               # Unified lockfile for the entire monorepo
 ├── .npmrc                       # Workspace configuration (strict pnpm linking)
 ├── eslint.config.js             # Unified flat ESLint configuration
-├── docs/                        # Shared W3C DTCG & system specification MDX files
-│   ├── spec/                    # Interactive documentation MDX pages
-│   ├── token.md                 # Token architecture reference
-│   ├── roadmap.md               # Project roadmap
+├── docs/                        # Shared design system specifications & MDX documentation
+│   ├── spec/                    # 10 foundation specification MDX pages
+│   ├── components/              # 35 component reference MDX pages
+│   ├── token.md                 # Token specification & architecture reference
+│   ├── roadmap.md               # Completed phases & future roadmap
 │   └── repo-structure.md        # Monorepo architecture decision record (this file)
-├── site/                        # @pact-design/site — Online docs & Token Playground ("private": true)
+├── site/                        # pact-site — Docs, Landing Page & Playgrounds ("private": true)
 │   ├── package.json
-│   ├── vite.config.js
-│   ├── uno.config.js
-│   └── src/
+│   ├── vite.config.ts
+│   ├── uno.config.ts
+│   ├── public/                  # Static assets & Pact Design logos
+│   └── src/                     # React 19 + Vite 8 + TanStack Router + UnoCSS + MDX
 └── packages/                    # All publishable npm packages live here
-    ├── tokens/                  # @pact-design/tokens
-    │   ├── package.json         # exports: "./css", "./meta", "./src/*", "./utils/*"
-    │   ├── src/                 # W3C DTCG 2025.10 TypeScript DSL (dsl, global, system, component)
-    │   ├── scripts/             # Style Dictionary config & CSS/metadata formats
-    │   ├── utils/               # Isomorphic color, APCA/WCAG contrast, and DTCG token utilities
-    │   ├── test/                # Automated APCA contrast & token contract tests
-    │   └── build/               # Generated outputs (css/_variables.css, meta/tokens.json)
-    ├── styles/                  # @pact-design/styles — Web styling layer
-    │   ├── package.json         # exports: "./css", "./css/theme", "./uno"
-    │   ├── src/                 # Theme CSS (color-scheme) & UnoCSS preset rules/generator
-    │   ├── scripts/             # Composed CSS layer & UnoCSS preset builder
-    │   ├── test/                # CSS layer & UnoCSS build contract tests
-    │   └── build/               # Generated outputs (css/index.css, css/theme.css, uno/preset.{js,d.ts})
-    ├── react/                   # @pact-design/react — React component library
-    │   ├── package.json
-    │   └── src/
-    └── vue/                     # @pact-design/vue — Vue component library
-        ├── package.json
-        └── src/
+    ├── tokens/                  # @pact-design/tokens (v1.0.0)
+    │   ├── package.json         # exports: "./global/*", "./system/*", "./component/*", "./utils/*"
+    │   ├── src/                 # Typed token factory (`factory.ts`) & 3-tier definitions
+    │   ├── scripts/             # Pure W3C DTCG 2025.10 JSON emitter (`build.ts`)
+    │   ├── utils/               # Isomorphic color, APCA/WCAG contrast, token, theme & string utils
+    │   ├── test/                # DTCG build-contract & APCA/WCAG contrast tests
+    │   └── build/               # Emitted pure W3C DTCG JSON (global/*, system/*, component/*)
+    ├── styles/                  # @pact-design/styles (v0.1.0) — Web styling layer
+    │   ├── package.json         # exports: "./css", "./css/layered", "./css/tokens*", "./css/{theme,reset,components}", "./uno"
+    │   ├── src/                 # Theme/reset CSS, 28 component stylesheets & UnoCSS rules (`uno/`)
+    │   ├── scripts/             # Style Dictionary v5 + Lightning CSS build pipeline
+    │   ├── test/                # CSS token/theme/component & UnoCSS contract tests
+    │   └── build/               # Compiled CSS (`css/tokens/*`, `css/{theme,reset,components,index,layered}.css`) & UnoCSS (`uno/`)
+    ├── react/                   # @pact-design/react (v0.1.0) — React component library
+    │   ├── package.json         # exports: ".", "./styles.css", "./components", "./hooks", "./utils", "./*"
+    │   ├── src/                 # 35 React Aria components, responsive hooks, icons & prop utils
+    │   ├── scripts/             # TypeScript + Rolldown build (inlines breakpoints & icons)
+    │   ├── test/                # SSR, hook & package-integrity tests
+    │   └── dist/                # Compiled ESM JS, .d.ts declarations & styles.css
+    └── vue/                     # @pact-design/vue (planned) — Vue component library
 ```
 
 ---
@@ -67,34 +70,34 @@ Grouping all publishable artifacts under `packages/*` while keeping `site/` and 
 
 Previously, the root `package.json` acted as both the monorepo root and the published `pact-design` package, while `site/` depended back on the root via `"pact-design": "workspace:*"`. Moving the token library into `packages/tokens` and marking the root `package.json` as `"private": true` resolves several issues:
 
-- **No dependency leakage**: Repo-wide dev tools (like `eslint` and `@stylistic/eslint-plugin`) stay in the root `devDependencies` and can never leak into a published package's runtime `dependencies`.
-- **No parent-child dependency cycles**: Workspace children (`site`, `react`, `vue`) depend on a sibling (`@pact-design/tokens`), not on their own workspace root.
+- **No dependency leakage**: Repo-wide dev tools (`eslint`, `@stylistic/eslint-plugin`, `husky`, `@commitlint/cli`, `typescript`) stay in the root `devDependencies` and never leak into a published package's runtime `dependencies`.
+- **No parent-child dependency cycles**: Workspace children (`site`, `styles`, `react`, future `vue`) depend on siblings (`@pact-design/tokens`, `@pact-design/styles`), not on the workspace root.
 - **Clean `npm publish` surface**: Each package in `packages/*` defines its own `"files"` and `"exports"` without risking bundling root configs, `docs/`, or `site/`.
 
-### 3.3 Separation of `@pact-design/tokens` and `@pact-design/styles`
+### 3.3 Separation of `@pact-design/tokens` and `@pact-design/styles` (Primer-Inspired)
 
-Rather than mixing web-specific theme rules and UnoCSS presets into the pure design-token compiler, responsibilities are cleanly split across two foundation packages:
+Rather than mixing web-specific CSS compilation, theme rules, and UnoCSS presets into the design-token package, responsibilities are strictly decoupled across two foundation packages:
 
 - **`@pact-design/tokens` (`packages/tokens`)**:
   - TypeScript token factory definitions (`src/factory.ts`, `src/global/`, `src/system/`, `src/component/`)
-  - Pure W3C DTCG 2025.10 JSON emitter (`scripts/build.ts`) mirroring `src/` with Primer-style `*.light.json` / `*.dark.json` theme files
+  - Pure W3C DTCG 2025.10 JSON emitter (`scripts/build.ts`) mirroring `src/` with Primer-style self-contained `*.light.json` / `*.dark.json` theme snapshots
   - Isomorphic utilities (`utils/color.js`, `utils/contrast.js`, `utils/token.js`, `utils/theme.js`, `utils/helper.js`)
-  - Automated DTCG contract and APCA/WCAG verification gates (`test/contrast.test.js`, `test/build-contract.test.js`)
+  - Automated DTCG contract and APCA/WCAG verification gates (`test/build-contract.test.js`, `test/contrast.test.js`)
   - Pure DTCG JSON distribution (`build/{global,system,component}/*.json`) exported via `@pact-design/tokens/{global,system,component}/*` and `@pact-design/tokens/utils/*`
 - **`@pact-design/styles` (`packages/styles`)**:
-  - Style Dictionary v5 + Lightning CSS build pipeline (`scripts/build.ts`, `scripts/sd.config.ts`, `scripts/transforms/`, `scripts/formats/`)
-  - Web theme/reset/component stylesheets (`src/css/theme.css`, `src/css/reset.css`, `src/components/*.css`) and UnoCSS preset rules (`src/uno/rules.ts`, `src/uno/preset.ts`)
+  - Style Dictionary v5 + Lightning CSS build pipeline (`scripts/build.ts`, `scripts/sd.config.ts`, `scripts/transforms/`, `scripts/formats/`) emitting readable, unminified standard CSS (`minify: false`) with internal `@custom-media` resolution
+  - Web theme/reset/component stylesheets (`src/css/theme.css`, `src/css/reset.css`, 28 `src/components/*.css`) and UnoCSS preset rules (`src/uno/rules.ts`, `src/uno/preset.ts`)
   - Compiled CSS outputs (`build/css/tokens/{global,system,component,index}.css`, `build/css/tokens/themes/{light,dark}.css`, `build/css/{theme,reset,components,index,layered}.css`) and split UnoCSS preset (`build/uno/{theme,preset}.js`, `preset.d.ts`)
 
-This allows `@pact-design/react`, `@pact-design/vue`, and `pact-site` to consume compiled standard CSS and UnoCSS presets from `@pact-design/styles` while keeping `@pact-design/tokens` 100% platform-agnostic W3C DTCG JSON.
+This ensures `@pact-design/tokens` stays 100% platform-agnostic W3C DTCG JSON while external consumers of `@pact-design/styles` and `@pact-design/react` consume pure standard CSS without needing Lightning CSS, PostCSS, or UnoCSS.
 
 ### 3.4 Single Git Repository vs. Multi-Repo / Submodules
 
-All packages (`site`, `packages/tokens`, `packages/styles`, `packages/react`, `packages/vue`) live inside **one Git repository** (`Pact-Design/.git`) rather than separate Git repositories or submodules:
+All packages (`site`, `packages/tokens`, `packages/styles`, `packages/react`, and future `packages/vue`) live inside **one Git repository** rather than separate repositories or submodules:
 
-- **Atomic changes**: A single pull request can add a new token in `packages/tokens`, map UnoCSS/CSS rules in `packages/styles`, consume them in `packages/react` and `packages/vue`, and document them in `site/` and `docs/`.
-- **Single lockfile**: One `pnpm-lock.yaml` at the root ensures consistent dependency versions (React, Vite, UnoCSS, ESLint) across the entire workspace.
-- **Zero-publish local linking**: Changes in `packages/tokens` and `packages/styles` are immediately available to `packages/react`, `packages/vue`, and `site/` via `"workspace:*"`.
+- **Atomic changes**: A single pull request can add or refine a token in `packages/tokens`, update stylesheets or UnoCSS rules in `packages/styles`, consume them in `packages/react`, and update documentation and demos in `docs/` and `site/`.
+- **Single lockfile**: One `pnpm-lock.yaml` at the root ensures consistent dependency versions (React, Vite, UnoCSS, TypeScript, ESLint) across the entire workspace.
+- **Zero-publish local linking**: Workspace changes propagate immediately via `"workspace:*"`.
 
 ### 3.5 Lowercase Directory Naming for Cross-OS Safety
 
@@ -104,17 +107,18 @@ All workspace package directories use strict lowercase names (`packages/tokens`,
 
 ## 4. Package Dependency Graph & Scoping
 
-All workspace packages share the `@pact-design/*` namespace:
+All publishable packages share the `@pact-design/*` scope:
 
 ```mermaid
 flowchart TD
-    Tokens["@pact-design/tokens<br/>(Pure DTCG, CSS Variables, Meta, Utils)"]
-    Styles["@pact-design/styles<br/>(CSS Theme/Layers, UnoCSS Preset)"]
-    React["@pact-design/react<br/>(React Components)"]
-    Vue["@pact-design/vue<br/>(Vue Components)"]
-    Site["@pact-design/site<br/>(Docs + Token Playground)"]
+    Tokens["@pact-design/tokens<br/>(Pure W3C DTCG JSON & Utils)"]
+    Styles["@pact-design/styles<br/>(Style Dictionary v5 + Lightning CSS,<br/>CSS Layers & UnoCSS Preset)"]
+    React["@pact-design/react<br/>(35 React Aria Components & Hooks)"]
+    Vue["@pact-design/vue<br/>(Planned Vue Components)"]
+    Site["pact-site<br/>(Docs, Landing Page & Playgrounds)"]
 
     Tokens --> Styles
+    Tokens -. "devDependency<br/>(inlined breakpoints)" .-> React
     Styles --> React
     Styles --> Vue
     Styles --> Site
@@ -126,9 +130,9 @@ flowchart TD
 | :--- | :--- | :---: | :--- |
 | `@pact-design/tokens` | `packages/tokens` | Yes | None |
 | `@pact-design/styles` | `packages/styles` | Yes | `@pact-design/tokens` (`workspace:*`) |
-| `@pact-design/react` | `packages/react` | Yes | `@pact-design/styles` (`workspace:*`) |
-| `@pact-design/vue` | `packages/vue` | Yes | `@pact-design/styles` (`workspace:*`) |
-| `@pact-design/site` | `site` | No (`private: true`) | `@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react` (`workspace:*`) |
+| `@pact-design/react` | `packages/react` | Yes | `@pact-design/styles` (`workspace:*`); `@pact-design/tokens` in `devDependencies` (breakpoints inlined at build time via Rolldown) |
+| `@pact-design/vue` *(planned)* | `packages/vue` | Yes | `@pact-design/styles` (`workspace:*`) |
+| `pact-site` | `site` | No (`private: true`) | `@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react` (`workspace:*`) |
 
 ---
 
@@ -162,21 +166,16 @@ The root `package.json` is strictly an orchestrator:
     "test": "pnpm -r test",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",
-    "site:dev": "pnpm --filter pact-site dev",
+    "site:dev": "pnpm build:packages && pnpm --filter pact-site dev",
     "site:build": "pnpm build:packages && pnpm --filter pact-site build",
     "site:preview": "pnpm --filter pact-site preview"
-  },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "eslint": "^10.8.1"
   }
 }
 ```
 
 ### 5.3 `.npmrc`
 
-Avoid `node-linker=hoisted` so `pnpm` enforces strict package boundaries (preventing `react`, `vue`, or `site` from accidentally importing undeclared phantom dependencies):
+Avoid `node-linker=hoisted` so `pnpm` enforces strict package boundaries (preventing `styles`, `react`, or `site` from accidentally importing undeclared phantom dependencies):
 
 ```ini
 auto-install-peers=true
@@ -190,23 +189,24 @@ auto-install-peers=true
 
 We intentionally avoid heavy monorepo orchestrators like **Nx** at this stage:
 
-- **Fast builds**: Building `@pact-design/tokens` (Style Dictionary + APCA contrast test suite) takes `<1s`. Distributed task caching from Nx adds configuration overhead (`nx.json`, `.nx/` cache daemon) without meaningful time savings.
-- **Simple topological graph**: `pnpm --filter` and `pnpm -r` natively handle dependency-ordered execution across `@pact-design/tokens` → `@pact-design/styles` → `@pact-design/{react,vue,site}`.
+- **Fast builds**: Building `@pact-design/tokens` (DTCG JSON emitter + APCA/WCAG contrast suite), `@pact-design/styles` (Style Dictionary v5 + Lightning CSS), and `@pact-design/react` (TypeScript + Rolldown) completes in seconds. Distributed task caching adds configuration overhead (`nx.json`, daemon state) without meaningful time savings yet.
+- **Simple topological graph**: `pnpm --filter` and `pnpm -r` natively handle dependency-ordered execution across `@pact-design/tokens` → `@pact-design/styles` → `@pact-design/react` → `pact-site`.
 
 ### Future Tooling Milestones
 
 1. **When publishing packages to npm → Add [Changesets (`@changesets/cli`)](https://github.com/changesets/changesets)**:
-   Manages semantic versioning, changelogs, and coordinated releases across `@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react`, and `@pact-design/vue`.
+   Manages semantic versioning, changelogs, and coordinated releases across `@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react`, and future `@pact-design/vue`.
 2. **When total build/test times exceed ~30–60s → Add [Turborepo](https://turbo.build/)**:
-   If building `tokens` + `styles` + `react` + `vue` + `site` grows slow in CI, add a lightweight `turbo.json` on top of `pnpm` workspaces for task pipelines (`"dependsOn": ["^build"]`) and local/remote build caching.
+   Add a lightweight `turbo.json` on top of `pnpm` workspaces for task pipelines (`"dependsOn": ["^build"]`) and local/remote build caching.
 
 ---
 
-## 7. Migration Status
+## 7. Implementation Status
 
-- [x] Create `packages/tokens/` (`@pact-design/tokens`) with TypeScript token DSL (`src/`), Style Dictionary pipeline (`scripts/`), `utils/`, and automated contrast/build-contract tests (`test/`).
+- [x] Create `packages/tokens/` (`@pact-design/tokens`) with typed token factory (`src/factory.ts`), pure W3C DTCG 2025.10 JSON emitter (`scripts/build.ts`), isomorphic `utils/`, and automated DTCG contract & APCA/WCAG contrast tests (`test/`).
 - [x] Convert root `package.json` to `"private": true`, keeping only root orchestration scripts and shared lint/tooling `devDependencies`.
-- [x] Update `pnpm-workspace.yaml` to include `site` and `packages/*`, and remove `node-linker=hoisted` from `.npmrc`.
-- [x] Create `packages/styles/` (`@pact-design/styles`) exporting layered CSS (`./css`), theme `color-scheme` rules (`./css/theme`), and the UnoCSS preset (`./uno`), decoupled from `@pact-design/tokens`.
-- [x] Scaffold `packages/react/` (`@pact-design/react`) consuming `@pact-design/styles` and migrate `site/` onto `@pact-design/styles` and `@pact-design/tokens`.
+- [x] Update `pnpm-workspace.yaml` to include `site` and `packages/*`, and enforce strict pnpm linking in `.npmrc`.
+- [x] Create `packages/styles/` (`@pact-design/styles`) compiling `@pact-design/tokens` DTCG JSON via Style Dictionary v5 + Lightning CSS into Primer-style CSS token/theme files, 28 component stylesheets, `./css` & `./css/layered` bundles, and the `./uno` preset.
+- [x] Build `packages/react/` (`@pact-design/react`) with 35 React Aria components, build-time inlined responsive breakpoint hooks, and SSR/hook/package-integrity tests.
+- [x] Build `site/` (`pact-site`) with landing page, 10 foundation specs, 35 component MDX docs with live demos, and Token & Component Playgrounds.
 - [ ] Scaffold `packages/vue/` (`@pact-design/vue`) when Vue component library implementation begins.
