@@ -7,19 +7,19 @@ export const checkboxTokens = {
   'icon-size': refDimension('pd.system.size.icon.xs'),
   radius: refDimension('pd.system.radius.2xs'),
   bg: refColorMap({
-    $root: 'pd.system.color.surface.layer-1.$root',
-    selected: 'pd.system.color.primary.$root',
-    disabled: 'pd.system.color.surface.disabled'
+    $root: 'pd.system.color.bg.subtle.$root',
+    selected: 'pd.system.color.bg.primary.solid.$root',
+    disabled: 'pd.system.color.bg.disabled'
   }),
   border: refColorMap({
     $root: 'pd.system.color.border.strong',
-    hover: 'pd.system.color.primary.border.strong',
+    hover: 'pd.system.color.border.primary.strong',
     focus: 'pd.system.color.border.focus.$root',
-    selected: 'pd.system.color.primary.$root',
-    disabled: 'pd.system.color.border.subtle'
+    selected: 'pd.system.color.bg.primary.solid.$root',
+    disabled: 'pd.system.color.border.disabled'
   }),
   icon: refColorMap({
-    $root: 'pd.system.color.on-primary.$root',
+    $root: 'pd.system.color.fg.on-solid',
     disabled: 'pd.system.color.fg.disabled'
   })
 } as const

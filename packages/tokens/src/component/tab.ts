@@ -12,7 +12,7 @@ export const tabTokens = {
       padding: refDimension('pd.system.spacing.3xs'),
       gap: refDimension('pd.system.spacing.2xs'),
       radius: refDimension('pd.system.radius.sm'),
-      bg: refColor('pd.system.color.surface.layer-2.$root'),
+      bg: refColor('pd.system.color.bg.muted.$root'),
       border: refColor('pd.system.color.border.subtle')
     },
     pill: {
@@ -42,12 +42,12 @@ export const tabTokens = {
       disabled: 'pd.system.color.fg.disabled'
     }),
     border: refColorMap({
-      selected: 'pd.system.color.primary.border.strong',
+      selected: 'pd.system.color.border.primary.strong',
       focus: 'pd.system.color.border.focus.$root'
     }),
     segmented: {
       bg: refColorMap({
-        selected: 'pd.system.color.surface.layer-1.$root'
+        selected: 'pd.system.color.bg.subtle.$root'
       }),
       shadow: {
         selected: refShadow('pd.system.elevation.sm')
@@ -55,11 +55,11 @@ export const tabTokens = {
     },
     pill: {
       bg: refColorMap({
-        hover: 'pd.system.color.surface.hover',
-        selected: 'pd.system.color.primary.$root'
+        hover: 'pd.system.color.bg.subtle.hover',
+        selected: 'pd.system.color.bg.primary.solid.$root'
       }),
       text: refColorMap({
-        selected: 'pd.system.color.on-primary.$root'
+        selected: 'pd.system.color.fg.on-solid'
       })
     }
   },

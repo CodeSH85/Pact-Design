@@ -38,7 +38,7 @@ function MotionTrackRow({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onClick={() => setToggled((prev) => !prev)}
-      className="hover:bg-layer-1-hover last:[&_td]:border-b-0 cursor-pointer"
+      className="hover:bg-subtle-hover last:[&_td]:border-b-0 cursor-pointer"
     >
       <TokenSpecCell className="whitespace-nowrap">
         <TokenCodeChip tokenId={token.id} label={label} />
@@ -54,10 +54,10 @@ function MotionTrackRow({
       <TokenSpecCell className="min-w-12rem">
         <div
           style={{ containerType: 'inline-size' }}
-          className="relative h-6 rounded-full bg-layer-2 border-sm border-default overflow-hidden p-3xs flex items-center"
+          className="relative h-6 rounded-full bg-muted border-sm border-default overflow-hidden p-3xs flex items-center"
         >
           <div
-            className="w-4 h-4 rounded-full bg-primary"
+            className="w-4 h-4 rounded-full bg-primary-solid"
             style={{
               transform: active ? 'translateX(calc(100cqw - 100% - 4px))' : 'translateX(0)',
               transitionProperty: 'transform',

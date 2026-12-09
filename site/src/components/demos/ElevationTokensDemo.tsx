@@ -56,7 +56,7 @@ export function BorderTokensDemo() {
               <TokenSpecCell>
                 <div
                   style={{ borderRadius: v(t.id) }}
-                  className="w-12 h-9 bg-layer-2 border-md border-primary"
+                  className="w-12 h-9 bg-muted border-md border-primary-strong"
                 />
               </TokenSpecCell>
             </TokenSpecRow>
@@ -84,7 +84,7 @@ export function BorderTokensDemo() {
               <TokenSpecCell>
                 <div
                   style={{ borderRadius: v(t.id) }}
-                  className="w-12 h-9 bg-layer-2 border-md border-primary"
+                  className="w-12 h-9 bg-muted border-md border-primary-strong"
                 />
               </TokenSpecCell>
             </TokenSpecRow>
@@ -119,7 +119,7 @@ export function BorderTokensDemo() {
                   {px > 0 ? (
                     <div
                       style={{ borderTopWidth: v(t.id) }}
-                      className="w-full border-t-solid border-primary"
+                      className="w-full border-t-solid border-primary-strong"
                     />
                   ) : (
                     <span className="text-mono-xs text-fg-subtle">none (0px)</span>
@@ -151,7 +151,7 @@ export function BorderTokensDemo() {
               <TokenSpecCell>
                 <div
                   style={{ borderStyle: v(t.id), borderWidth: '3px' }}
-                  className="w-28 h-8 rounded-xs bg-layer-2 border-primary"
+                  className="w-28 h-8 rounded-xs bg-muted border-primary-strong"
                 />
               </TokenSpecCell>
             </TokenSpecRow>
@@ -184,7 +184,7 @@ export function FocusRingDemo() {
             </h3>
             <span className="text-caption-md text-fg-subtle">點擊卡片複製對應 Offset 變數</span>
           </div>
-          <div className="flex flex-wrap gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-layer-2 border border-default">
+          <div className="flex flex-wrap gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-muted border border-default">
             {([
               ['pd.system.border.focus.offset.$root', 'offset (+2px)', '獨立按鈕與控制項外擴焦點環', '2px'],
               ['pd.system.border.focus.offset.flush', 'offset.flush (0px)', '輸入框與停靠面板齊平焦點環', '0px'],
@@ -199,7 +199,7 @@ export function FocusRingDemo() {
                   outline: `${focusWidthCss} ${focusStyleCss} ${focusColorCss}`,
                   outlineOffset: v(id, fb)
                 }}
-                className="px-md py-xs rounded-sm bg-layer-1 border-sm border-default text-body-sm text-fg text-left cursor-pointer"
+                className="px-md py-xs rounded-sm bg-subtle border-sm border-default text-body-sm text-fg text-left cursor-pointer"
               >
                 <strong>{label}</strong> · <span className="text-fg-muted">{desc}</span>
               </button>
@@ -232,7 +232,7 @@ export function FocusRingDemo() {
                       outline: `2px solid ${focusColorCss}`,
                       outlineOffset: v(t.id)
                     }}
-                    className="w-20 h-8 rounded-xs bg-layer-2 border-sm border-default"
+                    className="w-20 h-8 rounded-xs bg-muted border-sm border-default"
                   />
                 </div>
               </TokenSpecCell>
@@ -259,7 +259,7 @@ export function ElevationShadowDemo() {
             </h3>
             <span className="text-caption-md text-fg-subtle">點擊卡片複製對應 CSS 變數</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-base border border-default">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-default border border-default">
             {shadows.map((t) => (
               <button
                 key={t.id}
@@ -267,7 +267,7 @@ export function ElevationShadowDemo() {
                 onClick={() => void copyTokenText(cssVarExpr(t.id))}
                 title={`點擊複製 ${cssVarExpr(t.id)}`}
                 style={{ boxShadow: v(t.id) }}
-                className="flex flex-col items-start gap-2xs p-md rounded-md bg-layer-2 border-sm border-subtle text-left cursor-pointer transition-transform hover:-translate-y-1px"
+                className="flex flex-col items-start gap-2xs p-md rounded-md bg-muted border-sm border-subtle text-left cursor-pointer transition-transform hover:-translate-y-1px"
               >
                 <strong className="text-label-md text-fg">
                   {cleanPath(t).slice(3).join('.')}
@@ -309,7 +309,7 @@ export function ElevationShadowDemo() {
                   ) : (
                     <div className="flex items-center gap-xs">
                       <div
-                        className={`h-3 rounded-2xs ${isNegative ? 'bg-warning' : 'bg-primary'}`}
+                        className={`h-3 rounded-2xs ${isNegative ? 'bg-warning-solid' : 'bg-primary-solid'}`}
                         style={{ width: `${absPx}px` }}
                       />
                       {isNegative && (
@@ -372,9 +372,9 @@ export function ElevationZIndexDemo() {
                   {Z_ROLES[key] ?? '—'}
                 </TokenSpecCell>
                 <TokenSpecCell>
-                  <div className="h-2.5 w-full rounded-full bg-layer-2 overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-muted overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-primary"
+                      className="h-full rounded-full bg-primary-solid"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -406,9 +406,9 @@ export function ElevationZIndexDemo() {
                   {String(numVal)}
                 </TokenSpecCell>
                 <TokenSpecCell className="min-w-10rem">
-                  <div className="h-2.5 w-full rounded-full bg-layer-2 overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-muted overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-primary"
+                      className="h-full rounded-full bg-primary-solid"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

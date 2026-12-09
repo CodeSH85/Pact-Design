@@ -197,11 +197,11 @@ export const EXPOSED_THEME_VARS: ReadonlyArray<{
   cssVar: string
   label: string
 }> = [
-  { cssVar: '--pd-system-color-primary', label: 'primary' },
-  { cssVar: '--pd-system-color-secondary', label: 'secondary' },
-  { cssVar: '--pd-system-color-surface-base', label: 'surface.base' },
-  { cssVar: '--pd-system-color-surface-layer-1', label: 'surface.layer-1' },
-  { cssVar: '--pd-system-color-surface-layer-2', label: 'surface.layer-2' }
+  { cssVar: '--pd-system-color-bg-primary-solid', label: 'bg.primary.solid' },
+  { cssVar: '--pd-system-color-bg-secondary-solid', label: 'bg.secondary.solid' },
+  { cssVar: '--pd-system-color-bg', label: 'bg' },
+  { cssVar: '--pd-system-color-bg-subtle', label: 'bg.subtle' },
+  { cssVar: '--pd-system-color-bg-muted', label: 'bg.muted' }
 ]
 
 const STYLE_ELEMENT_ID = 'pact-site-theme'
@@ -242,13 +242,13 @@ export function buildSiteThemeCss(theme: SiteThemeSelection): string {
     const preset = SURFACE_PRESETS.find((p) => p.id === theme.surface)
     if (preset) {
       for (const stop of SURFACE_STOP_KEYS) {
-        rootLines.push(`  --pd-system-color-palette-surface-${stop}: ${preset.stops[stop]};`)
+        rootLines.push(`  --pd-system-color-palette-neutral-${stop}: ${preset.stops[stop]};`)
       }
     }
   }
 
   if (rootLines.length === 0) return ''
-  return `:root, [data-theme="light"] {\n${rootLines.join('\n')}\n}`
+  return `:root {\n${rootLines.join('\n')}\n}`
 }
 
 export function applySiteTheme(theme: SiteThemeSelection): void {

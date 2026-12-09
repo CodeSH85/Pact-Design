@@ -1,5 +1,6 @@
 import {
   buildTokenScale,
+  createEmToken,
   createFontFamilyToken,
   createFontWeightToken,
   createNumberToken,
@@ -77,6 +78,6 @@ export const globalFont = {
       '09': 0.04,
       '10': 0.05
     },
-    createRemToken
+    createEmToken
   )
 } as const

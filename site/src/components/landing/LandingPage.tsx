@@ -81,7 +81,7 @@ const STATUS_TONE: Record<ServiceItem['status'], 'success' | 'warning' | 'defaul
   Paused: 'default'
 }
 
-const CARD_CLASS = 'flex flex-col gap-md p-md rounded-sm bg-layer-1 border border-default'
+const CARD_CLASS = 'flex flex-col gap-md p-md rounded-sm bg-subtle border border-default'
 
 function TeamMembersCard() {
   const [members, setMembers] = useState<TeamMember[]>(INITIAL_MEMBERS)

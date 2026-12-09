@@ -37,7 +37,7 @@
   }
 
   &:where(:disabled, [data-disabled]) {
-    background-color: var(--pd-system-color-surface-disabled);
+    background-color: var(--pd-system-color-bg-disabled);
     color: var(--pd-system-color-fg-disabled);
     border-color: transparent;
     cursor: not-allowed;
@@ -46,102 +46,102 @@
 
   /* Semantic Colors (used on selected state) */
   &:where([data-color="neutral"], :not([data-color])) {
-    --_toggle-sel-solid-bg: var(--pd-system-color-neutral);
-    --_toggle-sel-solid-bg-hover: var(--pd-system-color-neutral-strong);
-    --_toggle-sel-solid-bg-active: var(--pd-system-color-neutral-stronger);
-    --_toggle-sel-solid-fg: var(--pd-system-color-on-neutral);
+    --_toggle-sel-solid-bg: var(--pd-system-color-bg-neutral-solid);
+    --_toggle-sel-solid-bg-hover: var(--pd-system-color-bg-neutral-solid-hover);
+    --_toggle-sel-solid-bg-active: var(--pd-system-color-bg-neutral-solid-active);
+    --_toggle-sel-solid-fg: var(--pd-system-color-fg-on-solid);
     --_toggle-sel-solid-border: transparent;
-    --_toggle-sel-subtle-bg: var(--pd-system-color-surface-layer-1-selected);
-    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-surface-layer-1-active);
-    --_toggle-sel-subtle-fg: var(--pd-system-color-fg);
-    --_toggle-sel-subtle-border: var(--pd-system-color-border-strong);
-    --_toggle-sel-ghost-bg: var(--pd-system-color-surface-layer-1-selected);
+    --_toggle-sel-subtle-bg: var(--pd-system-color-bg-neutral-subtle);
+    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-bg-neutral-subtle-hover);
+    --_toggle-sel-subtle-fg: var(--pd-system-color-fg-neutral-strong);
+    --_toggle-sel-subtle-border: var(--pd-system-color-border-neutral-strong);
+    --_toggle-sel-ghost-bg: var(--pd-system-color-bg-neutral-subtle);
   }
 
   &:where([data-color="primary"]) {
-    --_toggle-sel-solid-bg: var(--pd-system-color-primary);
-    --_toggle-sel-solid-bg-hover: var(--pd-system-color-primary-strong);
-    --_toggle-sel-solid-bg-active: var(--pd-system-color-primary-stronger);
-    --_toggle-sel-solid-fg: var(--pd-system-color-on-primary);
+    --_toggle-sel-solid-bg: var(--pd-system-color-bg-primary-solid);
+    --_toggle-sel-solid-bg-hover: var(--pd-system-color-bg-primary-solid-hover);
+    --_toggle-sel-solid-bg-active: var(--pd-system-color-bg-primary-solid-active);
+    --_toggle-sel-solid-fg: var(--pd-system-color-fg-on-solid);
     --_toggle-sel-solid-border: transparent;
-    --_toggle-sel-subtle-bg: var(--pd-system-color-primary-subtle);
-    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-primary-muted);
-    --_toggle-sel-subtle-fg: var(--pd-system-color-on-primary-subtle);
-    --_toggle-sel-subtle-border: var(--pd-system-color-primary-border-strong);
-    --_toggle-sel-ghost-bg: var(--pd-system-color-primary-subtle);
+    --_toggle-sel-subtle-bg: var(--pd-system-color-bg-primary-subtle);
+    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-bg-primary-subtle-hover);
+    --_toggle-sel-subtle-fg: var(--pd-system-color-fg-primary-strong);
+    --_toggle-sel-subtle-border: var(--pd-system-color-border-primary-strong);
+    --_toggle-sel-ghost-bg: var(--pd-system-color-bg-primary-subtle);
   }
 
   &:where([data-color="secondary"]) {
-    --_toggle-sel-solid-bg: var(--pd-system-color-secondary);
-    --_toggle-sel-solid-bg-hover: var(--pd-system-color-secondary-strong);
-    --_toggle-sel-solid-bg-active: var(--pd-system-color-secondary-stronger);
-    --_toggle-sel-solid-fg: var(--pd-system-color-on-secondary);
+    --_toggle-sel-solid-bg: var(--pd-system-color-bg-secondary-solid);
+    --_toggle-sel-solid-bg-hover: var(--pd-system-color-bg-secondary-solid-hover);
+    --_toggle-sel-solid-bg-active: var(--pd-system-color-bg-secondary-solid-active);
+    --_toggle-sel-solid-fg: var(--pd-system-color-fg-on-solid);
     --_toggle-sel-solid-border: transparent;
-    --_toggle-sel-subtle-bg: var(--pd-system-color-secondary-subtle);
-    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-secondary-muted);
-    --_toggle-sel-subtle-fg: var(--pd-system-color-on-secondary-subtle);
-    --_toggle-sel-subtle-border: var(--pd-system-color-secondary-border-strong);
-    --_toggle-sel-ghost-bg: var(--pd-system-color-secondary-subtle);
+    --_toggle-sel-subtle-bg: var(--pd-system-color-bg-secondary-subtle);
+    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-bg-secondary-subtle-hover);
+    --_toggle-sel-subtle-fg: var(--pd-system-color-fg-secondary-strong);
+    --_toggle-sel-subtle-border: var(--pd-system-color-border-secondary-strong);
+    --_toggle-sel-ghost-bg: var(--pd-system-color-bg-secondary-subtle);
   }
 
   &:where([data-color="info"]) {
-    --_toggle-sel-solid-bg: var(--pd-system-color-info);
-    --_toggle-sel-solid-bg-hover: var(--pd-system-color-info-strong);
-    --_toggle-sel-solid-bg-active: var(--pd-system-color-info-stronger);
-    --_toggle-sel-solid-fg: var(--pd-system-color-on-info);
+    --_toggle-sel-solid-bg: var(--pd-system-color-bg-info-solid);
+    --_toggle-sel-solid-bg-hover: var(--pd-system-color-bg-info-solid-hover);
+    --_toggle-sel-solid-bg-active: var(--pd-system-color-bg-info-solid-active);
+    --_toggle-sel-solid-fg: var(--pd-system-color-fg-on-solid);
     --_toggle-sel-solid-border: transparent;
-    --_toggle-sel-subtle-bg: var(--pd-system-color-info-subtle);
-    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-info-muted);
-    --_toggle-sel-subtle-fg: var(--pd-system-color-on-info-subtle);
-    --_toggle-sel-subtle-border: var(--pd-system-color-info-border-strong);
-    --_toggle-sel-ghost-bg: var(--pd-system-color-info-subtle);
+    --_toggle-sel-subtle-bg: var(--pd-system-color-bg-info-subtle);
+    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-bg-info-subtle-hover);
+    --_toggle-sel-subtle-fg: var(--pd-system-color-fg-info-strong);
+    --_toggle-sel-subtle-border: var(--pd-system-color-border-info-strong);
+    --_toggle-sel-ghost-bg: var(--pd-system-color-bg-info-subtle);
   }
 
   &:where([data-color="success"]) {
-    --_toggle-sel-solid-bg: var(--pd-system-color-success);
-    --_toggle-sel-solid-bg-hover: var(--pd-system-color-success-strong);
-    --_toggle-sel-solid-bg-active: var(--pd-system-color-success-stronger);
-    --_toggle-sel-solid-fg: var(--pd-system-color-on-success);
+    --_toggle-sel-solid-bg: var(--pd-system-color-bg-success-solid);
+    --_toggle-sel-solid-bg-hover: var(--pd-system-color-bg-success-solid-hover);
+    --_toggle-sel-solid-bg-active: var(--pd-system-color-bg-success-solid-active);
+    --_toggle-sel-solid-fg: var(--pd-system-color-fg-on-solid);
     --_toggle-sel-solid-border: transparent;
-    --_toggle-sel-subtle-bg: var(--pd-system-color-success-subtle);
-    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-success-muted);
-    --_toggle-sel-subtle-fg: var(--pd-system-color-on-success-subtle);
-    --_toggle-sel-subtle-border: var(--pd-system-color-success-border-strong);
-    --_toggle-sel-ghost-bg: var(--pd-system-color-success-subtle);
+    --_toggle-sel-subtle-bg: var(--pd-system-color-bg-success-subtle);
+    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-bg-success-subtle-hover);
+    --_toggle-sel-subtle-fg: var(--pd-system-color-fg-success-strong);
+    --_toggle-sel-subtle-border: var(--pd-system-color-border-success-strong);
+    --_toggle-sel-ghost-bg: var(--pd-system-color-bg-success-subtle);
   }
 
   &:where([data-color="warning"]) {
-    --_toggle-sel-solid-bg: var(--pd-system-color-warning);
-    --_toggle-sel-solid-bg-hover: var(--pd-system-color-warning-strong);
-    --_toggle-sel-solid-bg-active: var(--pd-system-color-warning-stronger);
-    --_toggle-sel-solid-fg: var(--pd-system-color-on-warning);
+    --_toggle-sel-solid-bg: var(--pd-system-color-bg-warning-solid);
+    --_toggle-sel-solid-bg-hover: var(--pd-system-color-bg-warning-solid-hover);
+    --_toggle-sel-solid-bg-active: var(--pd-system-color-bg-warning-solid-active);
+    --_toggle-sel-solid-fg: var(--pd-system-color-fg-on-solid);
     --_toggle-sel-solid-border: transparent;
-    --_toggle-sel-subtle-bg: var(--pd-system-color-warning-subtle);
-    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-warning-muted);
-    --_toggle-sel-subtle-fg: var(--pd-system-color-on-warning-subtle);
-    --_toggle-sel-subtle-border: var(--pd-system-color-warning-border-strong);
-    --_toggle-sel-ghost-bg: var(--pd-system-color-warning-subtle);
+    --_toggle-sel-subtle-bg: var(--pd-system-color-bg-warning-subtle);
+    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-bg-warning-subtle-hover);
+    --_toggle-sel-subtle-fg: var(--pd-system-color-fg-warning-strong);
+    --_toggle-sel-subtle-border: var(--pd-system-color-border-warning-strong);
+    --_toggle-sel-ghost-bg: var(--pd-system-color-bg-warning-subtle);
   }
 
   &:where([data-color="danger"]) {
-    --_toggle-sel-solid-bg: var(--pd-system-color-danger);
-    --_toggle-sel-solid-bg-hover: var(--pd-system-color-danger-strong);
-    --_toggle-sel-solid-bg-active: var(--pd-system-color-danger-stronger);
-    --_toggle-sel-solid-fg: var(--pd-system-color-on-danger);
+    --_toggle-sel-solid-bg: var(--pd-system-color-bg-danger-solid);
+    --_toggle-sel-solid-bg-hover: var(--pd-system-color-bg-danger-solid-hover);
+    --_toggle-sel-solid-bg-active: var(--pd-system-color-bg-danger-solid-active);
+    --_toggle-sel-solid-fg: var(--pd-system-color-fg-on-solid);
     --_toggle-sel-solid-border: transparent;
-    --_toggle-sel-subtle-bg: var(--pd-system-color-danger-subtle);
-    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-danger-muted);
-    --_toggle-sel-subtle-fg: var(--pd-system-color-on-danger-subtle);
-    --_toggle-sel-subtle-border: var(--pd-system-color-danger-border-strong);
-    --_toggle-sel-ghost-bg: var(--pd-system-color-danger-subtle);
+    --_toggle-sel-subtle-bg: var(--pd-system-color-bg-danger-subtle);
+    --_toggle-sel-subtle-bg-hover: var(--pd-system-color-bg-danger-subtle-hover);
+    --_toggle-sel-subtle-fg: var(--pd-system-color-fg-danger-strong);
+    --_toggle-sel-subtle-border: var(--pd-system-color-border-danger-strong);
+    --_toggle-sel-ghost-bg: var(--pd-system-color-bg-danger-subtle);
     --_toggle-focus: var(--pd-system-color-border-focus-danger);
   }
 
   /* Visual Variants */
   &:where([data-variant="outline"], :not([data-variant])) {
     --_toggle-bg: transparent;
-    --_toggle-bg-hover: var(--pd-system-color-surface-layer-2-hover);
-    --_toggle-bg-active: var(--pd-system-color-surface-layer-2-active);
+    --_toggle-bg-hover: var(--pd-system-color-bg-muted-hover);
+    --_toggle-bg-active: var(--pd-system-color-bg-muted-active);
     --_toggle-fg: var(--pd-system-color-fg);
     --_toggle-border: var(--pd-system-color-border);
 
@@ -154,9 +154,9 @@
   }
 
   &:where([data-variant="subtle"]) {
-    --_toggle-bg: var(--pd-system-color-surface-layer-1);
-    --_toggle-bg-hover: var(--pd-system-color-surface-layer-1-hover);
-    --_toggle-bg-active: var(--pd-system-color-surface-layer-1-active);
+    --_toggle-bg: var(--pd-system-color-bg-subtle);
+    --_toggle-bg-hover: var(--pd-system-color-bg-subtle-hover);
+    --_toggle-bg-active: var(--pd-system-color-bg-subtle-active);
     --_toggle-fg: var(--pd-system-color-fg);
     --_toggle-border: var(--pd-system-color-border);
 
@@ -170,8 +170,8 @@
 
   &:where([data-variant="ghost"]) {
     --_toggle-bg: transparent;
-    --_toggle-bg-hover: var(--pd-system-color-surface-layer-2-hover);
-    --_toggle-bg-active: var(--pd-system-color-surface-layer-2-active);
+    --_toggle-bg-hover: var(--pd-system-color-bg-muted-hover);
+    --_toggle-bg-active: var(--pd-system-color-bg-muted-active);
     --_toggle-fg: var(--pd-system-color-fg);
     --_toggle-border: transparent;
 
@@ -183,9 +183,9 @@
   }
 
   &:where([data-variant="solid"]) {
-    --_toggle-bg: var(--pd-system-color-surface-layer-1);
-    --_toggle-bg-hover: var(--pd-system-color-surface-layer-1-hover);
-    --_toggle-bg-active: var(--pd-system-color-surface-layer-1-active);
+    --_toggle-bg: var(--pd-system-color-bg-subtle);
+    --_toggle-bg-hover: var(--pd-system-color-bg-subtle-hover);
+    --_toggle-bg-active: var(--pd-system-color-bg-subtle-active);
     --_toggle-fg: var(--pd-system-color-fg);
     --_toggle-border: var(--pd-system-color-border);
 

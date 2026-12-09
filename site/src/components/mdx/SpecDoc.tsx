@@ -69,7 +69,7 @@ export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocPro
 
   if (!entry) {
     return (
-      <div className="p-md bg-danger-subtle text-on-danger-subtle border border-danger-border rounded-xs text-body-sm">
+      <div className="p-md bg-danger-subtle text-fg-danger-strong border border-danger-subtle rounded-xs text-body-sm">
         Doc markdown entry &ldquo;{id}&rdquo; not found in <code>docs/{category}/{id}.mdx</code>
       </div>
     )
@@ -91,7 +91,7 @@ export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocPro
         {showHeader && (
           <header className="flex flex-col gap-xs pb-sm sm:pb-md border-b border-default">
             {eyebrow && (
-              <span className="text-caption-md text-primary-text uppercase">{eyebrow}</span>
+              <span className="text-caption-md text-fg-primary uppercase">{eyebrow}</span>
             )}
             <h1 className="text-heading-lg sm:text-heading-xl-medium text-fg my-xs sm:my-sm break-words">
               {title}

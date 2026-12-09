@@ -1,3 +1,4 @@
+import { createThemedToken } from '../builders/index.ts'
 import { foundationRefs } from '../system/index.ts'
 
 const { refColor, refDimension, refDimensionMap, refNumber, refShadow } = foundationRefs
@@ -5,7 +6,7 @@ const { refColor, refDimension, refDimensionMap, refNumber, refShadow } = founda
 export const modalTokens = {
   overlay: {
     padding: refDimension('pd.system.spacing.md'),
-    bg: refColor('pd.system.color.surface.backdrop'),
+    bg: createThemedToken(refColor('pd.global.color.scrim.01'), refColor('pd.global.color.scrim.02')),
     'z-index': refNumber('pd.system.elevation.z.modal')
   },
   content: {
@@ -18,7 +19,7 @@ export const modalTokens = {
     padding: refDimension('pd.system.spacing.lg'),
     gap: refDimension('pd.system.spacing.md'),
     radius: refDimension('pd.system.radius.md'),
-    bg: refColor('pd.system.color.surface.elevated'),
+    bg: refColor('pd.system.color.bg.$root'),
     text: refColor('pd.system.color.fg.$root'),
     border: refColor('pd.system.color.border.$root'),
     shadow: refShadow('pd.system.elevation.xl')

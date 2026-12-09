@@ -7,11 +7,9 @@ function createOpacityRef(key: GlobalOpacityKey) {
 
 export const systemOpacity = {
   ...globalRefs.refNumberMap({
-    disabled: 'pd.global.opacity.48',
-    hover: 'pd.global.opacity.08',
-    focus: 'pd.global.opacity.12',
-    pressed: 'pd.global.opacity.16'
+    disabled: 'pd.global.opacity.60',
+    muted: 'pd.global.opacity.72',
+    subtle: 'pd.global.opacity.90'
   }),
-  halo: createThemedToken(createOpacityRef('20'), createOpacityRef('28')),
-  scrim: createThemedToken(createOpacityRef('48'), createOpacityRef('64'))
+  halo: createThemedToken(createOpacityRef('20'), createOpacityRef('28'))
 } as const

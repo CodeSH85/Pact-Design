@@ -48,23 +48,18 @@ const SEMANTIC_ROLES = [
   'neutral'
 ]
 
-const SURFACE_TOKENS = [
-  'pd.system.color.surface.base',
-  'pd.system.color.surface.layer-1.$root',
-  'pd.system.color.surface.layer-1.hover',
-  'pd.system.color.surface.layer-1.active',
-  'pd.system.color.surface.layer-1.selected.$root',
-  'pd.system.color.surface.layer-1.selected.hover',
-  'pd.system.color.surface.layer-2.$root',
-  'pd.system.color.surface.layer-2.hover',
-  'pd.system.color.surface.layer-2.active',
-  'pd.system.color.surface.layer-2.selected.$root',
-  'pd.system.color.surface.layer-2.selected.hover',
-  'pd.system.color.surface.elevated',
-  'pd.system.color.surface.hover',
-  'pd.system.color.surface.active',
-  'pd.system.color.surface.selected.$root',
-  'pd.system.color.surface.selected.hover'
+const BG_TOKENS = [
+  'pd.system.color.bg.$root',
+  'pd.system.color.bg.subtle.$root',
+  'pd.system.color.bg.subtle.hover',
+  'pd.system.color.bg.subtle.active',
+  'pd.system.color.bg.subtle.selected',
+  'pd.system.color.bg.subtle.selected-hover',
+  'pd.system.color.bg.muted.$root',
+  'pd.system.color.bg.muted.hover',
+  'pd.system.color.bg.muted.active',
+  'pd.system.color.bg.muted.selected',
+  'pd.system.color.bg.muted.selected-hover'
 ]
 
 const files = loadEmittedJsonFiles()
@@ -97,149 +92,137 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
 
   for (const [themeName, tokenMap] of themes) {
     describe(`Theme: ${themeName}`, () => {
-      it('maintains readable text hierarchy across all surface and interactive backgrounds', () => {
-        const textRules = [
-          { textId: 'pd.system.color.fg.$root', minLc: 75, minRatio: 7.0 },
-          { textId: 'pd.system.color.fg.muted', minLc: 60, minRatio: 4.5 },
-          { textId: 'pd.system.color.fg.subtle', minLc: 45, minRatio: 3.0 }
+      it('maintains readable neutral foreground hierarchy across all neutral backgrounds', () => {
+        const fgRules = [
+          { fgId: 'pd.system.color.fg.$root', minLc: 75, minRatio: 7.0 },
+          { fgId: 'pd.system.color.fg.muted', minLc: 60, minRatio: 4.5 },
+          { fgId: 'pd.system.color.fg.subtle', minLc: 45, minRatio: 3.0 }
         ]
 
-        for (const bgId of SURFACE_TOKENS) {
+        for (const bgId of BG_TOKENS) {
           const bgColor = resolveColorCss(bgId, tokenMap)
-          for (const { textId, minLc, minRatio } of textRules) {
-            const txtColor = resolveColorCss(textId, tokenMap)
-            const res = evaluateContrast(txtColor, bgColor, minRatio, minLc)
+          for (const { fgId, minLc, minRatio } of fgRules) {
+            const fgColor = resolveColorCss(fgId, tokenMap)
+            const res = evaluateContrast(fgColor, bgColor, minRatio, minLc)
             assert.ok(
               res.passesTarget && res.passesWcag,
-              `[${themeName}] ${textId} (${txtColor}) on ${bgId} (${bgColor}) failed: APCA |Lc|=${res.absLc} (min ${minLc}), WCAG=${res.ratio}:1 (min ${minRatio}:1)`
+              `[${themeName}] ${fgId} (${fgColor}) on ${bgId} (${bgColor}) failed: APCA |Lc|=${res.absLc} (min ${minLc}), WCAG=${res.ratio}:1 (min ${minRatio}:1)`
             )
           }
         }
       })
 
-      it('maintains high contrast on solid semantic tonal variants ($root, strong, stronger)', () => {
+      it('maintains high contrast for fg.on-solid on all solid semantic states ($root, hover, active)', () => {
+        const onSolidId = 'pd.system.color.fg.on-solid'
+        const onSolidColor = resolveColorCss(onSolidId, tokenMap)
+
         for (const role of SEMANTIC_ROLES) {
-          const onId = `pd.system.color.on-${role}.$root`
-          const onColor = resolveColorCss(onId, tokenMap)
           const bgIds = [
-            `pd.system.color.${role}.$root`,
-            `pd.system.color.${role}.strong`,
-            `pd.system.color.${role}.stronger`
+            `pd.system.color.bg.${role}.solid.$root`,
+            `pd.system.color.bg.${role}.solid.hover`,
+            `pd.system.color.bg.${role}.solid.active`
           ]
 
           for (const bgId of bgIds) {
             const bgColor = resolveColorCss(bgId, tokenMap)
-            const res = evaluateContrast(onColor, bgColor, 4.5, 60)
+            const res = evaluateContrast(onSolidColor, bgColor, 4.5, 60)
             assert.ok(
               res.passesTarget && res.passesWcag,
-              `[${themeName}] ${onId} (${onColor}) on ${bgId} (${bgColor}) failed: APCA |Lc|=${res.absLc} (min 60), WCAG=${res.ratio}:1 (min 4.5:1)`
+              `[${themeName}] ${onSolidId} (${onSolidColor}) on ${bgId} (${bgColor}) failed: APCA |Lc|=${res.absLc} (min 60), WCAG=${res.ratio}:1 (min 4.5:1)`
             )
           }
         }
       })
 
-      it('maintains contrast for vivid semantic fills with on-<role> foregrounds and against layer-1', () => {
-        const layer1Color = resolveColorCss('pd.system.color.surface.layer-1.$root', tokenMap)
-
-        for (const role of SEMANTIC_ROLES) {
-          const vividId = `pd.system.color.${role}.vivid`
-          const onId = `pd.system.color.on-${role}.$root`
-          const vividColor = resolveColorCss(vividId, tokenMap)
-          const onColor = resolveColorCss(onId, tokenMap)
-
-          const onVivid = evaluateContrast(onColor, vividColor, 4.5, 60)
-          assert.ok(
-            onVivid.passesTarget && onVivid.passesWcag,
-            `[${themeName}] ${onId} (${onColor}) on ${vividId} (${vividColor}) failed: APCA |Lc|=${onVivid.absLc} (min 60), WCAG=${onVivid.ratio}:1 (min 4.5:1)`
-          )
-
-          const onLayer1 = evaluateContrast(vividColor, layer1Color, 3.0, 0)
-          assert.ok(
-            onLayer1.passesWcag,
-            `[${themeName}] ${vividId} (${vividColor}) on pd.system.color.surface.layer-1.$root (${layer1Color}) failed: WCAG=${onLayer1.ratio}:1 (min 3.0:1)`
-          )
-        }
+      it('maintains non-text contrast for Switch checked track (bg.primary.solid.hover) on bg.subtle', () => {
+        const subtleBg = resolveColorCss('pd.system.color.bg.subtle.$root', tokenMap)
+        const switchChecked = resolveColorCss('pd.system.color.bg.primary.solid.hover', tokenMap)
+        const res = evaluateContrast(switchChecked, subtleBg, 3.0, 0)
+        assert.ok(
+          res.passesWcag,
+          `[${themeName}] pd.system.color.bg.primary.solid.hover (${switchChecked}) on pd.system.color.bg.subtle.$root (${subtleBg}) failed: WCAG=${res.ratio}:1 (min 3.0:1)`
+        )
       })
 
-      it('maintains high contrast on tinted semantic containers (on-<role>.subtle on subtle/muted/soft & layer-2)', () => {
-        const layer2Color = resolveColorCss('pd.system.color.surface.layer-2.$root', tokenMap)
+      it('maintains high contrast on subtle semantic containers (fg.<role>.strong on bg.<role>.subtle.* & bg.muted)', () => {
+        const mutedBg = resolveColorCss('pd.system.color.bg.muted.$root', tokenMap)
 
         for (const role of SEMANTIC_ROLES) {
-          const onSubtleId = `pd.system.color.on-${role}.subtle`
-          const onSubtleColor = resolveColorCss(onSubtleId, tokenMap)
+          const fgStrongId = `pd.system.color.fg.${role}.strong`
+          const fgStrongColor = resolveColorCss(fgStrongId, tokenMap)
           const subtleBgIds = [
-            `pd.system.color.${role}.subtle`,
-            `pd.system.color.${role}.muted`,
-            `pd.system.color.${role}.soft`
+            `pd.system.color.bg.${role}.subtle.$root`,
+            `pd.system.color.bg.${role}.subtle.hover`,
+            `pd.system.color.bg.${role}.subtle.active`
           ]
 
           for (const subtleBgId of subtleBgIds) {
             const subtleBgColor = resolveColorCss(subtleBgId, tokenMap)
-            const onSubtleRes = evaluateContrast(onSubtleColor, subtleBgColor, 4.5, 60)
+            const onSubtleRes = evaluateContrast(fgStrongColor, subtleBgColor, 4.5, 60)
             assert.ok(
               onSubtleRes.passesTarget && onSubtleRes.passesWcag,
-              `[${themeName}] ${onSubtleId} (${onSubtleColor}) on ${subtleBgId} (${subtleBgColor}) failed: APCA |Lc|=${onSubtleRes.absLc} (min 60), WCAG=${onSubtleRes.ratio}:1 (min 4.5:1)`
+              `[${themeName}] ${fgStrongId} (${fgStrongColor}) on ${subtleBgId} (${subtleBgColor}) failed: APCA |Lc|=${onSubtleRes.absLc} (min 60), WCAG=${onSubtleRes.ratio}:1 (min 4.5:1)`
             )
           }
 
-          const onLayer2Res = evaluateContrast(onSubtleColor, layer2Color, 4.5, 60)
+          const onMutedRes = evaluateContrast(fgStrongColor, mutedBg, 4.5, 60)
           assert.ok(
-            onLayer2Res.passesTarget && onLayer2Res.passesWcag,
-            `[${themeName}] ${onSubtleId} (${onSubtleColor}) on pd.system.color.surface.layer-2.$root (${layer2Color}) failed: APCA |Lc|=${onLayer2Res.absLc} (min 60), WCAG=${onLayer2Res.ratio}:1 (min 4.5:1)`
+            onMutedRes.passesTarget && onMutedRes.passesWcag,
+            `[${themeName}] ${fgStrongId} (${fgStrongColor}) on pd.system.color.bg.muted.$root (${mutedBg}) failed: APCA |Lc|=${onMutedRes.absLc} (min 60), WCAG=${onMutedRes.ratio}:1 (min 4.5:1)`
           )
         }
       })
 
-      it('maintains readable contrast for semantic foreground text & icons on neutral surfaces', () => {
-        const layer1Color = resolveColorCss('pd.system.color.surface.layer-1.$root', tokenMap)
-        const layer2HoverColor = resolveColorCss('pd.system.color.surface.layer-2.hover', tokenMap)
+      it('maintains readable contrast for semantic foregrounds on neutral backgrounds', () => {
+        const subtleBg = resolveColorCss('pd.system.color.bg.subtle.$root', tokenMap)
+        const mutedHoverBg = resolveColorCss('pd.system.color.bg.muted.hover', tokenMap)
 
         for (const role of SEMANTIC_ROLES) {
-          const textIds = [
-            `pd.system.color.${role}.text.$root`,
-            `pd.system.color.${role}.text.strong`,
-            `pd.system.color.${role}.text.stronger`
+          const fgIds = [
+            `pd.system.color.fg.${role}.$root`,
+            `pd.system.color.fg.${role}.strong`,
+            `pd.system.color.fg.${role}.stronger`
           ]
 
-          for (const textId of textIds) {
-            const textColor = resolveColorCss(textId, tokenMap)
+          for (const fgId of fgIds) {
+            const fgColor = resolveColorCss(fgId, tokenMap)
 
-            const onLayer1 = evaluateContrast(textColor, layer1Color, 4.5, 60)
+            const onSubtle = evaluateContrast(fgColor, subtleBg, 4.5, 60)
             assert.ok(
-              onLayer1.passesTarget && onLayer1.passesWcag,
-              `[${themeName}] ${textId} (${textColor}) on pd.system.color.surface.layer-1.$root (${layer1Color}) failed: APCA |Lc|=${onLayer1.absLc} (min 60), WCAG=${onLayer1.ratio}:1 (min 4.5:1)`
+              onSubtle.passesTarget && onSubtle.passesWcag,
+              `[${themeName}] ${fgId} (${fgColor}) on pd.system.color.bg.subtle.$root (${subtleBg}) failed: APCA |Lc|=${onSubtle.absLc} (min 60), WCAG=${onSubtle.ratio}:1 (min 4.5:1)`
             )
 
-            const onLayer2Hover = evaluateContrast(textColor, layer2HoverColor, 4.5, 45)
+            const onMutedHover = evaluateContrast(fgColor, mutedHoverBg, 4.5, 45)
             assert.ok(
-              onLayer2Hover.passesTarget && onLayer2Hover.passesWcag,
-              `[${themeName}] ${textId} (${textColor}) on pd.system.color.surface.layer-2.hover (${layer2HoverColor}) failed: APCA |Lc|=${onLayer2Hover.absLc} (min 45), WCAG=${onLayer2Hover.ratio}:1 (min 4.5:1)`
+              onMutedHover.passesTarget && onMutedHover.passesWcag,
+              `[${themeName}] ${fgId} (${fgColor}) on pd.system.color.bg.muted.hover (${mutedHoverBg}) failed: APCA |Lc|=${onMutedHover.absLc} (min 45), WCAG=${onMutedHover.ratio}:1 (min 4.5:1)`
             )
           }
         }
       })
 
-      it('maintains non-text contrast for strong borders, semantic strong borders, and focus rings on layer-2', () => {
-        const layer2Color = resolveColorCss('pd.system.color.surface.layer-2.$root', tokenMap)
+      it('maintains non-text contrast for strong borders, semantic strong borders, and focus rings on bg.muted', () => {
+        const mutedBg = resolveColorCss('pd.system.color.bg.muted.$root', tokenMap)
         const neutralStrong = resolveColorCss('pd.system.color.border.strong', tokenMap)
-        const neutralRes = evaluateContrast(neutralStrong, layer2Color, 3.0, 45)
+        const neutralRes = evaluateContrast(neutralStrong, mutedBg, 3.0, 45)
         assert.ok(
           neutralRes.passesTarget && neutralRes.passesWcag,
-          `[${themeName}] pd.system.color.border.strong (${neutralStrong}) on pd.system.color.surface.layer-2.$root (${layer2Color}) failed: APCA |Lc|=${neutralRes.absLc} (min 45), WCAG=${neutralRes.ratio}:1 (min 3.0:1)`
+          `[${themeName}] pd.system.color.border.strong (${neutralStrong}) on pd.system.color.bg.muted.$root (${mutedBg}) failed: APCA |Lc|=${neutralRes.absLc} (min 45), WCAG=${neutralRes.ratio}:1 (min 3.0:1)`
         )
 
         const semanticBorderIds = [
           'pd.system.color.border.focus.$root',
           'pd.system.color.border.focus.danger',
-          ...SEMANTIC_ROLES.map((role) => `pd.system.color.${role}.border.strong`)
+          ...SEMANTIC_ROLES.map((role) => `pd.system.color.border.${role}.strong`)
         ]
 
         for (const borderId of semanticBorderIds) {
           const borderColor = resolveColorCss(borderId, tokenMap)
-          const res = evaluateContrast(borderColor, layer2Color, 3.0, 45)
+          const res = evaluateContrast(borderColor, mutedBg, 3.0, 45)
           assert.ok(
             res.passesTarget && res.passesWcag,
-            `[${themeName}] ${borderId} (${borderColor}) on pd.system.color.surface.layer-2.$root (${layer2Color}) failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`
+            `[${themeName}] ${borderId} (${borderColor}) on pd.system.color.bg.muted.$root (${mutedBg}) failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`
           )
         }
       })

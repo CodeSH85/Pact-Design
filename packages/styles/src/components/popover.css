@@ -24,7 +24,7 @@
 }
 
 .pd-popover-arrow {
-  fill: var(--pd-system-color-surface-elevated);
+  fill: var(--pd-system-color-bg);
   stroke: var(--pd-system-color-border);
   stroke-width: 1;
 }

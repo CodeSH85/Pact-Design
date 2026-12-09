@@ -40,9 +40,9 @@ const THEME_OPTIONS: ReadonlyArray<{
 
 const SHARED_NAV_LINK_PROPS = {
   activeOptions: { exact: true },
-  className: 'hover-bg-layer-1-hover py-2xs px-md text-body-sm rounded-xs focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:-outline-offset-2',
+  className: 'hover-bg-subtle-hover py-2xs px-md text-body-sm rounded-xs focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:-outline-offset-2',
   activeProps: {
-    className: 'bg-layer-1-selected hover-bg-layer-1-selected-hover ring-sm ring-inset ring-default text-fg font-medium',
+    className: 'bg-subtle-selected hover-bg-subtle-selected-hover ring-sm ring-inset ring-default text-fg font-medium',
     'aria-current': 'page' as const
   },
   inactiveProps: {
@@ -174,8 +174,8 @@ export function RootLayout() {
   const isSheetOpen = !isDesktopSidebar && mobileNavOpen
 
   return (
-    <div className="flex flex-col h-dvh overflow-hidden bg-base text-fg">
-      <header className="flex items-center shrink-0 bg-layer-1 w-full justify-between gap-xs sm:gap-md py-sm px-sm sm:px-md lg:px-xl border-b border-default">
+    <div className="flex flex-col h-dvh overflow-hidden bg-default text-fg">
+      <header className="flex items-center shrink-0 bg-subtle w-full justify-between gap-xs sm:gap-md py-sm px-sm sm:px-md lg:px-xl border-b border-default">
         <div className="flex items-center gap-xs sm:gap-md lg:gap-lg flex-1 min-w-0">
           <Button
             variant="ghost" color="neutral"
@@ -328,7 +328,7 @@ export function RootLayout() {
       <div className="flex flex-1 min-h-0 overflow-hidden">
         {!isFullWidthPage && (
           <aside
-            className="hidden lg:flex flex-col m-md rounded-sm min-w-16rem shrink-0 px-sm py-xs bg-layer-1 border border-default overflow-y-auto [scrollbar-gutter:stable]"
+            className="hidden lg:flex flex-col m-md rounded-sm min-w-16rem shrink-0 px-sm py-xs bg-subtle border border-default overflow-y-auto [scrollbar-gutter:stable]"
             aria-label="文件導覽"
           >
             <SideNavContent />

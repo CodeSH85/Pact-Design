@@ -47,66 +47,66 @@
 
   /* Semantic Colors */
   &:where([data-color="neutral"], :not([data-color])) {
-    --_badge-subtle-bg: var(--pd-system-color-surface-layer-1);
-    --_badge-subtle-fg: var(--pd-system-color-fg-muted);
-    --_badge-subtle-border: var(--pd-system-color-border);
-    --_badge-solid-bg: var(--pd-system-color-neutral);
-    --_badge-solid-fg: var(--pd-system-color-on-neutral);
-    --_badge-outline-fg: var(--pd-system-color-fg);
+    --_badge-subtle-bg: var(--pd-system-color-bg-neutral-subtle);
+    --_badge-subtle-fg: var(--pd-system-color-fg-neutral-strong);
+    --_badge-subtle-border: var(--pd-system-color-border-neutral-subtle);
+    --_badge-solid-bg: var(--pd-system-color-bg-neutral-solid);
+    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
+    --_badge-outline-fg: var(--pd-system-color-fg-neutral);
   }
 
   &:where([data-color="primary"]) {
-    --_badge-subtle-bg: var(--pd-system-color-primary-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-on-primary-subtle);
-    --_badge-subtle-border: var(--pd-system-color-primary-border);
-    --_badge-solid-bg: var(--pd-system-color-primary);
-    --_badge-solid-fg: var(--pd-system-color-on-primary);
-    --_badge-outline-fg: var(--pd-system-color-primary-text);
+    --_badge-subtle-bg: var(--pd-system-color-bg-primary-subtle);
+    --_badge-subtle-fg: var(--pd-system-color-fg-primary-strong);
+    --_badge-subtle-border: var(--pd-system-color-border-primary-subtle);
+    --_badge-solid-bg: var(--pd-system-color-bg-primary-solid);
+    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
+    --_badge-outline-fg: var(--pd-system-color-fg-primary);
   }
 
   &:where([data-color="secondary"]) {
-    --_badge-subtle-bg: var(--pd-system-color-secondary-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-on-secondary-subtle);
-    --_badge-subtle-border: var(--pd-system-color-secondary-border);
-    --_badge-solid-bg: var(--pd-system-color-secondary);
-    --_badge-solid-fg: var(--pd-system-color-on-secondary);
-    --_badge-outline-fg: var(--pd-system-color-secondary-text);
+    --_badge-subtle-bg: var(--pd-system-color-bg-secondary-subtle);
+    --_badge-subtle-fg: var(--pd-system-color-fg-secondary-strong);
+    --_badge-subtle-border: var(--pd-system-color-border-secondary-subtle);
+    --_badge-solid-bg: var(--pd-system-color-bg-secondary-solid);
+    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
+    --_badge-outline-fg: var(--pd-system-color-fg-secondary);
   }
 
   &:where([data-color="info"]) {
-    --_badge-subtle-bg: var(--pd-system-color-info-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-on-info-subtle);
-    --_badge-subtle-border: var(--pd-system-color-info-border);
-    --_badge-solid-bg: var(--pd-system-color-info);
-    --_badge-solid-fg: var(--pd-system-color-on-info);
-    --_badge-outline-fg: var(--pd-system-color-info-text);
+    --_badge-subtle-bg: var(--pd-system-color-bg-info-subtle);
+    --_badge-subtle-fg: var(--pd-system-color-fg-info-strong);
+    --_badge-subtle-border: var(--pd-system-color-border-info-subtle);
+    --_badge-solid-bg: var(--pd-system-color-bg-info-solid);
+    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
+    --_badge-outline-fg: var(--pd-system-color-fg-info);
   }
 
   &:where([data-color="success"]) {
-    --_badge-subtle-bg: var(--pd-system-color-success-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-on-success-subtle);
-    --_badge-subtle-border: var(--pd-system-color-success-border);
-    --_badge-solid-bg: var(--pd-system-color-success);
-    --_badge-solid-fg: var(--pd-system-color-on-success);
-    --_badge-outline-fg: var(--pd-system-color-success-text);
+    --_badge-subtle-bg: var(--pd-system-color-bg-success-subtle);
+    --_badge-subtle-fg: var(--pd-system-color-fg-success-strong);
+    --_badge-subtle-border: var(--pd-system-color-border-success-subtle);
+    --_badge-solid-bg: var(--pd-system-color-bg-success-solid);
+    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
+    --_badge-outline-fg: var(--pd-system-color-fg-success);
   }
 
   &:where([data-color="warning"]) {
-    --_badge-subtle-bg: var(--pd-system-color-warning-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-on-warning-subtle);
-    --_badge-subtle-border: var(--pd-system-color-warning-border);
-    --_badge-solid-bg: var(--pd-system-color-warning);
-    --_badge-solid-fg: var(--pd-system-color-on-warning);
-    --_badge-outline-fg: var(--pd-system-color-warning-text);
+    --_badge-subtle-bg: var(--pd-system-color-bg-warning-subtle);
+    --_badge-subtle-fg: var(--pd-system-color-fg-warning-strong);
+    --_badge-subtle-border: var(--pd-system-color-border-warning-subtle);
+    --_badge-solid-bg: var(--pd-system-color-bg-warning-solid);
+    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
+    --_badge-outline-fg: var(--pd-system-color-fg-warning);
   }
 
   &:where([data-color="danger"]) {
-    --_badge-subtle-bg: var(--pd-system-color-danger-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-on-danger-subtle);
-    --_badge-subtle-border: var(--pd-system-color-danger-border);
-    --_badge-solid-bg: var(--pd-system-color-danger);
-    --_badge-solid-fg: var(--pd-system-color-on-danger);
-    --_badge-outline-fg: var(--pd-system-color-danger-text);
+    --_badge-subtle-bg: var(--pd-system-color-bg-danger-subtle);
+    --_badge-subtle-fg: var(--pd-system-color-fg-danger-strong);
+    --_badge-subtle-border: var(--pd-system-color-border-danger-subtle);
+    --_badge-solid-bg: var(--pd-system-color-bg-danger-solid);
+    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
+    --_badge-outline-fg: var(--pd-system-color-fg-danger);
   }
 
   /* Variants */
@@ -123,7 +123,7 @@
   }
 
   &:where([data-variant="outline"]) {
-    --_badge-bg: var(--pd-system-color-surface-base);
+    --_badge-bg: var(--pd-system-color-bg);
     --_badge-fg: var(--_badge-outline-fg);
     --_badge-border: var(--_badge-subtle-border);
   }

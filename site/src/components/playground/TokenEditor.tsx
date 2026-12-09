@@ -662,7 +662,7 @@ function RowHeader({
               icon
               aria-label="重設為檔案中的值"
               onPress={() => onResetToken(token.id)}
-              className="bg-warning-subtle hover:bg-warning text-on-warning-subtle hover:text-on-warning border-warning-border"
+              className="bg-warning-subtle hover:bg-warning-solid text-fg-warning-strong hover:text-fg-on-solid border-warning-subtle"
             >
               <RiResetLeftLine />
             </Button>
@@ -684,7 +684,7 @@ function ResolvedFooter({ token, resolvedEntry, errorMsg }: ResolvedFooterProps)
   const error = resolvedEntry?.error ?? errorMsg
   if (error) {
     return (
-      <div className="text-caption-sm text-on-danger-subtle bg-danger-subtle px-2xs py-3xs rounded-2xs border-sm border-danger-border">
+      <div className="text-caption-sm text-fg-danger-strong bg-danger-subtle px-2xs py-3xs rounded-2xs border-sm border-danger-subtle">
         ⚠ {error}
       </div>
     )
@@ -760,12 +760,12 @@ function TokenRow({
       className={[
         'flex flex-col gap-2xs p-xs rounded-xs border-sm transition-colors duration-fast',
         hasError
-          ? 'bg-danger-subtle border-danger-border'
+          ? 'bg-danger-subtle border-danger-subtle'
           : isFlashed
-            ? 'bg-info-subtle border-primary ring-md ring-primary'
+            ? 'bg-info-subtle border-primary-strong ring-md ring-primary-strong'
             : isDirty
-              ? 'bg-layer-2 border-warning-border'
-              : 'bg-layer-2 border-subtle'
+              ? 'bg-muted border-warning-subtle'
+              : 'bg-muted border-subtle'
       ].join(' ')}
     >
       <RowHeader
@@ -909,10 +909,10 @@ function ShadeEditor({
       className={[
         'flex flex-col gap-xs p-xs rounded-xs border-sm transition-colors duration-fast',
         isFlashed
-          ? 'bg-info-subtle border-primary ring-md ring-primary'
+          ? 'bg-info-subtle border-primary-strong ring-md ring-primary-strong'
           : isDirty
-            ? 'bg-layer-1 border-warning-border'
-            : 'bg-layer-1 border-subtle'
+            ? 'bg-subtle border-warning-subtle'
+            : 'bg-subtle border-subtle'
       ].join(' ')}
     >
       <RowHeader
@@ -994,7 +994,7 @@ function ShadeEditor({
             <span
               key={letter}
               title={`與 ${bg} 的對比 — APCA: Lc ${lc.toFixed(1)} (${apca.usage}) · WCAG 2.1: ${ratio.toFixed(2)}:1 (${wcag})`}
-              className="inline-flex items-center gap-2xs px-2xs py-3xs rounded-2xs bg-layer-2 border-sm border-subtle text-mono-xs"
+              className="inline-flex items-center gap-2xs px-2xs py-3xs rounded-2xs bg-muted border-sm border-subtle text-mono-xs"
             >
               <span
                 className="inline-flex items-center justify-center w-4 h-4 rounded-2xs font-bold text-caption-sm border-sm border-default"
@@ -1049,7 +1049,7 @@ function PaletteBatchTools({ list, onMutate }: PaletteBatchToolsProps) {
   }
 
   return (
-    <div className="flex flex-col gap-2xs p-xs rounded-xs bg-layer-1 border-sm border-subtle">
+    <div className="flex flex-col gap-2xs p-xs rounded-xs bg-subtle border-sm border-subtle">
       <div className="flex items-center gap-2xs">
         <span className="text-caption-sm text-fg-subtle w-24 shrink-0">Hue 位移</span>
         <Slider
@@ -1166,7 +1166,7 @@ function PaletteWidget({
   return (
     <div
       data-palette={parentId}
-      className="flex flex-col gap-xs p-xs rounded-xs bg-layer-2 border-sm border-default"
+      className="flex flex-col gap-xs p-xs rounded-xs bg-muted border-sm border-default"
     >
       <div className="flex flex-wrap items-center justify-between gap-xs">
         <strong className="text-label-sm text-fg">
@@ -1215,7 +1215,7 @@ function PaletteWidget({
             >
               <span>{t.path.at(-1)}</span>
               {dirty && (
-                <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-warning" />
+                <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-warning-solid" />
               )}
             </button>
           )
@@ -1422,7 +1422,7 @@ export function TokenEditor({
         fileLevel === 'component' ? `component · ${T.getFileStem(file)}` : fileLevel
       fileSections.push(
         <section key={file} className="flex flex-col gap-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2xs px-xs py-2xs rounded-2xs bg-layer-2 border-sm border-default">
+          <div className="flex flex-wrap items-center justify-between gap-2xs px-xs py-2xs rounded-2xs bg-muted border-sm border-default">
             <h3 className="text-label-sm text-fg m-0">
               {sectionLabel}{themeTag}
             </h3>
@@ -1437,7 +1437,7 @@ export function TokenEditor({
   }
 
   return (
-    <aside className="flex flex-col flex-1 lg:flex-none w-full lg:w-80 xl:w-96 shrink-0 bg-layer-1 lg:border-r border-default min-h-0 overflow-hidden">
+    <aside className="flex flex-col flex-1 lg:flex-none w-full lg:w-80 xl:w-96 shrink-0 bg-subtle lg:border-r border-default min-h-0 overflow-hidden">
       {/* Category Tabs */}
       <Tabs
         variant="pill"
@@ -1448,7 +1448,7 @@ export function TokenEditor({
       >
         <TabList
           aria-label="Token Categories"
-          className="flex flex-nowrap overflow-x-auto lg:flex-wrap gap-3xs p-xs bg-layer-2 border-b border-default w-full"
+          className="flex flex-nowrap overflow-x-auto lg:flex-wrap gap-3xs p-xs bg-muted border-b border-default w-full"
         >
           {categories.map((cat) => {
             const count = [...tokens.values()].filter((t) => T.getCategoryFromPath(t.file) === cat).length
@@ -1457,16 +1457,16 @@ export function TokenEditor({
               <Tab
                 key={cat}
                 id={cat}
-                className="shrink-0 px-xs gap-2xs rounded-2xs border-sm border-subtle bg-layer-1 data-[selected]:border-primary"
+                className="shrink-0 px-xs gap-2xs rounded-2xs border-sm border-subtle bg-subtle data-[selected]:border-primary-strong"
               >
                 {({ isSelected }) => (
                   <>
                     <span>{CATEGORY_LABELS[cat] ?? cat}</span>
-                    <span className={`text-mono-xs ${isSelected ? 'text-on-primary opacity-80' : 'text-fg-subtle'}`}>
+                    <span className={`text-mono-xs ${isSelected ? 'text-fg-on-solid opacity-80' : 'text-fg-subtle'}`}>
                       {count}
                     </span>
                     {hasDirty && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-warning" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-warning-solid" />
                     )}
                   </>
                 )}
@@ -1477,7 +1477,7 @@ export function TokenEditor({
       </Tabs>
 
       {/* Search & Level Filter */}
-      <div className="flex items-center gap-2xs p-xs border-b border-default bg-layer-1 shrink-0">
+      <div className="flex items-center gap-2xs p-xs border-b border-default bg-subtle shrink-0">
         <SearchField
           size="sm"
           aria-label="搜尋 token"

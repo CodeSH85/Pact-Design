@@ -57,9 +57,9 @@ export function SizingControlDemo() {
             <TokenSpecCell>
               <div
                 style={{ height: v(t.id) }}
-                className="px-sm rounded-xs border-sm border-default bg-layer-2 inline-flex items-center gap-xs text-label-sm text-fg whitespace-nowrap"
+                className="px-sm rounded-xs border-sm border-default bg-muted inline-flex items-center gap-xs text-label-sm text-fg whitespace-nowrap"
               >
-                <span className="text-mono-xs text-primary">{key}</span>
+                <span className="text-mono-xs text-fg-primary">{key}</span>
                 <span>Control Button</span>
               </div>
             </TokenSpecCell>
@@ -100,7 +100,7 @@ export function SizingIconDemo() {
               {ICON_ROLE_LABELS[key] ?? key}
             </TokenSpecCell>
             <TokenSpecCell>
-              <div className="p-2xs rounded-xs border-sm border-default bg-layer-2 inline-flex items-center justify-center text-fg">
+              <div className="p-2xs rounded-xs border-sm border-default bg-muted inline-flex items-center justify-center text-fg">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -135,7 +135,7 @@ export function SizingScaleDemo() {
       return (
         <div
           style={{ width: v(id), height: v(id) }}
-          className="bg-primary/20 border-sm border-primary rounded-2xs shrink-0"
+          className="bg-primary-solid/20 border-sm border-primary-strong rounded-2xs shrink-0"
         />
       )
     }
@@ -143,7 +143,7 @@ export function SizingScaleDemo() {
       <div className="flex items-center gap-xs w-full overflow-hidden">
         <div
           style={{ width: `min(100%, ${v(id)})` }}
-          className="h-3 bg-primary rounded-2xs shrink-0"
+          className="h-3 bg-primary-solid rounded-2xs shrink-0"
         />
       </div>
     )

@@ -23,7 +23,7 @@ export function AlertClosableDemo() {
           Workspace requests have reached 85% of the hourly quota.
         </Alert>
       ) : (
-        <div className="flex items-center justify-between gap-sm px-md py-sm rounded-sm border border-subtle bg-layer-1 text-body-sm text-fg-muted">
+        <div className="flex items-center justify-between gap-sm px-md py-sm rounded-sm border border-subtle bg-subtle text-body-sm text-fg-muted">
           <span>Alert dismissed.</span>
           <Button size="xs" variant="subtle" color="neutral" onPress={() => setOpen(true)}>
             Show Alert

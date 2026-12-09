@@ -8,7 +8,7 @@
   padding: var(--pd-component-popover-listbox-padding);
 
   &:where([data-surface="bordered"]) {
-    background-color: var(--pd-system-color-surface-layer-1);
+    background-color: var(--pd-system-color-bg-subtle);
     border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
     border-radius: var(--pd-system-radius-sm);
     box-shadow: var(--pd-system-elevation-sm);
@@ -30,7 +30,7 @@
 }
 
 :where(.pd-field[data-disabled]) .pd-listbox {
-  opacity: 0.6;
+  opacity: var(--pd-system-opacity-disabled);
   pointer-events: none;
   cursor: not-allowed;
 }

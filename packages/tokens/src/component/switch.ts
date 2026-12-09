@@ -15,15 +15,15 @@ export const switchTokens = {
     padding: refDimension('pd.system.spacing.2xs'),
     radius: refDimension('pd.system.radius.full'),
     bg: refColorMap({
-      unchecked: 'pd.system.color.surface.control.$root',
-      checked: 'pd.system.color.primary.vivid',
-      disabled: 'pd.system.color.surface.disabled'
+      unchecked: 'pd.system.color.bg.strong',
+      checked: 'pd.system.color.bg.primary.solid.hover',
+      disabled: 'pd.system.color.bg.disabled'
     }),
     border: refColorMap({
       unchecked: 'pd.system.color.border.$root',
-      checked: 'pd.system.color.primary.vivid',
+      checked: 'pd.system.color.bg.primary.solid.hover',
       focus: 'pd.system.color.border.focus.$root',
-      disabled: 'pd.system.color.border.subtle'
+      disabled: 'pd.system.color.border.disabled'
     })
   },
   thumb: {
@@ -36,7 +36,7 @@ export const switchTokens = {
       md: 'pd.global.size.04'
     }),
     radius: refDimension('pd.system.radius.full'),
-    bg: refColor('pd.system.color.on-primary.$root'),
+    bg: refColor('pd.system.color.fg.on-solid'),
     shadow: refShadow('pd.system.elevation.xs')
   }
 } as const

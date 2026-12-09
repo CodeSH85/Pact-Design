@@ -6,21 +6,21 @@ export const radioTokens = {
   size: refDimension('pd.system.size.icon.md'),
   radius: refDimension('pd.system.radius.full'),
   bg: refColorMap({
-    $root: 'pd.system.color.surface.layer-1.$root',
-    selected: 'pd.system.color.primary.$root',
-    disabled: 'pd.system.color.surface.disabled'
+    $root: 'pd.system.color.bg.subtle.$root',
+    selected: 'pd.system.color.bg.primary.solid.$root',
+    disabled: 'pd.system.color.bg.disabled'
   }),
   border: refColorMap({
     $root: 'pd.system.color.border.strong',
-    hover: 'pd.system.color.primary.border.strong',
+    hover: 'pd.system.color.border.primary.strong',
     focus: 'pd.system.color.border.focus.$root',
-    selected: 'pd.system.color.primary.$root',
-    disabled: 'pd.system.color.border.subtle'
+    selected: 'pd.system.color.bg.primary.solid.$root',
+    disabled: 'pd.system.color.border.disabled'
   }),
   dot: {
     size: refDimension('pd.global.size.02'),
     bg: refColorMap({
-      $root: 'pd.system.color.on-primary.$root',
+      $root: 'pd.system.color.fg.on-solid',
       disabled: 'pd.system.color.fg.disabled'
     })
   }

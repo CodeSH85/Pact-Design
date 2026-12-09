@@ -25,7 +25,7 @@ export function SpacingPaddingDemo() {
         </h3>
         <span className="text-caption-md text-fg-subtle">點擊複製對應 CSS 變數</span>
       </div>
-      <div className="flex flex-wrap items-end gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-layer-2 border border-default">
+      <div className="flex flex-wrap items-end gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-muted border border-default">
         {sizes.map((s) => {
           const id = `pd.system.spacing.${s}`
           return (
@@ -38,9 +38,9 @@ export function SpacingPaddingDemo() {
             >
               <div
                 style={{ padding: v(id) }}
-                className="bg-info-subtle border-sm border-dashed border-info-border rounded-xs transition-transform group-hover:-translate-y-1px"
+                className="bg-info-subtle border-sm border-dashed border-info-subtle rounded-xs transition-transform group-hover:-translate-y-1px"
               >
-                <div className="w-10 h-10 bg-primary rounded-2xs" />
+                <div className="w-10 h-10 bg-primary-solid rounded-2xs" />
               </div>
               <code className="text-mono-xs text-fg">{s}</code>
               <span className="text-mono-xs text-fg-subtle tabular-nums">
@@ -71,7 +71,7 @@ export function SpacingScaleDemo() {
     }
     return (
       <div
-        className="w-full bg-primary rounded-2xs"
+        className="w-full bg-primary-solid rounded-2xs"
         style={{ height: v(id) }}
       />
     )

@@ -72,7 +72,6 @@ const GLOBAL_FONT_RULES: Record<string, UnoRuleConfig | false> = {
 
 const SYSTEM_COLOR_RULES: Record<string, UnoRuleConfig | false> = {
   palette: false,
-  surface: { slots: ['colors'], keyFrom: 'category-sub' },
   shadow: false
 }
 
@@ -144,6 +143,11 @@ export function resolveUnoRule(token: TokenMetaEntry): UnoRuleResolution {
   if (tier === 'system') {
     if (category === 'color') {
       if (sub in SYSTEM_COLOR_RULES) return SYSTEM_COLOR_RULES[sub]
+      if (sub === 'bg') {
+        return tail.length === 0
+          ? { slots: ['colors'], keyFrom: 'category-sub', extraKeys: ['default', 'bg'] }
+          : { slots: ['colors'], keyFrom: 'category-sub' }
+      }
       if (sub === 'fg') {
         return tail.length === 0
           ? { slots: ['colors'], keyFrom: 'category', extraKeys: ['fg-default'] }
@@ -154,7 +158,7 @@ export function resolveUnoRule(token: TokenMetaEntry): UnoRuleResolution {
           ? { slots: ['borderColor', 'ringColor', 'outlineColor'], keyFrom: 'category-sub', extraKeys: ['default'] }
           : { slots: ['borderColor', 'ringColor', 'outlineColor'], keyFrom: 'category-sub' }
       }
-      return { slots: ['colors'], keyFrom: 'category' }
+      return undefined
     }
 
     if (category === 'motion' && sub === 'easing') {
