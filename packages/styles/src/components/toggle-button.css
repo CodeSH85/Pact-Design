@@ -39,7 +39,7 @@
   &:where(:disabled, [data-disabled]) {
     background-color: var(--pd-system-color-bg-disabled);
     color: var(--pd-system-color-fg-disabled);
-    border-color: transparent;
+    border-color: var(--pd-system-color-border-disabled);
     cursor: not-allowed;
     pointer-events: none;
   }
@@ -151,6 +151,11 @@
       --_toggle-fg: var(--_toggle-sel-subtle-fg);
       --_toggle-border: var(--_toggle-sel-subtle-border);
     }
+
+    &:where(:disabled, [data-disabled]) {
+      background-color: transparent;
+      border-color: var(--pd-system-color-border-disabled);
+    }
   }
 
   &:where([data-variant="subtle"]) {
@@ -179,6 +184,11 @@
       --_toggle-bg: var(--_toggle-sel-ghost-bg);
       --_toggle-bg-hover: var(--_toggle-sel-subtle-bg-hover);
       --_toggle-fg: var(--_toggle-sel-subtle-fg);
+    }
+
+    &:where(:disabled, [data-disabled]) {
+      background-color: transparent;
+      border-color: transparent;
     }
   }
 
