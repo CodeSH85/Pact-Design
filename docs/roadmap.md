@@ -20,7 +20,7 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 ### Phase 1 — W3C DTCG 2025.10 Token Foundation & APCA Contrast Gates ✅ Completed
 
-- [x] **Typed TypeScript Token Factory (`packages/tokens/src/factory.ts`)**: Standardized `$value`, `$type`, `$root`, and `$extensions` across 10 foundation domains with compile-time path validation (`TokenPath`, `TypedTokenPath`).
+- [x] **Typed TypeScript Token Builders (`packages/tokens/src/builders/`)**: Standardized `$value`, `$type`, `$root`, and `$extensions` across 10 foundation domains with compile-time path validation (`TokenPath`, `TypedTokenPath`, `createScopedRefBuilders`).
 - [x] **13 Perceptually Uniform OKLCH Color Palettes**: Authored `gray` (`50`–`1200`) plus 12 additional scales (`100`–`1200`) with step `600` anchored at `L = 0.55`, 100% within the sRGB gamut.
 - [x] **Isomorphic Utility Layer (`packages/tokens/utils/`)**: Consolidated OKLCH/sRGB color conversion (`color.js`), official APCA-W3 + WCAG 2.1 contrast math (`contrast.js`), DTCG traversal (`token.js`), theme resolution (`theme.js`), and string helpers (`helper.js`).
 - [x] **Automated Contrast & Contract Tests (`packages/tokens/test/`)**: Enforced `build-contract.test.js` (DTCG schema, alias resolution, 100% Light/Dark key parity) and `contrast.test.js` (APCA & WCAG gates across Light and Dark themes) on every build.
