@@ -130,7 +130,7 @@ export const systemColor = {
       'selected-hover': createThemedColor({ light: resolveNeutralStop('300'), dark: resolveNeutralStop('800') })
     },
     strong: createThemedColor({ light: resolveNeutralStop('300'), dark: resolveNeutralStop('800') }),
-    disabled: createThemedColor({ light: resolveNeutralStop('200'), dark: resolveNeutralStop('1000') }),
+    disabled: createThemedColor({ light: resolveNeutralStop('200'), dark: resolveNeutralStop('900') }),
     neutral: buildSemanticBgRole('pd.system.color.palette.neutral', ['700', '800', '900']),
     primary: buildSemanticBgRole('pd.system.color.palette.primary'),
     secondary: buildSemanticBgRole('pd.system.color.palette.secondary', ['700', '800', '900']),
@@ -161,7 +161,7 @@ export const systemColor = {
     $root: createThemedColor({ light: resolveNeutralStop('300'), dark: resolveNeutralStop('800') }),
     subtle: createThemedColor({ light: resolveNeutralStop('200'), dark: resolveNeutralStop('900') }),
     strong: createThemedColor({ light: resolveNeutralStop('600'), dark: resolveNeutralStop('400') }),
-    disabled: createThemedColor({ light: resolveNeutralStop('200'), dark: resolveNeutralStop('900') }),
+    disabled: createThemedColor({ light: resolveNeutralStop('300'), dark: resolveNeutralStop('800') }),
     focus: {
       $root: toColorToken('pd.system.color.border.primary.strong'),
       danger: toColorToken('pd.system.color.border.danger.strong'),
