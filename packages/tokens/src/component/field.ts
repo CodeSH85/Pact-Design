@@ -6,19 +6,19 @@ const { refColor, refColorMap, refShadowMap } = foundationRefs
 export const fieldTokens = {
   ...buildControlGeometry(),
   bg: refColorMap({
-    $root: 'pd.system.color.surface.layer-1.$root',
-    disabled: 'pd.system.color.surface.disabled'
+    $root: 'pd.system.color.bg.subtle.$root',
+    disabled: 'pd.system.color.bg.disabled'
   }),
   border: {
     $root: refColor('pd.system.color.border.$root'),
     hover: refColor('pd.system.color.border.strong'),
     focus: refColor('pd.system.color.border.focus.$root'),
     invalid: refColorMap({
-      $root: 'pd.system.color.danger.border.strong',
-      hover: 'pd.system.color.danger.text.strong',
+      $root: 'pd.system.color.border.danger.strong',
+      hover: 'pd.system.color.fg.danger.strong',
       focus: 'pd.system.color.border.focus.danger'
     }),
-    disabled: refColor('pd.system.color.border.subtle')
+    disabled: refColor('pd.system.color.border.disabled')
   },
   shadow: refShadowMap({
     focus: 'pd.system.elevation.focus.$root',
@@ -37,6 +37,6 @@ export const fieldTokens = {
     text: refColor('pd.system.color.fg.subtle')
   },
   error: {
-    text: refColor('pd.system.color.danger.text.$root')
+    text: refColor('pd.system.color.fg.danger.$root')
   }
 } as const

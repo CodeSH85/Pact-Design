@@ -38,33 +38,33 @@ export const systemElevation = {
     offsetX: 'pd.global.elevation.offset.00',
     offsetY: 'pd.global.elevation.offset.03',
     blur: 'pd.global.elevation.blur.03',
-    spread: 'pd.global.elevation.spread.01'
+    spread: 'pd.global.elevation.spread.inset-01'
   }),
   lg: buildElevationShadow('lg', {
     offsetX: 'pd.global.elevation.offset.00',
     offsetY: 'pd.global.elevation.offset.04',
     blur: 'pd.global.elevation.blur.04',
-    spread: 'pd.global.elevation.spread.02'
+    spread: 'pd.global.elevation.spread.inset-02'
   }),
   xl: buildElevationShadow('xl', {
     offsetX: 'pd.global.elevation.offset.00',
     offsetY: 'pd.global.elevation.offset.05',
     blur: 'pd.global.elevation.blur.05',
-    spread: 'pd.global.elevation.spread.03'
+    spread: 'pd.global.elevation.spread.inset-03'
   }),
   focus: {
     $root: createShadowToken({
       offsetX: '{pd.global.elevation.offset.00}',
       offsetY: '{pd.global.elevation.offset.00}',
       blur: '{pd.global.elevation.blur.00}',
-      spread: '{pd.global.elevation.spread.06}',
+      spread: '{pd.global.elevation.spread.03}',
       color: '{pd.system.color.border.focus.halo}'
     }),
     danger: createShadowToken({
       offsetX: '{pd.global.elevation.offset.00}',
       offsetY: '{pd.global.elevation.offset.00}',
       blur: '{pd.global.elevation.blur.00}',
-      spread: '{pd.global.elevation.spread.06}',
+      spread: '{pd.global.elevation.spread.03}',
       color: '{pd.system.color.border.focus.danger-halo}'
     })
   },

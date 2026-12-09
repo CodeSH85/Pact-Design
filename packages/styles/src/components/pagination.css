@@ -26,7 +26,7 @@
     cursor: default;
 
     &:where(:not(:disabled, [data-disabled])):where(:hover, [data-hovered], :active, [data-pressed]) {
-      background-color: var(--pd-system-color-primary);
+      background-color: var(--pd-system-color-bg-primary-solid);
     }
   }
 }

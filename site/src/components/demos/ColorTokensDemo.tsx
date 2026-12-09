@@ -16,6 +16,7 @@ import {
 } from './token-showcase-shared'
 
 interface SemanticColorPair {
+  role: string
   bg: Token
   on: Token
   hover?: Token
@@ -36,60 +37,74 @@ const CONTRAST_MODES: ReadonlyArray<readonly [ContrastMode, string]> = [
 
 const OPACITY_ROLE_LABELS: Record<string, string> = {
   disabled: '停用元件整體透明度',
-  hover: '懸停疊加層透明度',
-  focus: '焦點疊加層透明度',
-  pressed: '按下疊加層透明度',
-  halo: '焦點光暈透明度（依主題自適應）',
-  scrim: '互動視窗與抽屜背景遮罩（依主題自適應）'
+  muted: '次要控制項與關閉按鈕透明度',
+  subtle: '輔助內文與次要說明透明度',
+  halo: '焦點光暈透明度（依主題自適應）'
 }
+
+const NEUTRAL_BG_KEYS = new Set(['$root', 'subtle', 'muted', 'strong', 'disabled'])
 
 function useSemanticColorPairs() {
   const data = useTokenCatalogData()
-  const { byType, tokens, leafName } = data
+  const { byType, tokens } = data
+  const onSolid = tokens.get('pd.system.color.fg.on-solid')
 
   const pairs: SemanticColorPair[] = byType('color')
-    .filter((t) => t.path[1] === 'system' && t.path[2] === 'color' && t.path.length === 5 && t.path[4] === '$root')
+    .filter(
+      (t) =>
+        t.path[1] === 'system' &&
+        t.path[2] === 'color' &&
+        t.path[3] === 'bg' &&
+        t.path.length === 7 &&
+        t.path[5] === 'solid' &&
+        t.path[6] === '$root'
+    )
     .map((t): SemanticColorPair | null => {
-      const name = t.path[3]
-      if (!name || name.startsWith('on-')) return null
-      const on = tokens.get(`pd.system.color.on-${name}.$root`)
-      if (!on) return null
+      const role = t.path[4]
+      if (!role || !onSolid) return null
       return {
+        role,
         bg: t,
-        on,
-        hover: tokens.get(`pd.system.color.${name}.strong`),
-        active: tokens.get(`pd.system.color.${name}.stronger`),
-        subtle: tokens.get(`pd.system.color.${name}.subtle`),
-        onSubtle: tokens.get(`pd.system.color.on-${name}.subtle`),
-        text: tokens.get(`pd.system.color.${name}.text.$root`),
-        border: tokens.get(`pd.system.color.${name}.border.$root`),
-        borderStrong: tokens.get(`pd.system.color.${name}.border.strong`)
+        on: onSolid,
+        hover: tokens.get(`pd.system.color.bg.${role}.solid.hover`),
+        active: tokens.get(`pd.system.color.bg.${role}.solid.active`),
+        subtle: tokens.get(`pd.system.color.bg.${role}.subtle.$root`),
+        onSubtle: tokens.get(`pd.system.color.fg.${role}.strong`),
+        text: tokens.get(`pd.system.color.fg.${role}.$root`),
+        border: tokens.get(`pd.system.color.border.${role}.subtle`),
+        borderStrong: tokens.get(`pd.system.color.border.${role}.strong`)
       }
     })
     .filter((p): p is SemanticColorPair => p !== null)
 
   const pairFor = (name: string): SemanticColorPair | undefined =>
-    pairs.find((p) => leafName(p.bg) === name)
+    pairs.find((p) => p.role === name)
 
   return { ...data, pairs, pairFor }
 }
 
 export function ColorSurfaceDemo() {
-  const { byType, cleanPath, displayPath, leafName, pick, val, v, pairs, pairFor } = useSemanticColorPairs()
+  const { byType, cleanPath, displayPath, pick, val, v, pairs, pairFor } = useSemanticColorPairs()
 
-  const bgBaseId = pick('pd.system.color.surface.base')
-  const bgL1Id = pick('pd.system.color.surface.layer-1.$root')
-  const bgL1SelectedId = pick('pd.system.color.surface.layer-1.selected.$root', 'pd.system.color.surface.layer-2.$root')
-  const bgL2Id = pick('pd.system.color.surface.layer-2.$root')
-  const bgElevId = pick('pd.system.color.surface.elevated')
-  const bgHoverId = pick('pd.system.color.surface.layer-2.hover', 'pd.system.color.surface.hover')
-  const bgSelectedId = pick('pd.system.color.surface.layer-2.selected.$root', 'pd.system.color.surface.selected.$root')
+  const bgBaseId = pick('pd.system.color.bg.$root')
+  const bgL1Id = pick('pd.system.color.bg.subtle.$root')
+  const bgL1SelectedId = pick('pd.system.color.bg.subtle.selected', 'pd.system.color.bg.muted.$root')
+  const bgL2Id = pick('pd.system.color.bg.muted.$root')
+  const bgHoverId = pick('pd.system.color.bg.muted.hover', 'pd.system.color.bg.subtle.hover')
+  const bgSelectedId = pick('pd.system.color.bg.muted.selected', 'pd.system.color.bg.subtle.selected')
   const txtPrimaryId = pick('pd.system.color.fg.$root')
 
-  const bgTokens = byType('color').filter((t) => t.path[1] === 'system' && t.path[2] === 'color' && t.path[3] === 'surface')
+  const bgTokens = byType('color').filter(
+    (t) =>
+      t.path[1] === 'system' &&
+      t.path[2] === 'color' &&
+      t.path[3] === 'bg' &&
+      (t.path.length === 5 && NEUTRAL_BG_KEYS.has(t.path[4]) ||
+        t.path.length === 6 && (t.path[4] === 'subtle' || t.path[4] === 'muted'))
+  )
   const isInteractiveBg = (t: Token): boolean => {
     const tail = cleanPath(t).slice(4)
-    return tail.some((seg) => seg === 'hover' || seg === 'active' || seg === 'selected')
+    return tail.some((seg) => seg === 'hover' || seg === 'active' || seg === 'selected' || seg === 'selected-hover')
   }
   const bgLayerTokens = bgTokens.filter((t) => !isInteractiveBg(t))
   const bgInteractiveTokens = bgTokens.filter((t) => isInteractiveBg(t))
@@ -100,7 +115,7 @@ export function ColorSurfaceDemo() {
 
   const renderBadge = (p: SemanticColorPair | undefined) => {
     if (!p) return null
-    const name = leafName(p.bg)
+    const name = p.role
     const bgCss = p.subtle ? v(p.subtle.id) : v(p.bg.id)
     const fgCss = p.onSubtle ? v(p.onSubtle.id) : v(p.on.id)
     const borderCss = p.border ? v(p.border.id) : 'transparent'
@@ -131,10 +146,10 @@ export function ColorSurfaceDemo() {
           <header
             onClick={() => copyId(bgL1Id)}
             title={bgL1Id ? `點擊複製 ${cssVarExpr(bgL1Id)}` : undefined}
-            className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm px-sm py-xs bg-layer-1 border-b border-default cursor-pointer"
+            className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm px-sm py-xs bg-subtle border-b border-default cursor-pointer"
           >
             <div className="flex items-center gap-xs">
-              <span className="inline-flex items-center justify-center w-5 h-5 rounded-2xs bg-primary text-on-primary text-label-xs font-bold shrink-0">
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-2xs bg-primary-solid text-fg-on-solid text-label-xs font-bold shrink-0">
                 P
               </span>
               <strong className="text-label-sm text-fg">TopNav</strong>
@@ -145,8 +160,8 @@ export function ColorSurfaceDemo() {
                 <span>視窗 Window</span>
               </nav>
             </div>
-            <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-2 text-fg-subtle border-sm border-subtle truncate max-w-full">
-              surface.layer-1 ({formatTokenValue('color', val(bgL1Id))})
+            <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-muted text-fg-subtle border-sm border-subtle truncate max-w-full">
+              bg.subtle ({formatTokenValue('color', val(bgL1Id))})
             </code>
           </header>
 
@@ -155,11 +170,11 @@ export function ColorSurfaceDemo() {
             <aside
               onClick={() => copyId(bgL1Id)}
               title={bgL1Id ? `點擊複製 ${cssVarExpr(bgL1Id)}` : undefined}
-              className="w-40 shrink-0 bg-layer-1 p-xs border-r border-default hidden sm:flex flex-col gap-2xs cursor-pointer"
+              className="w-40 shrink-0 bg-subtle p-xs border-r border-default hidden sm:flex flex-col gap-2xs cursor-pointer"
             >
               <div className="flex items-center justify-between">
                 <span className="text-label-xs text-fg-subtle">Side-Nav</span>
-                <code className="text-mono-xs text-fg-subtle">layer-1</code>
+                <code className="text-mono-xs text-fg-subtle">bg.subtle</code>
               </div>
               <div className="flex flex-col gap-3xs mt-3xs">
                 {['總覽 Overview', '資料表 Records', '儲存體 Storage', '系統設定 Settings'].map((tool, i) => (
@@ -182,25 +197,25 @@ export function ColorSurfaceDemo() {
             <div
               onClick={() => copyId(bgBaseId)}
               title={bgBaseId ? `點擊複製 ${cssVarExpr(bgBaseId)}` : undefined}
-              className="flex-1 min-w-0 bg-base p-sm sm:p-md flex flex-col gap-sm cursor-pointer"
+              className="flex-1 min-w-0 bg-default p-sm sm:p-md flex flex-col gap-sm cursor-pointer"
             >
               <div className="flex flex-wrap items-center justify-between gap-xs">
                 <strong className="text-label-xs text-fg-subtle">
                   底層畫布 Workspace Base
                 </strong>
-                <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg-subtle border-sm border-subtle truncate max-w-full">
-                  surface.base ({formatTokenValue('color', val(bgBaseId))})
+                <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-subtle text-fg-subtle border-sm border-subtle truncate max-w-full">
+                  bg ({formatTokenValue('color', val(bgBaseId))})
                 </code>
               </div>
 
-              {/* Layer 2 Content Panel */}
+              {/* Muted Content Panel */}
               <div
                 onClick={(e) => {
                   e.stopPropagation()
                   copyId(bgL2Id)
                 }}
                 title={bgL2Id ? `點擊複製 ${cssVarExpr(bgL2Id)}` : undefined}
-                className="bg-layer-2 rounded-xs border-sm border-default p-sm sm:p-md flex flex-col gap-sm cursor-pointer"
+                className="bg-muted rounded-xs border-sm border-default p-sm sm:p-md flex flex-col gap-sm cursor-pointer"
               >
                 <div className="flex flex-wrap items-center justify-between gap-xs pb-2xs border-b border-default">
                   <div>
@@ -208,33 +223,33 @@ export function ColorSurfaceDemo() {
                       主要內容面板 Primary Content Panel
                     </strong>
                     <div className="text-caption-md text-fg-subtle">
-                      放置於 surface.base 之上，採用清晰的 surface.layer-2 承載密集資訊。
+                      放置於 bg 之上，採用清晰的 bg.muted 承載密集資訊。
                     </div>
                   </div>
-                  <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg-subtle border-sm border-subtle">
-                    surface.layer-2 ({formatTokenValue('color', val(bgL2Id))})
+                  <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-subtle text-fg-subtle border-sm border-subtle">
+                    bg.muted ({formatTokenValue('color', val(bgL2Id))})
                   </code>
                 </div>
 
-                {/* Elevated Floating Popover */}
+                {/* Floating Popover */}
                 <div
                   onClick={(e) => {
                     e.stopPropagation()
-                    copyId(bgElevId)
+                    copyId(bgBaseId)
                   }}
-                  title={bgElevId ? `點擊複製 ${cssVarExpr(bgElevId)}` : undefined}
-                  className="bg-elevated shadow-elevation-md border-sm border-default rounded-xs p-sm flex flex-col gap-2xs cursor-pointer"
+                  title={bgBaseId ? `點擊複製 ${cssVarExpr(bgBaseId)}` : undefined}
+                  className="bg-default shadow-elevation-md border-sm border-default rounded-xs p-sm flex flex-col gap-2xs cursor-pointer"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-xs">
                     <strong className="text-label-sm text-fg">
                       浮動操作面板 Contextual Popover
                     </strong>
-                    <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg-subtle border-sm border-subtle">
-                      surface.elevated + elevation.md
+                    <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-subtle text-fg-subtle border-sm border-subtle">
+                      bg + elevation.md
                     </code>
                   </div>
                   <div className="text-caption-md text-fg-subtle">
-                    表面亮度為 {formatTokenValue('color', val(bgElevId))}，透過陰影與邊框拉開空間層次。
+                    表面亮度為 {formatTokenValue('color', val(bgBaseId))}，透過陰影與邊框拉開空間層次。
                   </div>
                 </div>
               </div>
@@ -246,9 +261,6 @@ export function ColorSurfaceDemo() {
       {/* Background Layer Swatches */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xs">
         {bgLayerTokens.map((t) => {
-          const last = leafName(t)
-          const isElevated = last.includes('elevated')
-          const isBackdrop = last === 'backdrop'
           const fg = pickReadableTextColor(val(t.id))
           return (
             <button
@@ -257,22 +269,12 @@ export function ColorSurfaceDemo() {
               onClick={() => copyId(t.id)}
               title={`點擊複製 ${cssVarExpr(t.id)}`}
               style={{ background: v(t.id), color: fg }}
-              className={`flex flex-col items-start gap-3xs p-sm rounded-xs border-sm border-default text-left cursor-pointer transition-transform hover:-translate-y-1px ${isElevated ? 'shadow-elevation-md' : ''}`}
+              className="flex flex-col items-start gap-3xs p-sm rounded-xs border-sm border-default text-left cursor-pointer transition-transform hover:-translate-y-1px"
             >
               <strong className="text-label-sm">{displayPath(t)}</strong>
               <span className="text-mono-xs opacity-85">
                 {formatTokenValue('color', val(t.id))} → {parseTokenRef(t.node.$value) ?? '自訂值'}
               </span>
-              {isElevated && (
-                <span className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg border-sm border-subtle">
-                  + elevation.md
-                </span>
-              )}
-              {isBackdrop && (
-                <span className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg border-sm border-subtle">
-                  Modal / Drawer Scrim
-                </span>
-              )}
             </button>
           )
         })}
@@ -306,9 +308,9 @@ export function ColorSurfaceDemo() {
           </div>
 
           {pairs.length > 0 && (
-            <div className="rounded-xs border-sm border-default bg-layer-2 overflow-x-auto">
+            <div className="rounded-xs border-sm border-default bg-muted overflow-x-auto">
               <div className="min-w-36rem">
-                <div className="grid grid-cols-[8rem_1fr_7rem_6rem_8rem] items-center gap-sm px-sm py-2xs bg-layer-1 border-b border-default text-label-xs text-fg-subtle">
+                <div className="grid grid-cols-[8rem_1fr_7rem_6rem_8rem] items-center gap-sm px-sm py-2xs bg-subtle border-b border-default text-label-xs text-fg-subtle">
                   <span>識別碼</span>
                   <span>項目名稱（Hover / 點按檢視表面狀態）</span>
                   <span className="text-right">延遲數值</span>
@@ -317,17 +319,17 @@ export function ColorSurfaceDemo() {
                 </div>
                 <div
                   onClick={() => copyId(bgHoverId)}
-                  className="grid grid-cols-[8rem_1fr_7rem_6rem_8rem] items-center gap-sm px-sm py-2xs border-b border-subtle bg-layer-2 hover:bg-layer-2-hover active:bg-layer-2-active text-body-sm text-fg cursor-pointer"
+                  className="grid grid-cols-[8rem_1fr_7rem_6rem_8rem] items-center gap-sm px-sm py-2xs border-b border-subtle bg-muted hover:bg-muted-hover active:bg-muted-active text-body-sm text-fg cursor-pointer"
                 >
                   <span className="text-mono-xs">ID-8042-A</span>
                   <span>Core API Gateway</span>
                   <span className="tabular-nums text-right">12.05 ms</span>
                   <span>{renderBadge(pairFor('success'))}</span>
-                  <code className="text-mono-xs text-fg-subtle">layer-2 → hover</code>
+                  <code className="text-mono-xs text-fg-subtle">muted → hover</code>
                 </div>
                 <div
                   onClick={() => copyId(bgSelectedId)}
-                  className="grid grid-cols-[8rem_1fr_7rem_6rem_8rem] items-center gap-sm px-sm py-2xs border-b border-subtle bg-layer-2-selected hover:bg-layer-2-selected-hover text-body-sm text-fg cursor-pointer"
+                  className="grid grid-cols-[8rem_1fr_7rem_6rem_8rem] items-center gap-sm px-sm py-2xs border-b border-subtle bg-muted-selected hover:bg-muted-selected-hover text-body-sm text-fg cursor-pointer"
                 >
                   <span className="text-mono-xs">ID-8049-B</span>
                   <strong>已選取項目：Auth Token Service</strong>
@@ -337,13 +339,13 @@ export function ColorSurfaceDemo() {
                 </div>
                 <div
                   onClick={() => copyId(bgHoverId)}
-                  className="grid grid-cols-[8rem_1fr_7rem_6rem_8rem] items-center gap-sm px-sm py-2xs bg-layer-2 hover:bg-layer-2-hover active:bg-layer-2-active text-body-sm text-fg cursor-pointer"
+                  className="grid grid-cols-[8rem_1fr_7rem_6rem_8rem] items-center gap-sm px-sm py-2xs bg-muted hover:bg-muted-hover active:bg-muted-active text-body-sm text-fg cursor-pointer"
                 >
                   <span className="text-mono-xs">ID-8053-C</span>
                   <span>Batch Sync Worker</span>
                   <span className="tabular-nums text-right">9.10 ms</span>
                   <span>{renderBadge(pairFor('warning'))}</span>
-                  <code className="text-mono-xs text-fg-subtle">layer-2 → hover</code>
+                  <code className="text-mono-xs text-fg-subtle">muted → hover</code>
                 </div>
               </div>
             </div>
@@ -356,9 +358,17 @@ export function ColorSurfaceDemo() {
 
 export function ColorTextBorderDemo() {
   const { byType, displayPath, pick, val, v } = useTokenCatalogData()
-  const bgL2Id = pick('pd.system.color.surface.layer-2.$root')
-  const textTokens = byType('color').filter((t) => t.path[1] === 'system' && t.path[2] === 'color' && t.path[3] === 'fg')
-  const borderColorTokens = byType('color').filter((t) => t.path[1] === 'system' && t.path[2] === 'color' && t.path[3] === 'border')
+  const bgL2Id = pick('pd.system.color.bg.muted.$root')
+  const textTokens = byType('color').filter(
+    (t) => t.path[1] === 'system' && t.path[2] === 'color' && t.path[3] === 'fg' && t.path.length === 5 && t.path[4] !== 'on-solid'
+  )
+  const borderColorTokens = byType('color').filter(
+    (t) =>
+      t.path[1] === 'system' &&
+      t.path[2] === 'color' &&
+      t.path[3] === 'border' &&
+      (t.path.length === 5 || t.path[4] === 'focus')
+  )
 
   if (textTokens.length === 0 && borderColorTokens.length === 0) return null
 
@@ -366,7 +376,7 @@ export function ColorTextBorderDemo() {
     <div className="flex flex-col gap-xs my-xs">
       <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
         <h3 className="text-label-md font-medium text-fg m-0">
-          文字與邊框語意色（Layer-2 背景 APCA Lc 對比）
+          文字與邊框語意色（bg.muted 背景 APCA Lc 對比）
         </h3>
         <span className="text-caption-md text-fg-subtle">點擊卡片複製 CSS 變數</span>
       </div>
@@ -378,7 +388,7 @@ export function ColorTextBorderDemo() {
             onClick={() => void copyTokenText(cssVarExpr(t.id))}
             title={`點擊複製 ${cssVarExpr(t.id)}`}
             style={{ color: v(t.id) }}
-            className="flex flex-col items-start gap-3xs p-sm rounded-xs bg-layer-2 border-sm border-default text-left cursor-pointer transition-transform hover:-translate-y-1px"
+            className="flex flex-col items-start gap-3xs p-sm rounded-xs bg-muted border-sm border-default text-left cursor-pointer transition-transform hover:-translate-y-1px"
           >
             <strong className="text-label-sm">{displayPath(t)}</strong>
             <span className="text-mono-xs opacity-85">
@@ -394,7 +404,7 @@ export function ColorTextBorderDemo() {
             onClick={() => void copyTokenText(cssVarExpr(t.id))}
             title={`點擊複製 ${cssVarExpr(t.id)}`}
             style={{ borderColor: v(t.id), borderWidth: '2px' }}
-            className="flex flex-col items-start gap-3xs p-sm rounded-xs bg-layer-2 border-solid text-fg text-left cursor-pointer transition-transform hover:-translate-y-1px"
+            className="flex flex-col items-start gap-3xs p-sm rounded-xs bg-muted border-solid text-fg text-left cursor-pointer transition-transform hover:-translate-y-1px"
           >
             <strong className="text-label-sm">{displayPath(t)}</strong>
             <span className="text-mono-xs text-fg-subtle">
@@ -409,8 +419,8 @@ export function ColorTextBorderDemo() {
 }
 
 export function ColorSemanticDemo() {
-  const { leafName, pick, val, v, pairs } = useSemanticColorPairs()
-  const bgL1Id = pick('pd.system.color.surface.layer-1.$root')
+  const { pick, val, v, pairs } = useSemanticColorPairs()
+  const bgL1Id = pick('pd.system.color.bg.subtle.$root')
 
   if (pairs.length === 0) return null
 
@@ -420,12 +430,12 @@ export function ColorSemanticDemo() {
       <div className="flex flex-col gap-xs">
         <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
           <h3 className="text-label-md font-medium text-fg m-0">
-            實心語意與互動狀態（Solid Semantic Roles · Strong / Stronger）
+            實心語意與互動狀態（Solid Semantic Roles · Hover / Active）
           </h3>
           <span className="text-caption-md text-fg-subtle">點擊卡片或狀態標籤複製變數</span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-xs">
-          {pairs.map(({ bg, on, hover, active }) => (
+          {pairs.map(({ role, bg, on, hover, active }) => (
             <div
               key={bg.id}
               onClick={() => void copyTokenText(cssVarExpr(bg.id))}
@@ -433,7 +443,7 @@ export function ColorSemanticDemo() {
               style={{ background: v(bg.id), color: v(on.id) }}
               className="flex flex-col gap-2xs p-sm rounded-xs border-sm border-default cursor-pointer transition-transform hover:-translate-y-1px"
             >
-              <strong className="text-label-md">{leafName(bg)}</strong>
+              <strong className="text-label-md">{role}</strong>
               <span className="text-mono-xs opacity-90">
                 {formatTokenValue('color', val(bg.id))} → {parseTokenRef(bg.node.$value) ?? '自訂值'}
               </span>
@@ -445,7 +455,7 @@ export function ColorSemanticDemo() {
                 title={`點擊複製 ${cssVarExpr(on.id)}`}
                 className="text-mono-xs opacity-90 underline decoration-dotted w-fit"
               >
-                on-{leafName(bg)} → {parseTokenRef(on.node.$value) ?? formatTokenValue('color', val(on.id))}
+                fg.on-solid → {parseTokenRef(on.node.$value) ?? formatTokenValue('color', val(on.id))}
               </span>
               {(hover || active) && (
                 <div className="flex flex-wrap gap-2xs pt-3xs">
@@ -459,7 +469,7 @@ export function ColorSemanticDemo() {
                       style={{ background: v(hover.id), color: v(on.id) }}
                       className="px-2xs py-3xs rounded-2xs text-mono-xs border-sm border-white/20"
                     >
-                      strong · {(parseTokenRef(hover.node.$value) ?? '').split('.').at(-1)}
+                      hover · {(parseTokenRef(hover.node.$value) ?? '').split('.').at(-1)}
                     </span>
                   )}
                   {active && (
@@ -472,7 +482,7 @@ export function ColorSemanticDemo() {
                       style={{ background: v(active.id), color: v(on.id) }}
                       className="px-2xs py-3xs rounded-2xs text-mono-xs border-sm border-white/20"
                     >
-                      stronger · {(parseTokenRef(active.node.$value) ?? '').split('.').at(-1)}
+                      active · {(parseTokenRef(active.node.$value) ?? '').split('.').at(-1)}
                     </span>
                   )}
                 </div>
@@ -487,13 +497,13 @@ export function ColorSemanticDemo() {
       {pairs.some((p) => p.subtle && p.onSubtle) && (
         <div className="flex flex-col gap-xs">
           <h3 className="text-label-md font-medium text-fg m-0">
-            柔和狀態容器（Subtle Status Containers · subtle / on-subtle / border）
+            柔和狀態容器（Subtle Status Containers · bg.subtle / fg.strong / border.subtle）
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-xs">
             {pairs
               .filter((p): p is SemanticColorPair & { subtle: Token; onSubtle: Token } => Boolean(p.subtle && p.onSubtle))
-              .map(({ bg, subtle, onSubtle, border }) => {
-                const name = leafName(bg)
+              .map(({ role, subtle, onSubtle, border }) => {
+                const name = role
                 return (
                   <div
                     key={subtle.id}
@@ -507,7 +517,7 @@ export function ColorSemanticDemo() {
                     }}
                     className="flex flex-col gap-3xs p-sm rounded-xs border-solid cursor-pointer transition-transform hover:-translate-y-1px"
                   >
-                    <strong className="text-label-md">{name}.subtle</strong>
+                    <strong className="text-label-md">bg.{name}.subtle</strong>
                     <span className="text-mono-xs">
                       bg → {parseTokenRef(subtle.node.$value) ?? formatTokenValue('color', val(subtle.id))}
                     </span>
@@ -519,7 +529,7 @@ export function ColorSemanticDemo() {
                       title={`點擊複製 ${cssVarExpr(onSubtle.id)}`}
                       className="text-mono-xs underline decoration-dotted w-fit"
                     >
-                      text → {parseTokenRef(onSubtle.node.$value) ?? formatTokenValue('color', val(onSubtle.id))}
+                      fg.strong → {parseTokenRef(onSubtle.node.$value) ?? formatTokenValue('color', val(onSubtle.id))}
                     </span>
                     {border && (
                       <span
@@ -530,7 +540,7 @@ export function ColorSemanticDemo() {
                         title={`點擊複製 ${cssVarExpr(border.id)}`}
                         className="text-mono-xs underline decoration-dotted w-fit"
                       >
-                        border → {parseTokenRef(border.node.$value) ?? formatTokenValue('color', val(border.id))}
+                        border.subtle → {parseTokenRef(border.node.$value) ?? formatTokenValue('color', val(border.id))}
                       </span>
                     )}
                     <ContrastBadge txtVal={val(onSubtle.id)} bgVal={val(subtle.id)} />
@@ -541,17 +551,17 @@ export function ColorSemanticDemo() {
         </div>
       )}
 
-      {/* Semantic Foreground Text & Strong Borders */}
+      {/* Semantic Foreground & Strong Borders */}
       {pairs.some((p) => p.text) && (
         <div className="flex flex-col gap-xs">
           <h3 className="text-label-md font-medium text-fg m-0">
-            語意前景文字與強調邊框（Semantic Text &amp; Border Strong on Layer-1）
+            語意前景與強調邊框（fg.&lt;role&gt; &amp; border.&lt;role&gt;.strong on bg.subtle）
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xs">
             {pairs
               .filter((p): p is SemanticColorPair & { text: Token } => Boolean(p.text))
-              .map(({ bg, text, borderStrong }) => {
-                const name = leafName(bg)
+              .map(({ role, text, borderStrong }) => {
+                const name = role
                 return (
                   <div
                     key={text.id}
@@ -561,13 +571,13 @@ export function ColorSemanticDemo() {
                       borderColor: borderStrong ? v(borderStrong.id) : undefined,
                       borderWidth: '2px'
                     }}
-                    className="flex flex-col gap-3xs p-sm rounded-xs bg-layer-1 border-solid cursor-pointer transition-transform hover:-translate-y-1px"
+                    className="flex flex-col gap-3xs p-sm rounded-xs bg-subtle border-solid cursor-pointer transition-transform hover:-translate-y-1px"
                   >
                     <strong style={{ color: v(text.id) }} className="text-label-md">
-                      {name}.text · Link &amp; Icon
+                      fg.{name} · Link &amp; Icon
                     </strong>
                     <span className="text-mono-xs text-fg-subtle">
-                      text → {parseTokenRef(text.node.$value) ?? formatTokenValue('color', val(text.id))}
+                      fg → {parseTokenRef(text.node.$value) ?? formatTokenValue('color', val(text.id))}
                     </span>
                     {borderStrong && (
                       <span
@@ -647,7 +657,7 @@ export function ColorGlobalPaletteDemo() {
           return (
             <div
               key={key}
-              className="bg-layer-2 border border-default rounded-xs p-sm flex flex-col gap-xs"
+              className="bg-muted border border-default rounded-xs p-sm flex flex-col gap-xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
                 <strong className="text-label-sm text-fg">{scaleName}</strong>
@@ -697,7 +707,7 @@ export function ColorGlobalPaletteDemo() {
         })}
 
         {singles.length > 0 && (
-          <div className="bg-layer-2 border border-default rounded-xs p-sm flex flex-col gap-xs">
+          <div className="bg-muted border border-default rounded-xs p-sm flex flex-col gap-xs">
             <strong className="text-label-sm text-fg">基礎純色</strong>
             <div className="flex flex-wrap gap-xs">
               {singles.map((t) => (
@@ -726,10 +736,10 @@ export function ColorGlobalPaletteDemo() {
 
 const CHECKER_BG_STYLE = {
   backgroundImage:
-    'linear-gradient(45deg, var(--pd-system-color-surface-layer-2) 25%, transparent 25%), ' +
-    'linear-gradient(-45deg, var(--pd-system-color-surface-layer-2) 25%, transparent 25%), ' +
-    'linear-gradient(45deg, transparent 75%, var(--pd-system-color-surface-layer-2) 75%), ' +
-    'linear-gradient(-45deg, transparent 75%, var(--pd-system-color-surface-layer-2) 75%)',
+    'linear-gradient(45deg, var(--pd-system-color-bg-muted) 25%, transparent 25%), ' +
+    'linear-gradient(-45deg, var(--pd-system-color-bg-muted) 25%, transparent 25%), ' +
+    'linear-gradient(45deg, transparent 75%, var(--pd-system-color-bg-muted) 75%), ' +
+    'linear-gradient(-45deg, transparent 75%, var(--pd-system-color-bg-muted) 75%)',
   backgroundSize: '12px 12px',
   backgroundPosition: '0 0, 0 6px, 6px -6px, -6px 0'
 } as const
@@ -780,7 +790,7 @@ export function OpacityTokensDemo() {
                     className="h-6 w-full rounded-2xs border-sm border-default overflow-hidden"
                   >
                     <div
-                      className="w-full h-full bg-primary"
+                      className="w-full h-full bg-primary-solid"
                       style={{ opacity: v(t.id) }}
                     />
                   </div>
@@ -821,7 +831,7 @@ export function OpacityTokensDemo() {
                     className="h-5 w-full rounded-2xs border-sm border-default overflow-hidden"
                   >
                     <div
-                      className="w-full h-full bg-primary"
+                      className="w-full h-full bg-primary-solid"
                       style={{ opacity: v(t.id) }}
                     />
                   </div>

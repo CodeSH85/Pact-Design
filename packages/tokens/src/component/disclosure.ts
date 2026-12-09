@@ -6,7 +6,7 @@ export const disclosureTokens = {
   container: {
     radius: refDimension('pd.system.radius.sm'),
     gap: refDimension('pd.system.spacing.xs'),
-    bg: refColor('pd.system.color.surface.layer-1.$root'),
+    bg: refColor('pd.system.color.bg.subtle.$root'),
     border: refColor('pd.system.color.border.$root'),
     divider: refColor('pd.system.color.border.subtle')
   },
@@ -30,8 +30,8 @@ export const disclosureTokens = {
       disabled: 'pd.system.color.fg.disabled'
     }),
     bg: refColorMap({
-      hover: 'pd.system.color.surface.hover',
-      active: 'pd.system.color.surface.active'
+      hover: 'pd.system.color.bg.subtle.hover',
+      active: 'pd.system.color.bg.subtle.active'
     })
   },
   chevron: {

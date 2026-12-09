@@ -56,7 +56,7 @@ export function LayoutBreakpointDemo() {
 
   return (
     <div className="flex flex-col gap-md my-xs">
-      <div className="flex flex-wrap items-center justify-between gap-sm px-md py-sm rounded-xs bg-layer-2 border border-default">
+      <div className="flex flex-wrap items-center justify-between gap-sm px-md py-sm rounded-xs bg-muted border border-default">
         <div className="flex flex-wrap items-center gap-xs">
           <span className="text-label-sm font-medium text-fg">目前視窗狀態</span>
           <StatusPill tone="primary" variant="solid" size="sm" className="font-mono">
@@ -112,9 +112,9 @@ export function LayoutBreakpointDemo() {
                   {BREAKPOINT_ROLES[key] ?? '—'}
                 </TokenSpecCell>
                 <TokenSpecCell className="min-w-9rem">
-                  <div className="h-2.5 w-full rounded-full bg-layer-2 overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-muted overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-colors ${isActive ? 'bg-primary' : 'bg-primary/45'}`}
+                      className={`h-full rounded-full transition-colors ${isActive ? 'bg-primary-solid' : 'bg-primary-solid/45'}`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -148,9 +148,9 @@ export function LayoutBreakpointDemo() {
                   {formatDimWithPx(value)}
                 </TokenSpecCell>
                 <TokenSpecCell className="min-w-10rem">
-                  <div className="h-2.5 w-full rounded-full bg-layer-2 overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-muted overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-primary"
+                      className="h-full rounded-full bg-primary-solid"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -212,9 +212,9 @@ export function LayoutContainerDemo() {
                   {CONTAINER_ROLES[key] ?? '—'}
                 </TokenSpecCell>
                 <TokenSpecCell className="min-w-9rem">
-                  <div className="h-2.5 w-full rounded-full bg-layer-2 overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-muted overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-primary"
+                      className="h-full rounded-full bg-primary-solid"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
@@ -248,9 +248,9 @@ export function LayoutContainerDemo() {
                   {formatDimWithPx(value)}
                 </TokenSpecCell>
                 <TokenSpecCell className="min-w-10rem">
-                  <div className="h-2.5 w-full rounded-full bg-layer-2 overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full bg-muted overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-primary"
+                      className="h-full rounded-full bg-primary-solid"
                       style={{ width: `${pct}%` }}
                     />
                   </div>

@@ -13,31 +13,31 @@ export interface StatusPillProps extends HTMLAttributes<HTMLSpanElement> {
 
 const TONE_CLASSES: Record<StatusPillVariant, Record<StatusPillTone, string>> = {
   subtle: {
-    default: 'bg-layer-1 text-fg-muted border-default',
-    primary: 'bg-primary-subtle text-on-primary-subtle border-primary-border',
-    secondary: 'bg-secondary-subtle text-on-secondary-subtle border-secondary-border',
-    info: 'bg-info-subtle text-on-info-subtle border-info-border',
-    success: 'bg-success-subtle text-on-success-subtle border-success-border',
-    warning: 'bg-warning-subtle text-on-warning-subtle border-warning-border',
-    danger: 'bg-danger-subtle text-on-danger-subtle border-danger-border'
+    default: 'bg-neutral-subtle text-fg-neutral-strong border-neutral-subtle',
+    primary: 'bg-primary-subtle text-fg-primary-strong border-primary-subtle',
+    secondary: 'bg-secondary-subtle text-fg-secondary-strong border-secondary-subtle',
+    info: 'bg-info-subtle text-fg-info-strong border-info-subtle',
+    success: 'bg-success-subtle text-fg-success-strong border-success-subtle',
+    warning: 'bg-warning-subtle text-fg-warning-strong border-warning-subtle',
+    danger: 'bg-danger-subtle text-fg-danger-strong border-danger-subtle'
   },
   solid: {
-    default: 'bg-neutral text-on-neutral border-transparent',
-    primary: 'bg-primary text-on-primary border-transparent',
-    secondary: 'bg-secondary text-on-secondary border-transparent',
-    info: 'bg-info text-on-info border-transparent',
-    success: 'bg-success text-on-success border-transparent',
-    warning: 'bg-warning text-on-warning border-transparent',
-    danger: 'bg-danger text-on-danger border-transparent'
+    default: 'bg-neutral-solid text-fg-on-solid border-transparent',
+    primary: 'bg-primary-solid text-fg-on-solid border-transparent',
+    secondary: 'bg-secondary-solid text-fg-on-solid border-transparent',
+    info: 'bg-info-solid text-fg-on-solid border-transparent',
+    success: 'bg-success-solid text-fg-on-solid border-transparent',
+    warning: 'bg-warning-solid text-fg-on-solid border-transparent',
+    danger: 'bg-danger-solid text-fg-on-solid border-transparent'
   },
   outline: {
-    default: 'bg-transparent text-fg border-default',
-    primary: 'bg-transparent text-primary-text border-primary-border',
-    secondary: 'bg-transparent text-secondary-text border-secondary-border',
-    info: 'bg-transparent text-info-text border-info-border',
-    success: 'bg-transparent text-success-text border-success-border',
-    warning: 'bg-transparent text-warning-text border-warning-border',
-    danger: 'bg-transparent text-danger-text border-danger-border'
+    default: 'bg-transparent text-fg-neutral border-neutral-subtle',
+    primary: 'bg-transparent text-fg-primary border-primary-subtle',
+    secondary: 'bg-transparent text-fg-secondary border-secondary-subtle',
+    info: 'bg-transparent text-fg-info border-info-subtle',
+    success: 'bg-transparent text-fg-success border-success-subtle',
+    warning: 'bg-transparent text-fg-warning border-warning-subtle',
+    danger: 'bg-transparent text-fg-danger border-danger-subtle'
   }
 }
 

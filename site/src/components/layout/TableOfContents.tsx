@@ -171,7 +171,7 @@ export function TableOfContents({ headings, activeId, onNavigate }: TableOfConte
               }}
               className={`py-xs pl-md text-label-sm transition-colors block text-left -ml-1px border-l-2 cursor-pointer ${
                 isActive
-                  ? 'border-primary text-fg font-medium'
+                  ? 'border-primary-strong text-fg font-medium'
                   : 'border-transparent text-fg-subtle hover:text-fg'
               }`}
             >
@@ -197,7 +197,7 @@ export function MobileTableOfContents({ headings, activeId, onNavigate }: TableO
   const activeText = headings.find((item) => item.id === activeId)?.text ?? headings[0].text
 
   return (
-    <div className="xl:hidden sticky top-0 z-sticky -mt-md -mx-md px-md sm:-mx-lg sm:px-lg lg:-mx-xl lg:px-xl bg-base/95 backdrop-blur-xs border-b border-default">
+    <div className="xl:hidden sticky top-0 z-sticky -mt-md -mx-md px-md sm:-mx-lg sm:px-lg lg:-mx-xl lg:px-xl bg-default/95 backdrop-blur-xs border-b border-default">
       <Disclosure
         variant="ghost"
         isExpanded={expanded}
@@ -226,7 +226,7 @@ export function MobileTableOfContents({ headings, activeId, onNavigate }: TableO
                 }}
                 className={`py-2xs pl-md pr-xs text-label-sm transition-colors block text-left -ml-1px border-l-2 cursor-pointer ${
                   isActive
-                    ? 'border-primary text-fg font-medium'
+                    ? 'border-primary-strong text-fg font-medium'
                     : 'border-transparent text-fg-subtle hover:text-fg'
                 }`}
               >

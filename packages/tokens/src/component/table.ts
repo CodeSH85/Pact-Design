@@ -5,7 +5,7 @@ const { refColor, refColorMap, refDimension, refDimensionMap, refNumber } = foun
 export const tableTokens = {
   container: {
     radius: refDimension('pd.system.radius.sm'),
-    bg: refColor('pd.system.color.surface.layer-1.$root'),
+    bg: refColor('pd.system.color.bg.subtle.$root'),
     border: refColor('pd.system.color.border.$root')
   },
   header: {
@@ -21,8 +21,8 @@ export const tableTokens = {
     }),
     gap: refDimension('pd.system.spacing.2xs'),
     bg: refColorMap({
-      $root: 'pd.system.color.surface.layer-2.$root',
-      hover: 'pd.system.color.surface.layer-2.hover'
+      $root: 'pd.system.color.bg.muted.$root',
+      hover: 'pd.system.color.bg.muted.hover'
     }),
     text: refColorMap({
       $root: 'pd.system.color.fg.subtle',
@@ -33,7 +33,7 @@ export const tableTokens = {
     icon: refColorMap({
       $root: 'pd.system.color.fg.disabled',
       hover: 'pd.system.color.fg.subtle',
-      active: 'pd.system.color.primary.text.$root'
+      active: 'pd.system.color.fg.primary.$root'
     }),
     'z-index': refNumber('pd.system.elevation.z.docked')
   },
@@ -44,17 +44,17 @@ export const tableTokens = {
       lg: 'pd.system.size.3xl'
     }),
     bg: refColorMap({
-      $root: 'pd.system.color.surface.layer-1.$root',
-      hover: 'pd.system.color.surface.layer-1.hover',
-      selected: 'pd.system.color.surface.layer-1.selected.$root',
-      'selected-hover': 'pd.system.color.surface.layer-1.selected.hover'
+      $root: 'pd.system.color.bg.subtle.$root',
+      hover: 'pd.system.color.bg.subtle.hover',
+      selected: 'pd.system.color.bg.subtle.selected',
+      'selected-hover': 'pd.system.color.bg.subtle.selected-hover'
     }),
     striped: {
       bg: refColorMap({
-        $root: 'pd.system.color.surface.layer-2.$root',
-        hover: 'pd.system.color.surface.layer-2.hover',
-        selected: 'pd.system.color.surface.layer-2.selected.$root',
-        'selected-hover': 'pd.system.color.surface.layer-2.selected.hover'
+        $root: 'pd.system.color.bg.muted.$root',
+        hover: 'pd.system.color.bg.muted.hover',
+        selected: 'pd.system.color.bg.muted.selected',
+        'selected-hover': 'pd.system.color.bg.muted.selected-hover'
       })
     },
     text: refColorMap({
@@ -89,7 +89,7 @@ export const tableTokens = {
     'z-index': refNumber('pd.system.elevation.z.docked')
   },
   footer: {
-    bg: refColor('pd.system.color.surface.layer-2.$root'),
+    bg: refColor('pd.system.color.bg.muted.$root'),
     border: refColor('pd.system.color.border.$root')
   },
   empty: {

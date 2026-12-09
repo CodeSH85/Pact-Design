@@ -31,7 +31,7 @@ function HighlightedText({ text, tokens }: { text: string; tokens: string[] }) {
         segment.match ? (
           <mark
             key={index}
-            className="bg-transparent text-primary-text font-semibold"
+            className="bg-transparent text-fg-primary font-semibold"
           >
             {segment.text}
           </mark>
@@ -75,7 +75,7 @@ function SearchResultsList({
     >
       {groups.map((group) => (
         <ListBoxSection key={group.name} className="gap-2xs">
-          <ListBoxHeader className="px-sm py-2xs text-label-xs font-semibold text-fg-muted bg-layer-2 rounded-2xs">
+          <ListBoxHeader className="px-sm py-2xs text-label-xs font-semibold text-fg-muted bg-muted rounded-2xs">
             {group.name}
           </ListBoxHeader>
 
@@ -88,7 +88,7 @@ function SearchResultsList({
             >
               <div className="flex items-start gap-sm w-full min-w-0">
                 <span
-                  className="mt-2px inline-flex items-center justify-center w-5 h-5 rounded-2xs bg-layer-2 border border-subtle text-fg-subtle shrink-0"
+                  className="mt-2px inline-flex items-center justify-center w-5 h-5 rounded-2xs bg-muted border border-subtle text-fg-subtle shrink-0"
                   aria-hidden="true"
                 >
                   {entry.kind === 'page' ? (

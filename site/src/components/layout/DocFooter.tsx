@@ -9,10 +9,10 @@ export interface DocFooterProps {
 type Direction = 'prev' | 'next'
 
 const LINK_BASE_CLASS =
-  'flex flex-col gap-2xs p-sm sm:p-md border border-default rounded-xs hover:border-strong hover:bg-layer-1-hover transition-colors group cursor-pointer text-left'
+  'flex flex-col gap-2xs p-sm sm:p-md border border-default rounded-xs hover:border-strong hover:bg-subtle-hover transition-colors group cursor-pointer text-left'
 
 const EYEBROW_BASE_CLASS =
-  'flex items-center gap-xs text-caption-sm text-fg-subtle group-hover:text-primary-text transition-colors'
+  'flex items-center gap-xs text-caption-sm text-fg-subtle group-hover:text-fg-primary transition-colors'
 
 const DIRECTION_CONFIG: Record<Direction, {
   linkClass: string
@@ -39,7 +39,7 @@ function FooterNavLink({ item, direction }: { item: NavItem; direction: Directio
     <Link {...getLinkTarget(item)} className={linkClass}>
       <span className={eyebrowClass}>
         {direction === 'prev' && <span aria-hidden="true" className="flex items-center"><RiArrowLeftLine className="h-xs w-xs" /></span>}
-        <span className="text-label-md font-medium text-fg group-hover:text-primary-text transition-colors">
+        <span className="text-label-md font-medium text-fg group-hover:text-fg-primary transition-colors">
           {item.title || item.label}
         </span>
         {direction === 'next' && <span aria-hidden="true" className="flex items-center"><RiArrowRightLine className="h-xs w-xs" /></span>}

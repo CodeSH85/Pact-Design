@@ -25,7 +25,7 @@
 
   &:where(:hover, [data-hovered]) {
     color: var(--pd-system-color-fg);
-    background-color: var(--pd-system-color-surface-layer-2-hover);
+    background-color: var(--pd-system-color-bg-subtle-hover);
   }
 
   &:where(:disabled, [data-disabled]) {
@@ -72,7 +72,7 @@
   transition-duration: var(--pd-system-motion-duration-fast);
 
   &:where(:hover, [data-hovered]) {
-    background-color: var(--pd-system-color-surface-layer-2-hover);
+    background-color: var(--pd-system-color-bg-subtle-hover);
   }
 
   &:where(:focus-visible, [data-focus-visible]) {
@@ -86,16 +86,16 @@
   }
 
   &:where([data-selected]) {
-    background-color: var(--pd-system-color-primary);
-    color: var(--pd-system-color-on-primary);
+    background-color: var(--pd-system-color-bg-primary-solid);
+    color: var(--pd-system-color-fg-on-solid);
 
     &:where(:hover, [data-hovered]) {
-      background-color: var(--pd-system-color-primary-strong);
+      background-color: var(--pd-system-color-bg-primary-solid-hover);
     }
 
     &:where([data-invalid]) {
-      background-color: var(--pd-system-color-danger);
-      color: var(--pd-system-color-on-danger);
+      background-color: var(--pd-system-color-bg-danger-solid);
+      color: var(--pd-system-color-fg-on-solid);
     }
   }
 
@@ -139,12 +139,12 @@
   }
 
   &:where([data-focused]) {
-    background-color: var(--pd-system-color-primary);
-    color: var(--pd-system-color-on-primary);
+    background-color: var(--pd-system-color-bg-primary-solid);
+    color: var(--pd-system-color-fg-on-solid);
 
     &:where([data-invalid]) {
-      background-color: var(--pd-system-color-danger);
-      color: var(--pd-system-color-on-danger);
+      background-color: var(--pd-system-color-bg-danger-solid);
+      color: var(--pd-system-color-fg-on-solid);
     }
   }
 }

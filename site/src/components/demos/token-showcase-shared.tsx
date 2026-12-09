@@ -178,11 +178,11 @@ export function TokenCodeChip({ tokenId, label, copyValue }: TokenCodeChipProps)
       type="button"
       onClick={handleClick}
       title={`點擊複製 ${target}（${tokenId}）`}
-      className="group inline-flex items-center gap-2xs max-w-full px-xs py-3xs rounded-2xs bg-layer-2 border border-subtle hover:border-strong hover:bg-layer-2-hover text-mono-xs text-fg cursor-pointer transition-colors"
+      className="group inline-flex items-center gap-2xs max-w-full px-xs py-3xs rounded-2xs bg-muted border border-subtle hover:border-strong hover:bg-muted-hover text-mono-xs text-fg cursor-pointer transition-colors"
     >
       <span className="truncate">{label}</span>
       {copied ? (
-        <RiCheckLine className="w-3 h-3 shrink-0 text-success-text" aria-hidden="true" />
+        <RiCheckLine className="w-3 h-3 shrink-0 text-fg-success" aria-hidden="true" />
       ) : (
         <RiFileCopyLine className="w-3 h-3 shrink-0 text-fg-subtle opacity-60 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" aria-hidden="true" />
       )}
@@ -247,14 +247,14 @@ export function TokenSpecTable({
           {action}
         </div>
       )}
-      <div className="max-w-full overflow-x-auto border border-default rounded-xs bg-layer-1">
+      <div className="max-w-full overflow-x-auto border border-default rounded-xs bg-subtle">
         <table className="w-full border-collapse text-left text-body-sm">
           <thead>
             <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`h-control-sm py-2xs px-xs sm:px-sm bg-layer-2 text-fg-muted text-label-sm font-medium border-b border-default whitespace-nowrap ${col.className ?? ''}`.trim()}
+                  className={`h-control-sm py-2xs px-xs sm:px-sm bg-muted text-fg-muted text-label-sm font-medium border-b border-default whitespace-nowrap ${col.className ?? ''}`.trim()}
                 >
                   {col.header}
                 </th>
@@ -270,7 +270,7 @@ export function TokenSpecTable({
 
 export function TokenSpecRow({ children }: { children: ReactNode }) {
   return (
-    <tr className="hover:bg-layer-1-hover last:[&_td]:border-b-0">
+    <tr className="hover:bg-subtle-hover last:[&_td]:border-b-0">
       {children}
     </tr>
   )
@@ -284,7 +284,7 @@ export function TokenSpecCell({
   className?: string
 }) {
   return (
-    <td className={`py-2xs px-xs sm:py-xs sm:px-sm bg-layer-1 border-b border-subtle text-fg align-middle ${className}`.trim()}>
+    <td className={`py-2xs px-xs sm:py-xs sm:px-sm bg-subtle border-b border-subtle text-fg align-middle ${className}`.trim()}>
       {children}
     </td>
   )

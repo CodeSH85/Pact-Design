@@ -26,7 +26,7 @@
   padding-inline: var(--pd-system-spacing-sm);
   padding-block: var(--pd-system-spacing-2xs);
   border-radius: var(--pd-system-radius-xs);
-  background-color: var(--pd-system-color-surface-elevated);
+  background-color: var(--pd-system-color-bg);
   color: var(--pd-system-color-fg);
   border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
   box-shadow: var(--pd-system-elevation-md);
@@ -46,7 +46,7 @@
 
 .pd-tooltip-arrow {
   display: inline-flex;
-  fill: var(--pd-system-color-surface-elevated);
+  fill: var(--pd-system-color-bg);
   stroke: var(--pd-system-color-border);
   stroke-width: 1;
 

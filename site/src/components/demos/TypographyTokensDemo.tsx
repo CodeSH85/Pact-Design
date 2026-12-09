@@ -71,7 +71,7 @@ export function TypographyTabularDemo() {
           type="button"
           onClick={() => monoSmId && void copyTokenText(cssVarExpr(monoSmId))}
           title={monoSmId ? `點擊複製 ${cssVarExpr(monoSmId)}` : undefined}
-          className="flex flex-col items-start gap-xs p-sm rounded-xs bg-layer-2 border-sm border-subtle hover:border-strong text-left cursor-pointer"
+          className="flex flex-col items-start gap-xs p-sm rounded-xs bg-muted border-sm border-subtle hover:border-strong text-left cursor-pointer"
         >
           <span className="text-label-xs font-medium text-fg">
             1. 等寬字體 <code className="text-mono-xs">font.mono.sm</code>
@@ -87,7 +87,7 @@ export function TypographyTabularDemo() {
           type="button"
           onClick={() => bodySmId && void copyTokenText(cssVarExpr(bodySmId))}
           title={bodySmId ? `點擊複製 ${cssVarExpr(bodySmId)}` : undefined}
-          className="flex flex-col items-start gap-xs p-sm rounded-xs bg-layer-2 border-sm border-subtle hover:border-strong text-left cursor-pointer"
+          className="flex flex-col items-start gap-xs p-sm rounded-xs bg-muted border-sm border-subtle hover:border-strong text-left cursor-pointer"
         >
           <span className="text-label-xs font-medium text-fg">
             2. 無襯線 + <code className="text-mono-xs">.tabular-nums</code>（垂直對齊）
@@ -103,7 +103,7 @@ export function TypographyTabularDemo() {
           type="button"
           onClick={() => bodySmId && void copyTokenText(cssVarExpr(bodySmId))}
           title={bodySmId ? `點擊複製 ${cssVarExpr(bodySmId)}` : undefined}
-          className="flex flex-col items-start gap-xs p-sm rounded-xs bg-layer-2 border-sm border-subtle hover:border-strong text-left cursor-pointer"
+          className="flex flex-col items-start gap-xs p-sm rounded-xs bg-muted border-sm border-subtle hover:border-strong text-left cursor-pointer"
         >
           <span className="text-label-xs font-medium text-fg">
             3. 一般比例數字（未加 <code className="text-mono-xs">.tabular-nums</code>）

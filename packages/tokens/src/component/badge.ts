@@ -6,7 +6,7 @@ export const badgeTokens = {
   radius: refDimension('pd.system.radius.full'),
   dot: {
     size: refDimensionMap({
-      xs: 'pd.system.spacing.sm',
+      xs: 'pd.system.size.3xs',
       sm: 'pd.system.size.2xs',
       md: 'pd.system.size.icon.xs'
     })

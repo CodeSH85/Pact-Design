@@ -12,8 +12,11 @@ export const globalOpacity = buildTokenScale(
     '28': 0.28,
     '32': 0.32,
     '48': 0.48,
+    '60': 0.6,
     '64': 0.64,
+    '72': 0.72,
     '80': 0.8,
+    '90': 0.9,
     '100': 1
   },
   createNumberToken

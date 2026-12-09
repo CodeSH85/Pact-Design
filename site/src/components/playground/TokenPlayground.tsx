@@ -275,14 +275,14 @@ export function TokenPlayground() {
   const showPreview = isSplitLayout ? true : mobilePane === 'preview'
 
   return (
-    <div className="flex flex-col h-full min-h-0 overflow-hidden bg-layer-1 rounded-none sm:rounded-xs border-0 sm:border-sm border-default">
+    <div className="flex flex-col h-full min-h-0 overflow-hidden bg-subtle rounded-none sm:rounded-xs border-0 sm:border-sm border-default">
       {/* Live Runtime CSS Custom Properties Override */}
       <style id="pact-playground-token-css">{derived.css}</style>
 
       {/* Playground Action Header */}
-      <header className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm px-sm sm:px-md py-xs bg-layer-2 border-b border-default shrink-0">
+      <header className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm px-sm sm:px-md py-xs bg-muted border-b border-default shrink-0">
         <div className="flex items-center gap-xs sm:gap-sm min-w-0">
-          <span className="inline-flex items-center justify-center w-6 h-6 rounded-xs bg-primary text-on-primary text-label-sm font-bold shrink-0">
+          <span className="inline-flex items-center justify-center w-6 h-6 rounded-xs bg-primary-solid text-fg-on-solid text-label-sm font-bold shrink-0">
             P
           </span>
           <div className="flex flex-col min-w-0">
@@ -353,7 +353,7 @@ export function TokenPlayground() {
       </header>
 
       {/* Mobile & Tablet Pane Switcher */}
-      <div className="lg:hidden px-sm py-xs bg-layer-1 border-b border-default shrink-0">
+      <div className="lg:hidden px-sm py-xs bg-subtle border-b border-default shrink-0">
         <Tabs
           variant="segmented"
           size="sm"
@@ -420,7 +420,7 @@ export function TokenPlayground() {
       >
         <ModalDialog className="flex-1 min-h-0 overflow-hidden">
           <ModalHeader title="產生的 CSS Custom Properties" />
-          <pre className="flex-1 min-h-0 overflow-auto p-md m-0 rounded-xs bg-layer-2 border-sm border-default text-mono-xs text-fg">
+          <pre className="flex-1 min-h-0 overflow-auto p-md m-0 rounded-xs bg-muted border-sm border-default text-mono-xs text-fg">
             {derived.css}
           </pre>
           <ModalFooter>
@@ -460,7 +460,7 @@ export function TokenPlayground() {
             {derived.allIssues.map((issue, idx) => (
               <li
                 key={`${issue.id}-${idx}`}
-                className="flex flex-wrap items-center justify-between gap-xs p-xs rounded-xs bg-layer-2 border-sm border-danger-border"
+                className="flex flex-wrap items-center justify-between gap-xs p-xs rounded-xs bg-muted border-sm border-danger-subtle"
               >
                 <div className="flex items-center gap-xs">
                   <Button
@@ -471,7 +471,7 @@ export function TokenPlayground() {
                       setActiveModal(null)
                       handleJump(issue.id)
                     }}
-                    className="text-mono-xs text-primary underline px-2xs"
+                    className="text-mono-xs text-fg-primary underline px-2xs"
                   >
                     {issue.id}
                   </Button>

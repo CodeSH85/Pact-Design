@@ -15,6 +15,7 @@ import { RiMoonLine, RiSideBarFill, RiSideBarLine, RiSunLine } from '@remixicon/
 import type { ThemeMode, Token } from '../../types/tokens'
 
 interface SemanticColorPair {
+  role: string
   bg: Token
   on: Token
   subtle?: Token
@@ -33,7 +34,7 @@ function PreviewSection({ id, title, note, children }: PreviewSectionProps) {
   return (
     <section
       id={`pv-${id}`}
-      className="flex flex-col gap-md p-sm sm:p-md rounded-sm bg-layer-1 border-sm border-default"
+      className="flex flex-col gap-md p-sm sm:p-md rounded-sm bg-subtle border-sm border-default"
     >
       <header className="flex flex-col gap-3xs pb-xs border-b border-subtle">
         <h2 className="text-heading-xs text-fg m-0">{title}</h2>
@@ -87,25 +88,33 @@ export function TokenPreview({
     }
   }
 
+  const onSolidToken = tokens.get('pd.system.color.fg.on-solid')
   const pairs: SemanticColorPair[] = byType('color')
-    .filter((t) => t.path[1] === 'system' && t.path[2] === 'color' && t.path.length === 5 && t.path[4] === '$root')
+    .filter(
+      (t) =>
+        t.path[1] === 'system' &&
+        t.path[2] === 'color' &&
+        t.path[3] === 'bg' &&
+        t.path.length === 7 &&
+        t.path[5] === 'solid' &&
+        t.path[6] === '$root'
+    )
     .map((t): SemanticColorPair | null => {
-      const name = t.path[3]
-      if (!name || name.startsWith('on-')) return null
-      const on = tokens.get(`pd.system.color.on-${name}.$root`)
-      if (!on) return null
+      const role = t.path[4]
+      if (!role || !onSolidToken) return null
       return {
+        role,
         bg: t,
-        on,
-        subtle: tokens.get(`pd.system.color.${name}.subtle`),
-        onSubtle: tokens.get(`pd.system.color.on-${name}.subtle`),
-        border: tokens.get(`pd.system.color.${name}.border.$root`)
+        on: onSolidToken,
+        subtle: tokens.get(`pd.system.color.bg.${role}.subtle.$root`),
+        onSubtle: tokens.get(`pd.system.color.fg.${role}.strong`),
+        border: tokens.get(`pd.system.color.border.${role}.subtle`)
       }
     })
     .filter((p): p is SemanticColorPair => p !== null)
 
   const pairFor = (name: string): SemanticColorPair | undefined =>
-    pairs.find((p) => leafName(p.bg) === name)
+    pairs.find((p) => p.role === name)
 
   const headingId = pickTypo('heading', 'md') ?? pickTypo('heading', 'sm')
   const headingXsId = pickTypo('heading', 'xs')
@@ -115,7 +124,7 @@ export function TokenPreview({
 
   const renderBadge = (p: SemanticColorPair | undefined) => {
     if (!p) return null
-    const name = leafName(p.bg)
+    const name = p.role
     const bgCss = p.subtle ? v(p.subtle.id) : v(p.bg.id)
     const fgCss = p.onSubtle ? v(p.onSubtle.id) : v(p.on.id)
     const borderCss = p.border ? v(p.border.id) : 'transparent'
@@ -181,8 +190,8 @@ export function TokenPreview({
       type: 'group',
       label: 'Jump to Token',
       items: [
-        { label: 'pd.system.color.primary', shortcut: 'Color', onClick: () => onJump('pd.system.color.primary.$root') },
-        { label: 'pd.system.color.surface.elevated', shortcut: 'Surface', onClick: () => onJump('pd.system.color.surface.elevated') },
+        { label: 'pd.system.color.bg.primary.solid', shortcut: 'Color', onClick: () => onJump('pd.system.color.bg.primary.solid.$root') },
+        { label: 'pd.system.color.bg', shortcut: 'Background', onClick: () => onJump('pd.system.color.bg.$root') },
         { label: 'pd.system.elevation.lg', shortcut: 'Shadow', onClick: () => onJump('pd.system.elevation.lg') }
       ]
     },
@@ -190,14 +199,14 @@ export function TokenPreview({
     {
       label: 'Inspect Danger Token',
       color: 'danger',
-      onClick: () => onJump('pd.system.color.danger.$root')
+      onClick: () => onJump('pd.system.color.bg.danger.solid.$root')
     }
   ]
 
   return (
-    <div className="flex-1 min-w-0 flex flex-col min-h-0 overflow-hidden bg-base">
+    <div className="flex-1 min-w-0 flex flex-col min-h-0 overflow-hidden bg-default">
       {/* Preview Toolbar */}
-      <div className="flex flex-wrap items-center gap-xs sm:gap-sm px-sm sm:px-md py-xs bg-layer-1 border-b border-default shrink-0">
+      <div className="flex flex-wrap items-center gap-xs sm:gap-sm px-sm sm:px-md py-xs bg-subtle border-b border-default shrink-0">
         <TooltipTrigger>
           <Button
             variant="subtle"
@@ -255,7 +264,7 @@ export function TokenPreview({
           note="以 System token 與 React Aria 元件組合而成的互動範例（點擊區塊可定位左側 token）"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-sm">
-            <div className="flex flex-col gap-sm p-md rounded-sm bg-layer-2 border-sm border-default shadow-elevation-xs">
+            <div className="flex flex-col gap-sm p-md rounded-sm bg-muted border-sm border-default shadow-elevation-xs">
               <div className="flex flex-col gap-3xs">
                 <span
                   onClick={() => onJump(labelXsId)}
@@ -313,16 +322,16 @@ export function TokenPreview({
               </div>
 
               <div className="flex flex-wrap items-center gap-2xs pt-2xs">
-                <Button variant="solid" color="primary" size="sm" onPress={() => onJump('pd.system.color.primary.$root')}>
+                <Button variant="solid" color="primary" size="sm" onPress={() => onJump('pd.system.color.bg.primary.solid.$root')}>
                   Primary
                 </Button>
-                <Button variant="subtle" color="neutral" size="sm" onPress={() => onJump('pd.system.color.surface.layer-1.$root')}>
+                <Button variant="subtle" color="neutral" size="sm" onPress={() => onJump('pd.system.color.bg.neutral.subtle.$root')}>
                   Subtle Neutral
                 </Button>
-                <Button variant="subtle" color="info" size="sm" onPress={() => onJump('pd.system.color.info.subtle')}>
+                <Button variant="subtle" color="info" size="sm" onPress={() => onJump('pd.system.color.bg.info.subtle.$root')}>
                   Subtle Info
                 </Button>
-                <Button variant="solid" color="danger" size="sm" onPress={() => onJump('pd.system.color.danger.$root')}>
+                <Button variant="solid" color="danger" size="sm" onPress={() => onJump('pd.system.color.bg.danger.solid.$root')}>
                   Danger
                 </Button>
                 <Menu triggerLabel="更多操作" items={sampleMenuItems} />
@@ -330,7 +339,7 @@ export function TokenPreview({
             </div>
 
             <div className="flex flex-col gap-xs">
-              <div className="flex flex-col gap-xs p-md rounded-sm bg-layer-2 border-sm border-default shadow-elevation-xs">
+              <div className="flex flex-col gap-xs p-md rounded-sm bg-muted border-sm border-default shadow-elevation-xs">
                 <h4
                   onClick={() => onJump(labelId)}
                   className="text-label-sm text-fg m-0 cursor-pointer"
@@ -343,7 +352,7 @@ export function TokenPreview({
                 {renderAlert(pairFor('info'), '快捷鍵', '按下 ⌘B 可快速收合左側編輯面板。')}
               </div>
 
-              <div className="flex flex-col gap-xs p-md rounded-sm bg-layer-2 border-sm border-default shadow-elevation-xs">
+              <div className="flex flex-col gap-xs p-md rounded-sm bg-muted border-sm border-default shadow-elevation-xs">
                 <h4
                   onClick={() => onJump(labelId)}
                   className="text-label-sm text-fg m-0 cursor-pointer"
@@ -352,7 +361,7 @@ export function TokenPreview({
                 </h4>
                 <div className="flex flex-wrap gap-2xs">
                   {pairs.map((p) => {
-                    const name = leafName(p.bg)
+                    const name = p.role
                     return (
                       <button
                         key={name}

@@ -73,7 +73,7 @@ function SwatchGroup({
                 style={{ backgroundColor: opt.swatchColor }}
               >
                 {isSelected && (
-                  <RiCheckLine className="w-3.5 h-3.5 text-on-primary drop-shadow-xs" aria-hidden="true" />
+                  <RiCheckLine className="w-3.5 h-3.5 text-fg-on-solid drop-shadow-xs" aria-hidden="true" />
                 )}
               </button>
               <Tooltip>{opt.label}</Tooltip>
@@ -126,7 +126,7 @@ export function ThemeCustomizer() {
           <RiPaletteLine />
           {!isDefault && (
             <span
-              className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-primary"
+              className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-primary-solid"
               aria-hidden="true"
             />
           )}
@@ -206,7 +206,7 @@ export function ThemeCustomizer() {
           {EXPOSED_THEME_VARS.map(({ cssVar }) => (
             <div
               key={cssVar}
-              className="flex items-center justify-between gap-xs px-xs py-3xs rounded-2xs bg-layer-1 border-sm border-subtle"
+              className="flex items-center justify-between gap-xs px-xs py-3xs rounded-2xs bg-subtle border-sm border-subtle"
             >
               <code className="text-mono-xs text-fg-muted truncate">{cssVar}</code>
               <span

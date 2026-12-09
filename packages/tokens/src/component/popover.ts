@@ -7,7 +7,7 @@ export const popoverTokens = {
     'min-width': refDimension('pd.global.size.14'),
     padding: refDimension('pd.system.spacing.xs'),
     radius: refDimension('pd.system.radius.md'),
-    bg: refColor('pd.system.color.surface.elevated'),
+    bg: refColor('pd.system.color.bg.$root'),
     text: refColor('pd.system.color.fg.$root'),
     border: refColor('pd.system.color.border.$root'),
     shadow: refShadow('pd.system.elevation.lg'),
@@ -26,16 +26,16 @@ export const popoverTokens = {
     text: refColorMap({
       $root: 'pd.system.color.fg.$root',
       disabled: 'pd.system.color.fg.disabled',
-      danger: 'pd.system.color.on-danger.subtle'
+      danger: 'pd.system.color.fg.danger.strong'
     }),
     bg: refColorMap({
-      hover: 'pd.system.color.surface.layer-2.hover',
-      focus: 'pd.system.color.surface.layer-2.hover',
-      selected: 'pd.system.color.surface.layer-2.hover',
-      'danger-hover': 'pd.system.color.danger.subtle'
+      hover: 'pd.system.color.bg.subtle.hover',
+      focus: 'pd.system.color.bg.subtle.hover',
+      selected: 'pd.system.color.bg.subtle.selected',
+      'danger-hover': 'pd.system.color.bg.danger.subtle.$root'
     }),
     icon: refColorMap({
-      selected: 'pd.system.color.primary.text.$root'
+      selected: 'pd.system.color.fg.primary.$root'
     })
   },
   separator: {

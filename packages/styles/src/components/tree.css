@@ -5,7 +5,7 @@
   gap: var(--pd-system-spacing-3xs);
   padding: var(--pd-system-spacing-2xs);
   border-radius: var(--pd-system-radius-sm);
-  background-color: var(--pd-system-color-surface-layer-1);
+  background-color: var(--pd-system-color-bg-subtle);
   border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
   outline: none;
   user-select: none;
@@ -46,15 +46,15 @@
   }
 
   &:where(:hover, [data-hovered], [data-focused]) {
-    background-color: var(--pd-system-color-surface-layer-2-hover);
+    background-color: var(--pd-system-color-bg-subtle-hover);
   }
 
   &:where([data-selected]) {
-    background-color: var(--pd-system-color-surface-layer-1-selected);
+    background-color: var(--pd-system-color-bg-subtle-selected);
     font-weight: var(--pd-system-font-weight-medium);
 
     &:where(:hover, [data-hovered]) {
-      background-color: var(--pd-system-color-surface-layer-1-selected-hover);
+      background-color: var(--pd-system-color-bg-subtle-selected-hover);
     }
   }
 
@@ -78,7 +78,7 @@
 
   &:where(:hover, [data-hovered]) {
     color: var(--pd-system-color-fg);
-    background-color: var(--pd-system-color-surface-hover);
+    background-color: var(--pd-system-color-bg-subtle-hover);
   }
 
   &:where(:disabled, [data-disabled]) {
