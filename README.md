@@ -46,7 +46,7 @@ Pact Design is actively developed as a `pnpm` monorepo with three core packages 
 ## Key Features
 
 ### W3C DTCG 2025.10 Token System (`@pact-design/tokens`)
-- **Typed TypeScript Token Factory (`src/factory.ts`)**: Authors tokens with compile-time path validation across 10 foundation categories (`color`, `typography`, `spacing`, `sizing`, `layout`, `radius`, `border`, `elevation`, `opacity`, `motion`) and all core DTCG `$type` schemas (`color`, `dimension`, `duration`, `fontFamily`, `fontWeight`, `number`, `strokeStyle`, `cubicBezier`, `typography`, `shadow`).
+- **Typed TypeScript Token Builders (`src/builders/`)**: Authors tokens with compile-time path validation across 10 foundation categories (`color`, `typography`, `spacing`, `sizing`, `layout`, `radius`, `border`, `elevation`, `opacity`, `motion`) and all core DTCG `$type` schemas (`color`, `dimension`, `duration`, `fontFamily`, `fontWeight`, `number`, `strokeStyle`, `cubicBezier`, `typography`, `shadow`).
 - **3-Tier Token Architecture**:
   - **`global`**: 13 perceptually uniform **OKLCH** color palettes (`gray` `50`–`1200`; `coolGray`, `warmGray`, and 10 chromatic hues `100`–`1200`, step `600` anchored at `L = 0.55`, 100% sRGB in-gamut), scrims, shadow alphas, modular spacing/sizing/layout/radius/border/elevation/opacity/motion scales, and typography primitives.
   - **`system`**: Semantic and theme-aware tokens modeled with `themed(light, dark)` and emitted as self-contained `*.light.json` / `*.dark.json` snapshots (surfaces, foregrounds, borders, dynamic `color-mix()` focus halos, semantic roles, elevation, typography, and layout breakpoints).

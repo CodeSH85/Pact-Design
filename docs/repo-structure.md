@@ -38,7 +38,7 @@ Pact-Design/
 └── packages/                    # All publishable npm packages live here
     ├── tokens/                  # @pact-design/tokens (v1.0.0)
     │   ├── package.json         # exports: "./global/*", "./system/*", "./component/*", "./utils/*"
-    │   ├── src/                 # Typed token factory (`factory.ts`) & 3-tier definitions
+    │   ├── src/                 # Centralized token builders (`builders/`) & 3-tier definitions
     │   ├── scripts/             # Pure W3C DTCG 2025.10 JSON emitter (`build.ts`)
     │   ├── utils/               # Isomorphic color, APCA/WCAG contrast, token, theme & string utils
     │   ├── test/                # DTCG build-contract & APCA/WCAG contrast tests
@@ -79,7 +79,7 @@ Previously, the root `package.json` acted as both the monorepo root and the publ
 Rather than mixing web-specific CSS compilation, theme rules, and UnoCSS presets into the design-token package, responsibilities are strictly decoupled across two foundation packages:
 
 - **`@pact-design/tokens` (`packages/tokens`)**:
-  - TypeScript token factory definitions (`src/factory.ts`, `src/global/`, `src/system/`, `src/component/`)
+  - TypeScript token builders & 3-tier definitions (`src/builders/`, `src/global/`, `src/system/`, `src/component/`)
   - Pure W3C DTCG 2025.10 JSON emitter (`scripts/build.ts`) mirroring `src/` with Primer-style self-contained `*.light.json` / `*.dark.json` theme snapshots
   - Isomorphic utilities (`utils/color.js`, `utils/contrast.js`, `utils/token.js`, `utils/theme.js`, `utils/helper.js`)
   - Automated DTCG contract and APCA/WCAG verification gates (`test/build-contract.test.js`, `test/contrast.test.js`)
@@ -203,7 +203,7 @@ We intentionally avoid heavy monorepo orchestrators like **Nx** at this stage:
 
 ## 7. Implementation Status
 
-- [x] Create `packages/tokens/` (`@pact-design/tokens`) with typed token factory (`src/factory.ts`), pure W3C DTCG 2025.10 JSON emitter (`scripts/build.ts`), isomorphic `utils/`, and automated DTCG contract & APCA/WCAG contrast tests (`test/`).
+- [x] Create `packages/tokens/` (`@pact-design/tokens`) with centralized token builders (`src/builders/`), pure W3C DTCG 2025.10 JSON emitter (`scripts/build.ts`), typed isomorphic `utils/`, and automated DTCG contract & APCA/WCAG contrast tests (`test/`).
 - [x] Convert root `package.json` to `"private": true`, keeping only root orchestration scripts and shared lint/tooling `devDependencies`.
 - [x] Update `pnpm-workspace.yaml` to include `site` and `packages/*`, and enforce strict pnpm linking in `.npmrc`.
 - [x] Create `packages/styles/` (`@pact-design/styles`) compiling `@pact-design/tokens` DTCG JSON via Style Dictionary v5 + Lightning CSS into Primer-style CSS token/theme files, 28 component stylesheets, `./css` & `./css/layered` bundles, and the `./uno` preset.
