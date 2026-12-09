@@ -5,8 +5,8 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { globalColor } from '../src/global/color.ts'
 import { colorValueToCss } from '../utils/color.js'
-import { evaluateWCAG } from '../utils/contrast.js'
-import { flatten, resolveValue } from '../utils/token.js'
+import { evaluateContrast } from '../utils/contrast.js'
+import { flattenTokenFiles, resolveTokenValue } from '../utils/token.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -35,7 +35,7 @@ function loadEmittedJsonFiles() {
 function resolveColorCss(tokenId, flatTokens) {
   const token = flatTokens.get(tokenId)
   assert.ok(token, `Missing token "${tokenId}"`)
-  return colorValueToCss(resolveValue(token.node.$value, flatTokens, [tokenId]))
+  return colorValueToCss(resolveTokenValue(token.node.$value, flatTokens, [tokenId]))
 }
 
 const SEMANTIC_ROLES = [
@@ -68,8 +68,8 @@ const SURFACE_TOKENS = [
 ]
 
 const files = loadEmittedJsonFiles()
-const lightTokens = flatten(files, 'light').tokens
-const darkTokens = flatten(files, 'dark').tokens
+const lightTokens = flattenTokenFiles(files, 'light').tokens
+const darkTokens = flattenTokenFiles(files, 'dark').tokens
 
 describe('Global Color Scale Midpoint (600) Contrast Audit (DTCG JSON)', () => {
   const palettes = Object.entries(globalColor).filter(
@@ -80,7 +80,7 @@ describe('Global Color Scale Midpoint (600) Contrast Audit (DTCG JSON)', () => {
     const tokenId = `pd.global.color.${paletteName}.600`
     it(`${tokenId} passes APCA |Lc| >= 60 and WCAG >= 4.5:1 against #ffffff`, () => {
       const cssColor = resolveColorCss(tokenId, lightTokens)
-      const res = evaluateWCAG(cssColor, '#ffffff', 4.5, 60)
+      const res = evaluateContrast(cssColor, '#ffffff', 4.5, 60)
       assert.ok(
         res.passesTarget && res.passesWcag,
         `${tokenId} (${cssColor}) failed on #ffffff: APCA Lc=${res.lc} (min |60|), WCAG=${res.ratio}:1 (min 4.5:1)`
@@ -108,7 +108,7 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
           const bgColor = resolveColorCss(bgId, tokenMap)
           for (const { textId, minLc, minRatio } of textRules) {
             const txtColor = resolveColorCss(textId, tokenMap)
-            const res = evaluateWCAG(txtColor, bgColor, minRatio, minLc)
+            const res = evaluateContrast(txtColor, bgColor, minRatio, minLc)
             assert.ok(
               res.passesTarget && res.passesWcag,
               `[${themeName}] ${textId} (${txtColor}) on ${bgId} (${bgColor}) failed: APCA |Lc|=${res.absLc} (min ${minLc}), WCAG=${res.ratio}:1 (min ${minRatio}:1)`
@@ -129,7 +129,7 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
 
           for (const bgId of bgIds) {
             const bgColor = resolveColorCss(bgId, tokenMap)
-            const res = evaluateWCAG(onColor, bgColor, 4.5, 60)
+            const res = evaluateContrast(onColor, bgColor, 4.5, 60)
             assert.ok(
               res.passesTarget && res.passesWcag,
               `[${themeName}] ${onId} (${onColor}) on ${bgId} (${bgColor}) failed: APCA |Lc|=${res.absLc} (min 60), WCAG=${res.ratio}:1 (min 4.5:1)`
@@ -147,13 +147,13 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
           const vividColor = resolveColorCss(vividId, tokenMap)
           const onColor = resolveColorCss(onId, tokenMap)
 
-          const onVivid = evaluateWCAG(onColor, vividColor, 4.5, 60)
+          const onVivid = evaluateContrast(onColor, vividColor, 4.5, 60)
           assert.ok(
             onVivid.passesTarget && onVivid.passesWcag,
             `[${themeName}] ${onId} (${onColor}) on ${vividId} (${vividColor}) failed: APCA |Lc|=${onVivid.absLc} (min 60), WCAG=${onVivid.ratio}:1 (min 4.5:1)`
           )
 
-          const onLayer1 = evaluateWCAG(vividColor, layer1Color, 3.0, 0)
+          const onLayer1 = evaluateContrast(vividColor, layer1Color, 3.0, 0)
           assert.ok(
             onLayer1.passesWcag,
             `[${themeName}] ${vividId} (${vividColor}) on pd.system.color.surface.layer-1.$root (${layer1Color}) failed: WCAG=${onLayer1.ratio}:1 (min 3.0:1)`
@@ -175,14 +175,14 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
 
           for (const subtleBgId of subtleBgIds) {
             const subtleBgColor = resolveColorCss(subtleBgId, tokenMap)
-            const onSubtleRes = evaluateWCAG(onSubtleColor, subtleBgColor, 4.5, 60)
+            const onSubtleRes = evaluateContrast(onSubtleColor, subtleBgColor, 4.5, 60)
             assert.ok(
               onSubtleRes.passesTarget && onSubtleRes.passesWcag,
               `[${themeName}] ${onSubtleId} (${onSubtleColor}) on ${subtleBgId} (${subtleBgColor}) failed: APCA |Lc|=${onSubtleRes.absLc} (min 60), WCAG=${onSubtleRes.ratio}:1 (min 4.5:1)`
             )
           }
 
-          const onLayer2Res = evaluateWCAG(onSubtleColor, layer2Color, 4.5, 60)
+          const onLayer2Res = evaluateContrast(onSubtleColor, layer2Color, 4.5, 60)
           assert.ok(
             onLayer2Res.passesTarget && onLayer2Res.passesWcag,
             `[${themeName}] ${onSubtleId} (${onSubtleColor}) on pd.system.color.surface.layer-2.$root (${layer2Color}) failed: APCA |Lc|=${onLayer2Res.absLc} (min 60), WCAG=${onLayer2Res.ratio}:1 (min 4.5:1)`
@@ -204,13 +204,13 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
           for (const textId of textIds) {
             const textColor = resolveColorCss(textId, tokenMap)
 
-            const onLayer1 = evaluateWCAG(textColor, layer1Color, 4.5, 60)
+            const onLayer1 = evaluateContrast(textColor, layer1Color, 4.5, 60)
             assert.ok(
               onLayer1.passesTarget && onLayer1.passesWcag,
               `[${themeName}] ${textId} (${textColor}) on pd.system.color.surface.layer-1.$root (${layer1Color}) failed: APCA |Lc|=${onLayer1.absLc} (min 60), WCAG=${onLayer1.ratio}:1 (min 4.5:1)`
             )
 
-            const onLayer2Hover = evaluateWCAG(textColor, layer2HoverColor, 4.5, 45)
+            const onLayer2Hover = evaluateContrast(textColor, layer2HoverColor, 4.5, 45)
             assert.ok(
               onLayer2Hover.passesTarget && onLayer2Hover.passesWcag,
               `[${themeName}] ${textId} (${textColor}) on pd.system.color.surface.layer-2.hover (${layer2HoverColor}) failed: APCA |Lc|=${onLayer2Hover.absLc} (min 45), WCAG=${onLayer2Hover.ratio}:1 (min 4.5:1)`
@@ -222,7 +222,7 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
       it('maintains non-text contrast for strong borders, semantic strong borders, and focus rings on layer-2', () => {
         const layer2Color = resolveColorCss('pd.system.color.surface.layer-2.$root', tokenMap)
         const neutralStrong = resolveColorCss('pd.system.color.border.strong', tokenMap)
-        const neutralRes = evaluateWCAG(neutralStrong, layer2Color, 3.0, 45)
+        const neutralRes = evaluateContrast(neutralStrong, layer2Color, 3.0, 45)
         assert.ok(
           neutralRes.passesTarget && neutralRes.passesWcag,
           `[${themeName}] pd.system.color.border.strong (${neutralStrong}) on pd.system.color.surface.layer-2.$root (${layer2Color}) failed: APCA |Lc|=${neutralRes.absLc} (min 45), WCAG=${neutralRes.ratio}:1 (min 3.0:1)`
@@ -236,7 +236,7 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
 
         for (const borderId of semanticBorderIds) {
           const borderColor = resolveColorCss(borderId, tokenMap)
-          const res = evaluateWCAG(borderColor, layer2Color, 3.0, 45)
+          const res = evaluateContrast(borderColor, layer2Color, 3.0, 45)
           assert.ok(
             res.passesTarget && res.passesWcag,
             `[${themeName}] ${borderId} (${borderColor}) on pd.system.color.surface.layer-2.$root (${layer2Color}) failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`

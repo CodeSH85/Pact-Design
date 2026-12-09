@@ -1,7 +1,6 @@
-import { refMap } from '../factory.ts'
-import type { GlobalRefPath } from '../global/index.ts'
+import { globalRefs } from '../global/index.ts'
 
-export const systemRadius = refMap('dimension', {
+export const systemRadius = globalRefs.refDimensionMap({
   none: 'pd.global.radius.00',
   '2xs': 'pd.global.radius.01',
   xs: 'pd.global.radius.02',
@@ -11,4 +10,4 @@ export const systemRadius = refMap('dimension', {
   xl: 'pd.global.radius.06',
   '2xl': 'pd.global.radius.07',
   full: 'pd.global.radius.full'
-} as const satisfies Record<string, GlobalRefPath<'dimension'>>)
+})

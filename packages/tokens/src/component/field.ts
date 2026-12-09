@@ -1,39 +1,42 @@
-import { colorMap, colorRef, controlGeometry, shadowMap } from './helpers.ts'
+import { buildControlGeometry } from '../builders/presets.ts'
+import { foundationRefs } from '../system/index.ts'
+
+const { refColor, refColorMap, refShadowMap } = foundationRefs
 
 export const fieldTokens = {
-  ...controlGeometry(),
-  bg: colorMap({
+  ...buildControlGeometry(),
+  bg: refColorMap({
     $root: 'pd.system.color.surface.layer-1.$root',
     disabled: 'pd.system.color.surface.disabled'
   }),
   border: {
-    $root: colorRef('pd.system.color.border.$root'),
-    hover: colorRef('pd.system.color.border.strong'),
-    focus: colorRef('pd.system.color.border.focus.$root'),
-    invalid: colorMap({
+    $root: refColor('pd.system.color.border.$root'),
+    hover: refColor('pd.system.color.border.strong'),
+    focus: refColor('pd.system.color.border.focus.$root'),
+    invalid: refColorMap({
       $root: 'pd.system.color.danger.border.strong',
       hover: 'pd.system.color.danger.text.strong',
       focus: 'pd.system.color.border.focus.danger'
     }),
-    disabled: colorRef('pd.system.color.border.subtle')
+    disabled: refColor('pd.system.color.border.subtle')
   },
-  shadow: shadowMap({
+  shadow: refShadowMap({
     focus: 'pd.system.elevation.focus.$root',
     'invalid-focus': 'pd.system.elevation.focus.danger'
   }),
-  text: colorMap({
+  text: refColorMap({
     $root: 'pd.system.color.fg.$root',
     placeholder: 'pd.system.color.fg.subtle',
     disabled: 'pd.system.color.fg.disabled',
     muted: 'pd.system.color.fg.subtle'
   }),
   label: {
-    text: colorRef('pd.system.color.fg.$root')
+    text: refColor('pd.system.color.fg.$root')
   },
   description: {
-    text: colorRef('pd.system.color.fg.subtle')
+    text: refColor('pd.system.color.fg.subtle')
   },
   error: {
-    text: colorRef('pd.system.color.danger.text.$root')
+    text: refColor('pd.system.color.danger.text.$root')
   }
 } as const

@@ -1,4 +1,4 @@
-import { formatValue, refOf } from '@pact-design/tokens/utils/token.js'
+import { formatTokenValue, parseTokenRef } from '@pact-design/tokens/utils/token.js'
 import {
   TokenCodeChip,
   TokenSpecCell,
@@ -37,7 +37,7 @@ export function TypographyStylesDemo() {
               <TokenCodeChip tokenId={t.id} label={displayPath(t)} />
             </TokenSpecCell>
             <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-              {formatValue('typography', val(t.id) ?? {})}
+              {formatTokenValue('typography', val(t.id) ?? {})}
             </TokenSpecCell>
             <TokenSpecCell>
               <div style={fontStyle(t.id)} className="text-fg truncate max-w-16rem sm:max-w-26rem">
@@ -142,7 +142,7 @@ export function TypographyWeightsDemo() {
                 <TokenCodeChip tokenId={t.id} label={displayPath(t)} />
               </TokenSpecCell>
               <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-                {refOf(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
+                {parseTokenRef(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
               </TokenSpecCell>
               <TokenSpecCell className="text-mono-xs tabular-nums text-fg-muted">
                 {String(val(t.id) ?? '')}

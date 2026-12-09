@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { colorValueToHex, colorValueToOklch } from '@pact-design/tokens/utils/color.js'
-import { apcaContrast, contrast, readableOn } from '@pact-design/tokens/utils/contrast.js'
-import { formatValue, refOf } from '@pact-design/tokens/utils/token.js'
+import { calculateAPCA, calculateContrast, pickReadableTextColor } from '@pact-design/tokens/utils/contrast.js'
+import { formatTokenValue, parseTokenRef } from '@pact-design/tokens/utils/token.js'
 import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
 import type { ContrastMode, Token } from '../../types/tokens'
 import {
@@ -146,7 +146,7 @@ export function ColorSurfaceDemo() {
               </nav>
             </div>
             <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-2 text-fg-subtle border-sm border-subtle truncate max-w-full">
-              surface.layer-1 ({formatValue('color', val(bgL1Id))})
+              surface.layer-1 ({formatTokenValue('color', val(bgL1Id))})
             </code>
           </header>
 
@@ -189,7 +189,7 @@ export function ColorSurfaceDemo() {
                   底層畫布 Workspace Base
                 </strong>
                 <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg-subtle border-sm border-subtle truncate max-w-full">
-                  surface.base ({formatValue('color', val(bgBaseId))})
+                  surface.base ({formatTokenValue('color', val(bgBaseId))})
                 </code>
               </div>
 
@@ -212,7 +212,7 @@ export function ColorSurfaceDemo() {
                     </div>
                   </div>
                   <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg-subtle border-sm border-subtle">
-                    surface.layer-2 ({formatValue('color', val(bgL2Id))})
+                    surface.layer-2 ({formatTokenValue('color', val(bgL2Id))})
                   </code>
                 </div>
 
@@ -234,7 +234,7 @@ export function ColorSurfaceDemo() {
                     </code>
                   </div>
                   <div className="text-caption-md text-fg-subtle">
-                    表面亮度為 {formatValue('color', val(bgElevId))}，透過陰影與邊框拉開空間層次。
+                    表面亮度為 {formatTokenValue('color', val(bgElevId))}，透過陰影與邊框拉開空間層次。
                   </div>
                 </div>
               </div>
@@ -249,7 +249,7 @@ export function ColorSurfaceDemo() {
           const last = leafName(t)
           const isElevated = last.includes('elevated')
           const isBackdrop = last === 'backdrop'
-          const fg = readableOn(val(t.id))
+          const fg = pickReadableTextColor(val(t.id))
           return (
             <button
               key={t.id}
@@ -261,7 +261,7 @@ export function ColorSurfaceDemo() {
             >
               <strong className="text-label-sm">{displayPath(t)}</strong>
               <span className="text-mono-xs opacity-85">
-                {formatValue('color', val(t.id))} → {refOf(t.node.$value) ?? '自訂值'}
+                {formatTokenValue('color', val(t.id))} → {parseTokenRef(t.node.$value) ?? '自訂值'}
               </span>
               {isElevated && (
                 <span className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg border-sm border-subtle">
@@ -296,7 +296,7 @@ export function ColorSurfaceDemo() {
               >
                 <strong className="text-label-sm">{displayPath(t)}</strong>
                 <span className="text-mono-xs text-fg-subtle">
-                  {formatValue('color', val(t.id))} → {refOf(t.node.$value) ?? '自訂值'}
+                  {formatTokenValue('color', val(t.id))} → {parseTokenRef(t.node.$value) ?? '自訂值'}
                 </span>
                 {txtPrimaryId && (
                   <ContrastBadge txtVal={val(txtPrimaryId)} bgVal={val(t.id)} />
@@ -382,7 +382,7 @@ export function ColorTextBorderDemo() {
           >
             <strong className="text-label-sm">{displayPath(t)}</strong>
             <span className="text-mono-xs opacity-85">
-              {formatValue('color', val(t.id))} → {refOf(t.node.$value) ?? '自訂值'}
+              {formatTokenValue('color', val(t.id))} → {parseTokenRef(t.node.$value) ?? '自訂值'}
             </span>
             {bgL2Id && <ContrastBadge txtVal={val(t.id)} bgVal={val(bgL2Id)} />}
           </button>
@@ -398,7 +398,7 @@ export function ColorTextBorderDemo() {
           >
             <strong className="text-label-sm">{displayPath(t)}</strong>
             <span className="text-mono-xs text-fg-subtle">
-              {formatValue('color', val(t.id))} → {refOf(t.node.$value) ?? '自訂值'}
+              {formatTokenValue('color', val(t.id))} → {parseTokenRef(t.node.$value) ?? '自訂值'}
             </span>
             {bgL2Id && <ContrastBadge txtVal={val(t.id)} bgVal={val(bgL2Id)} />}
           </button>
@@ -435,7 +435,7 @@ export function ColorSemanticDemo() {
             >
               <strong className="text-label-md">{leafName(bg)}</strong>
               <span className="text-mono-xs opacity-90">
-                {formatValue('color', val(bg.id))} → {refOf(bg.node.$value) ?? '自訂值'}
+                {formatTokenValue('color', val(bg.id))} → {parseTokenRef(bg.node.$value) ?? '自訂值'}
               </span>
               <span
                 onClick={(e) => {
@@ -445,7 +445,7 @@ export function ColorSemanticDemo() {
                 title={`點擊複製 ${cssVarExpr(on.id)}`}
                 className="text-mono-xs opacity-90 underline decoration-dotted w-fit"
               >
-                on-{leafName(bg)} → {refOf(on.node.$value) ?? formatValue('color', val(on.id))}
+                on-{leafName(bg)} → {parseTokenRef(on.node.$value) ?? formatTokenValue('color', val(on.id))}
               </span>
               {(hover || active) && (
                 <div className="flex flex-wrap gap-2xs pt-3xs">
@@ -459,7 +459,7 @@ export function ColorSemanticDemo() {
                       style={{ background: v(hover.id), color: v(on.id) }}
                       className="px-2xs py-3xs rounded-2xs text-mono-xs border-sm border-white/20"
                     >
-                      strong · {(refOf(hover.node.$value) ?? '').split('.').at(-1)}
+                      strong · {(parseTokenRef(hover.node.$value) ?? '').split('.').at(-1)}
                     </span>
                   )}
                   {active && (
@@ -472,7 +472,7 @@ export function ColorSemanticDemo() {
                       style={{ background: v(active.id), color: v(on.id) }}
                       className="px-2xs py-3xs rounded-2xs text-mono-xs border-sm border-white/20"
                     >
-                      stronger · {(refOf(active.node.$value) ?? '').split('.').at(-1)}
+                      stronger · {(parseTokenRef(active.node.$value) ?? '').split('.').at(-1)}
                     </span>
                   )}
                 </div>
@@ -509,7 +509,7 @@ export function ColorSemanticDemo() {
                   >
                     <strong className="text-label-md">{name}.subtle</strong>
                     <span className="text-mono-xs">
-                      bg → {refOf(subtle.node.$value) ?? formatValue('color', val(subtle.id))}
+                      bg → {parseTokenRef(subtle.node.$value) ?? formatTokenValue('color', val(subtle.id))}
                     </span>
                     <span
                       onClick={(e) => {
@@ -519,7 +519,7 @@ export function ColorSemanticDemo() {
                       title={`點擊複製 ${cssVarExpr(onSubtle.id)}`}
                       className="text-mono-xs underline decoration-dotted w-fit"
                     >
-                      text → {refOf(onSubtle.node.$value) ?? formatValue('color', val(onSubtle.id))}
+                      text → {parseTokenRef(onSubtle.node.$value) ?? formatTokenValue('color', val(onSubtle.id))}
                     </span>
                     {border && (
                       <span
@@ -530,7 +530,7 @@ export function ColorSemanticDemo() {
                         title={`點擊複製 ${cssVarExpr(border.id)}`}
                         className="text-mono-xs underline decoration-dotted w-fit"
                       >
-                        border → {refOf(border.node.$value) ?? formatValue('color', val(border.id))}
+                        border → {parseTokenRef(border.node.$value) ?? formatTokenValue('color', val(border.id))}
                       </span>
                     )}
                     <ContrastBadge txtVal={val(onSubtle.id)} bgVal={val(subtle.id)} />
@@ -567,7 +567,7 @@ export function ColorSemanticDemo() {
                       {name}.text · Link &amp; Icon
                     </strong>
                     <span className="text-mono-xs text-fg-subtle">
-                      text → {refOf(text.node.$value) ?? formatValue('color', val(text.id))}
+                      text → {parseTokenRef(text.node.$value) ?? formatTokenValue('color', val(text.id))}
                     </span>
                     {borderStrong && (
                       <span
@@ -578,7 +578,7 @@ export function ColorSemanticDemo() {
                         title={`點擊複製 ${cssVarExpr(borderStrong.id)}`}
                         className="text-mono-xs text-fg-subtle underline decoration-dotted w-fit"
                       >
-                        border.strong → {refOf(borderStrong.node.$value) ?? formatValue('color', val(borderStrong.id))}
+                        border.strong → {parseTokenRef(borderStrong.node.$value) ?? formatTokenValue('color', val(borderStrong.id))}
                       </span>
                     )}
                     {bgL1Id && <ContrastBadge txtVal={val(text.id)} bgVal={val(bgL1Id)} />}
@@ -596,7 +596,7 @@ export function ColorGlobalPaletteDemo() {
   const { cleanPath, displayPath, inFile, val, v } = useTokenCatalogData()
   const [contrastMode, setContrastMode] = useState<ContrastMode>('lc-white')
 
-  const rawColors = inFile('color').filter((t) => t.type === 'color' && !refOf(t.node.$value))
+  const rawColors = inFile('color').filter((t) => t.type === 'color' && !parseTokenRef(t.node.$value))
   const colorGroups = new Map<string, Token[]>()
   for (const t of rawColors) {
     const key = cleanPath(t).slice(0, -1).join('.')
@@ -660,9 +660,9 @@ export function ColorGlobalPaletteDemo() {
                   const value = val(t.id)
                   const hex = colorValueToHex(value)
                   const [L, C, H] = colorValueToOklch(value)
-                  const lcWhite = Math.abs(apcaContrast(value, '#ffffff'))
-                  const lcBlack = Math.abs(apcaContrast(value, '#000000'))
-                  const ratio = contrast(value, '#ffffff')
+                  const lcWhite = Math.abs(calculateAPCA(value, '#ffffff'))
+                  const lcBlack = Math.abs(calculateAPCA(value, '#000000'))
+                  const ratio = calculateContrast(value, '#ffffff')
                   const contrastLabel =
                     contrastMode === 'lc-white'
                       ? `Lc ${lcWhite.toFixed(0)}`
@@ -681,7 +681,7 @@ export function ColorGlobalPaletteDemo() {
                       title={`${cssVarExpr(t.id)}\nOKLCH: ${L.toFixed(3)} ${C.toFixed(3)} ${Math.round(H)}\nHEX: ${hex}\nAPCA vs #fff: Lc ${lcWhite.toFixed(1)} (${ratio.toFixed(2)}:1) · vs #000: Lc ${lcBlack.toFixed(1)}`}
                       style={{
                         background: v(t.id),
-                        color: readableOn(value)
+                        color: pickReadableTextColor(value)
                       }}
                       className="flex flex-col justify-between min-h-16 p-2xs rounded-2xs border-sm border-black/10 text-left cursor-pointer transition-transform hover:-translate-y-1px text-mono-xs leading-tight"
                     >
@@ -708,12 +708,12 @@ export function ColorGlobalPaletteDemo() {
                   title={`點擊複製 ${cssVarExpr(t.id)}`}
                   style={{
                     background: v(t.id),
-                    color: readableOn(val(t.id))
+                    color: pickReadableTextColor(val(t.id))
                   }}
                   className="flex flex-col items-start px-sm py-xs rounded-2xs border-sm border-default cursor-pointer text-mono-xs transition-transform hover:-translate-y-1px"
                 >
                   <strong>{displayPath(t)}</strong>
-                  <span className="opacity-85">{formatValue('color', val(t.id))}</span>
+                  <span className="opacity-85">{formatTokenValue('color', val(t.id))}</span>
                 </button>
               ))}
             </div>
@@ -769,7 +769,7 @@ export function OpacityTokensDemo() {
                   {String(rawVal ?? '')} ({pct})
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-                  {refOf(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
+                  {parseTokenRef(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
                 </TokenSpecCell>
                 <TokenSpecCell className="text-body-sm text-fg-muted">
                   {OPACITY_ROLE_LABELS[key] ?? '—'}

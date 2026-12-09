@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { tokens } from '../src/index.ts'
-import { collectThemedPaths, resolveTheme } from '../utils/theme.js'
+import { splitThemeModes } from '../utils/theme.js'
 import { stringifyTokens } from '../utils/token.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -28,13 +28,14 @@ function emitTier(tier: 'global' | 'system' | 'component', tierTree: Record<stri
   for (const [domain, domainTree] of Object.entries(tierTree)) {
     const fileStem = tier === 'component' ? domain : (DOMAIN_TO_FILENAME[domain] ?? domain)
     const wrapped = { pd: { [tier]: { [domain]: domainTree } } }
-    const themedPaths = collectThemedPaths(wrapped)
+    const { base, light, dark } = splitThemeModes(wrapped)
 
-    if (themedPaths.size > 0) {
-      writeJsonFile(path.join(tierDir, `${fileStem}.light.json`), resolveTheme(wrapped, 'light'))
-      writeJsonFile(path.join(tierDir, `${fileStem}.dark.json`), resolveTheme(wrapped, 'dark'))
-    } else {
-      writeJsonFile(path.join(tierDir, `${fileStem}.json`), wrapped)
+    if (base) {
+      writeJsonFile(path.join(tierDir, `${fileStem}.json`), base)
+    }
+    if (light && dark) {
+      writeJsonFile(path.join(tierDir, `${fileStem}.light.json`), light)
+      writeJsonFile(path.join(tierDir, `${fileStem}.dark.json`), dark)
     }
   }
 }

@@ -1,7 +1,6 @@
-import { refMap } from '../factory.ts'
-import type { GlobalRefPath } from '../global/index.ts'
+import { globalRefs } from '../global/index.ts'
 
-export const systemSpacing = refMap('dimension', {
+export const systemSpacing = globalRefs.refDimensionMap({
   none: 'pd.global.spacing.00',
   '3xs': 'pd.global.spacing.01',
   '2xs': 'pd.global.spacing.02',
@@ -14,4 +13,4 @@ export const systemSpacing = refMap('dimension', {
   '3xl': 'pd.global.spacing.09',
   '4xl': 'pd.global.spacing.10',
   '5xl': 'pd.global.spacing.12'
-} as const satisfies Record<string, GlobalRefPath<'dimension'>>)
+})

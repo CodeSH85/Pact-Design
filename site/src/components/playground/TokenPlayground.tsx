@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { clone, same } from '@pact-design/tokens/utils/helper.js'
+import { deepCloneJson, isJsonEqual } from '@pact-design/tokens/utils/helper.js'
 import * as T from '@pact-design/tokens/utils/token.js'
 import { loadTokenCatalog } from '../../utils/tokens-loader'
 import {
@@ -30,8 +30,8 @@ import type {
 type ActiveModalType = 'css' | 'issues' | 'reset' | null
 
 export function TokenPlayground() {
-  const [files, setFiles] = useState<TokenFiles>(() => clone(loadTokenCatalog().files))
-  const [original] = useState<TokenFiles>(() => clone(loadTokenCatalog().files))
+  const [files, setFiles] = useState<TokenFiles>(() => deepCloneJson(loadTokenCatalog().files))
+  const [original] = useState<TokenFiles>(() => deepCloneJson(loadTokenCatalog().files))
   const [revision, setRevision] = useState<number>(0)
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
@@ -91,21 +91,21 @@ export function TokenPlayground() {
       return { light: new Map(), dark: new Map() }
     }
     return {
-      light: T.flatten(original, 'light').tokens,
-      dark: T.flatten(original, 'dark').tokens
+      light: T.flattenTokenFiles(original, 'light').tokens,
+      dark: T.flattenTokenFiles(original, 'dark').tokens
     }
   }, [original])
 
   const derived = useMemo(() => {
     // revision triggers recomputation when token nodes are mutated in place
     void revision
-    const lightFlat = T.flatten(files, 'light')
-    const darkFlat = T.flatten(files, 'dark')
+    const lightFlat = T.flattenTokenFiles(files, 'light')
+    const darkFlat = T.flattenTokenFiles(files, 'dark')
     const activeFlat = theme === 'dark' ? darkFlat : lightFlat
 
     const parityIssues: TokenIssue[] = []
     for (const t of lightFlat.tokens.values()) {
-      if (T.themeOf(t.file) === 'light' && !darkFlat.tokens.has(t.id)) {
+      if (T.getThemeFromPath(t.file) === 'light' && !darkFlat.tokens.has(t.id)) {
         parityIssues.push({
           id: t.id,
           file: t.file,
@@ -114,7 +114,7 @@ export function TokenPlayground() {
       }
     }
     for (const t of darkFlat.tokens.values()) {
-      if (T.themeOf(t.file) === 'dark' && !lightFlat.tokens.has(t.id)) {
+      if (T.getThemeFromPath(t.file) === 'dark' && !lightFlat.tokens.has(t.id)) {
         parityIssues.push({
           id: t.id,
           file: t.file,
@@ -126,14 +126,14 @@ export function TokenPlayground() {
     const tokens = activeFlat.tokens
     const originalTokens = originalTokensByTheme[theme] ?? new Map<string, Token>()
     const issues = [...activeFlat.issues, ...parityIssues]
-    const usage = T.buildUsage(tokens)
+    const usage = T.buildTokenUsageMap(tokens)
     const resolved = new Map<string, ResolvedTokenEntry>(
-      [...tokens.values()].map((t) => [t.id, T.tryResolve(t, tokens)])
+      [...tokens.values()].map((t) => [t.id, T.tryResolveToken(t, tokens)])
     )
-    const { css, errors } = T.buildCss(lightFlat.tokens, darkFlat.tokens)
+    const { css, errors } = T.buildPreviewCss(lightFlat.tokens, darkFlat.tokens)
     const errorsById = new Map<string, string>(errors.map((e) => [e.id, e.message]))
 
-    const dirtyFilesList = Object.keys(files).filter((f) => !same(files[f], original[f]))
+    const dirtyFilesList = Object.keys(files).filter((f) => !isJsonEqual(files[f], original[f]))
     const allIssues: TokenIssue[] = [
       ...issues,
       ...errors
@@ -182,12 +182,12 @@ export function TokenPlayground() {
     if (!token) return
     setSidebarCollapsed(false)
     setMobilePane('editor')
-    setCategory(T.categoryOf(token.file))
-    setLevel((prevLevel) => (prevLevel !== 'all' && prevLevel !== T.levelOf(token.file) ? 'all' : prevLevel))
+    setCategory(T.getCategoryFromPath(token.file))
+    setLevel((prevLevel) => (prevLevel !== 'all' && prevLevel !== T.getTierFromPath(token.file) ? 'all' : prevLevel))
     setQuery((prevQuery) => {
       if (!prevQuery) return ''
       const q = prevQuery.toLowerCase()
-      const matches = token.id.toLowerCase().includes(q) || T.cssName(token.path).includes(q)
+      const matches = token.id.toLowerCase().includes(q) || T.toCssVarName(token.path).includes(q)
       return matches ? prevQuery : ''
     })
     const parent = token.path.slice(0, -1).join('.')
@@ -223,7 +223,7 @@ export function TokenPlayground() {
   }, [])
 
   const confirmResetAll = useCallback(() => {
-    setFiles(clone(original))
+    setFiles(deepCloneJson(original))
     setRevision((r) => r + 1)
     setActiveModal(null)
     showToast('已重設所有變更')
@@ -260,7 +260,7 @@ export function TokenPlayground() {
   useEffect(() => {
     const fileKeys = Object.keys(files)
     if (!fileKeys.length) return
-    const cats = [...new Set(fileKeys.map(T.categoryOf))].sort((a, b) => {
+    const cats = [...new Set(fileKeys.map(T.getCategoryFromPath))].sort((a, b) => {
       const ia = CATEGORY_ORDER.indexOf(a)
       const ib = CATEGORY_ORDER.indexOf(b)
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b)

@@ -1,6 +1,17 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
-import { apcaContrast, apcaLevel, contrast, wcagLevel } from '@pact-design/tokens/utils/contrast.js'
-import { categoryOf, cssName, formatValue, toPx, tryResolve } from '@pact-design/tokens/utils/token.js'
+import {
+  calculateAPCA,
+  calculateContrast,
+  getApcaLevel,
+  getWcagLevel
+} from '@pact-design/tokens/utils/contrast.js'
+import {
+  dimensionToPx,
+  formatTokenValue,
+  getCategoryFromPath,
+  toCssVarName,
+  tryResolveToken
+} from '@pact-design/tokens/utils/token.js'
 import { toast } from '@pact-design/react'
 import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { StatusPill, type StatusPillTone } from '../ui/StatusPill'
@@ -48,7 +59,7 @@ function getResolvedMap(theme: ThemeMode, tokens: Map<string, Token>): Map<strin
   const cached = resolvedCache[theme]
   if (cached) return cached
   const map = new Map<string, ResolvedTokenEntry>(
-    [...tokens.values()].map((t) => [t.id, tryResolve(t, tokens)])
+    [...tokens.values()].map((t) => [t.id, tryResolveToken(t, tokens)])
   )
   resolvedCache[theme] = map
   return map
@@ -67,9 +78,9 @@ export function useTokenCatalogData() {
     const pick = (...ids: string[]): string | undefined => ids.find(has)
     const val = (id?: string): TokenValue | undefined => (id ? resolved.get(id)?.value : undefined)
     const v = (id?: string, fallback = ''): string =>
-      has(id) ? `var(${cssName(id)}${fallback ? `, ${fallback}` : ''})` : fallback
+      has(id) ? `var(${toCssVarName(id)}${fallback ? `, ${fallback}` : ''})` : fallback
     const byType = (type: string): Token[] => all.filter((t) => t.type === type)
-    const inFile = (word: string): Token[] => all.filter((t) => categoryOf(t.file) === word)
+    const inFile = (word: string): Token[] => all.filter((t) => getCategoryFromPath(t.file) === word)
     const isSystem = (t: Token): boolean => t.path[1] === 'system'
     const cleanPath = (t: Token): string[] => t.path.filter((seg) => seg !== '$root')
     const displayPath = (t: Token): string => cleanPath(t).slice(2).join('.')
@@ -77,7 +88,7 @@ export function useTokenCatalogData() {
 
     const fontStyle = (id?: string): CSSProperties => {
       if (!has(id)) return {}
-      const n = cssName(id)
+      const n = toCssVarName(id)
       return {
         font: `var(${n})`,
         letterSpacing: `var(${n}-letter-spacing)`
@@ -122,13 +133,13 @@ export async function copyTokenText(text: string): Promise<void> {
 }
 
 export function cssVarExpr(tokenId: string): string {
-  return `var(${cssName(tokenId)})`
+  return `var(${toCssVarName(tokenId)})`
 }
 
 export function formatDimWithPx(value: TokenValue | undefined): string {
-  const raw = formatValue('dimension', value)
+  const raw = formatTokenValue('dimension', value)
   if (!raw) return ''
-  const pxNum = toPx(value)
+  const pxNum = dimensionToPx(value)
   if (typeof pxNum === 'number' && !Number.isNaN(pxNum)) {
     const rounded = Number.isInteger(pxNum) ? `${pxNum}px` : `${Number(pxNum.toFixed(2))}px`
     if (raw === rounded) return raw
@@ -138,7 +149,7 @@ export function formatDimWithPx(value: TokenValue | undefined): string {
 }
 
 export function formatMultiple(value: TokenValue | undefined, basePx = 8): string {
-  const pxNum = toPx(value)
+  const pxNum = dimensionToPx(value)
   if (typeof pxNum !== 'number' || Number.isNaN(pxNum) || pxNum === 0) return '—'
   const mult = pxNum / basePx
   if (mult < 0.25) return '—'
@@ -185,10 +196,10 @@ export interface ContrastBadgeProps {
 }
 
 export function ContrastBadge({ txtVal, bgVal }: ContrastBadgeProps) {
-  const lc = apcaContrast(txtVal, bgVal)
-  const apca = apcaLevel(lc)
-  const ratio = contrast(txtVal, bgVal)
-  const wcag = wcagLevel(ratio)
+  const lc = calculateAPCA(txtVal, bgVal)
+  const apca = getApcaLevel(lc)
+  const ratio = calculateContrast(txtVal, bgVal)
+  const wcag = getWcagLevel(ratio)
   const sign = lc > 0 ? `+${lc.toFixed(1)}` : lc.toFixed(1)
 
   return (

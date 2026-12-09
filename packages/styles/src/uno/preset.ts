@@ -1,4 +1,4 @@
-import { kebab } from '@pact-design/tokens/utils/helper.js'
+import { toKebabCase } from '@pact-design/tokens/utils/helper.js'
 import {
   normalizeTokenPath,
   resolveUnoRule,
@@ -86,7 +86,7 @@ function resolveBaseKey(rawPath: string[], keyFrom: UnoRule['keyFrom'] = 'catego
     case 'category-sub':
       return rest.slice(1).join('-')
     case 'sub-kebab':
-      return rest.map(kebab).join('-')
+      return rest.map(toKebabCase).join('-')
     case 'tier':
       return `${category}-${rest.join('-')}`
   }
@@ -132,7 +132,7 @@ export function extractUnoTheme(tokens: TokenMetaEntry[]): UnoTheme {
       if (rule.rawValue) {
         if (!token.value) {
           throw new Error(
-            `Token "${token.path.join('.')}" requires a resolved literal value in @pact-design/tokens/meta`
+            `Token "${token.path.join('.')}" requires a resolved literal value from @pact-design/tokens`
           )
         }
         value = token.value

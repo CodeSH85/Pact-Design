@@ -1,6 +1,6 @@
 import type { Dictionary, TransformedToken } from 'style-dictionary/types'
 import { createPropertyFormatter } from 'style-dictionary/utils'
-import { dimensionToCss, refOf, TYPOGRAPHY_PROPS, type CompositePropMeta } from '@pact-design/tokens/utils/token.js'
+import { dimensionToCss, parseTokenRef, TYPOGRAPHY_PROPS, type CompositePropMeta } from '@pact-design/tokens/utils/token.js'
 import { getTokenType, getTokenValue } from '../transforms/dtcg.ts'
 
 const COMPOSITE_SUBPROPS: Record<string, Record<string, CompositePropMeta>> = {
@@ -30,7 +30,7 @@ function sortNumericScales(tokens: TransformedToken[]): TransformedToken[] {
 }
 
 function lookupRefToken(rawVal: unknown, dictionary: Dictionary): TransformedToken | null {
-  const ref = refOf(rawVal)
+  const ref = parseTokenRef(rawVal)
   if (!ref) return null
   const found = ref.split('.').reduce<unknown>((acc, part) => {
     if (acc && typeof acc === 'object' && part in acc) {
@@ -54,13 +54,20 @@ function getAlphaExtension(token: TransformedToken): unknown {
   return ext?.['org.pact.alpha']
 }
 
-function resolveAlphaPercent(rawAlpha: unknown, dictionary: Dictionary): number {
+function formatAlphaPercentExpr(
+  rawAlpha: unknown,
+  dictionary: Dictionary,
+  outputReferences: boolean
+): string {
   const target = lookupRefToken(rawAlpha, dictionary)
+  if (outputReferences && target) {
+    return `calc(var(--${target.name}) * 100%)`
+  }
   const numeric = Number(target ? getTokenValue(target) : rawAlpha)
   if (Number.isNaN(numeric)) {
     throw new Error(`Invalid org.pact.alpha value "${String(rawAlpha)}"`)
   }
-  return Math.round(numeric * 100)
+  return `${Math.round(numeric * 100)}%`
 }
 
 export function formatTokenLines(
@@ -85,12 +92,12 @@ export function formatTokenLines(
     // Synthesize dynamic `color-mix(in oklch, ...)` for tokens carrying `org.pact.alpha`
     const alphaExt = getAlphaExtension(token)
     if (type === 'color' && alphaExt !== undefined) {
-      const pct = resolveAlphaPercent(alphaExt, dictionary)
+      const pctExpr = formatAlphaPercentExpr(alphaExt, dictionary, outputReferences)
       const aliasTarget = lookupRefToken(origVal, dictionary)
       const colorExpr = outputReferences && aliasTarget
         ? `var(--${aliasTarget.name})`
         : String(getTokenValue(token))
-      lines.push(`  --${token.name}: color-mix(in oklch, ${colorExpr} ${pct}%, transparent);`)
+      lines.push(`  --${token.name}: color-mix(in oklch, ${colorExpr} ${pctExpr}, transparent);`)
       continue
     }
 
@@ -206,13 +213,15 @@ export function buildTokenCssBundle(
   const systemBaseTokens = lightDictionary.allTokens.filter(
     (t) => t.path[1] === 'system' && !isThemedSourceFile(t)
   )
+  const componentBaseTokens = lightDictionary.allTokens.filter(
+    (t) => t.path[1] === 'component' && !isThemedSourceFile(t)
+  )
   const lightThemeTokens = lightDictionary.allTokens.filter(
-    (t) => t.path[1] === 'system' && isThemedSourceFile(t)
+    (t) => (t.path[1] === 'system' || t.path[1] === 'component') && isThemedSourceFile(t)
   )
   const darkThemeTokens = darkDictionary.allTokens.filter(
-    (t) => t.path[1] === 'system' && isThemedSourceFile(t)
+    (t) => (t.path[1] === 'system' || t.path[1] === 'component') && isThemedSourceFile(t)
   )
-  const componentTokens = lightDictionary.allTokens.filter((t) => t.path[1] === 'component')
 
   const globalLines = formatTokenLines(globalTokens, lightDictionary)
   const systemLines = formatTokenLines(systemBaseTokens, lightDictionary)
@@ -221,7 +230,7 @@ export function buildTokenCssBundle(
   const darkThemeLines = formatTokenLines(darkThemeTokens, darkDictionary).filter(
     (l) => !lightThemeLineSet.has(l.trim())
   )
-  const componentLines = formatTokenLines(componentTokens, lightDictionary)
+  const componentLines = formatTokenLines(componentBaseTokens, lightDictionary)
 
   const globalCss = `:root {\n${globalLines.join('\n')}\n}\n`
   const systemCss = `:root {\n${systemLines.join('\n')}\n}\n`

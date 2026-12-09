@@ -1,4 +1,4 @@
-import { oklchToHex } from '../utils/color.js'
+import { oklchToHex } from '../../utils/color.js'
 
 export type DtcgType =
   | 'color'
@@ -90,7 +90,9 @@ export type TypedTokenPath<T, TargetType extends DtcgType, Prefix extends string
         : never
 }[keyof T & string]
 
-export const oklch = (
+export type OklchTuple = readonly [number, number, number] | readonly [number, number, number, number]
+
+export const createOklchToken = (
   l: number,
   c: number,
   h: number,
@@ -105,37 +107,42 @@ export const oklch = (
   $type: 'color'
 })
 
-export const colorLiteral = (value: string): DtcgToken<'color', string> => ({
+export const createColorLiteralToken = (value: string): DtcgToken<'color', string> => ({
   $value: value,
   $type: 'color'
 })
 
-export const px = (value: number): DtcgToken<'dimension', DimensionValue> => ({
+export const createPxToken = (value: number): DtcgToken<'dimension', DimensionValue> => ({
   $value: { unit: 'px', value },
   $type: 'dimension'
 })
 
-export const rem = (value: number): DtcgToken<'dimension', DimensionValue> => ({
+export const createRemToken = (value: number): DtcgToken<'dimension', DimensionValue> => ({
   $value: { unit: 'rem', value },
   $type: 'dimension'
 })
 
-export const ms = (value: number): DtcgToken<'duration', DurationValue> => ({
+export const createEmToken = (value: number): DtcgToken<'dimension', DimensionValue> => ({
+  $value: { unit: 'em', value },
+  $type: 'dimension'
+})
+
+export const createMsToken = (value: number): DtcgToken<'duration', DurationValue> => ({
   $value: { unit: 'ms', value },
   $type: 'duration'
 })
 
-export const num = (value: number): DtcgToken<'number', number> => ({
+export const createNumberToken = (value: number): DtcgToken<'number', number> => ({
   $value: value,
   $type: 'number'
 })
 
-export const strokeStyle = (value: string): DtcgToken<'strokeStyle', string> => ({
+export const createStrokeStyleToken = (value: string): DtcgToken<'strokeStyle', string> => ({
   $value: value,
   $type: 'strokeStyle'
 })
 
-export const cubicBezier = (
+export const createCubicBezierToken = (
   x1: number,
   y1: number,
   x2: number,
@@ -145,27 +152,27 @@ export const cubicBezier = (
   $type: 'cubicBezier'
 })
 
-export const fontFamily = (...fonts: string[]): DtcgToken<'fontFamily', string[]> => ({
+export const createFontFamilyToken = (...fonts: string[]): DtcgToken<'fontFamily', string[]> => ({
   $value: fonts,
   $type: 'fontFamily'
 })
 
-export const fontWeight = (value: number): DtcgToken<'fontWeight', number> => ({
+export const createFontWeightToken = (value: number): DtcgToken<'fontWeight', number> => ({
   $value: value,
   $type: 'fontWeight'
 })
 
-export const typography = (value: TypographyValue): DtcgToken<'typography', TypographyValue> => ({
+export const createTypographyToken = (value: TypographyValue): DtcgToken<'typography', TypographyValue> => ({
   $value: value,
   $type: 'typography'
 })
 
-export const shadow = (value: ShadowValue): DtcgToken<'shadow', ShadowValue> => ({
+export const createShadowToken = (value: ShadowValue): DtcgToken<'shadow', ShadowValue> => ({
   $value: value,
   $type: 'shadow'
 })
 
-export function scale<K extends string, V, T>(
+export function buildTokenScale<K extends string, V, T>(
   entries: Record<K, V>,
   builder: (value: V, key: K) => T
 ): Record<K, T> {
@@ -174,15 +181,13 @@ export function scale<K extends string, V, T>(
   ) as Record<K, T>
 }
 
-export type OklchTuple = readonly [number, number, number] | readonly [number, number, number, number]
-
-export function oklchPalette<K extends string>(
+export function buildOklchPalette<K extends string>(
   stops: Record<K, OklchTuple>
 ): Record<K, DtcgToken<'color', OklchColorValue>> {
-  return scale(stops, (tuple) => oklch(tuple[0], tuple[1], tuple[2], tuple[3] ?? 1))
+  return buildTokenScale(stops, (tuple) => createOklchToken(tuple[0], tuple[1], tuple[2], tuple[3] ?? 1))
 }
 
-export function ref<T extends DtcgType, P extends string = string>(
+export function createTokenRef<T extends DtcgType, P extends string = string>(
   type: T,
   path: P,
   extensions?: Record<string, unknown>
@@ -197,16 +202,16 @@ export function ref<T extends DtcgType, P extends string = string>(
   return token
 }
 
-export function refMap<T extends DtcgType, K extends string, P extends string>(
+export function createTokenRefMap<T extends DtcgType, K extends string, P extends string>(
   type: T,
   entries: Record<K, P>
 ): Record<K, DtcgToken<T, `{${P}}`>> {
   return Object.fromEntries(
-    Object.entries(entries).map(([k, p]) => [k, ref(type, p as P)])
+    Object.entries(entries).map(([k, p]) => [k, createTokenRef(type, p as P)])
   ) as Record<K, DtcgToken<T, `{${P}}`>>
 }
 
-export function themed<T extends DtcgToken>(light: T, dark: T): ThemedToken<T> {
+export function createThemedToken<T extends DtcgToken>(light: T, dark: T): ThemedToken<T> {
   return {
     __themed: true,
     light,

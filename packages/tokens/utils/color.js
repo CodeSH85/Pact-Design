@@ -5,27 +5,27 @@
  */
 
 import chroma from 'chroma-js'
-import { clamp01, isFalsy, round } from './helper.js'
+import { clamp01, isNullish, round } from './helper.js'
 
 /**
  * Constructs a chroma Color object from any DTCG color token value, CSS string, or raw components.
- * @param {object} DTCGColorToken
+ * @param {unknown} dtcgColorToken
  */
-export function toColor(DTCGColorToken) {
-  if (!DTCGColorToken) return null
+export function parseChromaColor(dtcgColorToken) {
+  if (!dtcgColorToken) return null
 
-  if (typeof DTCGColorToken === 'object') {
-    if (DTCGColorToken.colorSpace && Array.isArray(DTCGColorToken.components)) {
-      return chroma(DTCGColorToken.components, DTCGColorToken.colorSpace)
+  if (typeof dtcgColorToken === 'object') {
+    if (dtcgColorToken.colorSpace && Array.isArray(dtcgColorToken.components)) {
+      return chroma(dtcgColorToken.components, dtcgColorToken.colorSpace)
     }
-    if (DTCGColorToken.hex) return chroma(DTCGColorToken.hex)
+    if (dtcgColorToken.hex) return chroma(dtcgColorToken.hex)
   }
-  return chroma(DTCGColorToken)
+  return chroma(dtcgColorToken)
 }
 
 /**
  * @returns {{ r:number, g:number, b:number, inGamut:boolean }} gamma-encoded sRGB in 0..1
- * */
+ */
 export function oklchToRgb(L, C, H) {
   try {
     const c = chroma([Number(L) || 0, Number(C) || 0, Number(H) || 0], 'oklch')
@@ -74,7 +74,7 @@ export function rgbToHex({ r, g, b }) {
  */
 export function oklchToHex(...args) {
   const [L, C, H] = args.length === 1 && Array.isArray(args[0]) ? args[0] : args
-  if (isFalsy(L) || isFalsy(C) || isFalsy(H)) return null
+  if (isNullish(L) || isNullish(C) || isNullish(H)) return null
   try {
     return chroma([Number(L), Number(C), Number(H)], 'oklch').hex()
   } catch {
@@ -84,9 +84,6 @@ export function oklchToHex(...args) {
 
 /**
  * Converts a HEX color string (e.g. "#f3f3f3") into a DTCG OKLCH color object.
- *
- * @param {string} hex - HEX color string
- * @returns {object|string} DTCG OKLCH color object
  */
 export function hexToOklch(hex) {
   if (typeof hex !== 'string' || !hex.startsWith('#')) {
@@ -110,12 +107,10 @@ export function hexToOklch(hex) {
 
 /**
  * Normalises any supported DTCG or CSS colour value to sRGB `{ r, g, b, a, inGamut }`.
- * Supports: hex strings, `oklch(...)` CSS strings, `rgb(...)` CSS strings,
- * and `{ colorSpace: 'oklch' | 'srgb', components, alpha, hex }` objects.
  */
 export function colorValueToRgb(value) {
   try {
-    const c = toColor(value)
+    const c = parseChromaColor(value)
     if (!c) return null
     const [r, g, b, a] = c.rgba()
     return {
@@ -136,7 +131,7 @@ export function colorValueToOklch(value) {
     return value.components.map(Number)
   }
   try {
-    const c = toColor(value)
+    const c = parseChromaColor(value)
     if (!c) return [0, 0, 0]
     const [L, C, H] = c.oklch()
     const validC = C < 0.0001 ? 0 : round(C)
@@ -165,7 +160,7 @@ export function colorValueToCss(value) {
 export function colorValueToHex(value) {
   if (value && typeof value === 'object' && value.hex) return value.hex
   try {
-    const c = toColor(value)
+    const c = parseChromaColor(value)
     return c ? c.hex() : '#000000'
   } catch {
     return '#000000'
@@ -173,7 +168,7 @@ export function colorValueToHex(value) {
 }
 
 /**
- * Extracts hex or CSS color string from a token value (handles both HEX strings & OKLCH token objects)
+ * Extracts hex or CSS color string from a token value (handles both HEX strings & OKLCH token objects).
  */
 export function getTokenColorString(value) {
   if (!value) return null

@@ -1,4 +1,4 @@
-import { kebab } from '@pact-design/tokens/utils/helper.js'
+import { toKebabCase } from '@pact-design/tokens/utils/helper.js'
 
 export type RolePaletteId =
   | 'indigo'
@@ -98,7 +98,7 @@ function buildGlobalSurfaceStops(
   stop0: string,
   stop50: string
 ): Record<SurfaceStopKey, string> {
-  const slug = kebab(paletteKey)
+  const slug = toKebabCase(paletteKey)
   const stops = { 0: stop0, 50: stop50 } as Record<SurfaceStopKey, string>
   for (const key of SURFACE_STOP_KEYS) {
     if (key === '0' || key === '50') continue
@@ -133,7 +133,7 @@ const ROLE_META: ReadonlyArray<{ id: RolePaletteId, label: string }> = [
 ]
 
 export const ROLE_PRESETS: ReadonlyArray<RolePresetOption> = ROLE_META.map(({ id, label }) => {
-  const cssSlug = kebab(id)
+  const cssSlug = toKebabCase(id)
   return {
     id,
     label,
@@ -215,7 +215,7 @@ export function isDefaultSiteTheme(theme: SiteThemeSelection): boolean {
 }
 
 function buildRoleAliasLines(role: 'primary' | 'secondary', paletteId: RolePaletteId): string[] {
-  const slug = kebab(paletteId)
+  const slug = toKebabCase(paletteId)
   return ROLE_STOP_KEYS.map(
     (stop) => `  --pd-system-color-palette-${role}-${stop}: var(--pd-global-color-${slug}-${stop});`
   )

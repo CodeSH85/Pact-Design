@@ -1,13 +1,12 @@
 /**
  * Pure theme-tree utilities for resolving `{ __themed: true, light, dark }` leaves.
- * Kept separate from `src/factory.ts` so token factories stay minimal and declarative.
  */
 
-export function isThemedNode(node) {
+function isThemedLeaf(node) {
   return !!node && typeof node === 'object' && node.__themed === true
 }
 
-export function isDtcgNode(node) {
+function isDtcgLeaf(node) {
   return !!node && typeof node === 'object' && !Array.isArray(node) && '$value' in node && '$type' in node
 }
 
@@ -17,10 +16,10 @@ export function isDtcgNode(node) {
  */
 export function resolveTheme(tree, mode) {
   function walk(node) {
-    if (isThemedNode(node)) {
+    if (isThemedLeaf(node)) {
       return mode === 'light' ? node.light : node.dark
     }
-    if (isDtcgNode(node) || !node || typeof node !== 'object' || Array.isArray(node)) {
+    if (isDtcgLeaf(node) || !node || typeof node !== 'object' || Array.isArray(node)) {
       return node
     }
     const out = {}
@@ -36,13 +35,13 @@ export function resolveTheme(tree, mode) {
 /**
  * Splits a token tree into separate `base` (non-themed), `light`, and `dark` DTCG trees.
  */
-export function splitModes(tree) {
+export function splitThemeModes(tree) {
   function extract(node, mode) {
-    if (isThemedNode(node)) {
+    if (isThemedLeaf(node)) {
       if (mode === 'base') return undefined
       return mode === 'light' ? node.light : node.dark
     }
-    if (isDtcgNode(node)) {
+    if (isDtcgLeaf(node)) {
       return mode === 'base' ? node : undefined
     }
     if (!node || typeof node !== 'object' || Array.isArray(node)) {
@@ -69,17 +68,16 @@ export function splitModes(tree) {
 }
 
 /**
- * Collects the dot-paths of every themed leaf across `tree` so the CSS formatter
- * can emit `[data-theme="dark"]` overrides cleanly.
+ * Collects the dot-paths of every themed leaf across `tree`.
  */
 export function collectThemedPaths(tree) {
   const paths = new Set()
   function walk(node, trail) {
-    if (isThemedNode(node)) {
+    if (isThemedLeaf(node)) {
       paths.add(trail.join('.'))
       return
     }
-    if (isDtcgNode(node) || !node || typeof node !== 'object' || Array.isArray(node)) {
+    if (isDtcgLeaf(node) || !node || typeof node !== 'object' || Array.isArray(node)) {
       return
     }
     for (const [k, v] of Object.entries(node)) {

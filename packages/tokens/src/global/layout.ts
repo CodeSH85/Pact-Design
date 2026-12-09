@@ -1,7 +1,7 @@
-import { px, rem, scale } from '../factory.ts'
+import { buildTokenScale, createPxToken, createRemToken } from '../builders/index.ts'
 
 export const globalLayout = {
-  breakpoint: scale(
+  breakpoint: buildTokenScale(
     {
       '01': 640,
       '02': 768,
@@ -9,9 +9,9 @@ export const globalLayout = {
       '04': 1280,
       '05': 1536
     },
-    px
+    createPxToken
   ),
-  container: scale(
+  container: buildTokenScale(
     {
       '01': 20,
       '02': 24,
@@ -21,6 +21,6 @@ export const globalLayout = {
       '06': 42,
       '07': 48
     },
-    rem
+    createRemToken
   )
 } as const

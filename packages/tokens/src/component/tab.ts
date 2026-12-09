@@ -1,68 +1,70 @@
-import { colorMap, colorRef, dim, dimMap, shadowRef } from './helpers.ts'
+import { foundationRefs } from '../system/index.ts'
+
+const { refColor, refColorMap, refDimension, refDimensionMap, refShadow } = foundationRefs
 
 export const tabTokens = {
   list: {
     underline: {
-      gap: dim('pd.system.spacing.md'),
-      border: colorRef('pd.system.color.border.subtle')
+      gap: refDimension('pd.system.spacing.md'),
+      border: refColor('pd.system.color.border.subtle')
     },
     segmented: {
-      padding: dim('pd.system.spacing.3xs'),
-      gap: dim('pd.system.spacing.2xs'),
-      radius: dim('pd.system.radius.sm'),
-      bg: colorRef('pd.system.color.surface.layer-2.$root'),
-      border: colorRef('pd.system.color.border.subtle')
+      padding: refDimension('pd.system.spacing.3xs'),
+      gap: refDimension('pd.system.spacing.2xs'),
+      radius: refDimension('pd.system.radius.sm'),
+      bg: refColor('pd.system.color.surface.layer-2.$root'),
+      border: refColor('pd.system.color.border.subtle')
     },
     pill: {
-      gap: dim('pd.system.spacing.xs')
+      gap: refDimension('pd.system.spacing.xs')
     }
   },
   trigger: {
-    height: dimMap({
+    height: refDimensionMap({
       sm: 'pd.system.size.control.sm',
       md: 'pd.system.size.control.md',
       lg: 'pd.system.size.control.lg'
     }),
-    'padding-x': dimMap({
+    'padding-x': refDimensionMap({
       sm: 'pd.system.spacing.sm',
       md: 'pd.system.spacing.md',
       lg: 'pd.system.spacing.lg'
     }),
-    gap: dimMap({
+    gap: refDimensionMap({
       sm: 'pd.system.spacing.xs',
       md: 'pd.system.spacing.xs',
       lg: 'pd.system.spacing.sm'
     }),
-    text: colorMap({
+    text: refColorMap({
       $root: 'pd.system.color.fg.subtle',
       hover: 'pd.system.color.fg.$root',
       selected: 'pd.system.color.fg.$root',
       disabled: 'pd.system.color.fg.disabled'
     }),
-    border: colorMap({
+    border: refColorMap({
       selected: 'pd.system.color.primary.border.strong',
       focus: 'pd.system.color.border.focus.$root'
     }),
     segmented: {
-      bg: colorMap({
+      bg: refColorMap({
         selected: 'pd.system.color.surface.layer-1.$root'
       }),
       shadow: {
-        selected: shadowRef('pd.system.elevation.sm')
+        selected: refShadow('pd.system.elevation.sm')
       }
     },
     pill: {
-      bg: colorMap({
+      bg: refColorMap({
         hover: 'pd.system.color.surface.hover',
         selected: 'pd.system.color.primary.$root'
       }),
-      text: colorMap({
+      text: refColorMap({
         selected: 'pd.system.color.on-primary.$root'
       })
     }
   },
   panel: {
-    'padding-top': dim('pd.system.spacing.md'),
-    text: colorRef('pd.system.color.fg.$root')
+    'padding-top': refDimension('pd.system.spacing.md'),
+    text: refColor('pd.system.color.fg.$root')
   }
 } as const

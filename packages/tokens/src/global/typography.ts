@@ -1,8 +1,14 @@
-import { fontFamily, fontWeight, num, rem, scale } from '../factory.ts'
+import {
+  buildTokenScale,
+  createFontFamilyToken,
+  createFontWeightToken,
+  createNumberToken,
+  createRemToken
+} from '../builders/index.ts'
 
 export const globalFont = {
   family: {
-    sans: fontFamily(
+    sans: createFontFamilyToken(
       'Inter',
       'ui-sans-serif',
       'system-ui',
@@ -14,9 +20,9 @@ export const globalFont = {
       'Noto Sans CJK SC',
       'sans-serif'
     ),
-    mono: fontFamily('ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace')
+    mono: createFontFamilyToken('ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace')
   },
-  size: scale(
+  size: buildTokenScale(
     {
       '01': 0.5,
       '02': 0.625,
@@ -32,9 +38,9 @@ export const globalFont = {
       '12': 3,
       '13': 3.75
     },
-    rem
+    createRemToken
   ),
-  weight: scale(
+  weight: buildTokenScale(
     {
       '01': 300,
       '02': 400,
@@ -42,9 +48,9 @@ export const globalFont = {
       '04': 600,
       '05': 700
     },
-    fontWeight
+    createFontWeightToken
   ),
-  'line-height': scale(
+  'line-height': buildTokenScale(
     {
       '01': 1.1,
       '02': 1.15,
@@ -56,9 +62,9 @@ export const globalFont = {
       '08': 1.6,
       '09': 1.7
     },
-    num
+    createNumberToken
   ),
-  'letter-spacing': scale(
+  'letter-spacing': buildTokenScale(
     {
       '01': -0.04,
       '02': -0.03,
@@ -71,6 +77,6 @@ export const globalFont = {
       '09': 0.04,
       '10': 0.05
     },
-    rem
+    createRemToken
   )
 } as const

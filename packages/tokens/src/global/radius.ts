@@ -1,8 +1,8 @@
-import { px, rem, scale } from '../factory.ts'
+import { buildTokenScale, createPxToken, createRemToken } from '../builders/index.ts'
 
 export const globalRadius = {
-  '00': px(0),
-  ...scale(
+  '00': createPxToken(0),
+  ...buildTokenScale(
     {
       '01': 0.125,
       '02': 0.1875,
@@ -13,6 +13,6 @@ export const globalRadius = {
       '07': 1,
       full: 999
     },
-    rem
+    createRemToken
   )
 } as const

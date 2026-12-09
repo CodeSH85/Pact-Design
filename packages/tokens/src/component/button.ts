@@ -1,5 +1,5 @@
-import { controlGeometry } from './helpers.ts'
+import { buildControlGeometry } from '../builders/presets.ts'
 
 export const buttonTokens = {
-  ...controlGeometry()
+  ...buildControlGeometry()
 } as const

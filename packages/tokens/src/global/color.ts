@@ -1,7 +1,7 @@
-import { oklch, oklchPalette } from '../factory.ts'
+import { buildOklchPalette, createOklchToken } from '../builders/index.ts'
 
 export const globalColor = {
-  gray: oklchPalette({
+  gray: buildOklchPalette({
     50: [0.984, 0, 0],
     100: [0.968, 0, 0],
     200: [0.93, 0, 0],
@@ -16,7 +16,7 @@ export const globalColor = {
     1100: [0.244, 0, 0],
     1200: [0.208, 0, 0]
   }),
-  coolGray: oklchPalette({
+  coolGray: buildOklchPalette({
     100: [0.968, 0.0025, 228.4322],
     200: [0.93, 0.0035, 247.8097],
     300: [0.87, 0.0056, 247.8757],
@@ -30,7 +30,7 @@ export const globalColor = {
     1100: [0.244, 0.0085, 242],
     1200: [0.208, 0.0065, 242]
   }),
-  warmGray: oklchPalette({
+  warmGray: buildOklchPalette({
     100: [0.968, 0.0053, 106.2735],
     200: [0.93, 0.0054, 106.2913],
     300: [0.87, 0.0116, 101.9852],
@@ -44,7 +44,7 @@ export const globalColor = {
     1100: [0.244, 0.0055, 104.8],
     1200: [0.208, 0.003, 104.8]
   }),
-  cyan: oklchPalette({
+  cyan: buildOklchPalette({
     100: [0.968, 0.016, 206.3379],
     200: [0.93, 0.0344, 210.1692],
     300: [0.87, 0.0729, 210.0951],
@@ -58,7 +58,7 @@ export const globalColor = {
     1100: [0.244, 0.03, 210],
     1200: [0.208, 0.02, 210]
   }),
-  blue: oklchPalette({
+  blue: buildOklchPalette({
     100: [0.968, 0.0096, 252.8072],
     200: [0.93, 0.0242, 248.0787],
     300: [0.87, 0.0615, 249.902],
@@ -72,7 +72,7 @@ export const globalColor = {
     1100: [0.244, 0.052, 249.8],
     1200: [0.208, 0.034, 249.8]
   }),
-  indigo: oklchPalette({
+  indigo: buildOklchPalette({
     100: [0.968, 0.0122, 276.1682],
     200: [0.93, 0.0292, 273.1198],
     300: [0.87, 0.0599, 274.7303],
@@ -86,7 +86,7 @@ export const globalColor = {
     1100: [0.244, 0.078, 274.9],
     1200: [0.208, 0.048, 274.9]
   }),
-  purple: oklchPalette({
+  purple: buildOklchPalette({
     100: [0.968, 0.0108, 297.7697],
     200: [0.93, 0.0298, 294.2026],
     300: [0.87, 0.0664, 294.5793],
@@ -100,7 +100,7 @@ export const globalColor = {
     1100: [0.244, 0.078, 295],
     1200: [0.208, 0.048, 295]
   }),
-  magenta: oklchPalette({
+  magenta: buildOklchPalette({
     100: [0.968, 0.0094, 352.5877],
     200: [0.93, 0.0252, 352.5766],
     300: [0.87, 0.0736, 353.5196],
@@ -114,7 +114,7 @@ export const globalColor = {
     1100: [0.244, 0.065, 352.8],
     1200: [0.208, 0.04, 352.8]
   }),
-  red: oklchPalette({
+  red: buildOklchPalette({
     100: [0.968, 0.0112, 31.1897],
     200: [0.93, 0.0258, 26.5917],
     300: [0.87, 0.0646, 24.3331],
@@ -128,7 +128,7 @@ export const globalColor = {
     1100: [0.244, 0.065, 25],
     1200: [0.208, 0.04, 25]
   }),
-  orange: oklchPalette({
+  orange: buildOklchPalette({
     100: [0.968, 0.011, 54.5531],
     200: [0.93, 0.0265, 54.5703],
     300: [0.87, 0.0751, 54.6836],
@@ -142,7 +142,7 @@ export const globalColor = {
     1100: [0.244, 0.042, 55],
     1200: [0.208, 0.026, 55]
   }),
-  yellow: oklchPalette({
+  yellow: buildOklchPalette({
     100: [0.975, 0.035, 96],
     200: [0.945, 0.0809, 94],
     300: [0.895, 0.1253, 90.4444],
@@ -156,7 +156,7 @@ export const globalColor = {
     1100: [0.244, 0.038, 72],
     1200: [0.208, 0.024, 72]
   }),
-  green: oklchPalette({
+  green: buildOklchPalette({
     100: [0.968, 0.024, 148],
     200: [0.93, 0.052, 148],
     300: [0.87, 0.1139, 148],
@@ -170,7 +170,7 @@ export const globalColor = {
     1100: [0.244, 0.055, 148],
     1200: [0.208, 0.038, 148]
   }),
-  mint: oklchPalette({
+  mint: buildOklchPalette({
     100: [0.968, 0.0306, 165.2502],
     200: [0.93, 0.0455, 164.4201],
     300: [0.87, 0.0911, 164.9319],
@@ -184,11 +184,11 @@ export const globalColor = {
     1100: [0.244, 0.038, 164.8],
     1200: [0.208, 0.025, 164.8]
   }),
-  scrim: oklchPalette({
+  scrim: buildOklchPalette({
     '01': [0, 0, 0, 0.48],
     '02': [0, 0, 0, 0.68]
   }),
-  shadow: oklchPalette({
+  shadow: buildOklchPalette({
     '01': [0, 0, 0, 0.06],
     '02': [0, 0, 0, 0.08],
     '03': [0, 0, 0, 0.1],
@@ -200,6 +200,6 @@ export const globalColor = {
     '09': [0, 0, 0, 0.56],
     '10': [0, 0, 0, 0.68]
   }),
-  white: oklch(1, 0, 0),
-  black: oklch(0, 0, 0)
+  white: createOklchToken(1, 0, 0),
+  black: createOklchToken(0, 0, 0)
 } as const

@@ -1,13 +1,15 @@
-import { dim } from './helpers.ts'
+import { foundationRefs } from '../system/index.ts'
+
+const { refDimension } = foundationRefs
 
 export const alertTokens = {
   container: {
-    'padding-x': dim('pd.system.spacing.lg'),
-    'padding-y': dim('pd.system.spacing.md'),
-    gap: dim('pd.system.spacing.md'),
-    radius: dim('pd.system.radius.sm')
+    'padding-x': refDimension('pd.system.spacing.lg'),
+    'padding-y': refDimension('pd.system.spacing.md'),
+    gap: refDimension('pd.system.spacing.md'),
+    radius: refDimension('pd.system.radius.sm')
   },
   icon: {
-    size: dim('pd.system.size.icon.sm')
+    size: refDimension('pd.system.size.icon.sm')
   }
 } as const
