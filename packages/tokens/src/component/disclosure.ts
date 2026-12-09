@@ -1,39 +1,41 @@
-import { colorMap, colorRef, dim, dimMap } from './helpers.ts'
+import { foundationRefs } from '../system/index.ts'
+
+const { refColor, refColorMap, refDimension, refDimensionMap } = foundationRefs
 
 export const disclosureTokens = {
   container: {
-    radius: dim('pd.system.radius.sm'),
-    gap: dim('pd.system.spacing.xs'),
-    bg: colorRef('pd.system.color.surface.layer-1.$root'),
-    border: colorRef('pd.system.color.border.$root'),
-    divider: colorRef('pd.system.color.border.subtle')
+    radius: refDimension('pd.system.radius.sm'),
+    gap: refDimension('pd.system.spacing.xs'),
+    bg: refColor('pd.system.color.surface.layer-1.$root'),
+    border: refColor('pd.system.color.border.$root'),
+    divider: refColor('pd.system.color.border.subtle')
   },
   trigger: {
-    height: dimMap({
+    height: refDimensionMap({
       $root: 'pd.system.size.control.md',
       sm: 'pd.system.size.control.sm',
       md: 'pd.system.size.control.md',
       lg: 'pd.system.size.control.lg'
     }),
-    'padding-x': dimMap({
+    'padding-x': refDimensionMap({
       $root: 'pd.system.spacing.md',
       sm: 'pd.system.spacing.sm',
       md: 'pd.system.spacing.md',
       lg: 'pd.system.spacing.lg'
     }),
-    gap: dim('pd.system.spacing.sm'),
-    radius: dim('pd.system.radius.xs'),
-    text: colorMap({
+    gap: refDimension('pd.system.spacing.sm'),
+    radius: refDimension('pd.system.radius.xs'),
+    text: refColorMap({
       $root: 'pd.system.color.fg.$root',
       disabled: 'pd.system.color.fg.disabled'
     }),
-    bg: colorMap({
+    bg: refColorMap({
       hover: 'pd.system.color.surface.hover',
       active: 'pd.system.color.surface.active'
     })
   },
   chevron: {
-    size: dimMap({
+    size: refDimensionMap({
       $root: 'pd.system.size.icon.sm',
       sm: 'pd.system.size.icon.xs',
       md: 'pd.system.size.icon.sm',
@@ -41,13 +43,13 @@ export const disclosureTokens = {
     })
   },
   panel: {
-    'padding-x': dim('pd.system.spacing.md'),
-    'padding-y': dim('pd.system.spacing.sm'),
-    indent: dimMap({
+    'padding-x': refDimension('pd.system.spacing.md'),
+    'padding-y': refDimension('pd.system.spacing.sm'),
+    indent: refDimensionMap({
       sm: 'pd.system.spacing.md',
       md: 'pd.system.spacing.xl',
       lg: 'pd.system.spacing.3xl'
     }),
-    text: colorRef('pd.system.color.fg.muted')
+    text: refColor('pd.system.color.fg.muted')
   }
 } as const

@@ -1,8 +1,8 @@
-import { px, rem, scale } from '../factory.ts'
+import { buildTokenScale, createPxToken, createRemToken } from '../builders/index.ts'
 
 export const globalSpacing = {
-  '00': px(0),
-  ...scale(
+  '00': createPxToken(0),
+  ...buildTokenScale(
     {
       '01': 0.0625,
       '02': 0.125,
@@ -18,6 +18,6 @@ export const globalSpacing = {
       '12': 3,
       '13': 4
     },
-    rem
+    createRemToken
   )
 } as const

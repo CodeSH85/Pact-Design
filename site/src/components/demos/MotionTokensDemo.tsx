@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { cssName, formatValue, refOf } from '@pact-design/tokens/utils/token.js'
+import { formatTokenValue, parseTokenRef, toCssVarName } from '@pact-design/tokens/utils/token.js'
 import { Button } from '@pact-design/react'
 import { RiPlayLine, RiRestartLine } from '@remixicon/react'
 import type { Token, TokenValue } from '../../types/tokens'
@@ -30,8 +30,8 @@ function MotionTrackRow({
   const [hovered, setHovered] = useState(false)
   const [toggled, setToggled] = useState(false)
   const active = hovered || toggled || forceActive
-  const vCss = `var(${cssName(token.id)})`
-  const ref = refOf(token.node.$value)?.replace(/^pd\.global\./, '')
+  const vCss = `var(${toCssVarName(token.id)})`
+  const ref = parseTokenRef(token.node.$value)?.replace(/^pd\.global\./, '')
 
   return (
     <tr
@@ -49,7 +49,7 @@ function MotionTrackRow({
         </TokenSpecCell>
       )}
       <TokenSpecCell className="text-mono-xs tabular-nums text-fg-muted whitespace-nowrap">
-        {formatValue(token.type, resolvedVal)}
+        {formatTokenValue(token.type, resolvedVal)}
       </TokenSpecCell>
       <TokenSpecCell className="min-w-12rem">
         <div
@@ -63,7 +63,7 @@ function MotionTrackRow({
               transitionProperty: 'transform',
               transitionDuration: isDuration ? vCss : '320ms',
               transitionTimingFunction: isDuration
-                ? `var(${cssName('pd.system.motion.easing.$root')}, ease)`
+                ? `var(${toCssVarName('pd.system.motion.easing.$root')}, ease)`
                 : vCss
             }}
           />

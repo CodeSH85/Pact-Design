@@ -1,14 +1,16 @@
-import { colorMap, dim } from './helpers.ts'
+import { foundationRefs } from '../system/index.ts'
+
+const { refColorMap, refDimension } = foundationRefs
 
 export const radioTokens = {
-  size: dim('pd.system.size.icon.md'),
-  radius: dim('pd.system.radius.full'),
-  bg: colorMap({
+  size: refDimension('pd.system.size.icon.md'),
+  radius: refDimension('pd.system.radius.full'),
+  bg: refColorMap({
     $root: 'pd.system.color.surface.layer-1.$root',
     selected: 'pd.system.color.primary.$root',
     disabled: 'pd.system.color.surface.disabled'
   }),
-  border: colorMap({
+  border: refColorMap({
     $root: 'pd.system.color.border.strong',
     hover: 'pd.system.color.primary.border.strong',
     focus: 'pd.system.color.border.focus.$root',
@@ -16,8 +18,8 @@ export const radioTokens = {
     disabled: 'pd.system.color.border.subtle'
   }),
   dot: {
-    size: dim('pd.global.size.02'),
-    bg: colorMap({
+    size: refDimension('pd.global.size.02'),
+    bg: refColorMap({
       $root: 'pd.system.color.on-primary.$root',
       disabled: 'pd.system.color.fg.disabled'
     })

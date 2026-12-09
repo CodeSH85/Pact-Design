@@ -1,7 +1,7 @@
-import { px, scale, strokeStyle } from '../factory.ts'
+import { buildTokenScale, createPxToken, createStrokeStyleToken } from '../builders/index.ts'
 
 export const globalBorder = {
-  width: scale(
+  width: buildTokenScale(
     {
       '00': 0,
       '01': 1,
@@ -11,15 +11,15 @@ export const globalBorder = {
       '05': 5,
       '06': 6
     },
-    px
+    createPxToken
   ),
   style: {
-    solid: strokeStyle('solid'),
-    dashed: strokeStyle('dashed'),
-    inset: strokeStyle('inset'),
-    outset: strokeStyle('outset')
+    solid: createStrokeStyleToken('solid'),
+    dashed: createStrokeStyleToken('dashed'),
+    inset: createStrokeStyleToken('inset'),
+    outset: createStrokeStyleToken('outset')
   },
-  offset: scale(
+  offset: buildTokenScale(
     {
       'inset-02': -2,
       'inset-01': -1,
@@ -27,6 +27,6 @@ export const globalBorder = {
       '01': 1,
       '02': 2
     },
-    px
+    createPxToken
   )
 } as const

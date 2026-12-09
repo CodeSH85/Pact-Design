@@ -1,4 +1,4 @@
-import { refOf, toPx } from '@pact-design/tokens/utils/token.js'
+import { dimensionToPx, parseTokenRef } from '@pact-design/tokens/utils/token.js'
 import {
   TokenCodeChip,
   TokenSpecCell,
@@ -61,7 +61,7 @@ export function SpacingScaleDemo() {
   const globalSpacing = spacing.filter((t) => !isSystem(t))
 
   const renderSpacingBar = (id: string, value: ReturnType<typeof val>) => {
-    const px = toPx(value) ?? 0
+    const px = dimensionToPx(value) ?? 0
     if (px <= 0) {
       return (
         <div className="flex items-center gap-xs">
@@ -99,7 +99,7 @@ export function SpacingScaleDemo() {
                   <TokenCodeChip tokenId={t.id} label={displayPath(t)} />
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-                  {refOf(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
+                  {parseTokenRef(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs tabular-nums text-fg-subtle whitespace-nowrap">
                   {formatMultiple(value, 8)}

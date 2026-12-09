@@ -1,6 +1,6 @@
 import type { Transform, TransformedToken } from 'style-dictionary/types'
 import { colorValueToCss } from '@pact-design/tokens/utils/color.js'
-import { kebab } from '@pact-design/tokens/utils/helper.js'
+import { toKebabCase } from '@pact-design/tokens/utils/helper.js'
 import { dimensionToCss } from '@pact-design/tokens/utils/token.js'
 
 export const getTokenType = (token: TransformedToken): string | undefined =>
@@ -26,7 +26,7 @@ interface TypographyValue {
 export const customTransforms: Record<string, Omit<Transform, 'name'>> = {
   'name/dtcg-kebab': {
     type: 'name',
-    transform: (token) => token.path.filter((seg) => seg !== '$root').map(kebab).join('-')
+    transform: (token) => token.path.filter((seg) => seg !== '$root').map(toKebabCase).join('-')
   },
   'dtcg/color/oklch': {
     type: 'value',

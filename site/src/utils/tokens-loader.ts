@@ -4,20 +4,20 @@ import {
   colorValueToOklch
 } from '@pact-design/tokens/utils/color.js'
 import {
-  apcaLevel,
   calculateAPCA,
   calculateContrast,
-  readableOn
+  getApcaLevel,
+  pickReadableTextColor
 } from '@pact-design/tokens/utils/contrast.js'
 import {
-  categoryOf,
-  cssName,
   dimensionToCss,
-  flatten,
-  formatValue,
-  refOf,
-  resolveValue,
-  toPx
+  dimensionToPx,
+  flattenTokenFiles,
+  formatTokenValue,
+  getCategoryFromPath,
+  parseTokenRef,
+  resolveTokenValue,
+  toCssVarName
 } from '@pact-design/tokens/utils/token.js'
 import type { Token, TokenFiles, TokenGroupJson } from '../types/tokens'
 
@@ -82,8 +82,8 @@ export function loadTokenCatalog(): TokenCatalog {
     files[key] = files[key] ? mergeTokenGroup(files[key], cloned) : cloned
   }
 
-  const light = flatten(files, 'light')
-  const dark = flatten(files, 'dark')
+  const light = flattenTokenFiles(files, 'light')
+  const dark = flattenTokenFiles(files, 'dark')
 
   cachedData = {
     files,
@@ -94,18 +94,18 @@ export function loadTokenCatalog(): TokenCatalog {
 }
 
 export {
-  apcaLevel,
   calculateAPCA,
   calculateContrast,
-  categoryOf,
   colorValueToCss,
   colorValueToHex,
   colorValueToOklch,
-  cssName,
   dimensionToCss,
-  formatValue,
-  readableOn,
-  refOf,
-  resolveValue,
-  toPx
+  dimensionToPx,
+  formatTokenValue,
+  getApcaLevel,
+  getCategoryFromPath,
+  parseTokenRef,
+  pickReadableTextColor,
+  resolveTokenValue,
+  toCssVarName
 }

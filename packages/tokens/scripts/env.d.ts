@@ -27,12 +27,3 @@ declare module 'node:process' {
   }
   export default process
 }
-
-declare module '../utils/theme.js' {
-  export function collectThemedPaths(tree: unknown): Set<string>
-  export function resolveTheme<T = Record<string, unknown>>(tree: unknown, mode: 'light' | 'dark'): T
-}
-
-declare module '../utils/token.js' {
-  export function stringifyTokens(value: unknown, indent?: string): string
-}

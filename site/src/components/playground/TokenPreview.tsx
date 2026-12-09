@@ -1,5 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
-import { cssName } from '@pact-design/tokens/utils/token.js'
+import { toCssVarName } from '@pact-design/tokens/utils/token.js'
 import {
   Button,
   Checkbox,
@@ -68,7 +68,7 @@ export function TokenPreview({
   const all = [...tokens.values()]
   const has = (id?: string): id is string => !!id && tokens.has(id)
   const v = (id?: string, fallback = ''): string =>
-    has(id) ? `var(${cssName(id)}${fallback ? `, ${fallback}` : ''})` : fallback
+    has(id) ? `var(${toCssVarName(id)}${fallback ? `, ${fallback}` : ''})` : fallback
   const byType = (type: string): Token[] => all.filter((t) => t.type === type)
   const cleanPath = (t: Token): string[] => t.path.filter((seg) => seg !== '$root')
   const leafName = (t: Token): string => cleanPath(t).at(-1) ?? ''
@@ -80,7 +80,7 @@ export function TokenPreview({
 
   const fontStyle = (id?: string): CSSProperties => {
     if (!has(id)) return {}
-    const n = cssName(id)
+    const n = toCssVarName(id)
     return {
       font: `var(${n})`,
       letterSpacing: `var(${n}-letter-spacing)`

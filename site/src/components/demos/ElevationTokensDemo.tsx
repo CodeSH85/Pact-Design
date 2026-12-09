@@ -1,4 +1,4 @@
-import { formatValue, refOf, toPx } from '@pact-design/tokens/utils/token.js'
+import { dimensionToPx, formatTokenValue, parseTokenRef } from '@pact-design/tokens/utils/token.js'
 import {
   TokenCodeChip,
   TokenSpecCell,
@@ -48,7 +48,7 @@ export function BorderTokensDemo() {
                 <TokenCodeChip tokenId={t.id} label={displayPath(t)} />
               </TokenSpecCell>
               <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-                {refOf(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
+                {parseTokenRef(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
               </TokenSpecCell>
               <TokenSpecCell className="text-mono-xs tabular-nums text-fg-muted whitespace-nowrap">
                 {formatDimWithPx(val(t.id))}
@@ -103,7 +103,7 @@ export function BorderTokensDemo() {
           ]}
         >
           {[...sysWidths, ...globalWidths].map((t) => {
-            const px = toPx(val(t.id)) ?? 0
+            const px = dimensionToPx(val(t.id)) ?? 0
             return (
               <TokenSpecRow key={t.id}>
                 <TokenSpecCell className="whitespace-nowrap">
@@ -273,7 +273,7 @@ export function ElevationShadowDemo() {
                   {cleanPath(t).slice(3).join('.')}
                 </strong>
                 <code className="text-mono-xs text-fg-subtle whitespace-pre-wrap break-all">
-                  {formatValue('shadow', val(t.id) ?? {}).replaceAll(' · ', '\n')}
+                  {formatTokenValue('shadow', val(t.id) ?? {}).replaceAll(' · ', '\n')}
                 </code>
               </button>
             ))}
@@ -292,7 +292,7 @@ export function ElevationShadowDemo() {
         >
           {elevationDims.map((t) => {
             const value = val(t.id)
-            const px = toPx(value) ?? 0
+            const px = dimensionToPx(value) ?? 0
             const absPx = Math.abs(px)
             const isNegative = px < 0
             return (
@@ -366,7 +366,7 @@ export function ElevationZIndexDemo() {
                   {String(numVal)}
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-                  {refOf(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
+                  {parseTokenRef(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
                 </TokenSpecCell>
                 <TokenSpecCell className="text-body-sm text-fg-muted">
                   {Z_ROLES[key] ?? '—'}

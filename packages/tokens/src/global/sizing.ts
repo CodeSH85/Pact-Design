@@ -1,6 +1,6 @@
-import { rem, scale } from '../factory.ts'
+import { buildTokenScale, createRemToken } from '../builders/index.ts'
 
-export const globalSize = scale(
+export const globalSize = buildTokenScale(
   {
     '01': 0.25,
     '02': 0.5,
@@ -22,5 +22,5 @@ export const globalSize = scale(
     '18': 32,
     '19': 42
   },
-  rem
+  createRemToken
 )

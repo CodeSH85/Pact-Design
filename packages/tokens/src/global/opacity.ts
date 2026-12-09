@@ -1,6 +1,6 @@
-import { num, scale } from '../factory.ts'
+import { buildTokenScale, createNumberToken } from '../builders/index.ts'
 
-export const globalOpacity = scale(
+export const globalOpacity = buildTokenScale(
   {
     '00': 0,
     '05': 0.05,
@@ -16,5 +16,5 @@ export const globalOpacity = scale(
     '80': 0.8,
     '100': 1
   },
-  num
+  createNumberToken
 )

@@ -1,9 +1,9 @@
 /**
  * DTCG token utilities: flatten, resolve aliases, format token values,
- * transform HEX colors to OKLCH, and generate CSS custom properties.
+ * and generate preview CSS custom properties.
  */
-import { kebab, round } from './helper.js'
-import { colorValueToCss, colorValueToHex, hexToOklch } from './color.js'
+import { colorValueToCss, colorValueToHex } from './color.js'
+import { round, toKebabCase } from './helper.js'
 
 export const REF_RE = /^\{([^{}]+)\}$/
 
@@ -23,10 +23,11 @@ export const SHADOW_PROPS = {
   color: { type: 'color', css: 'color', hint: 'shadow.color' }
 }
 
-export const isToken = (node) =>
+export const isTokenNode = (node) =>
   !!node && typeof node !== 'function' && typeof node === 'object' && !Array.isArray(node) && '$value' in node
 
-export const refOf = (value) => (typeof value === 'string' ? value.match(REF_RE)?.[1] ?? null : null)
+export const parseTokenRef = (value) =>
+  typeof value === 'string' ? value.match(REF_RE)?.[1] ?? null : null
 
 export class TokenError extends Error {}
 
@@ -65,32 +66,29 @@ export function stringifyTokens(value, indent = '') {
   return JSON.stringify(value)
 }
 
-export const themeOf = (file) =>
+export const getThemeFromPath = (file) =>
   file.endsWith('.dark.json') ? 'dark' : file.endsWith('.light.json') ? 'light' : null
 
-export const levelOf = (file) => file.split('/').at(-2)
+export const getTierFromPath = (file) => file.split('/').at(-2)
 
-export const fileStemOf = (file) =>
+export const getFileStem = (file) =>
   file.split('/').at(-1).replace(/\.(light|dark)\.json$/, '').replace(/\.json$/, '')
 
-export const categoryOf = (file) =>
-  levelOf(file) === 'component' ? 'component' : fileStemOf(file)
+export const getCategoryFromPath = (file) =>
+  getTierFromPath(file) === 'component' ? 'component' : getFileStem(file)
 
 export const filterFilesForTheme = (files, theme = 'light') =>
   Object.fromEntries(
     Object.entries(files).filter(([file]) => {
-      const t = themeOf(file)
+      const t = getThemeFromPath(file)
       return t === null || t === theme
     })
   )
 
 /**
- * @typedef {{ id:string, path:string[], file:string, node:any, type?:string }} Token
- * @param {Record<string, any>} files  relative file path -> parsed JSON
- * @param {'light'|'dark'|null} [theme='light']  active theme filter (null disables filtering)
+ * Flattens a map of token JSON files into a single `Map<id, Token>` for the given theme mode.
  */
-export function flatten(files, theme = 'light') {
-  /** @type {Map<string, Token>} */
+export function flattenTokenFiles(files, theme = 'light') {
   const tokens = new Map()
   const issues = []
   const sourceFiles = theme ? filterFilesForTheme(files, theme) : files
@@ -98,10 +96,14 @@ export function flatten(files, theme = 'light') {
   const walk = (node, path, inheritedType, file) => {
     if (!node || typeof node !== 'object' || Array.isArray(node)) return
     const type = node.$type ?? inheritedType
-    if (isToken(node)) {
+    if (isTokenNode(node)) {
       const id = path.join('.')
       if (tokens.has(id)) {
-        issues.push({ id, file, message: `重複定義，覆蓋了 ${tokens.get(id).file} 中的同名 token` })
+        issues.push({
+          id,
+          file,
+          message: `Duplicate token definition; overrides existing token from ${tokens.get(id).file}`
+        })
       }
       tokens.set(id, { id, path, file, node, type })
       return
@@ -116,68 +118,69 @@ export function flatten(files, theme = 'light') {
   // Alias tokens without an explicit $type inherit the type of their target
   for (const token of tokens.values()) {
     if (token.type) continue
-    let ref = refOf(token.node.$value)
+    let ref = parseTokenRef(token.node.$value)
     const seen = new Set()
     while (ref && !seen.has(ref)) {
       seen.add(ref)
       const target = tokens.get(ref)
       if (!target) break
       if (target.type) { token.type = target.type; break }
-      ref = refOf(target.node.$value)
+      ref = parseTokenRef(target.node.$value)
     }
-    if (!token.type) issues.push({ id: token.id, file: token.file, message: '缺少 $type，且無法從引用推斷' })
+    if (!token.type) {
+      issues.push({ id: token.id, file: token.file, message: 'Missing $type and unable to infer from reference' })
+    }
   }
 
   return { tokens, issues }
 }
 
 /** Recursively resolves `{alias}` references anywhere inside a value. */
-export function resolveValue(value, tokens, stack = []) {
-  const ref = refOf(value)
+export function resolveTokenValue(value, tokens, stack = []) {
+  const ref = parseTokenRef(value)
   if (ref) {
-    if (stack.includes(ref)) throw new TokenError(`循環引用：${[...stack, ref].join(' → ')}`)
+    if (stack.includes(ref)) throw new TokenError(`Circular reference detected: ${[...stack, ref].join(' -> ')}`)
     const target = tokens.get(ref)
-    if (!target) throw new TokenError(`找不到引用 {${ref}}`)
-    return resolveValue(target.node.$value, tokens, [...stack, ref])
+    if (!target) throw new TokenError(`Unresolved token reference {${ref}}`)
+    return resolveTokenValue(target.node.$value, tokens, [...stack, ref])
   }
-  if (Array.isArray(value)) return value.map((v) => resolveValue(v, tokens, stack))
+  if (Array.isArray(value)) return value.map((v) => resolveTokenValue(v, tokens, stack))
   if (value && typeof value === 'object') {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveValue(v, tokens, stack)]))
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolveTokenValue(v, tokens, stack)]))
   }
   return value
 }
 
-export function tryResolve(token, tokens) {
+export function tryResolveToken(token, tokens) {
   try {
-    return { value: resolveValue(token.node.$value, tokens, [token.id]) }
-  // eslint-disable-next-line @stylistic/space-before-function-paren
-  } catch (err) {
+    return { value: resolveTokenValue(token.node.$value, tokens, [token.id]) }
+  } catch(err) {
     return { error: err.message }
   }
 }
 
 /** Collects every alias used by a token (including inside composite values). */
-export function collectRefs(value, out = []) {
-  const ref = refOf(value)
+export function collectTokenRefs(value, out = []) {
+  const ref = parseTokenRef(value)
   if (ref) out.push(ref)
-  else if (value && typeof value === 'object') Object.values(value).forEach((v) => collectRefs(v, out))
+  else if (value && typeof value === 'object') Object.values(value).forEach((v) => collectTokenRefs(v, out))
   return out
 }
 
 /** Checks whether `candidateId` transitively references `targetId` in `tokens`. */
-export function dependsOn(candidateId, targetId, tokens, seen = new Set()) {
+export function dependsOnToken(candidateId, targetId, tokens, seen = new Set()) {
   if (candidateId === targetId) return true
   if (seen.has(candidateId)) return false
   seen.add(candidateId)
   const t = tokens.get(candidateId)
-  return !!t && collectRefs(t.node.$value).some((ref) => dependsOn(ref, targetId, tokens, seen))
+  return !!t && collectTokenRefs(t.node.$value).some((ref) => dependsOnToken(ref, targetId, tokens, seen))
 }
 
 /** Map of token id -> ids of tokens that reference it. */
-export function buildUsage(tokens) {
+export function buildTokenUsageMap(tokens) {
   const usage = new Map()
   for (const token of tokens.values()) {
-    for (const ref of collectRefs(token.node.$value)) {
+    for (const ref of collectTokenRefs(token.node.$value)) {
       if (!usage.has(ref)) usage.set(ref, [])
       usage.get(ref).push(token.id)
     }
@@ -187,13 +190,13 @@ export function buildUsage(tokens) {
 
 export const CSS_VAR_PREFIX = 'pd'
 
-export const cssName = (path) => {
+export const toCssVarName = (path) => {
   const segments = (Array.isArray(path) ? path : path.split('.')).filter((seg) => seg !== '$root')
   const full = segments[0] === CSS_VAR_PREFIX ? segments : [CSS_VAR_PREFIX, ...segments]
-  return `--${full.map(kebab).join('-')}`
+  return `--${full.map(toKebabCase).join('-')}`
 }
 
-export function toPx(dim) {
+export function dimensionToPx(dim) {
   if (!dim || typeof dim !== 'object') return null
   const n = Number(dim.value)
   if (dim.unit === 'px') return n
@@ -236,7 +239,7 @@ export function valueToCss(type, v) {
 }
 
 /** Formats a resolved token value for human-readable UI display. */
-export function formatValue(type, v) {
+export function formatTokenValue(type, v) {
   if (v === undefined) return ''
   switch (type) {
     case 'color': {
@@ -244,7 +247,7 @@ export function formatValue(type, v) {
       return colorValueToHex(v) + alpha
     }
     case 'dimension': {
-      const px = toPx(v)
+      const px = dimensionToPx(v)
       const css = dimensionToCss(v)
       return px !== null && v.unit !== 'px' ? `${css} · ${round(px, 2)}px` : css
     }
@@ -252,7 +255,7 @@ export function formatValue(type, v) {
     case 'cubicBezier': return Array.isArray(v) ? `cubic-bezier(${v.join(', ')})` : String(v)
     case 'fontFamily': return fontFamilyToCss(v)
     case 'typography': {
-      const size = toPx(v.fontSize)
+      const size = dimensionToPx(v.fontSize)
       const parts = [
         size !== null ? `${round(size, 2)}px` : dimensionToCss(v.fontSize),
         `/ ${v.lineHeight}`,
@@ -263,7 +266,7 @@ export function formatValue(type, v) {
     }
     case 'shadow': {
       const pxOrCss = (d) => {
-        const px = toPx(d)
+        const px = dimensionToPx(d)
         return px !== null ? `${round(px, 2)}px` : dimensionToCss(d)
       }
       const c = v.color && typeof v.color === 'object' && v.color.alpha !== undefined && v.color.alpha < 1
@@ -277,12 +280,12 @@ export function formatValue(type, v) {
 
 /** CSS for a possibly-aliased value: aliases become var() so the cascade stays live. */
 function partToCss(type, raw, tokens, selfId) {
-  const ref = refOf(raw)
+  const ref = parseTokenRef(raw)
   if (ref) {
-    if (!tokens.has(ref)) throw new TokenError(`找不到引用 {${ref}}`)
-    return `var(${cssName(ref)})`
+    if (!tokens.has(ref)) throw new TokenError(`Unresolved token reference {${ref}}`)
+    return `var(${toCssVarName(ref)})`
   }
-  return valueToCss(type, resolveValue(raw, tokens, [selfId]))
+  return valueToCss(type, resolveTokenValue(raw, tokens, [selfId]))
 }
 
 function buildCssBlock(tokens, filterPred = () => true) {
@@ -291,21 +294,19 @@ function buildCssBlock(tokens, filterPred = () => true) {
 
   for (const token of tokens.values()) {
     if (!filterPred(token)) continue
-    const name = cssName(token.path)
+    const name = toCssVarName(token.path)
     const raw = token.node.$value
     try {
-      // Validate the whole chain first (catches cycles / broken refs deeper down)
-      resolveValue(raw, tokens, [token.id])
+      resolveTokenValue(raw, tokens, [token.id])
 
       if (token.type === 'typography') {
-        const ref = refOf(raw)
+        const ref = parseTokenRef(raw)
         for (const [prop, meta] of Object.entries(TYPOGRAPHY_PROPS)) {
           const sub = ref
-            ? `var(${cssName(ref)}-${kebab(prop)})`
+            ? `var(${toCssVarName(ref)}-${toKebabCase(prop)})`
             : raw?.[prop] !== undefined ? partToCss(meta.type, raw[prop], tokens, token.id) : null
-          if (sub) lines.push(`  ${name}-${kebab(prop)}: ${sub};`)
+          if (sub) lines.push(`  ${name}-${toKebabCase(prop)}: ${sub};`)
         }
-        // `font` shorthand for convenience: weight size/line-height family
         lines.push(
           `  ${name}: var(${name}-font-weight) var(${name}-font-size)/var(${name}-line-height) var(${name}-font-family);`
         )
@@ -313,12 +314,12 @@ function buildCssBlock(tokens, filterPred = () => true) {
       }
 
       if (token.type === 'shadow') {
-        const ref = refOf(raw)
+        const ref = parseTokenRef(raw)
         for (const [prop, meta] of Object.entries(SHADOW_PROPS)) {
           const sub = ref
-            ? `var(${cssName(ref)}-${kebab(prop)})`
+            ? `var(${toCssVarName(ref)}-${toKebabCase(prop)})`
             : raw?.[prop] !== undefined ? partToCss(meta.type, raw[prop], tokens, token.id) : null
-          if (sub) lines.push(`  ${name}-${kebab(prop)}: ${sub};`)
+          if (sub) lines.push(`  ${name}-${toKebabCase(prop)}: ${sub};`)
         }
         lines.push(
           `  ${name}: var(${name}-offset-x) var(${name}-offset-y) var(${name}-blur) var(${name}-spread) var(${name}-color);`
@@ -327,10 +328,9 @@ function buildCssBlock(tokens, filterPred = () => true) {
       }
 
       const css = partToCss(token.type, raw, tokens, token.id)
-      if (css === null) throw new TokenError(`不支援輸出 ${token.type} 類型的值`)
+      if (css === null) throw new TokenError(`Unsupported token value for type "${token.type}"`)
       lines.push(`  ${name}: ${css};`)
-    // eslint-disable-next-line @stylistic/space-before-function-paren
-    } catch (err) {
+    } catch(err) {
       errors.push({ id: token.id, file: token.file, message: err.message })
       lines.push(`  /* ${name}: ${err.message} */`)
     }
@@ -340,15 +340,15 @@ function buildCssBlock(tokens, filterPred = () => true) {
 }
 
 /**
- * @returns {{ css: string, errors: {id:string, file:string, message:string}[] }}
+ * Generates live preview CSS custom properties for the Token Playground.
  */
-export function buildCss(tokens, darkTokens = null) {
+export function buildPreviewCss(tokens, darkTokens = null) {
   const base = buildCssBlock(tokens)
   const errors = [...base.errors]
   let css = `:root, [data-theme="light"], [data-canvas="light"] {\n${base.lines.join('\n')}\n}\n`
 
   if (darkTokens) {
-    const dark = buildCssBlock(darkTokens, (t) => themeOf(t.file) === 'dark')
+    const dark = buildCssBlock(darkTokens, (t) => getThemeFromPath(t.file) === 'dark')
     errors.push(...dark.errors)
     if (dark.lines.length) {
       css += `\n[data-theme="dark"], [data-canvas="dark"] {\n${dark.lines.join('\n')}\n}\n`
@@ -356,67 +356,4 @@ export function buildCss(tokens, darkTokens = null) {
   }
 
   return { css, errors }
-}
-
-/**
- * Recursively parses design token tree and converts HEX color values into OKLCH objects.
- *
- * @param {object} node - Design token object or group node
- * @returns {object} Transformed token node
- */
-export function parseAndTransformTokens(node) {
-  if (!node || typeof node !== 'object') {
-    return node
-  }
-
-  const isColorToken = node.$type === 'color' || node.type === 'color'
-
-  if (isColorToken) {
-    const valueKey = '$value' in node ? '$value' : ('value' in node ? 'value' : null)
-    if (valueKey) {
-      const value = node[valueKey]
-      const isHEXColorValue = typeof value === 'string' && value.startsWith('#')
-      if (isHEXColorValue) {
-        return {
-          ...node,
-          [valueKey]: hexToOklch(value)
-        }
-      } else if (typeof value === 'object' && value !== null && value.hex) {
-        return {
-          ...node,
-          [valueKey]: hexToOklch(value.hex)
-        }
-      }
-    }
-  }
-
-  const result = Array.isArray(node) ? [] : {}
-
-  for (const [key, value] of Object.entries(node)) {
-    if (typeof value === 'object' && value !== null) {
-      result[key] = parseAndTransformTokens(value)
-    } else {
-      result[key] = value
-    }
-  }
-  return result
-}
-
-/**
- * Creates a CSS variable string from a token entry.
- * Supports both string hex values and OKLCH object values.
- *
- * @param {object} params
- * @param {object} params.token - Single token object e.g. { "50": { "$type": "color", "$value": ... } }
- * @returns {string} CSS variable declaration string
- */
-export function createCSSVariable({ token }) {
-  const [[key, tokenData]] = Object.entries(token)
-  const type = tokenData.$type || tokenData.type
-  const val = tokenData.$value || tokenData.value
-
-  if (typeof val === 'object' && val !== null && val.colorSpace === 'oklch') {
-    return `--${CSS_VAR_PREFIX}-${type}-${key}: ${colorValueToCss(val)};`
-  }
-  return `--${CSS_VAR_PREFIX}-${type}-${key}: ${val};`
 }

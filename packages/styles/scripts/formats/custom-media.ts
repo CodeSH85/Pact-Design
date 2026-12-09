@@ -1,5 +1,5 @@
 import type { Dictionary } from 'style-dictionary/types'
-import { parseDimension, toPx } from '@pact-design/tokens/utils/token.js'
+import { dimensionToPx, parseDimension } from '@pact-design/tokens/utils/token.js'
 import { getTokenValue } from '../transforms/dtcg.ts'
 
 /**
@@ -17,7 +17,7 @@ export function formatCustomMedia(dictionary: Dictionary): string {
     }
     const key = path.slice(4).join('-')
     const css = String(getTokenValue(token) ?? '').trim()
-    const pxVal = toPx(parseDimension(css))
+    const pxVal = dimensionToPx(parseDimension(css))
     if (!key || !css || pxVal === null) {
       throw new Error(`Invalid layout.breakpoint token "${token.path.join('.')}": "${css}"`)
     }

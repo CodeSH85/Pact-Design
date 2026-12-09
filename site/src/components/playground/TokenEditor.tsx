@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import * as C from '@pact-design/tokens/utils/color.js'
-import { apcaContrast, apcaLevel, contrast, readableOn, wcagLevel } from '@pact-design/tokens/utils/contrast.js'
-import { clone, round, same } from '@pact-design/tokens/utils/helper.js'
+import {
+  calculateAPCA,
+  calculateContrast,
+  getApcaLevel,
+  getWcagLevel,
+  pickReadableTextColor
+} from '@pact-design/tokens/utils/contrast.js'
+import { deepCloneJson, isJsonEqual, round } from '@pact-design/tokens/utils/helper.js'
 import * as T from '@pact-design/tokens/utils/token.js'
 import {
   Button,
@@ -65,14 +71,14 @@ function candidatesFor(
   tokens: Map<string, Token>
 ): Token[] {
   let list = [...tokens.values()].filter(
-    (t) => t.type === type && t.id !== self.id && !T.dependsOn(t.id, self.id, tokens)
+    (t) => t.type === type && t.id !== self.id && !T.dependsOnToken(t.id, self.id, tokens)
   )
   const narrow = (pred: (t: Token) => boolean) => {
     const filtered = list.filter(pred)
     if (filtered.length) list = filtered
   }
   if (hint) narrow((t) => t.id.includes(hint))
-  else narrow((t) => T.categoryOf(t.file) === T.categoryOf(self.file))
+  else narrow((t) => T.getCategoryFromPath(t.file) === T.getCategoryFromPath(self.file))
   const rank = (t: Token) => (t.path[1] === self.path[1] ? 1 : 0)
   return list.sort((a, b) => rank(a) - rank(b))
 }
@@ -142,7 +148,7 @@ function AliasSelect({
   onChange,
   onToast
 }: AliasSelectProps) {
-  const ref = T.refOf(currentValue) || ''
+  const ref = T.parseTokenRef(currentValue) || ''
   const list = candidatesFor(type, self, hint, tokens)
   const groups = new Map<string, Token[]>()
   for (const t of list) {
@@ -158,12 +164,12 @@ function AliasSelect({
   const handleSelect = (nextVal: string) => {
     if (nextVal === '__detach__') {
       const refToken = tokens.get(ref)
-      const r: ResolvedTokenEntry = resolved.get(ref) ?? (refToken ? T.tryResolve(refToken, tokens) : {})
+      const r: ResolvedTokenEntry = resolved.get(ref) ?? (refToken ? T.tryResolveToken(refToken, tokens) : {})
       if (r.error || r.value === undefined) {
         onToast('引用無法解析，無法轉為自訂值', true)
         return
       }
-      onChange(clone(r.value))
+      onChange(deepCloneJson(r.value))
     } else {
       onChange(`{${nextVal}}`)
     }
@@ -193,7 +199,7 @@ function AliasSelect({
           <SelectHeader>{parent}</SelectHeader>
           {items.map((t) => {
             const r = resolved.get(t.id)
-            const preview = r?.error ? '⚠' : T.formatValue(type, r?.value)
+            const preview = r?.error ? '⚠' : T.formatTokenValue(type, r?.value)
             const textLabel = `${t.path.at(-1)} — ${preview}`
             return (
               <SelectItem key={t.id} id={t.id} textValue={textLabel}>
@@ -597,8 +603,8 @@ function RowHeader({
   onResetToken,
   onToast
 }: RowHeaderProps) {
-  const isAlias = !!T.refOf(token.node.$value)
-  const cssVar = `var(${T.cssName(token.path)})`
+  const isAlias = !!T.parseTokenRef(token.node.$value)
+  const cssVar = `var(${T.toCssVarName(token.path)})`
 
   const handleCopy = () => {
     navigator.clipboard?.writeText(cssVar)
@@ -684,8 +690,8 @@ function ResolvedFooter({ token, resolvedEntry, errorMsg }: ResolvedFooterProps)
     )
   }
 
-  const ref = T.refOf(token.node.$value)
-  const text = T.formatValue(token.type, resolvedEntry?.value)
+  const ref = T.parseTokenRef(token.node.$value)
+  const text = T.formatTokenValue(token.type, resolvedEntry?.value)
 
   return (
     <div className="flex items-center gap-2xs text-mono-xs text-fg-subtle truncate">
@@ -781,7 +787,7 @@ function TokenRow({
               compositeObj[prop] = v
               onMutate()
             }
-            return T.refOf(current) ? (
+            return T.parseTokenRef(current) ? (
               <div key={prop} className="flex items-center gap-2xs">
                 <span className="text-caption-sm text-fg-subtle min-w-16 shrink-0">{prop}</span>
                 <AliasSelect
@@ -807,7 +813,7 @@ function TokenRow({
             )
           })}
         </div>
-      ) : T.refOf(node.$value) ? (
+      ) : T.parseTokenRef(node.$value) ? (
         <AliasSelect
           currentValue={node.$value}
           type={token.type}
@@ -980,10 +986,10 @@ function ShadeEditor({
 
       <div className="flex flex-wrap items-center gap-2xs">
         {([['#ffffff', 'W'], ['#000000', 'B']] as const).map(([bg, letter]) => {
-          const lc = apcaContrast(node.$value, bg)
-          const apca = apcaLevel(lc)
-          const ratio = contrast(node.$value, bg)
-          const wcag = wcagLevel(ratio)
+          const lc = calculateAPCA(node.$value, bg)
+          const apca = getApcaLevel(lc)
+          const ratio = calculateContrast(node.$value, bg)
+          const wcag = getWcagLevel(ratio)
           return (
             <span
               key={letter}
@@ -1188,7 +1194,7 @@ function PaletteWidget({
         {list.map((t) => {
           const isSelected = t.id === activeId
           const dirty = isTokenDirty(t.id)
-          const fg = readableOn(resolved.get(t.id)?.value)
+          const fg = pickReadableTextColor(resolved.get(t.id)?.value)
           return (
             <button
               key={t.id}
@@ -1197,7 +1203,7 @@ function PaletteWidget({
               title={t.id}
               onClick={() => onSelectShade(parentId, t.id)}
               style={{
-                background: `var(${T.cssName(t.path)})`,
+                background: `var(${T.toCssVarName(t.path)})`,
                 color: fg
               }}
               className={[
@@ -1289,19 +1295,19 @@ export function TokenEditor({
   onMutate,
   onToast
 }: TokenEditorProps) {
-  const categories = [...new Set(Object.keys(files).map(T.categoryOf))].sort((a, b) => {
+  const categories = [...new Set(Object.keys(files).map(T.getCategoryFromPath))].sort((a, b) => {
     const ia = CATEGORY_ORDER.indexOf(a)
     const ib = CATEGORY_ORDER.indexOf(b)
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b)
   })
 
   const activeCategory = category ?? categories[0]
-  const dirtyCategories = new Set(dirtyFilesList.map(T.categoryOf))
+  const dirtyCategories = new Set(dirtyFilesList.map(T.getCategoryFromPath))
 
   const isTokenDirty = (id: string): boolean => {
     const cur = tokens.get(id)
     const orig = originalTokens.get(id)
-    return !orig || !cur || !same(cur.node.$value, orig.node.$value)
+    return !orig || !cur || !isJsonEqual(cur.node.$value, orig.node.$value)
   }
 
   const handleLinkToAlias = (token: Token) => {
@@ -1311,7 +1317,7 @@ export function TokenEditor({
       return
     }
     const current = resolved.get(token.id)?.value
-    const match = list.find((t) => same(resolved.get(t.id)?.value, current)) ?? list[0]
+    const match = list.find((t) => isJsonEqual(resolved.get(t.id)?.value, current)) ?? list[0]
     token.node.$value = `{${match.id}}`
     onMutate()
   }
@@ -1320,27 +1326,27 @@ export function TokenEditor({
     const orig = originalTokens.get(id)
     const cur = tokens.get(id)
     if (!orig || !cur) return
-    cur.node.$value = clone(orig.node.$value)
+    cur.node.$value = deepCloneJson(orig.node.$value)
     onMutate()
   }
 
   const matchesQuery = (token: Token): boolean => {
     if (!query) return true
     const q = query.toLowerCase()
-    return token.id.toLowerCase().includes(q) || T.cssName(token.path).includes(q)
+    return token.id.toLowerCase().includes(q) || T.toCssVarName(token.path).includes(q)
   }
 
   const matchingFiles = Object.keys(files)
-    .filter((f) => T.categoryOf(f) === activeCategory && (!T.themeOf(f) || T.themeOf(f) === theme))
+    .filter((f) => T.getCategoryFromPath(f) === activeCategory && (!T.getThemeFromPath(f) || T.getThemeFromPath(f) === theme))
     .sort((a, b) => {
-      const ia = LEVEL_ORDER.indexOf(T.levelOf(a) ?? '')
-      const ib = LEVEL_ORDER.indexOf(T.levelOf(b) ?? '')
+      const ia = LEVEL_ORDER.indexOf(T.getTierFromPath(a) ?? '')
+      const ib = LEVEL_ORDER.indexOf(T.getTierFromPath(b) ?? '')
       return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b)
     })
 
   const fileSections: ReactNode[] = []
   for (const file of matchingFiles) {
-    if (level !== 'all' && T.levelOf(file) !== level) continue
+    if (level !== 'all' && T.getTierFromPath(file) !== level) continue
     const fileTokens = [...tokens.values()].filter((t) => t.file === file)
     const groups = new Map<string, Token[]>()
     for (const t of fileTokens) {
@@ -1359,7 +1365,7 @@ export function TokenEditor({
       if (!visible.length) continue
       const isPalette =
         list.length >= 3 &&
-        list.every((t) => t.type === 'color' && !T.refOf(t.node.$value) && alphaOf(t.node.$value) === 1)
+        list.every((t) => t.type === 'color' && !T.parseTokenRef(t.node.$value) && alphaOf(t.node.$value) === 1)
 
       if (isPalette) {
         const shadeId = visible.length === 1 ? (selectedShade[parent] ?? visible[0].id) : selectedShade[parent]
@@ -1410,10 +1416,10 @@ export function TokenEditor({
     }
 
     if (groupBlocks.length > 0) {
-      const themeTag = T.themeOf(file) ? ` · ${T.themeOf(file)}` : ''
-      const fileLevel = T.levelOf(file)
+      const themeTag = T.getThemeFromPath(file) ? ` · ${T.getThemeFromPath(file)}` : ''
+      const fileLevel = T.getTierFromPath(file)
       const sectionLabel =
-        fileLevel === 'component' ? `component · ${T.fileStemOf(file)}` : fileLevel
+        fileLevel === 'component' ? `component · ${T.getFileStem(file)}` : fileLevel
       fileSections.push(
         <section key={file} className="flex flex-col gap-xs">
           <div className="flex flex-wrap items-center justify-between gap-2xs px-xs py-2xs rounded-2xs bg-layer-2 border-sm border-default">
@@ -1445,7 +1451,7 @@ export function TokenEditor({
           className="flex flex-nowrap overflow-x-auto lg:flex-wrap gap-3xs p-xs bg-layer-2 border-b border-default w-full"
         >
           {categories.map((cat) => {
-            const count = [...tokens.values()].filter((t) => T.categoryOf(t.file) === cat).length
+            const count = [...tokens.values()].filter((t) => T.getCategoryFromPath(t.file) === cat).length
             const hasDirty = dirtyCategories.has(cat)
             return (
               <Tab

@@ -1,20 +1,22 @@
-import { dim, dimMap, zIndexRef } from './helpers.ts'
+import { foundationRefs } from '../system/index.ts'
+
+const { refDimension, refDimensionMap, refNumber } = foundationRefs
 
 export const badgeTokens = {
-  radius: dim('pd.system.radius.full'),
+  radius: refDimension('pd.system.radius.full'),
   dot: {
-    size: dimMap({
+    size: refDimensionMap({
       xs: 'pd.system.spacing.sm',
       sm: 'pd.system.size.2xs',
       md: 'pd.system.size.icon.xs'
     })
   },
   anchored: {
-    size: dimMap({
+    size: refDimensionMap({
       xs: 'pd.system.size.xs',
       sm: 'pd.system.size.sm',
       md: 'pd.system.size.md'
     }),
-    'z-index': zIndexRef('pd.system.elevation.z.docked')
+    'z-index': refNumber('pd.system.elevation.z.docked')
   }
 } as const

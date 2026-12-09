@@ -1,11 +1,11 @@
-import { num, rem, scale } from '../factory.ts'
+import { buildTokenScale, createNumberToken, createRemToken } from '../builders/index.ts'
 
 export const globalElevation = {
-  offset: scale({ '00': 0, '01': 0.0625, '02': 0.125, '03': 0.25, '04': 0.5, '05': 1 }, rem),
-  blur: scale({ '00': 0, '01': 0.125, '02': 0.25, '03': 0.5, '04': 1, '05': 1.5, '06': 2 }, rem),
-  spread: scale({ '00': 0, '01': -0.0625, '02': -0.125, '03': -0.25, '04': 0.0625, '05': 0.125, '06': 0.1875 }, rem),
-  'z-index': scale(
+  offset: buildTokenScale({ '00': 0, '01': 0.0625, '02': 0.125, '03': 0.25, '04': 0.5, '05': 1 }, createRemToken),
+  blur: buildTokenScale({ '00': 0, '01': 0.125, '02': 0.25, '03': 0.5, '04': 1, '05': 1.5, '06': 2 }, createRemToken),
+  spread: buildTokenScale({ '00': 0, '01': -0.0625, '02': -0.125, '03': -0.25, '04': 0.0625, '05': 0.125, '06': 0.1875 }, createRemToken),
+  'z-index': buildTokenScale(
     { '00': 0, '01': 10, '02': 100, '03': 200, '04': 300, '05': 400, '06': 500, '07': 600 },
-    num
+    createNumberToken
   )
 } as const

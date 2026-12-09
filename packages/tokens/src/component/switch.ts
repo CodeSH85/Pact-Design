@@ -1,23 +1,25 @@
-import { colorMap, colorRef, dim, dimMap, shadowRef } from './helpers.ts'
+import { foundationRefs } from '../system/index.ts'
+
+const { refColor, refColorMap, refDimension, refDimensionMap, refShadow } = foundationRefs
 
 export const switchTokens = {
   track: {
-    width: dimMap({
+    width: refDimensionMap({
       sm: 'pd.global.size.07',
       md: 'pd.global.size.09'
     }),
-    height: dimMap({
+    height: refDimensionMap({
       sm: 'pd.global.size.04',
       md: 'pd.global.size.05'
     }),
-    padding: dim('pd.system.spacing.2xs'),
-    radius: dim('pd.system.radius.full'),
-    bg: colorMap({
+    padding: refDimension('pd.system.spacing.2xs'),
+    radius: refDimension('pd.system.radius.full'),
+    bg: refColorMap({
       unchecked: 'pd.system.color.surface.control.$root',
       checked: 'pd.system.color.primary.vivid',
       disabled: 'pd.system.color.surface.disabled'
     }),
-    border: colorMap({
+    border: refColorMap({
       unchecked: 'pd.system.color.border.$root',
       checked: 'pd.system.color.primary.vivid',
       focus: 'pd.system.color.border.focus.$root',
@@ -25,16 +27,16 @@ export const switchTokens = {
     })
   },
   thumb: {
-    size: dimMap({
+    size: refDimensionMap({
       sm: 'pd.global.size.03',
       md: 'pd.global.size.04'
     }),
-    translate: dimMap({
+    translate: refDimensionMap({
       sm: 'pd.global.size.03',
       md: 'pd.global.size.04'
     }),
-    radius: dim('pd.system.radius.full'),
-    bg: colorRef('pd.system.color.on-primary.$root'),
-    shadow: shadowRef('pd.system.elevation.xs')
+    radius: refDimension('pd.system.radius.full'),
+    bg: refColor('pd.system.color.on-primary.$root'),
+    shadow: refShadow('pd.system.elevation.xs')
   }
 } as const

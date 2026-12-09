@@ -34,24 +34,3 @@ declare module 'node:path' {
 declare module 'node:url' {
   export function fileURLToPath(url: string | URL): string
 }
-
-declare module '@pact-design/tokens/utils/helper.js' {
-  export function kebab(s: string): string
-}
-
-declare module '@pact-design/tokens/utils/color.js' {
-  export function colorValueToCss(value: unknown): string
-}
-
-declare module '@pact-design/tokens/utils/token.js' {
-  export interface CompositePropMeta {
-    type: string
-    css: string
-    hint: string
-  }
-  export const TYPOGRAPHY_PROPS: Record<string, CompositePropMeta>
-  export function dimensionToCss(value: unknown): string
-  export function parseDimension(value: unknown): { value: number; unit: string } | null
-  export function toPx(dim: { value: number; unit: string } | null): number | null
-  export function refOf(value: unknown): string | null
-}

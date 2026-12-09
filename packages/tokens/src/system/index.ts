@@ -1,4 +1,4 @@
-import type { DtcgType, TypedTokenPath } from '../factory.ts'
+import { createScopedRefBuilders, type DtcgType, type TypedTokenPath } from '../builders/index.ts'
 import type { globalTokens } from '../global/index.ts'
 import { systemBorder } from './border.ts'
 import { systemColor } from './color.ts'
@@ -31,3 +31,5 @@ export type FoundationTree = {
   }
 }
 export type FoundationRefPath<T extends DtcgType> = TypedTokenPath<FoundationTree, T>
+
+export const foundationRefs = createScopedRefBuilders<FoundationTree>()

@@ -1,44 +1,46 @@
-import { colorMap, colorRef, dim, shadowRef, zIndexRef } from './helpers.ts'
+import { foundationRefs } from '../system/index.ts'
+
+const { refColor, refColorMap, refDimension, refNumber, refShadow } = foundationRefs
 
 export const popoverTokens = {
   surface: {
-    'min-width': dim('pd.global.size.14'),
-    padding: dim('pd.system.spacing.xs'),
-    radius: dim('pd.system.radius.md'),
-    bg: colorRef('pd.system.color.surface.elevated'),
-    text: colorRef('pd.system.color.fg.$root'),
-    border: colorRef('pd.system.color.border.$root'),
-    shadow: shadowRef('pd.system.elevation.lg'),
-    'z-index': zIndexRef('pd.system.elevation.z.popover')
+    'min-width': refDimension('pd.global.size.14'),
+    padding: refDimension('pd.system.spacing.xs'),
+    radius: refDimension('pd.system.radius.md'),
+    bg: refColor('pd.system.color.surface.elevated'),
+    text: refColor('pd.system.color.fg.$root'),
+    border: refColor('pd.system.color.border.$root'),
+    shadow: refShadow('pd.system.elevation.lg'),
+    'z-index': refNumber('pd.system.elevation.z.popover')
   },
   listbox: {
-    'max-height': dim('pd.global.size.15'),
-    padding: dim('pd.system.spacing.2xs'),
-    gap: dim('pd.system.spacing.3xs')
+    'max-height': refDimension('pd.global.size.15'),
+    padding: refDimension('pd.system.spacing.2xs'),
+    gap: refDimension('pd.system.spacing.3xs')
   },
   item: {
-    height: dim('pd.system.size.control.sm'),
-    'padding-x': dim('pd.system.spacing.sm'),
-    gap: dim('pd.system.spacing.md'),
-    radius: dim('pd.system.radius.xs'),
-    text: colorMap({
+    height: refDimension('pd.system.size.control.sm'),
+    'padding-x': refDimension('pd.system.spacing.sm'),
+    gap: refDimension('pd.system.spacing.md'),
+    radius: refDimension('pd.system.radius.xs'),
+    text: refColorMap({
       $root: 'pd.system.color.fg.$root',
       disabled: 'pd.system.color.fg.disabled',
       danger: 'pd.system.color.on-danger.subtle'
     }),
-    bg: colorMap({
+    bg: refColorMap({
       hover: 'pd.system.color.surface.layer-2.hover',
       focus: 'pd.system.color.surface.layer-2.hover',
       selected: 'pd.system.color.surface.layer-2.hover',
       'danger-hover': 'pd.system.color.danger.subtle'
     }),
-    icon: colorMap({
+    icon: refColorMap({
       selected: 'pd.system.color.primary.text.$root'
     })
   },
   separator: {
-    height: dim('pd.global.border.width.01'),
-    'margin-y': dim('pd.system.spacing.2xs'),
-    border: colorRef('pd.system.color.border.subtle')
+    height: refDimension('pd.global.border.width.01'),
+    'margin-y': refDimension('pd.system.spacing.2xs'),
+    border: refColor('pd.system.color.border.subtle')
   }
 } as const

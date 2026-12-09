@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { refOf, toPx } from '@pact-design/tokens/utils/token.js'
+import { dimensionToPx, parseTokenRef } from '@pact-design/tokens/utils/token.js'
 import { useCurrentBreakpoint } from '@pact-design/react'
 import { StatusPill } from '../ui/StatusPill'
 import {
@@ -51,7 +51,7 @@ export function LayoutBreakpointDemo() {
 
   const maxPx = Math.max(
     1,
-    ...layoutTokens.map((t) => toPx(val(t.id)) ?? 0)
+    ...layoutTokens.map((t) => dimensionToPx(val(t.id)) ?? 0)
   )
 
   return (
@@ -88,7 +88,7 @@ export function LayoutBreakpointDemo() {
           {sysBreakpoints.map((t) => {
             const key = leafName(t)
             const value = val(t.id)
-            const px = toPx(value) ?? 0
+            const px = dimensionToPx(value) ?? 0
             const pct = Math.max(8, Math.round((px / maxPx) * 100))
             const isActive = activeTier === key
 
@@ -103,7 +103,7 @@ export function LayoutBreakpointDemo() {
                   </div>
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-                  {refOf(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
+                  {parseTokenRef(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs tabular-nums font-medium text-fg whitespace-nowrap">
                   {formatDimWithPx(value)}
@@ -136,7 +136,7 @@ export function LayoutBreakpointDemo() {
         >
           {globalBreakpoints.map((t) => {
             const value = val(t.id)
-            const px = toPx(value) ?? 0
+            const px = dimensionToPx(value) ?? 0
             const pct = Math.max(8, Math.round((px / maxPx) * 100))
 
             return (
@@ -174,7 +174,7 @@ export function LayoutContainerDemo() {
 
   const maxPx = Math.max(
     1,
-    ...containerTokens.map((t) => toPx(val(t.id)) ?? 0)
+    ...containerTokens.map((t) => dimensionToPx(val(t.id)) ?? 0)
   )
 
   return (
@@ -194,7 +194,7 @@ export function LayoutContainerDemo() {
           {sysContainers.map((t) => {
             const key = leafName(t)
             const value = val(t.id)
-            const px = toPx(value) ?? 0
+            const px = dimensionToPx(value) ?? 0
             const pct = Math.max(10, Math.round((px / maxPx) * 100))
 
             return (
@@ -203,7 +203,7 @@ export function LayoutContainerDemo() {
                   <TokenCodeChip tokenId={t.id} label={displayPath(t)} />
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-                  {refOf(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
+                  {parseTokenRef(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs tabular-nums text-fg-muted whitespace-nowrap">
                   {formatDimWithPx(value)}
@@ -236,7 +236,7 @@ export function LayoutContainerDemo() {
         >
           {globalContainers.map((t) => {
             const value = val(t.id)
-            const px = toPx(value) ?? 0
+            const px = dimensionToPx(value) ?? 0
             const pct = Math.max(10, Math.round((px / maxPx) * 100))
 
             return (

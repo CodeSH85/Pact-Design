@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { dimensionToCss, flatten, resolveValue } from '@pact-design/tokens/utils/token.js'
+import { dimensionToCss, flattenTokenFiles, resolveTokenValue } from '@pact-design/tokens/utils/token.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -84,14 +84,14 @@ function extractCssVarRefs(value) {
 function loadExpectedLayoutQueries() {
   const globalLayout = JSON.parse(fs.readFileSync(path.join(TOKENS_BUILD_DIR, 'global/layout.json'), 'utf-8'))
   const systemLayout = JSON.parse(fs.readFileSync(path.join(TOKENS_BUILD_DIR, 'system/layout.json'), 'utf-8'))
-  const { tokens } = flatten({ 'global/layout.json': globalLayout, 'system/layout.json': systemLayout }, 'light')
+  const { tokens } = flattenTokenFiles({ 'global/layout.json': globalLayout, 'system/layout.json': systemLayout }, 'light')
 
   const breakpoints = {}
   const containers = {}
   for (const tok of tokens.values()) {
     if (tok.path[1] !== 'system' || tok.path[2] !== 'layout') continue
     const key = tok.path.slice(4).join('-')
-    const cssVal = dimensionToCss(resolveValue(tok.node.$value, tokens, [tok.id]))
+    const cssVal = dimensionToCss(resolveTokenValue(tok.node.$value, tokens, [tok.id]))
     if (tok.path[3] === 'breakpoint') breakpoints[key] = cssVal
     if (tok.path[3] === 'container') containers[key] = cssVal
   }
@@ -131,9 +131,13 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
       )
     }
 
-    // Dynamic color-mix() focus halos synthesized from org.pact.alpha
-    assert.match(tokensLightCss, /--pd-system-color-border-focus-halo:\s*color-mix\(in oklch,\s*var\(--pd-system-color-border-focus\)\s*20%,\s*transparent\)/)
-    assert.match(tokensDarkCss, /--pd-system-color-border-focus-halo:\s*color-mix\(in oklch,\s*var\(--pd-system-color-border-focus\)\s*28%,\s*transparent\)/)
+    // Dynamic color-mix() focus halos synthesized from org.pact.alpha using runtime opacity custom properties
+    assert.match(
+      tokensSystemCss,
+      /--pd-system-color-border-focus-halo:\s*color-mix\(in oklch,\s*var\(--pd-system-color-border-focus\)\s*calc\(var\(--pd-system-opacity-halo\)\s*\*\s*100%\),\s*transparent\)/
+    )
+    assert.match(tokensLightCss, /--pd-system-opacity-halo:\s*var\(--pd-global-opacity-20\)/)
+    assert.match(tokensDarkCss, /--pd-system-opacity-halo:\s*var\(--pd-global-opacity-28\)/)
     assert.match(tokensDarkCss, /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*\[data-theme=["']?system["']?\]\s*\{/)
 
     // Every dark override must exist in light theme and actually differ from light

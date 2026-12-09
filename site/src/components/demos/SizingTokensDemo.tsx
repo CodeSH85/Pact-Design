@@ -1,4 +1,4 @@
-import { refOf, toPx } from '@pact-design/tokens/utils/token.js'
+import { dimensionToPx, parseTokenRef } from '@pact-design/tokens/utils/token.js'
 import {
   TokenCodeChip,
   TokenSpecCell,
@@ -130,7 +130,7 @@ export function SizingScaleDemo() {
   const globalSizes = sizing.filter((t) => !isSystem(t))
 
   const renderSizePreview = (id: string, value: ReturnType<typeof val>) => {
-    const px = toPx(value) ?? 0
+    const px = dimensionToPx(value) ?? 0
     if (px <= 80) {
       return (
         <div
@@ -169,7 +169,7 @@ export function SizingScaleDemo() {
                   <TokenCodeChip tokenId={t.id} label={displayPath(t)} />
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-                  {refOf(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
+                  {parseTokenRef(t.node.$value)?.replace(/^pd\.global\./, '') ?? '—'}
                 </TokenSpecCell>
                 <TokenSpecCell className="text-mono-xs tabular-nums text-fg-muted whitespace-nowrap">
                   {formatDimWithPx(value)}

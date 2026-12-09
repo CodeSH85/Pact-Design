@@ -5,11 +5,11 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { isDtcgToken, isThemedToken, tokens } from '../src/index.ts'
 import {
-  flatten,
-  isToken,
-  refOf,
-  resolveValue,
-  toPx
+  dimensionToPx,
+  flattenTokenFiles,
+  isTokenNode,
+  parseTokenRef,
+  resolveTokenValue
 } from '../utils/token.js'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -52,11 +52,13 @@ describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
       'global/spacing.json',
       'global/typography.json',
       'system/border.json',
+      'system/color.json',
       'system/color.light.json',
       'system/color.dark.json',
       'system/elevation.json',
       'system/layout.json',
       'system/motion.json',
+      'system/opacity.json',
       'system/opacity.light.json',
       'system/opacity.dark.json',
       'system/radius.json',
@@ -83,21 +85,21 @@ describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
 
   it('flattens cleanly without duplicate ids or missing $type and resolves every alias in Light and Dark', () => {
     for (const mode of ['light', 'dark']) {
-      const { tokens: flat, issues } = flatten(files, mode)
+      const { tokens: flat, issues } = flattenTokenFiles(files, mode)
       assert.deepEqual(issues, [], `Unexpected flatten issues in ${mode}: ${JSON.stringify(issues)}`)
       assert.ok(flat.size > 0, `Expected non-empty token catalog in ${mode}`)
 
       for (const token of flat.values()) {
-        const resolved = resolveValue(token.node.$value, flat, [token.id])
+        const resolved = resolveTokenValue(token.node.$value, flat, [token.id])
         assert.notEqual(resolved, undefined, `Resolved undefined for ${token.id} (${mode})`)
 
         // Validate any alias inside org.pact.* extensions too
         const ext = token.node.$extensions
         if (ext && typeof ext === 'object') {
           for (const [extKey, extVal] of Object.entries(ext)) {
-            const extRef = refOf(extVal)
+            const extRef = parseTokenRef(extVal)
             if (extRef) {
-              const extResolved = resolveValue(extVal, flat, [token.id])
+              const extResolved = resolveTokenValue(extVal, flat, [token.id])
               assert.notEqual(
                 extResolved,
                 undefined,
@@ -118,8 +120,8 @@ describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
       const darkFile = lightFile.replace(/\.light\.json$/, '.dark.json')
       assert.ok(darkFile in files, `Missing dark counterpart for ${lightFile}: ${darkFile}`)
 
-      const lightFlat = flatten({ [lightFile]: files[lightFile] }, 'light').tokens
-      const darkFlat = flatten({ [darkFile]: files[darkFile] }, 'dark').tokens
+      const lightFlat = flattenTokenFiles({ [lightFile]: files[lightFile] }, 'light').tokens
+      const darkFlat = flattenTokenFiles({ [darkFile]: files[darkFile] }, 'dark').tokens
 
       assert.deepEqual(
         [...darkFlat.keys()].sort(),
@@ -143,7 +145,7 @@ describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
     const cssLeakage = []
 
     function inspectJson(node, trail) {
-      if (isToken(node)) {
+      if (isTokenNode(node)) {
         const keys = Object.keys(node)
         if (keys.indexOf('$value') > keys.indexOf('$type')) {
           badOrder.push(trail)
@@ -203,7 +205,7 @@ describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
   })
 
   it('emits monotonic layout breakpoints and container widths', () => {
-    const { tokens: flat } = flatten(files, 'light')
+    const { tokens: flat } = flattenTokenFiles(files, 'light')
     const expectedBreakpoints = [
       ['sm', 640],
       ['md', 768],
@@ -225,7 +227,7 @@ describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
     for (const [key, expectedPx] of expectedBreakpoints) {
       const tok = flat.get(`pd.system.layout.breakpoint.${key}`)
       assert.ok(tok, `Missing pd.system.layout.breakpoint.${key}`)
-      const pxVal = toPx(resolveValue(tok.node.$value, flat, [tok.id]))
+      const pxVal = dimensionToPx(resolveTokenValue(tok.node.$value, flat, [tok.id]))
       assert.equal(pxVal, expectedPx)
       assert.ok(pxVal > prevPx, `Expected breakpoint ${key} (${pxVal}) > ${prevPx}`)
       prevPx = pxVal
@@ -235,7 +237,7 @@ describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
     for (const [key, expectedPx] of expectedContainers) {
       const tok = flat.get(`pd.system.layout.container.${key}`)
       assert.ok(tok, `Missing pd.system.layout.container.${key}`)
-      const pxVal = toPx(resolveValue(tok.node.$value, flat, [tok.id]))
+      const pxVal = dimensionToPx(resolveTokenValue(tok.node.$value, flat, [tok.id]))
       assert.equal(pxVal, expectedPx)
       assert.ok(pxVal > prevPx, `Expected container ${key} (${pxVal}) > ${prevPx}`)
       prevPx = pxVal

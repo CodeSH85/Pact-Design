@@ -1,13 +1,14 @@
-import { refMap, typography } from '../factory.ts'
-import type { GlobalRefPath } from '../global/index.ts'
+import { createTypographyToken } from '../builders/index.ts'
+import { globalRefs, type GlobalRefPath } from '../global/index.ts'
+import type { globalFont } from '../global/typography.ts'
 
-type FontFamilyName = 'sans' | 'mono'
-type FontSizeStep = '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12' | '13'
+type FontFamilyName = keyof typeof globalFont.family
+type FontSizeStep = keyof typeof globalFont.size
 type FontWeightName = 'normal' | 'medium' | 'bold'
-type LineHeightStep = '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09'
-type LetterSpacingStep = '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10'
+type LineHeightStep = keyof typeof globalFont['line-height']
+type LetterSpacingStep = keyof typeof globalFont['letter-spacing']
 
-function typeStyle(
+function buildTypeStyle(
   size: FontSizeStep,
   weight: FontWeightName,
   lineHeight: LineHeightStep,
@@ -18,7 +19,7 @@ function typeStyle(
   const lhPath: GlobalRefPath<'number'> = `pd.global.font.line-height.${lineHeight}`
   const lsPath: GlobalRefPath<'dimension'> = `pd.global.font.letter-spacing.${letterSpacing}`
 
-  return typography({
+  return createTypographyToken({
     fontFamily: `{pd.system.font.family.${family}}`,
     fontSize: `{${sizePath}}`,
     fontWeight: `{pd.system.font.weight.${weight}}`,
@@ -27,56 +28,56 @@ function typeStyle(
   })
 }
 
-function headingStyle(
+function buildHeadingStyle(
   size: FontSizeStep,
   lineHeight: LineHeightStep,
   letterSpacing: LetterSpacingStep
 ) {
   return {
-    $root: typeStyle(size, 'bold', lineHeight, letterSpacing),
-    normal: typeStyle(size, 'normal', lineHeight, letterSpacing),
-    medium: typeStyle(size, 'medium', lineHeight, letterSpacing)
+    $root: buildTypeStyle(size, 'bold', lineHeight, letterSpacing),
+    normal: buildTypeStyle(size, 'normal', lineHeight, letterSpacing),
+    medium: buildTypeStyle(size, 'medium', lineHeight, letterSpacing)
   } as const
 }
 
 export const systemFont = {
-  family: refMap('fontFamily', {
+  family: globalRefs.refFontFamilyMap({
     sans: 'pd.global.font.family.sans',
     mono: 'pd.global.font.family.mono'
-  } satisfies Record<FontFamilyName, GlobalRefPath<'fontFamily'>>),
-  weight: refMap('fontWeight', {
+  }),
+  weight: globalRefs.refFontWeightMap({
     normal: 'pd.global.font.weight.02',
     medium: 'pd.global.font.weight.03',
     bold: 'pd.global.font.weight.04'
-  } satisfies Record<FontWeightName, GlobalRefPath<'fontWeight'>>),
+  }),
   display: {
-    sm: typeStyle('11', 'bold', '02', '03'),
-    md: typeStyle('12', 'bold', '01', '02')
+    sm: buildTypeStyle('11', 'bold', '02', '03'),
+    md: buildTypeStyle('12', 'bold', '01', '02')
   },
   heading: {
-    xs: headingStyle('05', '06', '05'),
-    sm: headingStyle('06', '06', '04'),
-    md: headingStyle('07', '05', '04'),
-    lg: headingStyle('08', '04', '04'),
-    xl: headingStyle('10', '03', '03')
+    xs: buildHeadingStyle('05', '06', '05'),
+    sm: buildHeadingStyle('06', '06', '04'),
+    md: buildHeadingStyle('07', '05', '04'),
+    lg: buildHeadingStyle('08', '04', '04'),
+    xl: buildHeadingStyle('10', '03', '03')
   },
   body: {
-    sm: typeStyle('04', 'normal', '08', '05'),
-    md: typeStyle('05', 'normal', '08', '05'),
-    lg: typeStyle('06', 'normal', '09', '05')
+    sm: buildTypeStyle('04', 'normal', '08', '05'),
+    md: buildTypeStyle('05', 'normal', '08', '05'),
+    lg: buildTypeStyle('06', 'normal', '09', '05')
   },
   label: {
-    xs: typeStyle('03', 'normal', '05', '07'),
-    sm: typeStyle('04', 'normal', '05', '06'),
-    md: typeStyle('05', 'normal', '05', '05'),
-    lg: typeStyle('06', 'normal', '05', '05')
+    xs: buildTypeStyle('03', 'normal', '05', '07'),
+    sm: buildTypeStyle('04', 'normal', '05', '06'),
+    md: buildTypeStyle('05', 'normal', '05', '05'),
+    lg: buildTypeStyle('06', 'normal', '05', '05')
   },
   caption: {
-    sm: typeStyle('02', 'normal', '06', '07'),
-    md: typeStyle('03', 'normal', '06', '06')
+    sm: buildTypeStyle('02', 'normal', '06', '07'),
+    md: buildTypeStyle('03', 'normal', '06', '06')
   },
   mono: {
-    xs: typeStyle('03', 'normal', '06', '05', 'mono'),
-    sm: typeStyle('04', 'normal', '06', '05', 'mono')
+    xs: buildTypeStyle('03', 'normal', '06', '05', 'mono'),
+    sm: buildTypeStyle('04', 'normal', '06', '05', 'mono')
   }
 } as const
