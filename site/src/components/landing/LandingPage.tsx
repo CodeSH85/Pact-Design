@@ -3,6 +3,7 @@ import { useNavigate } from '@tanstack/react-router'
 import {
   Button,
   Checkbox,
+  Chip,
   Menu,
   MenuItem,
   MenuList,
@@ -32,7 +33,6 @@ import {
   RiMoreLine
 } from '@remixicon/react'
 import type { ThemeMode } from '../../types/tokens'
-import { StatusPill } from '../ui/StatusPill'
 import { BomDashboard } from './bom/BomDashboard'
 
 type SortDescriptor = NonNullable<TableProps['sortDescriptor']>
@@ -70,16 +70,10 @@ const SERVICES_DATA: ServiceItem[] = [
   { id: 's9', service: 'Metrics Ingest', latencyMs: 53, status: 'Degraded' }
 ]
 
-const ROLE_TONE: Record<TeamMember['role'], 'info' | 'default'> = {
-  Admin: 'info',
-  Editor: 'default',
-  Viewer: 'default'
-}
-
-const STATUS_TONE: Record<ServiceItem['status'], 'success' | 'warning' | 'default'> = {
+const STATUS_COLOR: Record<ServiceItem['status'], 'success' | 'warning' | 'neutral'> = {
   Active: 'success',
   Degraded: 'warning',
-  Paused: 'default'
+  Paused: 'neutral'
 }
 
 const CARD_CLASS = 'flex flex-col gap-md p-md rounded-sm bg-subtle border border-default'
@@ -158,9 +152,9 @@ function TeamMembersCard() {
             </div>
 
             <div className="flex items-center gap-xs shrink-0">
-              <StatusPill size="xs" tone={ROLE_TONE[member.role]}>
+              <Chip size="xs" color="neutral">
                 {member.role}
-              </StatusPill>
+              </Chip>
               <Menu
                 trigger={(
                   <Button variant="ghost" color="neutral" size="xs" icon aria-label={`Actions for ${member.name}`}>
@@ -312,7 +306,7 @@ function ServicesTableCard() {
       id: 'status',
       header: 'Status',
       align: 'end',
-      renderCell: (row) => <StatusPill size="xs" tone={STATUS_TONE[row.status]}>{row.status}</StatusPill>
+      renderCell: (row) => <Chip size="xs" color={STATUS_COLOR[row.status]}>{row.status}</Chip>
     }
   ], [])
 
@@ -437,7 +431,7 @@ function ClusterConfigCard() {
             Runtime routing and concurrency thresholds.
           </p>
         </div>
-        <StatusPill size="xs" tone="success">Healthy</StatusPill>
+        <Chip size="xs" color="success">Healthy</Chip>
       </div>
 
       <Tabs variant="segmented" defaultSelectedKey="runtime">

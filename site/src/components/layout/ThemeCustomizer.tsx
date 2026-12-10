@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import {
   Button,
+  Chip,
   Popover,
   Separator,
   Tooltip,
   TooltipTrigger,
   toast
 } from '@pact-design/react'
-import { StatusPill } from '../ui/StatusPill'
 import {
   RiCheckLine,
   RiFileCopyLine,
@@ -197,8 +197,8 @@ export function ThemeCustomizer() {
         <div className="flex items-center justify-between">
           <span className="text-label-xs font-medium text-fg">Theme Variables</span>
           <div className="flex items-center gap-2xs">
-            <StatusPill tone="primary" variant="solid" size="xs">Primary</StatusPill>
-            <StatusPill tone="secondary" variant="solid" size="xs">Secondary</StatusPill>
+            <Chip color="primary" size="xs">Primary</Chip>
+            <Chip color="secondary" size="xs">Secondary</Chip>
           </div>
         </div>
 
