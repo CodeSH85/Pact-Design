@@ -18,7 +18,8 @@
     "@remixicon/react": "^4.9.0",
     "@tanstack/react-router": "^1.170.46",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
     "@mdx-js/rollup": "^3.1.1",

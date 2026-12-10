@@ -33,6 +33,7 @@ import {
 } from '@remixicon/react'
 import type { ThemeMode } from '../../types/tokens'
 import { StatusPill } from '../ui/StatusPill'
+import { BomDashboard } from './bom/BomDashboard'
 
 type SortDescriptor = NonNullable<TableProps['sortDescriptor']>
 
@@ -578,7 +579,7 @@ export function LandingPage() {
   const wordmarkLogoSrc = `${import.meta.env.BASE_URL}${theme === 'dark' ? 'PD_Logo_text_dark.png' : 'PD_Logo_text_light.png'}`
 
   return (
-    <div className="w-full min-h-full flex items-center justify-center px-md sm:px-lg lg:px-xl py-xl">
+    <div className="w-full flex flex-col gap-3xl px-md sm:px-lg lg:px-xl py-xl lg:py-2xl">
       <div className="w-full max-w-[84rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
         {/* Left: Restrained, functional Hero */}
         <div className="lg:col-span-5 flex flex-col items-start gap-lg max-w-[28rem]">
@@ -598,7 +599,7 @@ export function LandingPage() {
             </p>
           </div>
 
-          <div className="flex items-center">
+          <div className="flex flex-wrap items-center gap-xs">
             <Button
               variant="solid"
               color="primary"
@@ -628,6 +629,12 @@ export function LandingPage() {
             <ReleasePolicyCard />
           </div>
         </div>
+      </div>
+
+      <Separator />
+
+      <div className="w-full mx-auto flex flex-col gap-2xl pb-2xl">
+        <BomDashboard />
       </div>
     </div>
   )
