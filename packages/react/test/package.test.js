@@ -21,6 +21,7 @@ const COMPONENTS = [
   'ToggleButton',
   'Alert',
   'Badge',
+  'Chip',
   'Checkbox',
   'Switch',
   'Slider',
@@ -55,7 +56,7 @@ const COMPONENTS = [
 ]
 
 const PURE_DISPLAY_COMPONENTS = new Set(['Badge'])
-const CUSTOM_COMPOSED_COMPONENTS = new Set(['Alert', 'Pagination'])
+const CUSTOM_COMPOSED_COMPONENTS = new Set(['Alert', 'Chip', 'Pagination'])
 const HEADLESS_COMPONENTS = new Set(['Virtualizer'])
 
 const DISABLEABLE_COMPONENTS = [
@@ -64,6 +65,7 @@ const DISABLEABLE_COMPONENTS = [
   'Button',
   'Calendar',
   'Checkbox',
+  'Chip',
   'ComboBox',
   'DateField',
   'DatePicker',

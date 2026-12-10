@@ -16,6 +16,7 @@ import {
   Button,
   Calendar,
   Checkbox,
+  Chip,
   ComboBox,
   ComboBoxItem,
   DateField,
@@ -808,5 +809,49 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.match(groupHtml, /data-icon-position="start"/)
     assert.match(groupHtml, /data-indent="lg"/)
     assert.match(groupHtml, /data-icon-position="end"/)
+  })
+
+  it('renders Chip with solid color semantics, sizes, radius, leading dot/icon, closable dismiss button, and disabled parity', () => {
+    const defaultHtml = renderToStaticMarkup(h(Chip, null, 'Active'))
+    assert.match(defaultHtml, /class="pd-chip"/)
+    assert.match(defaultHtml, /data-color="neutral"/)
+    assert.match(defaultHtml, /data-size="sm"/)
+    assert.match(defaultHtml, /data-radius="2xs"/)
+    assert.match(defaultHtml, /pd-chip-label[^>]*>Active<\/span>/)
+    assert.doesNotMatch(defaultHtml, /pd-chip-close/)
+    assert.doesNotMatch(defaultHtml, /data-closable/)
+
+    const stateHtml = renderToStaticMarkup(
+      h(
+        Chip,
+        {
+          color: 'danger',
+          size: 'xs',
+          radius: 'full',
+          dot: true,
+          icon: h(CustomSvgIcon, null),
+          onClose: () => {},
+          closeLabel: 'Remove EOL tag'
+        },
+        'EOL'
+      )
+    )
+    assert.match(stateHtml, /data-color="danger"/)
+    assert.match(stateHtml, /data-size="xs"/)
+    assert.match(stateHtml, /data-radius="full"/)
+    assert.match(stateHtml, /data-closable=""/)
+    assert.match(stateHtml, /pd-chip-dot/)
+    assert.match(stateHtml, /pd-chip-icon/)
+    assert.match(stateHtml, /data-custom-icon="component"/)
+    assert.match(stateHtml, /pd-chip-close/)
+    assert.match(stateHtml, /aria-label="Remove EOL tag"/)
+
+    const disabledHtml = renderToStaticMarkup(
+      h(Chip, { color: 'warning', disabled: true, closable: true }, 'NRND')
+    )
+    assert.match(disabledHtml, /data-disabled=""/)
+    assert.match(disabledHtml, /aria-disabled="true"/)
+    assert.doesNotMatch(disabledHtml, /<span[^>]*\sdisabled(?:=|\s|>)/)
+    assert.match(disabledHtml, /<button[^>]*disabled=""/)
   })
 })

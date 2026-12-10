@@ -69,6 +69,7 @@ describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
       'component/badge.json',
       'component/button.json',
       'component/checkbox.json',
+      'component/chip.json',
       'component/disclosure.json',
       'component/field.json',
       'component/modal.dark.json',
