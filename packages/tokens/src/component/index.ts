@@ -2,6 +2,7 @@ import { alertTokens } from './alert.ts'
 import { badgeTokens } from './badge.ts'
 import { buttonTokens } from './button.ts'
 import { checkboxTokens } from './checkbox.ts'
+import { chipTokens } from './chip.ts'
 import { disclosureTokens } from './disclosure.ts'
 import { fieldTokens } from './field.ts'
 import { modalTokens } from './modal.ts'
@@ -17,6 +18,7 @@ export const componentTokens = {
   badge: badgeTokens,
   button: buttonTokens,
   checkbox: checkboxTokens,
+  chip: chipTokens,
   disclosure: disclosureTokens,
   field: fieldTokens,
   modal: modalTokens,

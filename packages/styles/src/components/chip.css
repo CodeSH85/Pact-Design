@@ -1,0 +1,204 @@
+.pd-chip {
+  --_chip-bg: var(--pd-system-color-bg-neutral-solid);
+  --_chip-fg: var(--pd-system-color-fg-on-solid);
+  --_chip-close-hover: var(--pd-system-color-bg-neutral-solid-hover);
+  --_chip-close-active: var(--pd-system-color-bg-neutral-solid-active);
+  --_chip-icon-size: var(--pd-component-chip-icon-size-sm);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  user-select: none;
+  border-radius: var(--pd-component-chip-radius);
+  border: var(--pd-system-border-width-sm) solid transparent;
+  background-color: var(--_chip-bg);
+  color: var(--_chip-fg);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--pd-system-motion-duration-fast);
+  transition-timing-function: var(--pd-system-motion-easing);
+
+  & :where(svg) {
+    width: var(--_chip-icon-size);
+    height: var(--_chip-icon-size);
+    flex-shrink: 0;
+  }
+
+  /* Semantic Colors — Solid background with light on-solid foreground */
+  &:where([data-color="neutral"], :not([data-color])) {
+    --_chip-bg: var(--pd-system-color-bg-neutral-solid);
+    --_chip-fg: var(--pd-system-color-fg-on-solid);
+    --_chip-close-hover: var(--pd-system-color-bg-neutral-solid-hover);
+    --_chip-close-active: var(--pd-system-color-bg-neutral-solid-active);
+  }
+
+  &:where([data-color="primary"]) {
+    --_chip-bg: var(--pd-system-color-bg-primary-solid);
+    --_chip-fg: var(--pd-system-color-fg-on-solid);
+    --_chip-close-hover: var(--pd-system-color-bg-primary-solid-hover);
+    --_chip-close-active: var(--pd-system-color-bg-primary-solid-active);
+  }
+
+  &:where([data-color="secondary"]) {
+    --_chip-bg: var(--pd-system-color-bg-secondary-solid);
+    --_chip-fg: var(--pd-system-color-fg-on-solid);
+    --_chip-close-hover: var(--pd-system-color-bg-secondary-solid-hover);
+    --_chip-close-active: var(--pd-system-color-bg-secondary-solid-active);
+  }
+
+  &:where([data-color="info"]) {
+    --_chip-bg: var(--pd-system-color-bg-info-solid);
+    --_chip-fg: var(--pd-system-color-fg-on-solid);
+    --_chip-close-hover: var(--pd-system-color-bg-info-solid-hover);
+    --_chip-close-active: var(--pd-system-color-bg-info-solid-active);
+  }
+
+  &:where([data-color="success"]) {
+    --_chip-bg: var(--pd-system-color-bg-success-solid);
+    --_chip-fg: var(--pd-system-color-fg-on-solid);
+    --_chip-close-hover: var(--pd-system-color-bg-success-solid-hover);
+    --_chip-close-active: var(--pd-system-color-bg-success-solid-active);
+  }
+
+  &:where([data-color="warning"]) {
+    --_chip-bg: var(--pd-system-color-bg-warning-solid);
+    --_chip-fg: var(--pd-system-color-fg-on-solid);
+    --_chip-close-hover: var(--pd-system-color-bg-warning-solid-hover);
+    --_chip-close-active: var(--pd-system-color-bg-warning-solid-active);
+  }
+
+  &:where([data-color="danger"]) {
+    --_chip-bg: var(--pd-system-color-bg-danger-solid);
+    --_chip-fg: var(--pd-system-color-fg-on-solid);
+    --_chip-close-hover: var(--pd-system-color-bg-danger-solid-hover);
+    --_chip-close-active: var(--pd-system-color-bg-danger-solid-active);
+  }
+
+  /* Sizes */
+  &:where([data-size="xs"]) {
+    height: var(--pd-component-chip-height-xs);
+    padding-inline: var(--pd-component-chip-padding-x-xs);
+    gap: var(--pd-component-chip-gap-xs);
+    font: var(--pd-system-font-caption-sm);
+    letter-spacing: var(--pd-system-font-caption-sm-letter-spacing);
+    --_chip-icon-size: var(--pd-component-chip-icon-size-xs);
+  }
+
+  &:where([data-size="sm"], :not([data-size])) {
+    height: var(--pd-component-chip-height-sm);
+    padding-inline: var(--pd-component-chip-padding-x-sm);
+    gap: var(--pd-component-chip-gap-sm);
+    font: var(--pd-system-font-caption-md);
+    letter-spacing: var(--pd-system-font-caption-md-letter-spacing);
+    --_chip-icon-size: var(--pd-component-chip-icon-size-sm);
+  }
+
+  &:where([data-size="md"]) {
+    height: var(--pd-component-chip-height-md);
+    padding-inline: var(--pd-component-chip-padding-x-md);
+    gap: var(--pd-component-chip-gap-md);
+    font: var(--pd-system-font-label-xs);
+    letter-spacing: var(--pd-system-font-label-xs-letter-spacing);
+    --_chip-icon-size: var(--pd-component-chip-icon-size-md);
+  }
+
+  /* Radius overrides */
+  &:where([data-radius="none"]) {
+    border-radius: var(--pd-system-radius-none);
+  }
+
+  &:where([data-radius="2xs"]) {
+    border-radius: var(--pd-system-radius-2xs);
+  }
+
+  &:where([data-radius="xs"]) {
+    border-radius: var(--pd-system-radius-xs);
+  }
+
+  &:where([data-radius="sm"]) {
+    border-radius: var(--pd-system-radius-sm);
+  }
+
+  &:where([data-radius="full"]) {
+    border-radius: var(--pd-system-radius-full);
+  }
+
+  /* Tighter trailing edge when closable */
+  &:where([data-closable]) {
+    padding-inline-end: var(--pd-system-spacing-2xs);
+  }
+
+  /* Disabled state */
+  &:where([data-disabled]) {
+    background-color: var(--pd-system-color-bg-disabled);
+    color: var(--pd-system-color-fg-disabled);
+    border-color: var(--pd-system-color-border-disabled);
+  }
+}
+
+.pd-chip-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pd-chip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pd-chip-dot {
+  width: var(--pd-component-chip-dot-size);
+  height: var(--pd-component-chip-dot-size);
+  border-radius: var(--pd-system-radius-full);
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.pd-chip-close {
+  --_btn-bg: transparent;
+  --_btn-bg-hover: var(--_chip-close-hover);
+  --_btn-bg-active: var(--_chip-close-active);
+  --_btn-fg: currentColor;
+  --_btn-border: transparent;
+
+  width: var(--pd-system-size-xs);
+  height: var(--pd-system-size-xs);
+  min-width: var(--pd-system-size-xs);
+  padding: 0;
+  color: currentColor;
+
+  &:where(:hover, [data-hovered]) {
+    background-color: var(--_chip-close-hover);
+  }
+
+  &:where(:active, [data-pressed]) {
+    background-color: var(--_chip-close-active);
+  }
+
+  &:where(:disabled, [data-disabled]) {
+    background-color: transparent;
+    border-color: transparent;
+    color: currentColor;
+  }
+}
+
+.pd-chip-close-icon {
+  width: var(--pd-system-size-icon-xs);
+  height: var(--pd-system-size-icon-xs);
+}
+
+@media (forced-colors: active) {
+  .pd-chip {
+    border-color: CanvasText;
+  }
+}
