@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { dimensionToPx, parseTokenRef } from '@pact-design/tokens/utils/token.js'
-import { useCurrentBreakpoint } from '@pact-design/react'
-import { StatusPill } from '../ui/StatusPill'
+import { Chip, useCurrentBreakpoint } from '@pact-design/react'
 import {
   TokenCodeChip,
   TokenSpecCell,
@@ -59,9 +58,9 @@ export function LayoutBreakpointDemo() {
       <div className="flex flex-wrap items-center justify-between gap-sm px-md py-sm rounded-xs bg-muted border border-default">
         <div className="flex flex-wrap items-center gap-xs">
           <span className="text-label-sm font-medium text-fg">目前視窗狀態</span>
-          <StatusPill tone="primary" variant="solid" size="sm" className="font-mono">
+          <Chip color="primary" size="sm" className="font-mono">
             {activeTier}
-          </StatusPill>
+          </Chip>
           {viewportWidth > 0 && (
             <span className="text-mono-xs tabular-nums text-fg-muted">
               {viewportWidth}px
@@ -98,7 +97,7 @@ export function LayoutBreakpointDemo() {
                   <div className="flex items-center gap-2xs">
                     <TokenCodeChip tokenId={t.id} label={displayPath(t)} />
                     {isActive && (
-                      <StatusPill tone="primary" size="xs">目前</StatusPill>
+                      <Chip color="primary" size="xs">目前</Chip>
                     )}
                   </div>
                 </TokenSpecCell>

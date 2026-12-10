@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { RiAddLine, RiMailLine, RiNotification3Line, RiSubtractLine } from '@remixicon/react'
-import { Alert, Badge, Button, Switch } from '@pact-design/react'
+import { Alert, Badge, Button, Chip, Switch } from '@pact-design/react'
 
 export function AlertClosableDemo() {
   const [open, setOpen] = useState(true)
@@ -80,6 +80,43 @@ export function BadgeVisibilityDemo() {
       <Switch isSelected={visible} onChange={setVisible}>
         Show badges
       </Switch>
+    </div>
+  )
+}
+
+const INITIAL_CHIP_FILTERS = [
+  { id: 'f1', label: 'Active', color: 'success' as const },
+  { id: 'f2', label: 'High Risk', color: 'danger' as const },
+  { id: 'f3', label: 'Rev 2.4', color: 'neutral' as const },
+  { id: 'f4', label: 'RoHS-3', color: 'info' as const }
+]
+
+export function ChipClosableDemo() {
+  const [items, setItems] = useState(INITIAL_CHIP_FILTERS)
+
+  return (
+    <div className="flex flex-wrap items-center gap-xs">
+      {items.map((item) => (
+        <Chip
+          key={item.id}
+          color={item.color}
+          size="sm"
+          onClose={() => setItems((prev) => prev.filter((x) => x.id !== item.id))}
+          closeLabel={`移除 ${item.label}`}
+        >
+          {item.label}
+        </Chip>
+      ))}
+      {items.length < INITIAL_CHIP_FILTERS.length && (
+        <Button
+          variant="subtle"
+          color="neutral"
+          size="xs"
+          onPress={() => setItems(INITIAL_CHIP_FILTERS)}
+        >
+          重設標籤
+        </Button>
+      )}
     </div>
   )
 }

@@ -145,7 +145,7 @@ export const LIFECYCLE_LABEL: Record<LifecycleStatus, string> = {
   obsolete: '已停產'
 }
 
-export const LIFECYCLE_TONE: Record<LifecycleStatus, 'success' | 'warning' | 'danger' | 'default'> = {
+export const LIFECYCLE_TONE: Record<LifecycleStatus, 'success' | 'warning' | 'danger' | 'neutral'> = {
   active: 'success',
   nrnd: 'warning',
   eol: 'danger',

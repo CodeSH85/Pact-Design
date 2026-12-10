@@ -12,13 +12,12 @@ import {
   toCssVarName,
   tryResolveToken
 } from '@pact-design/tokens/utils/token.js'
-import { toast } from '@pact-design/react'
+import { Chip, toast, type ChipColor } from '@pact-design/react'
 import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
-import { StatusPill, type StatusPillTone } from '../ui/StatusPill'
 import { loadTokenCatalog } from '../../utils/tokens-loader'
 import type { ResolvedTokenEntry, ThemeMode, Token, TokenValue } from '../../types/tokens'
 
-export function apcaTone(css: string): StatusPillTone {
+export function apcaTone(css: string): ChipColor {
   switch (css) {
     case 'aaa':
       return 'success'
@@ -203,15 +202,15 @@ export function ContrastBadge({ txtVal, bgVal }: ContrastBadgeProps) {
   const sign = lc > 0 ? `+${lc.toFixed(1)}` : lc.toFixed(1)
 
   return (
-    <StatusPill
-      tone={apcaTone(apca.css)}
+    <Chip
+      color={apcaTone(apca.css)}
       size="xs"
       title={`APCA: Lc ${sign} (${apca.usage}) · WCAG 2.1: ${ratio.toFixed(2)}:1 (${wcag})`}
       className="w-fit font-mono font-medium"
     >
       <span>Lc {Math.abs(lc).toFixed(1)} · {apca.tier}</span>
       <small className="opacity-75">({ratio.toFixed(1)}:1)</small>
-    </StatusPill>
+    </Chip>
   )
 }
 

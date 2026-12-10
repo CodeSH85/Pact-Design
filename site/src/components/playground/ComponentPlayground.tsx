@@ -9,6 +9,7 @@ import {
   Button,
   Checkbox,
   CheckboxGroup,
+  Chip,
   ComboBox,
   ComboBoxItem,
   DateField,
@@ -64,7 +65,6 @@ import {
   RiSettings3Line,
   RiSunLine
 } from '@remixicon/react'
-import { StatusPill } from '../ui/StatusPill'
 
 interface CheckOptionsState {
   compact: boolean
@@ -88,10 +88,10 @@ interface PlaygroundTableRow {
 
 type PlaygroundSortDescriptor = NonNullable<TableProps['sortDescriptor']>
 
-const TABLE_STATUS_TONE: Record<PlaygroundTableRow['status'], 'success' | 'warning' | 'default'> = {
+const TABLE_STATUS_COLOR: Record<PlaygroundTableRow['status'], 'success' | 'warning' | 'neutral'> = {
   Active: 'success',
   Degraded: 'warning',
-  Paused: 'default'
+  Paused: 'neutral'
 }
 
 function createPlaygroundRows(count: number): PlaygroundTableRow[] {
@@ -186,7 +186,7 @@ export function ComponentPlayground() {
       allowsSorting: true,
       width: 112,
       minWidth: 92,
-      renderCell: (row) => <StatusPill size="xs" tone={TABLE_STATUS_TONE[row.status]}>{row.status}</StatusPill>
+      renderCell: (row) => <Chip size="xs" color={TABLE_STATUS_COLOR[row.status]}>{row.status}</Chip>
     }
   ], [])
 

@@ -50,6 +50,7 @@ export const navSections: NavSection[] = [
       { id: 'button', label: 'Button 按鈕', title: 'Button 按鈕', to: '/components/$id', params: { id: 'button' } },
       { id: 'calendar', label: 'Calendar 行事曆', title: 'Calendar 行事曆', to: '/components/$id', params: { id: 'calendar' } },
       { id: 'checkbox', label: 'Checkbox 核取方塊', title: 'Checkbox 核取方塊', to: '/components/$id', params: { id: 'checkbox' } },
+      { id: 'chip', label: 'Chip 標籤', title: 'Chip 標籤', to: '/components/$id', params: { id: 'chip' } },
       { id: 'combobox', label: 'ComboBox 組合方塊', title: 'ComboBox 組合方塊', to: '/components/$id', params: { id: 'combobox' } },
       { id: 'date-field', label: 'DateField 日期欄位', title: 'DateField 日期欄位', to: '/components/$id', params: { id: 'date-field' } },
       { id: 'date-picker', label: 'DatePicker 日期選擇器', title: 'DatePicker 日期選擇器', to: '/components/$id', params: { id: 'date-picker' } },

@@ -25,6 +25,7 @@ import {
   CalendarHeading,
   Checkbox,
   CheckboxGroup,
+  Chip,
   ComboBox,
   ComboBoxItem,
   ComboBoxListBox,
@@ -139,7 +140,8 @@ import {
 } from '@pact-design/react'
 import {
   AlertClosableDemo,
-  BadgeVisibilityDemo
+  BadgeVisibilityDemo,
+  ChipClosableDemo
 } from '../demos/FeedbackDemos'
 import {
   PaginationControlledDemo,
@@ -284,6 +286,7 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   TypographyWeightsDemo,
   AlertClosableDemo,
   BadgeVisibilityDemo,
+  ChipClosableDemo,
   PaginationControlledDemo,
   TablePaginatedDemo,
   TableResizableDemo,
@@ -318,6 +321,7 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   CalendarHeading,
   Checkbox,
   CheckboxGroup,
+  Chip,
   ComboBox,
   ComboBoxItem,
   ComboBoxListBox,

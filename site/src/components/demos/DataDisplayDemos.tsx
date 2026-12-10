@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import {
   Button,
+  Chip,
   ListBox,
   ListBoxItem,
   Pagination,
@@ -14,7 +15,6 @@ import {
   type TableColumnDef,
   type TableProps
 } from '@pact-design/react'
-import { StatusPill } from '../ui/StatusPill'
 
 type SortDescriptor = NonNullable<TableProps['sortDescriptor']>
 type Selection = Parameters<NonNullable<TableProps['onSelectionChange']>>[0]
@@ -36,10 +36,10 @@ const SAMPLE_SERVICES: ServiceRecord[] = [
   { id: 'svc-5', name: 'Archive Sync', region: 'eu-central-1', latencyMs: 64, status: 'Paused' }
 ]
 
-const STATUS_TONE: Record<ServiceRecord['status'], 'success' | 'warning' | 'default'> = {
+const STATUS_COLOR: Record<ServiceRecord['status'], 'success' | 'warning' | 'neutral'> = {
   Active: 'success',
   Degraded: 'warning',
-  Paused: 'default'
+  Paused: 'neutral'
 }
 
 function generateRecords(count: number): ServiceRecord[] {
@@ -116,7 +116,7 @@ export function TableSortableDemo() {
                 <span className="tabular-nums">{item.latencyMs} ms</span>
               </TableCell>
               <TableCell>
-                <StatusPill size="xs" tone={STATUS_TONE[item.status]}>{item.status}</StatusPill>
+                <Chip size="xs" color={STATUS_COLOR[item.status]}>{item.status}</Chip>
               </TableCell>
             </TableRow>
           )}
@@ -143,7 +143,7 @@ export function TableResizableDemo() {
       header: 'Status',
       defaultWidth: '20%',
       minWidth: 96,
-      renderCell: (item) => <StatusPill size="xs" tone={STATUS_TONE[item.status]}>{item.status}</StatusPill>
+      renderCell: (item) => <Chip size="xs" color={STATUS_COLOR[item.status]}>{item.status}</Chip>
     }
   ], [])
 
@@ -175,7 +175,7 @@ export function TableVirtualDemo() {
       id: 'status',
       header: 'Status',
       width: 112,
-      renderCell: (item) => <StatusPill size="xs" tone={STATUS_TONE[item.status]}>{item.status}</StatusPill>
+      renderCell: (item) => <Chip size="xs" color={STATUS_COLOR[item.status]}>{item.status}</Chip>
     }
   ], [])
 
@@ -221,7 +221,7 @@ export function TablePaginatedDemo() {
     {
       id: 'status',
       header: 'Status',
-      renderCell: (item) => <StatusPill size="xs" tone={STATUS_TONE[item.status]}>{item.status}</StatusPill>
+      renderCell: (item) => <Chip size="xs" color={STATUS_COLOR[item.status]}>{item.status}</Chip>
     }
   ], [])
 

@@ -7,6 +7,7 @@ import {
   Breadcrumbs,
   Button,
   Checkbox,
+  Chip,
   Menu,
   MenuItem,
   MenuList,
@@ -39,16 +40,16 @@ import {
   RiCheckDoubleLine,
   RiCpuLine,
   RiDownloadLine,
+  RiFileList2Line,
   RiFilterOffLine,
   RiFolderOpenLine,
   RiLayoutLeftLine,
-  RiLockLine,
   RiLayoutRightLine,
+  RiLockLine,
   RiRefreshLine,
   RiShieldCheckLine,
   RiSwapLine
 } from '@remixicon/react'
-import { StatusPill } from '../../ui/StatusPill'
 import { AddPartModal } from './AddPartModal'
 import { LifecycleDonutChart, PartTrendChart, SubsystemCostChart } from './BomCharts'
 import { BomInspectorPanel } from './BomInspectorPanel'
@@ -77,11 +78,13 @@ import {
 type SortDescriptor = NonNullable<TableProps['sortDescriptor']>
 
 const PAGE_SIZE = 7
+const SUBSYSTEM_IDS = new Set<string>(['all', ...SUBSYSTEM_NODES.map((n) => n.id)])
 
 export function BomDashboard() {
   const [parts, setParts] = useState<BomPart[]>(INITIAL_BOM_PARTS)
   const [revisionId, setRevisionId] = useState<BomRevisionId>('rev-2.4')
   const [subsystem, setSubsystem] = useState<SubsystemId>('all')
+  const [treeSelectedId, setTreeSelectedId] = useState<string>('all')
   const [kpiFilter, setKpiFilter] = useState<KpiFilterId>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [lifecycleFilter, setLifecycleFilter] = useState<'all' | LifecycleStatus>('all')
@@ -132,17 +135,17 @@ export function BomDashboard() {
     }
   }, [parts, effectivePriceFactor])
 
-  // Subsystem counts & risk indicators for left Tree
-  const subsystemStats = useMemo(() => {
-    const map: Record<Exclude<SubsystemId, 'all'>, { count: number; alertCount: number }> = {
-      psu: { count: 0, alertCount: 0 },
-      mcu: { count: 0, alertCount: 0 },
-      afe: { count: 0, alertCount: 0 },
-      io: { count: 0, alertCount: 0 },
-      mech: { count: 0, alertCount: 0 }
+  // Subsystem parts grouping & risk alert counts for Left BOM Tree
+  const subsystemGroups = useMemo(() => {
+    const map: Record<Exclude<SubsystemId, 'all'>, { items: BomPart[]; alertCount: number }> = {
+      psu: { items: [], alertCount: 0 },
+      mcu: { items: [], alertCount: 0 },
+      afe: { items: [], alertCount: 0 },
+      io: { items: [], alertCount: 0 },
+      mech: { items: [], alertCount: 0 }
     }
     for (const part of parts) {
-      map[part.subsystem].count += 1
+      map[part.subsystem].items.push(part)
       if (part.risk === 'high' || part.lifecycle === 'eol' || part.lifecycle === 'obsolete' || !part.matched) {
         map[part.subsystem].alertCount += 1
       }
@@ -266,6 +269,7 @@ export function BomDashboard() {
 
   const resetFilters = () => {
     setSubsystem('all')
+    setTreeSelectedId('all')
     setKpiFilter('all')
     setSearchQuery('')
     setLifecycleFilter('all')
@@ -370,7 +374,23 @@ export function BomDashboard() {
   const handleAddPart = (newPart: BomPart) => {
     setParts((prev) => [newPart, ...prev])
     setSelectedPartId(newPart.id)
+    setTreeSelectedId(newPart.id)
     setPage(1)
+  }
+
+  const handleTreeSelection = (key: string) => {
+    setTreeSelectedId(key)
+    if (SUBSYSTEM_IDS.has(key)) {
+      setSubsystem(key as SubsystemId)
+      setPage(1)
+      return
+    }
+    const targetPart = parts.find((p) => p.id === key)
+    if (targetPart) {
+      setSubsystem(targetPart.subsystem)
+      setSelectedPartId(targetPart.id)
+      setPage(1)
+    }
   }
 
   const mainColumns: TableColumnDef<BomPart>[] = useMemo(() => [
@@ -395,7 +415,7 @@ export function BomDashboard() {
               <RiLockLine className="w-icon-xs h-icon-xs text-fg-subtle shrink-0" aria-label="已鎖定" />
             )}
             {!row.matched && (
-              <StatusPill size="xs" tone="info" variant="outline">待配對</StatusPill>
+              <Chip size="xs" color="info">待配對</Chip>
             )}
           </div>
           <span className="text-caption-sm text-fg-subtle truncate">{row.valueSpec}</span>
@@ -424,9 +444,9 @@ export function BomDashboard() {
       header: '生命週期',
       allowsSorting: true,
       renderCell: (row) => (
-        <StatusPill size="xs" tone={LIFECYCLE_TONE[row.lifecycle]}>
+        <Chip size="xs" color={LIFECYCLE_TONE[row.lifecycle]}>
           {LIFECYCLE_LABEL[row.lifecycle]}
-        </StatusPill>
+        </Chip>
       )
     },
     {
@@ -435,9 +455,9 @@ export function BomDashboard() {
       allowsSorting: true,
       renderCell: (row) => (
         <div className="inline-flex items-center gap-2xs whitespace-nowrap">
-          <StatusPill size="xs" tone={RISK_TONE[row.risk]} variant="outline">
+          <Chip size="xs" color={RISK_TONE[row.risk]}>
             {RISK_LABEL[row.risk]}
-          </StatusPill>
+          </Chip>
           <span className="text-mono-xs text-fg-subtle tabular-nums">{row.riskScore}</span>
         </div>
       )
@@ -485,18 +505,18 @@ export function BomDashboard() {
       id: 'compatibility',
       header: '相容等級',
       renderCell: (alt) => (
-        <StatusPill size="xs" tone={alt.compatibility === 'Pin-to-Pin' ? 'primary' : 'info'}>
+        <Chip size="xs" color="neutral">
           {alt.compatibility}
-        </StatusPill>
+        </Chip>
       )
     },
     {
       id: 'lifecycle',
       header: '生命週期',
       renderCell: (alt) => (
-        <StatusPill size="xs" tone={LIFECYCLE_TONE[alt.lifecycle]}>
+        <Chip size="xs" color={LIFECYCLE_TONE[alt.lifecycle]}>
           {LIFECYCLE_LABEL[alt.lifecycle]}
-        </StatusPill>
+        </Chip>
       )
     },
     {
@@ -556,48 +576,49 @@ export function BomDashboard() {
     label: string
     value: string
     sub: string
-    accentClass: string
-    activeBorderClass: string
+    stateChip?: { color: 'danger' | 'warning' | 'info' | 'success'; label: string }
   }> = [
     {
       id: 'all',
       label: '總料件項目',
       value: `${metrics.totalItems}`,
-      sub: `共 ${metrics.totalPlacementQty} 顆元件`,
-      accentClass: 'bg-primary-solid',
-      activeBorderClass: 'ring-sm ring-inset ring-primary-strong bg-primary-subtle/40'
+      sub: `共 ${metrics.totalPlacementQty} 顆元件`
     },
     {
       id: 'risk',
       label: '高風險料件',
       value: `${metrics.highRiskCount}`,
       sub: metrics.highRiskCount > 0 ? '需評估第二來源' : '供應鏈穩定',
-      accentClass: metrics.highRiskCount > 0 ? 'bg-danger-solid' : 'bg-success-solid',
-      activeBorderClass: 'ring-sm ring-inset ring-danger-strong bg-danger-subtle/40'
+      stateChip: metrics.highRiskCount > 0
+        ? { color: 'danger', label: '異常' }
+        : { color: 'success', label: '正常' }
     },
     {
       id: 'eol',
       label: 'EOL / 已停產',
       value: `${metrics.eolCount}`,
       sub: metrics.eolCount > 0 ? '建議立即替換' : '無停產風險',
-      accentClass: metrics.eolCount > 0 ? 'bg-danger-solid' : 'bg-success-solid',
-      activeBorderClass: 'ring-sm ring-inset ring-danger-strong bg-danger-subtle/40'
+      stateChip: metrics.eolCount > 0
+        ? { color: 'danger', label: '阻斷' }
+        : { color: 'success', label: '正常' }
     },
     {
       id: 'low-stock',
       label: '低庫存警示',
       value: `${metrics.lowStockCount}`,
       sub: '授權通路 < 500 pcs',
-      accentClass: metrics.lowStockCount > 0 ? 'bg-warning-solid' : 'bg-success-solid',
-      activeBorderClass: 'ring-sm ring-inset ring-warning-strong bg-warning-subtle/40'
+      stateChip: metrics.lowStockCount > 0
+        ? { color: 'warning', label: '警戒' }
+        : { color: 'success', label: '充足' }
     },
     {
       id: 'unmatched',
       label: '待配對料號',
       value: `${metrics.unmatchedCount}`,
       sub: metrics.unmatchedCount > 0 ? '尚未綁定 ERP 料號' : '全部配對完成',
-      accentClass: metrics.unmatchedCount > 0 ? 'bg-info-solid' : 'bg-success-solid',
-      activeBorderClass: 'ring-sm ring-inset ring-info-strong bg-info-subtle/40'
+      stateChip: metrics.unmatchedCount > 0
+        ? { color: 'info', label: '待確認' }
+        : { color: 'success', label: '完成' }
     }
   ]
 
@@ -614,10 +635,26 @@ export function BomDashboard() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-sm">
         <div className="flex flex-col gap-2xs max-w-[44rem]">
           <div className="flex items-center gap-xs">
+            <Chip size="xs" color="neutral">互動場景示範</Chip>
             <span className="text-mono-xs text-fg-subtle">
-              應用範例
+              LIVE BOM · SUPPLY CHAIN WORKBENCH
             </span>
           </div>
+          <h2 className="text-heading-lg text-fg m-none">
+            高資訊密度工程工作區：即時 BOM 風險分析儀表板
+          </h2>
+          <p className="text-body-sm text-fg-subtle m-none">
+            以 Pact Design 元件、中性階層表面與緊湊排版尺度組裝的電子硬體物料清單系統。試著展開左側 BOM 結構樹、點擊 KPI 卡片篩選異常料件、切換版本或套用替代料件，觀察成本、法規稽核與圖表如何即時聯動。
+          </p>
+        </div>
+
+        <div className="flex items-center gap-xs shrink-0">
+          <Chip size="xs" color="neutral">
+            批次量產：{batchQty.toLocaleString()} 板
+          </Chip>
+          <Chip size="xs" color="neutral">
+            {revision.tag} · {revision.label.split('（')[0]}
+          </Chip>
         </div>
       </div>
 
@@ -632,13 +669,13 @@ export function BomDashboard() {
                 color="neutral"
                 size="xs"
                 icon
-                aria-label={showTree ? '收合總成樹狀面板' : '展開總成樹狀面板'}
+                aria-label={showTree ? '收合 BOM 結構樹面板' : '展開 BOM 結構樹面板'}
                 onPress={() => setShowTree((prev) => !prev)}
                 className="hidden lg:inline-flex"
               >
                 <RiLayoutLeftLine />
               </Button>
-              <Tooltip>{showTree ? '收合總成樹狀面板' : '展開總成樹狀面板'}</Tooltip>
+              <Tooltip>{showTree ? '收合 BOM 結構樹面板' : '展開 BOM 結構樹面板'}</Tooltip>
             </TooltipTrigger>
 
             <Breadcrumbs size="sm" aria-label="BOM 工作區路徑">
@@ -735,11 +772,11 @@ export function BomDashboard() {
           </div>
         </div>
 
-        {/* 2. Interactive KPI Telemetry Strip */}
+        {/* 2. Interactive KPI Telemetry Strip (Neutral chrome; state shown strictly via Chip) */}
         <div
           role="group"
           aria-label="BOM 健康度摘要指標"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-default bg-subtle/40"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-default bg-subtle"
         >
           {kpiCards.map((card) => {
             const isActive = kpiFilter === card.id
@@ -752,10 +789,16 @@ export function BomDashboard() {
                   setKpiFilter((prev) => (prev === card.id && card.id !== 'all' ? 'all' : card.id))
                   setPage(1)
                 }}
-                className={`relative flex flex-col items-start gap-3xs px-sm py-xs text-left border-r border-b lg:border-b-0 border-subtle cursor-pointer transition-colors duration-fast hover:bg-subtle-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:-outline-offset-2 ${isActive ? card.activeBorderClass : 'bg-transparent'}`}
+                className={`flex flex-col items-start gap-3xs px-sm py-xs text-left border-r border-b lg:border-b-0 border-subtle cursor-pointer transition-colors duration-fast hover:bg-subtle-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:-outline-offset-2 ${isActive ? 'bg-subtle-selected ring-sm ring-inset ring-strong' : 'bg-transparent'}`}
               >
-                <span className={`absolute top-0 left-0 right-0 h-[2px] ${card.accentClass}`} />
-                <span className="text-caption-sm text-fg-subtle">{card.label}</span>
+                <div className="flex items-center justify-between gap-2xs w-full">
+                  <span className="text-caption-sm text-fg-subtle truncate">{card.label}</span>
+                  {card.stateChip && (
+                    <Chip size="xs" color={card.stateChip.color}>
+                      {card.stateChip.label}
+                    </Chip>
+                  )}
+                </div>
                 <span className="text-heading-md text-fg font-mono tabular-nums leading-none">
                   {card.value}
                 </span>
@@ -764,11 +807,10 @@ export function BomDashboard() {
             )
           })}
 
-          {/* 6th Tile: Live Unit & Batch Cost Readout */}
-          <div className="relative flex flex-col items-start justify-between gap-3xs px-sm py-xs bg-default/60">
-            <span className="absolute top-0 left-0 right-0 h-[2px] bg-secondary-solid" />
+          {/* 6th Tile: Live Unit & Batch Cost Readout (Neutral) */}
+          <div className="flex flex-col items-start justify-between gap-3xs px-sm py-xs bg-default">
             <span className="text-caption-sm text-fg-subtle">預估單板 BOM 成本</span>
-            <span className="text-heading-md text-fg-primary-strong font-mono tabular-nums leading-none">
+            <span className="text-heading-md text-fg font-mono tabular-nums leading-none">
               {formatUsd(metrics.boardUnitCost, 2)}
             </span>
             <span className="text-caption-sm text-fg-muted tabular-nums truncate w-full">
@@ -779,46 +821,46 @@ export function BomDashboard() {
 
         {/* 3. Main Split Workbench Body */}
         <div className="flex flex-1 min-w-0">
-          {/* Left Rail: Collapsible Subsystem Tree + Lifecycle Health Donut */}
+          {/* Left Rail: Multi-level BOM Tree + Lifecycle Health Donut */}
           {showTree && (
             <aside
-              aria-label="子系統總成階層"
-              className="hidden lg:flex w-[14.5rem] shrink-0 flex-col justify-between gap-sm border-r border-default bg-subtle/40 p-xs"
+              aria-label="BOM 結構樹"
+              className="hidden lg:flex w-[16rem] shrink-0 flex-col justify-between gap-sm border-r border-default bg-subtle p-xs"
             >
-              <div className="flex flex-col gap-2xs">
+              <div className="flex flex-col gap-2xs min-h-0 flex-1">
                 <div className="flex items-center justify-between px-xs pt-2xs">
-                  <span className="text-label-xs text-fg-subtle font-medium">總成結構樹</span>
-                  <span className="text-mono-xs text-fg-subtle tabular-nums">{SUBSYSTEM_NODES.length} 模組</span>
+                  <span className="text-label-xs text-fg font-medium">BOM 結構樹</span>
+                  <span className="text-mono-xs text-fg-subtle tabular-nums">{parts.length} 料件</span>
                 </div>
 
                 <Tree
-                  aria-label="PCB 子系統總成"
+                  aria-label="NX-480 BOM 階層結構"
                   selectionMode="single"
                   disallowEmptySelection
-                  defaultExpandedKeys={['all']}
-                  selectedKeys={new Set([subsystem])}
+                  defaultExpandedKeys={['all', 'io', 'mcu']}
+                  selectedKeys={new Set([treeSelectedId])}
                   onSelectionChange={(keys) => {
                     if (keys === 'all') return
                     const next = [...keys][0]
                     if (typeof next === 'string') {
-                      setSubsystem(next as SubsystemId)
-                      setPage(1)
+                      handleTreeSelection(next)
                     }
                   }}
+                  className="max-h-[28rem] bg-default"
                 >
                   <TreeItem id="all" textValue="NX-480 主板總成">
                     <TreeItemContent>
-                      <span className="inline-flex items-center justify-between gap-2xs w-full text-caption-md font-medium">
-                        <span className="inline-flex items-center gap-2xs truncate">
-                          <RiFolderOpenLine className="w-icon-xs h-icon-xs shrink-0" />
-                          NX-480 總成
+                      <span className="flex items-center justify-between gap-2xs w-full text-caption-md font-medium">
+                        <span className="inline-flex items-center gap-xs truncate">
+                          <RiFolderOpenLine className="w-icon-xs h-icon-xs shrink-0 text-fg-subtle" />
+                          <span className="truncate">NX-480 總成</span>
                         </span>
-                        <span className="text-mono-xs text-fg-subtle tabular-nums">{parts.length}</span>
+                        <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">{parts.length}</span>
                       </span>
                     </TreeItemContent>
 
                     {SUBSYSTEM_NODES.map((node) => {
-                      const stat = subsystemStats[node.id]
+                      const group = subsystemGroups[node.id]
                       return (
                         <TreeItem key={node.id} id={node.id} textValue={`${node.code} ${node.name}`}>
                           <TreeItemContent>
@@ -828,17 +870,45 @@ export function BomDashboard() {
                                   color="danger"
                                   size="xs"
                                   dot
-                                  invisible={stat.alertCount === 0}
+                                  invisible={group.alertCount === 0}
                                 >
-                                  <RiCpuLine className="w-icon-xs h-icon-xs shrink-0" />
+                                  <RiCpuLine className="w-icon-xs h-icon-xs shrink-0 text-fg-subtle" />
                                 </Badge>
-                                <span className="truncate">{node.name}</span>
+                                <span className="truncate">{node.code} · {node.name}</span>
                               </span>
                               <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">
-                                {stat.count}
+                                {group.items.length}
                               </span>
                             </span>
                           </TreeItemContent>
+
+                          {group.items.map((part) => {
+                            const hasAlert = part.risk === 'high' || part.lifecycle === 'eol' || part.lifecycle === 'obsolete'
+                            return (
+                              <TreeItem
+                                key={part.id}
+                                id={part.id}
+                                textValue={`${part.refDes} ${part.mpn}`}
+                              >
+                                <TreeItemContent>
+                                  <span className="flex items-center justify-between gap-2xs w-full text-caption-sm">
+                                    <span className="inline-flex items-center gap-2xs truncate">
+                                      <Badge
+                                        color="danger"
+                                        size="xs"
+                                        dot
+                                        invisible={!hasAlert}
+                                      >
+                                        <RiFileList2Line className="w-icon-xs h-icon-xs shrink-0 text-fg-subtle" />
+                                      </Badge>
+                                      <span className="text-mono-xs text-fg font-medium shrink-0">{part.refDes}</span>
+                                      <span className="text-fg-subtle truncate">{part.mpn}</span>
+                                    </span>
+                                  </span>
+                                </TreeItemContent>
+                              </TreeItem>
+                            )
+                          })}
                         </TreeItem>
                       )
                     })}
@@ -846,9 +916,9 @@ export function BomDashboard() {
                 </Tree>
               </div>
 
-              <div className="flex flex-col gap-xs pt-xs border-t border-subtle px-2xs">
+              <div className="flex flex-col gap-xs pt-xs border-t border-subtle px-2xs shrink-0">
                 <div className="flex items-center justify-between">
-                  <span className="text-label-xs text-fg-subtle font-medium">生命週期分佈</span>
+                  <span className="text-label-xs text-fg font-medium">生命週期分佈</span>
                   <span className="text-mono-xs text-fg-subtle tabular-nums">
                     {subsystem === 'all' ? '全板' : SUBSYSTEM_MAP[subsystem].code}
                   </span>
@@ -863,7 +933,7 @@ export function BomDashboard() {
           {/* Center Stage: Filter Toolbar + BOM Table + Bottom Analytics/Alternates/Compliance Tabs */}
           <div className="flex-1 min-w-0 flex flex-col bg-default">
             {/* Dense Filter & Density Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-xs px-sm py-xs border-b border-subtle bg-subtle/30">
+            <div className="flex flex-wrap items-center justify-between gap-xs px-sm py-xs border-b border-subtle bg-subtle">
               <div className="flex flex-wrap items-center gap-xs flex-1 min-w-0">
                 <div className="w-full sm:w-[13.5rem]">
                   <SearchField
@@ -884,7 +954,9 @@ export function BomDashboard() {
                   size="xs"
                   selectedKey={subsystem}
                   onSelectionChange={(k) => {
-                    setSubsystem(String(k) as SubsystemId)
+                    const next = String(k) as SubsystemId
+                    setSubsystem(next)
+                    setTreeSelectedId(next)
                     setPage(1)
                   }}
                   className="lg:hidden w-[7.5rem]"
@@ -988,8 +1060,8 @@ export function BomDashboard() {
                 </ToggleButtonGroup>
 
                 <Button
-                  variant="subtle"
-                  color="primary"
+                  variant="outline"
+                  color="neutral"
                   size="xs"
                   onPress={() => setMobileInspectorOpen(true)}
                   className="xl:hidden"
@@ -1015,6 +1087,7 @@ export function BomDashboard() {
                   const next = [...keys][0]
                   if (typeof next === 'string') {
                     setSelectedPartId(next)
+                    setTreeSelectedId(next)
                   }
                 }}
                 sortDescriptor={sortDescriptor}
@@ -1039,7 +1112,7 @@ export function BomDashboard() {
             </div>
 
             {/* Table Footer Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-xs px-sm py-xs border-t border-subtle bg-subtle/20">
+            <div className="flex flex-wrap items-center justify-between gap-xs px-sm py-xs border-t border-subtle bg-subtle">
               <div className="flex items-center gap-sm text-caption-sm text-fg-subtle tabular-nums">
                 <span>
                   顯示 {sortedParts.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, sortedParts.length)} / 共 {sortedParts.length} 筆
@@ -1060,7 +1133,7 @@ export function BomDashboard() {
             </div>
 
             {/* Bottom Tabbed Dock: Analytics / Alternate Parts / Compliance */}
-            <div className="border-t border-default bg-subtle/30 p-sm">
+            <div className="border-t border-default bg-subtle p-sm">
               <Tabs
                 variant="underline"
                 selectedKey={bottomTab}
@@ -1071,18 +1144,18 @@ export function BomDashboard() {
                   <Tab id="alternates">
                     <span className="inline-flex items-center gap-2xs">
                       替代料件比對
-                      <StatusPill size="xs" tone={selectedPart && selectedPart.alternates.length > 0 ? 'primary' : 'default'}>
+                      <Chip size="xs" color="neutral">
                         {selectedPart?.alternates.length ?? 0}
-                      </StatusPill>
+                      </Chip>
                     </span>
                   </Tab>
                   <Tab id="compliance">
                     <span className="inline-flex items-center gap-2xs">
                       法規與量產稽核
                       {failedComplianceCount > 0 ? (
-                        <StatusPill size="xs" tone="danger">{failedComplianceCount} 項未過</StatusPill>
+                        <Chip size="xs" color="danger">{failedComplianceCount} 項未過</Chip>
                       ) : (
-                        <StatusPill size="xs" tone="success">全數通過</StatusPill>
+                        <Chip size="xs" color="success">全數通過</Chip>
                       )}
                     </span>
                   </Tab>
@@ -1116,9 +1189,9 @@ export function BomDashboard() {
                           </span>
                         </div>
                         {selectedPart && (
-                          <StatusPill size="xs" tone={RISK_TONE[selectedPart.risk]}>
+                          <Chip size="xs" color={RISK_TONE[selectedPart.risk]}>
                             {RISK_LABEL[selectedPart.risk]}
-                          </StatusPill>
+                          </Chip>
                         )}
                       </div>
                       {selectedPart && (
@@ -1143,9 +1216,9 @@ export function BomDashboard() {
                             <span className="text-mono-xs text-fg font-medium">
                               {selectedPart.refDes} · {selectedPart.mpn}
                             </span>
-                            <StatusPill size="xs" tone={LIFECYCLE_TONE[selectedPart.lifecycle]}>
+                            <Chip size="xs" color={LIFECYCLE_TONE[selectedPart.lifecycle]}>
                               {LIFECYCLE_LABEL[selectedPart.lifecycle]}
-                            </StatusPill>
+                            </Chip>
                           </span>
                         ) : (
                           <span>—</span>
@@ -1225,6 +1298,7 @@ export function BomDashboard() {
                                         onPress={() => {
                                           if (matchedPart) {
                                             setSelectedPartId(matchedPart.id)
+                                            setTreeSelectedId(matchedPart.id)
                                             setBottomTab('alternates')
                                           }
                                         }}
@@ -1238,17 +1312,13 @@ export function BomDashboard() {
                             </div>
                           </div>
 
-                          <StatusPill
+                          <Chip
                             size="xs"
-                            tone={rule.status === 'pass' ? 'success' : rule.status === 'warning' ? 'warning' : 'danger'}
+                            color={rule.status === 'pass' ? 'success' : rule.status === 'warning' ? 'warning' : 'danger'}
+                            icon={rule.status === 'pass' ? <RiCheckDoubleLine /> : undefined}
                           >
-                            {rule.status === 'pass' ? (
-                              <>
-                                <RiCheckDoubleLine />
-                                通過
-                              </>
-                            ) : rule.status === 'warning' ? '待補件' : '阻斷'}
-                          </StatusPill>
+                            {rule.status === 'pass' ? '通過' : rule.status === 'warning' ? '待補件' : '阻斷'}
+                          </Chip>
                         </div>
                       ))}
                     </div>
@@ -1261,7 +1331,7 @@ export function BomDashboard() {
           {/* Right Rail: Dense Part Inspector (Desktop xl+) */}
           <aside
             aria-label="料件詳細檢視面板"
-            className="hidden xl:flex w-[22rem] shrink-0 flex-col border-l border-default bg-subtle/40 p-sm overflow-y-auto max-h-[54rem]"
+            className="hidden xl:flex w-[22rem] shrink-0 flex-col border-l border-default bg-subtle p-sm overflow-y-auto max-h-[54rem]"
           >
             <BomInspectorPanel
               part={selectedPart}
