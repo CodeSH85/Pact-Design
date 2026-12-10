@@ -79,7 +79,15 @@ Expand system-level tokens to cover specialized high-density UI patterns while s
 
 ### Priority 3 — Additional Components & Framework Adapters
 
-- [ ] **Additional Enterprise React Primitives**: Expand `@pact-design/react` with `CommandPalette`, `DateRangePicker`, `NumberField`, `ProgressBar`, `Spinner`, and `TagGroup`.
+- [ ] **Workbench & Layout Primitives (identified via BOM Dashboard)**:
+  - [ ] **`Panel` & `SplitPane`**: Collapsible, dockable, and resizable multi-pane workspace shells (tree rail, main stage, inspector drawer).
+  - [ ] **`Card` & `StatCard`**: Structured surface containers and compact interactive KPI/telemetry tiles.
+  - [ ] **`Toolbar`**: Accessible ARIA toolbar grouping search fields, filter controls, density toggles, and action buttons with arrow-key navigation.
+  - [ ] **`Chip` / `Tag` (`TagGroup`)**: Compact inline status pills, compliance badges, and interactive removable filter chips (replacing site-local `StatusPill`).
+  - [ ] **`Chart`**: Theme-reactive data visualization primitives (`AreaChart`, `BarChart`, `DonutChart`, `Gauge`, styled `ChartTooltip` & `ChartLegend`) bound directly to Pact semantic and categorical chart tokens.
+  - [ ] **`Meter` & `ProgressBar`**: Compact linear/radial gauges for risk indices, inventory thresholds, and completion ratios.
+  - [ ] **`DescriptionList` (`KeyValueList`) & `CopyButton`**: Dense key-value metadata grids and one-click monospace copy controls for inspector panels.
+- [ ] **Additional Enterprise React Primitives**: Expand `@pact-design/react` with `CommandPalette`, `DateRangePicker`, `NumberField`, and `Spinner`.
 - [ ] **Vue Component Library (`@pact-design/vue`)**: Scaffold `packages/vue/` consuming `@pact-design/styles` to bring Pact Design's dense UI primitives to Vue applications.
 
 ---
