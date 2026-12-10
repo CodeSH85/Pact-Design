@@ -118,8 +118,8 @@ export function RootLayout() {
     ? pathname.slice(basePath.length) || '/'
     : pathname
   const isLandingPage = routePath === '/'
-  const isTokenPlayground = routePath === '/playground' || routePath === '/playground/'
-  const isFullWidthPage = isLandingPage || isTokenPlayground
+  const isTokenPreviewer = routePath === '/tokens' || routePath === '/tokens/'
+  const isFullWidthPage = isLandingPage || isTokenPreviewer
 
   const [themePreference, setThemePreference] = useState<ThemePreference>(() => {
     if (typeof window !== 'undefined') {
@@ -224,16 +224,6 @@ export function RootLayout() {
               </Button>
             )}
 
-            <Button
-              variant={isTokenPlayground ? 'solid' : 'subtle'}
-              color={isTokenPlayground ? 'primary' : 'neutral'}
-              size="sm"
-              onPress={() => navigate({ to: isTokenPlayground ? '/introduction' : '/playground' })}
-              className="hidden sm:inline-flex"
-            >
-              Playground
-            </Button>
-
             <ThemeCustomizer />
 
             <Menu
@@ -293,19 +283,7 @@ export function RootLayout() {
         panelClassName="max-w-18rem"
         contentClassName="p-md gap-sm"
         footer={(
-          <div className="flex items-center justify-between gap-xs w-full">
-            <Button
-              variant={isTokenPlayground ? 'solid' : 'subtle'}
-              color={isTokenPlayground ? 'primary' : 'neutral'}
-              size="sm"
-              onPress={() => {
-                setMobileNavOpen(false)
-                void navigate({ to: isTokenPlayground ? '/introduction' : '/playground' })
-              }}
-            >
-              {isTokenPlayground ? '返回文件' : 'Token Playground'}
-            </Button>
-
+          <div className="flex items-center justify-end gap-xs w-full">
             <Button
               href="https://github.com/CodeSH85/Pact-UI"
               target="_blank"
@@ -335,8 +313,8 @@ export function RootLayout() {
           </aside>
         )}
 
-        {isTokenPlayground ? (
-          <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden p-0 sm:p-sm">
+        {isTokenPreviewer ? (
+          <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden flex flex-col">
             <Outlet />
           </main>
         ) : isLandingPage ? (

@@ -176,6 +176,7 @@ import {
 import { CodeBlock } from './CodeBlock'
 import { CodeDemo } from './CodeDemo'
 import { ComponentPreview } from './ComponentPreview'
+import { TokenPreviewerLink } from '../tokens/TokenPreviewerLink'
 
 export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   h2: (props: ComponentPropsWithoutRef<'h2'>) => (
@@ -292,6 +293,7 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   VirtualizerTableDemo,
   CodeDemo,
   ComponentPreview,
+  TokenPreviewerLink,
   Alert,
   AlertActions,
   AlertDescription,
