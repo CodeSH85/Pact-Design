@@ -212,15 +212,15 @@ function buildSearchIndex(docsDir: string): SearchDocumentEntry[] {
       content: 'Component Playground 互動元件 總覽 預覽 狀態'
     },
     {
-      id: 'page:app:token-playground',
+      id: 'page:app:token-previewer',
       kind: 'page',
       group: '設計基礎',
-      pageId: 'token-playground',
-      pageTitle: 'Token Playground',
-      title: 'Token Playground',
-      route: '/playground',
-      description: '即時編輯 Design Token 數值、切換深淺主題並檢視產生的 CSS 變數與 UI 預覽。',
-      content: 'Token Playground Design Token 編輯器 CSS Custom Properties 淺色 深色 主題'
+      pageId: 'token-previewer',
+      pageTitle: 'Token Previewer',
+      title: 'Token Previewer',
+      route: '/tokens',
+      description: '依 Global、System 與 Component 三層檢視所有 Design Token 的範例預覽、來源參照與輸出值。',
+      content: 'Token Previewer Design Token CSS Variables Global System Component 淺色 深色 主題 總覽 表格'
     }
   )
 

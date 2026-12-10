@@ -9,7 +9,7 @@ import { RootLayout } from './components/layout/RootLayout'
 import { DocFooter } from './components/layout/DocFooter'
 import { LandingPage } from './components/landing/LandingPage'
 import { SpecDoc } from './components/mdx/SpecDoc'
-import { TokenPlayground } from './components/playground/TokenPlayground'
+import { TokenPreviewer } from './components/tokens/TokenPreviewer'
 import { ComponentPlayground } from './components/playground/ComponentPlayground'
 
 const rootRoute = createRootRoute({
@@ -47,10 +47,18 @@ const foundationRoute = createRoute({
   }
 })
 
+const tokensRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/tokens',
+  component: TokenPreviewer
+})
+
 const playgroundRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/playground',
-  component: TokenPlayground
+  beforeLoad: () => {
+    throw redirect({ to: '/tokens' })
+  }
 })
 
 const componentsIndexRoute = createRoute({
@@ -101,6 +109,7 @@ const routeTree = rootRoute.addChildren([
   introductionRoute,
   principlesRoute,
   foundationRoute,
+  tokensRoute,
   playgroundRoute,
   componentsIndexRoute,
   componentPlaygroundRoute,
