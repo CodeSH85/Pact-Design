@@ -1,0 +1,12 @@
+{
+  "pd": {
+    "system": {
+      "opacity": {
+        "halo": {
+          "$value": "{pd.global.opacity.28}",
+          "$type": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "pd": {
+    "system": {
+      "color": {
+        "bg": {
+          "$root": {
+            "$value": "{pd.system.color.palette.neutral.0}",
+            "$type": "color"
+          },
+          "subtle": {
+            "$root": {
+              "$value": "{pd.system.color.palette.neutral.50}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.palette.neutral.100}",
+              "$type": "color"
+            },
+            "active": {
+              "$value": "{pd.system.color.palette.neutral.200}",
+              "$type": "color"
+            },
+            "selected": {
+              "$value": "{pd.system.color.palette.neutral.200}",
+              "$type": "color"
+            },
+            "selected-hover": {
+              "$value": "{pd.system.color.palette.neutral.300}",
+              "$type": "color"
+            }
+          },
+          "muted": {
+            "$root": {
+              "$value": "{pd.system.color.palette.neutral.100}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.palette.neutral.200}",
+              "$type": "color"
+            },
+            "active": {
+              "$value": "{pd.system.color.palette.neutral.300}",
+              "$type": "color"
+            },
+            "selected": {
+              "$value": "{pd.system.color.palette.neutral.200}",
+              "$type": "color"
+            },
+            "selected-hover": {
+              "$value": "{pd.system.color.palette.neutral.300}",
+              "$type": "color"
+            }
+          },
+          "strong": {
+            "$value": "{pd.system.color.palette.neutral.300}",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "{pd.system.color.palette.neutral.200}",
+            "$type": "color"
+          },
+          "neutral": {
+            "subtle": {
+              "$root": {
+                "$value": "{pd.system.color.palette.neutral.100}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.system.color.palette.neutral.200}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.system.color.palette.neutral.300}",
+                "$type": "color"
+              }
+            },
+            "solid": {
+              "hover": {
+                "$value": "{pd.system.color.palette.neutral.800}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.system.color.palette.neutral.900}",
+                "$type": "color"
+              }
+            }
+          },
+          "primary": {
+            "subtle": {
+              "$root": {
+                "$value": "{pd.system.color.palette.primary.100}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.system.color.palette.primary.200}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.system.color.palette.primary.300}",
+                "$type": "color"
+              }
+            },
+            "solid": {
+              "$root": {
+                "$value": "{pd.system.color.palette.primary.600}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.system.color.palette.primary.700}",
+                "$type": "color"
+              }
+            }
+          },
+          "secondary": {
+            "subtle": {
+              "$root": {
+                "$value": "{pd.system.color.palette.secondary.100}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.system.color.palette.secondary.200}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.system.color.palette.secondary.300}",
+                "$type": "color"
+              }
+            },
+            "solid": {
+              "hover": {
+                "$value": "{pd.system.color.palette.secondary.800}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.system.color.palette.secondary.900}",
+                "$type": "color"
+              }
+            }
+          },
+          "info": {
+            "subtle": {
+              "$root": {
+                "$value": "{pd.global.color.blue.100}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.global.color.blue.200}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.global.color.blue.300}",
+                "$type": "color"
+              }
+            },
+            "solid": {
+              "$root": {
+                "$value": "{pd.global.color.blue.600}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.global.color.blue.700}",
+                "$type": "color"
+              }
+            }
+          },
+          "success": {
+            "subtle": {
+              "$root": {
+                "$value": "{pd.global.color.green.100}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.global.color.green.200}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.global.color.green.300}",
+                "$type": "color"
+              }
+            },
+            "solid": {
+              "$root": {
+                "$value": "{pd.global.color.green.600}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.global.color.green.700}",
+                "$type": "color"
+              }
+            }
+          },
+          "warning": {
+            "subtle": {
+              "$root": {
+                "$value": "{pd.global.color.orange.100}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.global.color.orange.200}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.global.color.orange.300}",
+                "$type": "color"
+              }
+            },
+            "solid": {
+              "$root": {
+                "$value": "{pd.global.color.orange.600}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.global.color.orange.700}",
+                "$type": "color"
+              }
+            }
+          },
+          "danger": {
+            "subtle": {
+              "$root": {
+                "$value": "{pd.global.color.red.100}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.global.color.red.200}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.global.color.red.300}",
+                "$type": "color"
+              }
+            },
+            "solid": {
+              "$root": {
+                "$value": "{pd.global.color.red.600}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.global.color.red.700}",
+                "$type": "color"
+              }
+            }
+          }
+        },
+        "fg": {
+          "$root": {
+            "$value": "{pd.system.color.palette.neutral.1100}",
+            "$type": "color"
+          },
+          "muted": {
+            "$value": "{pd.system.color.palette.neutral.900}",
+            "$type": "color"
+          },
+          "subtle": {
+            "$value": "{pd.system.color.palette.neutral.700}",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "{pd.system.color.palette.neutral.500}",
+            "$type": "color"
+          },
+          "neutral": {
+            "$root": {
+              "$value": "{pd.system.color.palette.neutral.1100}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.system.color.palette.neutral.1100}",
+              "$type": "color"
+            },
+            "stronger": {
+              "$value": "{pd.system.color.palette.neutral.1200}",
+              "$type": "color"
+            }
+          },
+          "primary": {
+            "$root": {
+              "$value": "{pd.system.color.palette.primary.700}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.system.color.palette.primary.800}",
+              "$type": "color"
+            },
+            "stronger": {
+              "$value": "{pd.system.color.palette.primary.900}",
+              "$type": "color"
+            }
+          },
+          "secondary": {
+            "$root": {
+              "$value": "{pd.system.color.palette.secondary.700}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.system.color.palette.secondary.800}",
+              "$type": "color"
+            },
+            "stronger": {
+              "$value": "{pd.system.color.palette.secondary.900}",
+              "$type": "color"
+            }
+          },
+          "info": {
+            "$root": {
+              "$value": "{pd.global.color.blue.700}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.global.color.blue.800}",
+              "$type": "color"
+            },
+            "stronger": {
+              "$value": "{pd.global.color.blue.900}",
+              "$type": "color"
+            }
+          },
+          "success": {
+            "$root": {
+              "$value": "{pd.global.color.green.700}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.global.color.green.800}",
+              "$type": "color"
+            },
+            "stronger": {
+              "$value": "{pd.global.color.green.900}",
+              "$type": "color"
+            }
+          },
+          "warning": {
+            "$root": {
+              "$value": "{pd.global.color.orange.700}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.global.color.orange.800}",
+              "$type": "color"
+            },
+            "stronger": {
+              "$value": "{pd.global.color.orange.900}",
+              "$type": "color"
+            }
+          },
+          "danger": {
+            "$root": {
+              "$value": "{pd.global.color.red.700}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.global.color.red.800}",
+              "$type": "color"
+            },
+            "stronger": {
+              "$value": "{pd.global.color.red.900}",
+              "$type": "color"
+            }
+          }
+        },
+        "border": {
+          "$root": {
+            "$value": "{pd.system.color.palette.neutral.300}",
+            "$type": "color"
+          },
+          "subtle": {
+            "$value": "{pd.system.color.palette.neutral.200}",
+            "$type": "color"
+          },
+          "strong": {
+            "$value": "{pd.system.color.palette.neutral.600}",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "{pd.system.color.palette.neutral.300}",
+            "$type": "color"
+          },
+          "neutral": {
+            "subtle": {
+              "$value": "{pd.system.color.palette.neutral.300}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.system.color.palette.neutral.600}",
+              "$type": "color"
+            }
+          },
+          "primary": {
+            "subtle": {
+              "$value": "{pd.system.color.palette.primary.300}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.system.color.palette.primary.600}",
+              "$type": "color"
+            }
+          },
+          "secondary": {
+            "subtle": {
+              "$value": "{pd.system.color.palette.secondary.300}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.system.color.palette.secondary.600}",
+              "$type": "color"
+            }
+          },
+          "info": {
+            "subtle": {
+              "$value": "{pd.global.color.blue.300}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.global.color.blue.600}",
+              "$type": "color"
+            }
+          },
+          "success": {
+            "subtle": {
+              "$value": "{pd.global.color.green.300}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.global.color.green.600}",
+              "$type": "color"
+            }
+          },
+          "warning": {
+            "subtle": {
+              "$value": "{pd.global.color.orange.300}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.global.color.orange.600}",
+              "$type": "color"
+            }
+          },
+          "danger": {
+            "subtle": {
+              "$value": "{pd.global.color.red.300}",
+              "$type": "color"
+            },
+            "strong": {
+              "$value": "{pd.global.color.red.600}",
+              "$type": "color"
+            }
+          }
+        },
+        "shadow": {
+          "xs": {
+            "$value": "{pd.global.color.shadow.01}",
+            "$type": "color"
+          },
+          "sm": {
+            "$value": "{pd.global.color.shadow.02}",
+            "$type": "color"
+          },
+          "md": {
+            "$value": "{pd.global.color.shadow.03}",
+            "$type": "color"
+          },
+          "lg": {
+            "$value": "{pd.global.color.shadow.04}",
+            "$type": "color"
+          },
+          "xl": {
+            "$value": "{pd.global.color.shadow.05}",
+            "$type": "color"
+          }
+        }
+      }
+    }
+  }
+}

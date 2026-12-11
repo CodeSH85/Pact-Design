@@ -3,7 +3,6 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { isDtcgToken, isThemedToken, tokens } from '../src/index.ts'
 import {
   dimensionToPx,
   flattenTokenFiles,
@@ -15,9 +14,9 @@ import {
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const ROOT_DIR = path.resolve(__dirname, '..')
-const BUILD_DIR = path.join(ROOT_DIR, 'build')
+const SRC_DIR = path.join(ROOT_DIR, 'src')
 
-function loadEmittedJsonFiles() {
+function loadTokenJsonFiles() {
   const files = {}
 
   function walk(dir, relPrefix = '') {
@@ -32,14 +31,14 @@ function loadEmittedJsonFiles() {
     }
   }
 
-  walk(BUILD_DIR)
+  walk(SRC_DIR)
   return files
 }
 
-describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
-  const files = loadEmittedJsonFiles()
+describe('@pact-design/tokens W3C DTCG JSON Contract', () => {
+  const files = loadTokenJsonFiles()
 
-  it('emits pure DTCG JSON files mirroring src/ global, system, and component structure', () => {
+  it('contains pure DTCG JSON files across global, system, and component tiers', () => {
     const expectedFiles = [
       'global/border.json',
       'global/color.json',
@@ -176,31 +175,6 @@ describe('@pact-design/tokens W3C DTCG JSON Build Contract', () => {
     for (const [file, json] of Object.entries(files)) {
       inspectJson(json, file)
     }
-
-    // Also inspect TS source tree directly
-    function inspectSource(node, trail) {
-      if (isThemedToken(node)) {
-        inspectSource(node.light, `${trail}[light]`)
-        inspectSource(node.dark, `${trail}[dark]`)
-        return
-      }
-      if (isDtcgToken(node)) {
-        if ('$extensions' in node) {
-          for (const extKey of Object.keys(node.$extensions)) {
-            if (!extKey.startsWith('org.pact.')) {
-              badExtensions.push(`src:${trail} -> ${extKey}`)
-            }
-          }
-        }
-        return
-      }
-      if (node && typeof node === 'object') {
-        for (const [k, v] of Object.entries(node)) {
-          inspectSource(v, trail ? `${trail}.${k}` : k)
-        }
-      }
-    }
-    inspectSource(tokens, '')
 
     assert.deepEqual(badOrder, [], `Tokens with $type before $value:\n${badOrder.join('\n')}`)
     assert.deepEqual(badExtensions, [], `Disallowed $extensions keys:\n${badExtensions.join('\n')}`)

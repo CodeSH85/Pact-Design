@@ -1,0 +1,184 @@
+{
+  "pd": {
+    "component": {
+      "field": {
+        "height": {
+          "xs": {
+            "$value": "{pd.system.size.control.xs}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.system.size.control.sm}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.system.size.control.md}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.system.size.control.lg}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.system.size.control.xl}",
+            "$type": "dimension"
+          }
+        },
+        "padding-x": {
+          "xs": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.system.spacing.md}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.system.spacing.lg}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.system.spacing.xl}",
+            "$type": "dimension"
+          }
+        },
+        "gap": {
+          "xs": {
+            "$value": "{pd.system.spacing.2xs}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          }
+        },
+        "radius": {
+          "xs": {
+            "$value": "{pd.system.radius.2xs}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.system.radius.xs}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.system.radius.sm}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.system.radius.md}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.system.radius.lg}",
+            "$type": "dimension"
+          }
+        },
+        "bg": {
+          "$root": {
+            "$value": "{pd.system.color.bg.subtle.$root}",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "{pd.system.color.bg.disabled}",
+            "$type": "color"
+          }
+        },
+        "border": {
+          "$root": {
+            "$value": "{pd.system.color.border.$root}",
+            "$type": "color"
+          },
+          "hover": {
+            "$value": "{pd.system.color.border.strong}",
+            "$type": "color"
+          },
+          "focus": {
+            "$value": "{pd.system.color.border.focus.$root}",
+            "$type": "color"
+          },
+          "invalid": {
+            "$root": {
+              "$value": "{pd.system.color.border.danger.strong}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.fg.danger.strong}",
+              "$type": "color"
+            },
+            "focus": {
+              "$value": "{pd.system.color.border.focus.danger}",
+              "$type": "color"
+            }
+          },
+          "disabled": {
+            "$value": "{pd.system.color.border.disabled}",
+            "$type": "color"
+          }
+        },
+        "shadow": {
+          "focus": {
+            "$value": "{pd.system.elevation.focus.$root}",
+            "$type": "shadow"
+          },
+          "invalid-focus": {
+            "$value": "{pd.system.elevation.focus.danger}",
+            "$type": "shadow"
+          }
+        },
+        "text": {
+          "$root": {
+            "$value": "{pd.system.color.fg.$root}",
+            "$type": "color"
+          },
+          "placeholder": {
+            "$value": "{pd.system.color.fg.subtle}",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "{pd.system.color.fg.disabled}",
+            "$type": "color"
+          },
+          "muted": {
+            "$value": "{pd.system.color.fg.subtle}",
+            "$type": "color"
+          }
+        },
+        "label": {
+          "text": {
+            "$value": "{pd.system.color.fg.$root}",
+            "$type": "color"
+          }
+        },
+        "description": {
+          "text": {
+            "$value": "{pd.system.color.fg.subtle}",
+            "$type": "color"
+          }
+        },
+        "error": {
+          "text": {
+            "$value": "{pd.system.color.fg.danger.$root}",
+            "$type": "color"
+          }
+        }
+      }
+    }
+  }
+}

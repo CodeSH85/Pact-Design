@@ -1,0 +1,96 @@
+{
+  "pd": {
+    "global": {
+      "layout": {
+        "breakpoint": {
+          "01": {
+            "$value": {
+              "unit": "px",
+              "value": 640
+            },
+            "$type": "dimension"
+          },
+          "02": {
+            "$value": {
+              "unit": "px",
+              "value": 768
+            },
+            "$type": "dimension"
+          },
+          "03": {
+            "$value": {
+              "unit": "px",
+              "value": 1024
+            },
+            "$type": "dimension"
+          },
+          "04": {
+            "$value": {
+              "unit": "px",
+              "value": 1280
+            },
+            "$type": "dimension"
+          },
+          "05": {
+            "$value": {
+              "unit": "px",
+              "value": 1536
+            },
+            "$type": "dimension"
+          }
+        },
+        "container": {
+          "01": {
+            "$value": {
+              "unit": "rem",
+              "value": 20
+            },
+            "$type": "dimension"
+          },
+          "02": {
+            "$value": {
+              "unit": "rem",
+              "value": 24
+            },
+            "$type": "dimension"
+          },
+          "03": {
+            "$value": {
+              "unit": "rem",
+              "value": 28
+            },
+            "$type": "dimension"
+          },
+          "04": {
+            "$value": {
+              "unit": "rem",
+              "value": 32
+            },
+            "$type": "dimension"
+          },
+          "05": {
+            "$value": {
+              "unit": "rem",
+              "value": 36
+            },
+            "$type": "dimension"
+          },
+          "06": {
+            "$value": {
+              "unit": "rem",
+              "value": 42
+            },
+            "$type": "dimension"
+          },
+          "07": {
+            "$value": {
+              "unit": "rem",
+              "value": 48
+            },
+            "$type": "dimension"
+          }
+        }
+      }
+    }
+  }
+}

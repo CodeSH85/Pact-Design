@@ -1,0 +1,260 @@
+{
+  "pd": {
+    "component": {
+      "table": {
+        "container": {
+          "radius": {
+            "$value": "{pd.system.radius.sm}",
+            "$type": "dimension"
+          },
+          "bg": {
+            "$value": "{pd.system.color.bg.subtle.$root}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": "{pd.system.color.border.$root}",
+            "$type": "color"
+          }
+        },
+        "header": {
+          "height": {
+            "sm": {
+              "$value": "{pd.system.size.lg}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.size.xl}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.size.2xl}",
+              "$type": "dimension"
+            }
+          },
+          "padding-y": {
+            "sm": {
+              "$value": "{pd.system.spacing.2xs}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.spacing.xs}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.spacing.sm}",
+              "$type": "dimension"
+            }
+          },
+          "gap": {
+            "$value": "{pd.system.spacing.2xs}",
+            "$type": "dimension"
+          },
+          "bg": {
+            "$root": {
+              "$value": "{pd.system.color.bg.muted.$root}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.bg.muted.hover}",
+              "$type": "color"
+            }
+          },
+          "text": {
+            "$root": {
+              "$value": "{pd.system.color.fg.subtle}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.fg.$root}",
+              "$type": "color"
+            },
+            "active": {
+              "$value": "{pd.system.color.fg.$root}",
+              "$type": "color"
+            }
+          },
+          "border": {
+            "$value": "{pd.system.color.border.$root}",
+            "$type": "color"
+          },
+          "icon": {
+            "$root": {
+              "$value": "{pd.system.color.fg.disabled}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.fg.subtle}",
+              "$type": "color"
+            },
+            "active": {
+              "$value": "{pd.system.color.fg.primary.$root}",
+              "$type": "color"
+            }
+          },
+          "z-index": {
+            "$value": "{pd.system.elevation.z.docked}",
+            "$type": "number"
+          }
+        },
+        "row": {
+          "height": {
+            "sm": {
+              "$value": "{pd.system.size.lg}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.size.2xl}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.size.3xl}",
+              "$type": "dimension"
+            }
+          },
+          "bg": {
+            "$root": {
+              "$value": "{pd.system.color.bg.subtle.$root}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.bg.subtle.hover}",
+              "$type": "color"
+            },
+            "selected": {
+              "$value": "{pd.system.color.bg.subtle.selected}",
+              "$type": "color"
+            },
+            "selected-hover": {
+              "$value": "{pd.system.color.bg.subtle.selected-hover}",
+              "$type": "color"
+            }
+          },
+          "striped": {
+            "bg": {
+              "$root": {
+                "$value": "{pd.system.color.bg.muted.$root}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.system.color.bg.muted.hover}",
+                "$type": "color"
+              },
+              "selected": {
+                "$value": "{pd.system.color.bg.muted.selected}",
+                "$type": "color"
+              },
+              "selected-hover": {
+                "$value": "{pd.system.color.bg.muted.selected-hover}",
+                "$type": "color"
+              }
+            }
+          },
+          "text": {
+            "$root": {
+              "$value": "{pd.system.color.fg.$root}",
+              "$type": "color"
+            },
+            "disabled": {
+              "$value": "{pd.system.color.fg.disabled}",
+              "$type": "color"
+            }
+          },
+          "border": {
+            "$value": "{pd.system.color.border.subtle}",
+            "$type": "color"
+          }
+        },
+        "cell": {
+          "padding-x": {
+            "sm": {
+              "$value": "{pd.system.spacing.xs}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.spacing.sm}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.spacing.md}",
+              "$type": "dimension"
+            }
+          },
+          "padding-y": {
+            "sm": {
+              "$value": "{pd.system.spacing.2xs}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.spacing.xs}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.spacing.sm}",
+              "$type": "dimension"
+            }
+          },
+          "border": {
+            "$value": "{pd.system.color.border.subtle}",
+            "$type": "color"
+          }
+        },
+        "selection": {
+          "width": {
+            "$value": "{pd.system.size.2xl}",
+            "$type": "dimension"
+          },
+          "padding-x": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          }
+        },
+        "resizer": {
+          "width": {
+            "$value": "{pd.system.size.2xs}",
+            "$type": "dimension"
+          },
+          "bg": {
+            "hover": {
+              "$value": "{pd.system.color.border.strong}",
+              "$type": "color"
+            },
+            "active": {
+              "$value": "{pd.system.color.border.focus.$root}",
+              "$type": "color"
+            }
+          },
+          "z-index": {
+            "$value": "{pd.system.elevation.z.docked}",
+            "$type": "number"
+          }
+        },
+        "footer": {
+          "bg": {
+            "$value": "{pd.system.color.bg.muted.$root}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": "{pd.system.color.border.$root}",
+            "$type": "color"
+          }
+        },
+        "empty": {
+          "padding": {
+            "$value": "{pd.system.spacing.xl}",
+            "$type": "dimension"
+          },
+          "text": {
+            "$value": "{pd.system.color.fg.subtle}",
+            "$type": "color"
+          }
+        },
+        "virtual": {
+          "height": {
+            "$value": "{pd.global.size.16}",
+            "$type": "dimension"
+          }
+        }
+      }
+    }
+  }
+}

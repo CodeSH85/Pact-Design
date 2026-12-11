@@ -1,0 +1,48 @@
+{
+  "pd": {
+    "system": {
+      "motion": {
+        "duration": {
+          "instant": {
+            "$value": "{pd.global.motion.duration.00}",
+            "$type": "duration"
+          },
+          "fast": {
+            "$value": "{pd.global.motion.duration.01}",
+            "$type": "duration"
+          },
+          "normal": {
+            "$value": "{pd.global.motion.duration.02}",
+            "$type": "duration"
+          },
+          "slow": {
+            "$value": "{pd.global.motion.duration.03}",
+            "$type": "duration"
+          },
+          "slower": {
+            "$value": "{pd.global.motion.duration.04}",
+            "$type": "duration"
+          }
+        },
+        "easing": {
+          "$root": {
+            "$value": "{pd.global.motion.easing.standard}",
+            "$type": "cubicBezier"
+          },
+          "enter": {
+            "$value": "{pd.global.motion.easing.enter}",
+            "$type": "cubicBezier"
+          },
+          "exit": {
+            "$value": "{pd.global.motion.easing.exit}",
+            "$type": "cubicBezier"
+          },
+          "linear": {
+            "$value": "{pd.global.motion.easing.linear}",
+            "$type": "cubicBezier"
+          }
+        }
+      }
+    }
+  }
+}

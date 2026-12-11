@@ -3,7 +3,6 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { globalColor } from '../src/global/color.ts'
 import { colorValueToCss } from '../utils/color.js'
 import { evaluateContrast } from '../utils/contrast.js'
 import { flattenTokenFiles, resolveTokenValue } from '../utils/token.js'
@@ -11,9 +10,9 @@ import { flattenTokenFiles, resolveTokenValue } from '../utils/token.js'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const ROOT_DIR = path.resolve(__dirname, '..')
-const BUILD_DIR = path.join(ROOT_DIR, 'build')
+const SRC_DIR = path.join(ROOT_DIR, 'src')
 
-function loadEmittedJsonFiles() {
+function loadTokenJsonFiles() {
   const files = {}
 
   function walk(dir, relPrefix = '') {
@@ -28,7 +27,7 @@ function loadEmittedJsonFiles() {
     }
   }
 
-  walk(BUILD_DIR)
+  walk(SRC_DIR)
   return files
 }
 
@@ -62,11 +61,12 @@ const BG_TOKENS = [
   'pd.system.color.bg.muted.selected-hover'
 ]
 
-const files = loadEmittedJsonFiles()
+const files = loadTokenJsonFiles()
 const lightTokens = flattenTokenFiles(files, 'light').tokens
 const darkTokens = flattenTokenFiles(files, 'dark').tokens
 
 describe('Global Color Scale Midpoint (600) Contrast Audit (DTCG JSON)', () => {
+  const globalColor = files['global/color.json'].pd.global.color
   const palettes = Object.entries(globalColor).filter(
     ([, group]) => group && typeof group === 'object' && '600' in group
   )

@@ -1,0 +1,20 @@
+{
+  "pd": {
+    "system": {
+      "opacity": {
+        "disabled": {
+          "$value": "{pd.global.opacity.60}",
+          "$type": "number"
+        },
+        "muted": {
+          "$value": "{pd.global.opacity.72}",
+          "$type": "number"
+        },
+        "subtle": {
+          "$value": "{pd.global.opacity.90}",
+          "$type": "number"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "pd": {
+    "component": {
+      "checkbox": {
+        "size": {
+          "$value": "{pd.system.size.icon.md}",
+          "$type": "dimension"
+        },
+        "icon-size": {
+          "$value": "{pd.system.size.icon.xs}",
+          "$type": "dimension"
+        },
+        "radius": {
+          "$value": "{pd.system.radius.2xs}",
+          "$type": "dimension"
+        },
+        "bg": {
+          "$root": {
+            "$value": "{pd.system.color.bg.subtle.$root}",
+            "$type": "color"
+          },
+          "selected": {
+            "$value": "{pd.system.color.bg.primary.solid.$root}",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "{pd.system.color.bg.disabled}",
+            "$type": "color"
+          }
+        },
+        "border": {
+          "$root": {
+            "$value": "{pd.system.color.border.strong}",
+            "$type": "color"
+          },
+          "hover": {
+            "$value": "{pd.system.color.border.primary.strong}",
+            "$type": "color"
+          },
+          "focus": {
+            "$value": "{pd.system.color.border.focus.$root}",
+            "$type": "color"
+          },
+          "selected": {
+            "$value": "{pd.system.color.bg.primary.solid.$root}",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "{pd.system.color.border.disabled}",
+            "$type": "color"
+          }
+        },
+        "icon": {
+          "$root": {
+            "$value": "{pd.system.color.fg.on-solid}",
+            "$type": "color"
+          },
+          "disabled": {
+            "$value": "{pd.system.color.fg.disabled}",
+            "$type": "color"
+          }
+        }
+      }
+    }
+  }
+}

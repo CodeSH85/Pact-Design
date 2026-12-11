@@ -1,0 +1,32 @@
+{
+  "pd": {
+    "component": {
+      "alert": {
+        "container": {
+          "padding-x": {
+            "$value": "{pd.system.spacing.lg}",
+            "$type": "dimension"
+          },
+          "padding-y": {
+            "$value": "{pd.system.spacing.md}",
+            "$type": "dimension"
+          },
+          "gap": {
+            "$value": "{pd.system.spacing.md}",
+            "$type": "dimension"
+          },
+          "radius": {
+            "$value": "{pd.system.radius.sm}",
+            "$type": "dimension"
+          }
+        },
+        "icon": {
+          "size": {
+            "$value": "{pd.system.size.icon.sm}",
+            "$type": "dimension"
+          }
+        }
+      }
+    }
+  }
+}
