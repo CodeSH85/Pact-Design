@@ -18,78 +18,81 @@ Pact Design 將所有 Design Token 統一宣告於 `pd.<tier>.<domain>.*` 命名
 | :--- | :--- | :--- | :--- |
 | **Global 原始層** | `--pd-global-*` | 儲存不含情境語意的基礎原始值，涵蓋 13 組 OKLCH 色盤、尺寸與間距階梯、字重、透明度與動效刻度。 | `--pd-global-color-indigo-600`、`--pd-global-spacing-05` |
 | **System 語意層** | `--pd-system-*` | 賦予設計意圖與主題感知能力，採用屬性優先的 `bg` / `fg` / `border` 色彩架構、焦點環、陰影與複合排版字階。 | `--pd-system-color-bg-subtle`、`--pd-system-color-fg` |
-| **Component 元件層** | `--pd-component-*` | 針對特定互動元件的屬性插槽（`bg`、`text`、`border`、`icon`）封裝專屬變數，預設參照 System 層。 | `--pd-component-field-border-focus`、`--pd-component-modal-overlay-bg` |
+| **Component 元件層** | `--pd-component-*` | 針對特定互動元件的屬性插槽（`bg`、`text`、`border`、`icon`）封裝專屬變數，嚴格只參照 System 層。 | `--pd-component-field-border-focus`、`--pd-component-modal-overlay-bg` |
 
 ---
 
-## 宣告式原始碼與 W3C DTCG 2025.10 規範
+## 靜態 JSON 單一資料來源與 W3C DTCG 2025.10 規範
 
-所有原始 Token 皆於 `packages/tokens/src/` 內透過集中化的 TypeScript 建構函式（`src/builders/`）撰寫，檔案目錄與物件結構直接決定最終的命名空間與 CSS 變數名稱，並完全符合 **W3C Design Tokens Community Group 2025.10** 標準（包含 `$value`、`$type`、群組基準值 `$root` 與 `org.pact.*` 擴充）：
+所有原始 Token 皆以純靜態 JSON 檔案直接維護於 `packages/tokens/src/{global,system,component}/`，不依賴專有程式碼 DSL，讓 Figma、Sketch 等設計工具匯出的 JSON 能直接對齊系統來源。檔案目錄與物件結構直接決定最終的命名空間與 CSS 變數名稱，並完全符合 **W3C Design Tokens Community Group 2025.10** 標準，涵蓋 `$value`、`$type`、群組基準值 `$root` 與 `org.pact.*` 擴充：
 
-- **單一資料來源**：`tokens = { pd: { global, system, component } }` 的結構與編譯產出的 CSS 變數名稱維持 1:1 對應，建置腳本不包含任何隱性前綴或跨檔合併邏輯。
-- **編譯期路徑檢查**：透過 `createScopedRefBuilders<Tree>()`，System 層（`globalRefs`）與 Component 層（`foundationRefs`）的所有參照路徑在 TypeScript 型別階段即受檢驗，避免拼寫錯誤或無效參照流入建置產物。
-- **DTCG `$root` 群組基準**：語意色彩與群組使用 `$root` 定義預設值（例如 `bg.primary.solid.$root` 與 `bg.primary.solid.hover`），編譯時自動省略 `$root` 區段，輸出 `--pd-system-color-bg-primary-solid` 與 `--pd-system-color-bg-primary-solid-hover`。
+- **單一資料來源**：`src/` 中的靜態 DTCG JSON 與編譯產出的 CSS 變數名稱維持 1:1 對應，建置腳本不包含任何隱性前綴或專有中間語法。
+- **自動化 Schema 與契約驗證**：所有 JSON 皆透過 ESLint JSON 規則、`Ajv` 官方 W3C DTCG 2025.10 Format Schema 與 `token-contract.test.js` 驗證，自動檢查別名 `$type` 相容性、嚴格三層單向參照、OKLCH 與 Hex 同步以及鍵名規範。
+- **DTCG `$root` 群組基準**：語意色彩與群組使用 `$root` 定義預設值，例如 `bg.primary.solid.$root` 與 `bg.primary.solid.hover`，編譯時自動省略 `$root` 區段，輸出 `--pd-system-color-bg-primary-solid` 與 `--pd-system-color-bg-primary-solid-hover`。
 - **保留變數參照鏈**：編譯為 CSS Custom Properties 時保留層級間的 `var(--pd-*)` 參照關係，讓主題切換與品牌色覆寫能在瀏覽器原生完成。
 
-```ts
-// packages/tokens/src/global/color.ts
-import { buildOklchPalette } from '../builders/index.ts'
-
-export const globalColor = {
-  indigo: buildOklchPalette({
-    500: [0.698, 0.1404, 274.9561],
-    600: [0.55, 0.192, 274.9733],
-    700: [0.468, 0.195, 274.9]
-  })
-} as const
-
-// packages/tokens/src/system/color.ts（屬性優先 bg / fg / border）
-export const systemColor = {
-  bg: {
-    $root: createThemedColor({ light: 'pd.system.color.palette.neutral.0', dark: 'pd.system.color.palette.neutral.1200' }),
-    primary: {
-      subtle: {
-        $root: createThemedColor({ light: 'pd.system.color.palette.primary.100', dark: 'pd.system.color.palette.primary.1000' }),
-        hover: createThemedColor({ light: 'pd.system.color.palette.primary.200', dark: 'pd.system.color.palette.primary.900' }),
-        active: createThemedColor({ light: 'pd.system.color.palette.primary.300', dark: 'pd.system.color.palette.primary.800' })
-      },
-      solid: {
-        $root: createThemedColor({ light: 'pd.system.color.palette.primary.600', dark: 'pd.system.color.palette.primary.700' }),
-        hover: createThemedColor({ light: 'pd.system.color.palette.primary.700', dark: 'pd.system.color.palette.primary.600' }),
-        active: createThemedColor({ light: 'pd.system.color.palette.primary.800', dark: 'pd.system.color.palette.primary.800' })
+```json
+// packages/tokens/src/global/color.json（節錄）
+{
+  "pd": {
+    "global": {
+      "color": {
+        "indigo": {
+          "600": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.55, 0.192, 274.9733],
+              "alpha": 1,
+              "hex": "#5157f4"
+            },
+            "$type": "color"
+          }
+        }
       }
     }
-  },
-  fg: {
-    'on-solid': toColorToken('white'),
-    primary: {
-      $root: createThemedColor({ light: 'pd.system.color.palette.primary.700', dark: 'pd.system.color.palette.primary.400' }),
-      strong: createThemedColor({ light: 'pd.system.color.palette.primary.800', dark: 'pd.system.color.palette.primary.300' }),
-      stronger: createThemedColor({ light: 'pd.system.color.palette.primary.900', dark: 'pd.system.color.palette.primary.200' })
-    }
-  },
-  border: {
-    primary: {
-      subtle: createThemedColor({ light: 'pd.system.color.palette.primary.300', dark: 'pd.system.color.palette.primary.800' }),
-      strong: createThemedColor({ light: 'pd.system.color.palette.primary.600', dark: 'pd.system.color.palette.primary.400' })
+  }
+}
+```
+
+```json
+// packages/tokens/src/system/color.light.json（屬性優先 bg / fg / border 節錄）
+{
+  "pd": {
+    "system": {
+      "color": {
+        "bg": {
+          "primary": {
+            "solid": {
+              "$root": {
+                "$value": "{pd.system.color.palette.primary.600}",
+                "$type": "color"
+              },
+              "hover": {
+                "$value": "{pd.system.color.palette.primary.700}",
+                "$type": "color"
+              }
+            }
+          }
+        }
+      }
     }
   }
-} as const
+}
 ```
 
 ### 屬性優先語意色彩、透明度與混合式焦點狀態
 
 - **屬性優先與 7 角色一致結構**：參考 GitHub Primer 的設計模式，所有功能色皆採不透明色階以確保編譯期靜態 APCA/WCAG 對比度稽核，並依 CSS 屬性劃分為 `bg`、`fg`、`border` 三大命名空間。7 組語意角色（`neutral`、`primary`、`secondary`、`info`、`success`、`warning`、`danger`）具備完全一致的結構：`bg.<role>.{subtle, solid}.{ $root, hover, active }`、`fg.<role>.{ $root, strong, stronger }`（搭配單一 `fg.on-solid` 供所有實心底色使用）以及 `border.<role>.{ subtle, strong }`。
-- **透明度領域與動態 `color-mix()` 焦點光暈**：透過 `pd.global.opacity.*` 與 `pd.system.opacity.{disabled, muted, subtle, halo}` 提供標準化透明度；焦點光暈於 `system/color.ts` 標註 `org.pact.alpha` 擴充，由 `@pact-design/styles` 編譯為執行期動態 `color-mix(in oklch, var(--pd-system-color-border-focus[-danger]) calc(var(--pd-system-opacity-halo) * 100%), transparent)`，覆寫品牌色盤（`--pd-system-color-palette-primary-*`）或光暈透明度時會自動連動更新。
+- **透明度領域與動態 `color-mix()` 焦點光暈**：透過 `pd.global.opacity.*` 與 `pd.system.opacity.{disabled, muted, subtle, halo}` 提供標準化透明度；焦點光暈於 `system/color.json` 標註 `org.pact.alpha` 擴充，由 `@pact-design/styles` 編譯為執行期動態 `color-mix(in oklch, var(--pd-system-color-border-focus[-danger]) calc(var(--pd-system-opacity-halo) * 100%), transparent)`，覆寫品牌色盤（`--pd-system-color-palette-primary-*`）或光暈透明度時會自動連動更新。
 - **混合式焦點規範**：鍵盤 `:focus-visible` 在按鈕、分頁、清單與核取元件上維持高對比 `outline`（並提供 `border.focus.danger` 危險焦點色）；表單輸入框與 `SelectTrigger` 則採用 `--pd-system-elevation-focus` / `focus-danger` 柔和焦點光暈，並搭配 `@media (forced-colors: active)` 高對比模式備援外框。
 
 ---
 
-## 單一來源的深淺主題策略
+## 對稱式深淺主題策略
 
-Pact Design 透過 `createThemedToken(light, dark)` 與 `createThemedColor({ light, dark })` 於同一份定義檔中同步宣告淺色與深色對應值，並於建置期透過 `splitThemeModes()` 拆分非主題變數與主題變數：
+Pact Design 將非主題變數與深淺主題覆寫拆分存放，讓淺色與深色設定檔維持清晰邊界：
 
-- **鍵名完全對稱**：淺色與深色模式天生維持 100% 一致的 Token 名稱與路徑結構，不會在路徑中混入 `light` 或 `dark` 字樣。
+- **鍵名完全對稱**：主題相關檔案成對維護於 `*.light.json` 與 `*.dark.json`（如 `system/color` 與 `system/opacity`），契約測試會強制檢查雙邊 100% 一致的 Token 鍵名與 `$type`，且所有 `component/*.json` 皆透過 System 層保持主題無關。
 - **CSS 選擇器隔離**：非主題變數（如 `palette.*` 與 `fg.on-solid`）輸出至 `:root`（`system.css` / `component.css`），方便應用程式直接覆寫；淺色主題變數輸出至 `:root, [data-theme="light"]`（`themes/light.css`），深色覆寫變數則輸出至 `[data-theme="dark"]` 與 `@media (prefers-color-scheme: dark)`（`themes/dark.css`）。
 
 ```css
@@ -118,7 +121,7 @@ Pact Design 透過 `createThemedToken(light, dark)` 與 `createThemedColor({ lig
 
 Pact Design 將純資料層與 Web 樣式層拆分為兩個協同套件，讓團隊可依專案架構彈性引入：
 
-1. **`@pact-design/tokens`**：由 TypeScript 建構函式輸出純淨、跨平台的 **W3C DTCG 2025.10** JSON 檔（`build/{global,system,component}/*.json`），附帶附型別的同構工具集（`utils/*.{js,d.ts}`），並內建自動化 DTCG 契約與 APCA/WCAG 對比度稽核。
+1. **`@pact-design/tokens`**：直接以純靜態、跨平台的 **W3C DTCG 2025.10** JSON 檔（`src/{global,system,component}/*.json`）作為單一資料來源，附帶附型別的同構工具集（`utils/*.{js,d.ts}`），並內建官方 DTCG Schema 驗證、三層契約與 APCA/WCAG 對比度稽核。
 2. **`@pact-design/styles`**：透過 **Style Dictionary v5** 與 **Lightning CSS** 消費 `@pact-design/tokens` 的 DTCG JSON，編譯出 Primer 風格的拆分 CSS Token 檔、原生深淺色 `color-scheme` 與 `--pd-dir` RTL 主題層、局部重設樣式與 28 份元件語意樣式表，亦提供選用的 UnoCSS 預設集供應用程式層排版使用。
 
 ```css

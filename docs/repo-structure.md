@@ -38,11 +38,11 @@ Pact-Design/
 └── packages/                    # All publishable npm packages live here
     ├── tokens/                  # @pact-design/tokens (v1.0.0)
     │   ├── package.json         # exports: "./global/*", "./system/*", "./component/*", "./utils/*"
-    │   ├── src/                 # Centralized token builders (`builders/`) & 3-tier definitions
-    │   ├── scripts/             # Pure W3C DTCG 2025.10 JSON emitter (`build.ts`)
-    │   ├── utils/               # Isomorphic color, APCA/WCAG contrast, token, theme & string utils
-    │   ├── test/                # DTCG build-contract & APCA/WCAG contrast tests
-    │   └── build/               # Emitted pure W3C DTCG JSON (global/*, system/*, component/*)
+    │   ├── src/                 # Static W3C DTCG 2025.10 JSON SSOT (global/*, system/*, component/*)
+    │   ├── schemas/             # Vendored official W3C DTCG 2025.10 Format JSON Schema
+    │   ├── scripts/             # Canonical token JSON formatter (`format.js`)
+    │   ├── utils/               # Isomorphic color, APCA/WCAG contrast, token & string utils
+    │   └── test/                # DTCG schema/contract & APCA/WCAG contrast tests
     ├── styles/                  # @pact-design/styles (v0.1.0) — Web styling layer
     │   ├── package.json         # exports: "./css", "./css/layered", "./css/tokens*", "./css/{theme,reset,components}", "./uno"
     │   ├── src/                 # Theme/reset CSS, 28 component stylesheets & UnoCSS rules (`uno/`)
@@ -79,11 +79,11 @@ Previously, the root `package.json` acted as both the monorepo root and the publ
 Rather than mixing web-specific CSS compilation, theme rules, and UnoCSS presets into the design-token package, responsibilities are strictly decoupled across two foundation packages:
 
 - **`@pact-design/tokens` (`packages/tokens`)**:
-  - TypeScript token builders & 3-tier definitions (`src/builders/`, `src/global/`, `src/system/`, `src/component/`)
-  - Pure W3C DTCG 2025.10 JSON emitter (`scripts/build.ts`) mirroring `src/` with Primer-style self-contained `*.light.json` / `*.dark.json` theme snapshots
-  - Isomorphic utilities (`utils/color.js`, `utils/contrast.js`, `utils/token.js`, `utils/theme.js`, `utils/helper.js`)
-  - Automated DTCG contract and APCA/WCAG verification gates (`test/build-contract.test.js`, `test/contrast.test.js`)
-  - Pure DTCG JSON distribution (`build/{global,system,component}/*.json`) exported via `@pact-design/tokens/{global,system,component}/*` and `@pact-design/tokens/utils/*`
+  - Static 3-tier W3C DTCG 2025.10 JSON single source of truth (`src/global/`, `src/system/`, `src/component/`) with Primer-style symmetric `*.light.json` / `*.dark.json` theme files
+  - Vendored official W3C DTCG 2025.10 Format JSON Schema (`schemas/dtcg-2025.10-format.json`) and canonical formatter (`scripts/format.js`)
+  - Isomorphic utilities (`utils/color.js`, `utils/contrast.js`, `utils/token.js`, `utils/helper.js`)
+  - Automated DTCG schema/contract and APCA/WCAG verification gates (`test/token-contract.test.js`, `test/contrast.test.js`)
+  - Pure DTCG JSON distribution exported via `@pact-design/tokens/{global,system,component}/*` and `@pact-design/tokens/utils/*`
 - **`@pact-design/styles` (`packages/styles`)**:
   - Style Dictionary v5 + Lightning CSS build pipeline (`scripts/build.ts`, `scripts/sd.config.ts`, `scripts/transforms/`, `scripts/formats/`) emitting readable, unminified standard CSS (`minify: false`) with internal `@custom-media` resolution
   - Web theme/reset/component stylesheets (`src/css/theme.css`, `src/css/reset.css`, 28 `src/components/*.css`) and UnoCSS preset rules (`src/uno/rules.ts`, `src/uno/preset.ts`)
