@@ -89,6 +89,20 @@
             "$value": "{pd.global.size.08}",
             "$type": "dimension"
           }
+        },
+        "surface": {
+          "xs": {
+            "$value": "{pd.global.size.14}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.global.size.15}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.global.size.16}",
+            "$type": "dimension"
+          }
         }
       }
     }

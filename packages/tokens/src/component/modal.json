@@ -3,6 +3,10 @@
     "component": {
       "modal": {
         "overlay": {
+          "bg": {
+            "$value": "{pd.system.color.bg.overlay}",
+            "$type": "color"
+          },
           "padding": {
             "$value": "{pd.system.spacing.md}",
             "$type": "dimension"
@@ -15,19 +19,19 @@
         "content": {
           "max-width": {
             "sm": {
-              "$value": "{pd.global.size.16}",
+              "$value": "{pd.system.layout.container.sm}",
               "$type": "dimension"
             },
             "md": {
-              "$value": "{pd.global.size.17}",
+              "$value": "{pd.system.layout.container.md}",
               "$type": "dimension"
             },
             "lg": {
-              "$value": "{pd.global.size.18}",
+              "$value": "{pd.system.layout.container.lg}",
               "$type": "dimension"
             },
             "xl": {
-              "$value": "{pd.global.size.19}",
+              "$value": "{pd.system.layout.container.2xl}",
               "$type": "dimension"
             }
           },

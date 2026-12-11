@@ -168,70 +168,70 @@
         "letter-spacing": {
           "01": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": -0.04
             },
             "$type": "dimension"
           },
           "02": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": -0.03
             },
             "$type": "dimension"
           },
           "03": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": -0.02
             },
             "$type": "dimension"
           },
           "04": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": -0.01
             },
             "$type": "dimension"
           },
           "05": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": 0
             },
             "$type": "dimension"
           },
           "06": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": 0.01
             },
             "$type": "dimension"
           },
           "07": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": 0.02
             },
             "$type": "dimension"
           },
           "08": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": 0.03
             },
             "$type": "dimension"
           },
           "09": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": 0.04
             },
             "$type": "dimension"
           },
           "10": {
             "$value": {
-              "unit": "em",
+              "unit": "rem",
               "value": 0.05
             },
             "$type": "dimension"

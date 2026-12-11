@@ -59,6 +59,10 @@
             "$value": "{pd.system.color.palette.neutral.200}",
             "$type": "color"
           },
+          "overlay": {
+            "$value": "{pd.global.color.scrim.01}",
+            "$type": "color"
+          },
           "neutral": {
             "subtle": {
               "$root": {
