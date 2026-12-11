@@ -20,10 +20,10 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 ### Phase 1 — W3C DTCG 2025.10 Token Foundation & APCA Contrast Gates ✅ Completed
 
-- [x] **Typed TypeScript Token Builders (`packages/tokens/src/builders/`)**: Standardized `$value`, `$type`, `$root`, and `$extensions` across 10 foundation domains with compile-time path validation (`TokenPath`, `TypedTokenPath`, `createScopedRefBuilders`).
+- [x] **Static W3C DTCG 2025.10 JSON SSOT (`packages/tokens/src/`)**: Standardized `$value`, `$type`, `$root`, and `$extensions` directly in static, design-tool-interoperable JSON files across 10 foundation domains, validated offline with `Ajv` against the vendored official DTCG 2025.10 Format Schema (`schemas/dtcg-2025.10-format.json`), linted with `@eslint/json`, and formatted via `scripts/format.js`.
 - [x] **13 Perceptually Uniform OKLCH Color Palettes**: Authored `gray` (`50`–`1200`) plus 12 additional scales (`100`–`1200`) with step `600` anchored at `L = 0.55`, 100% within the sRGB gamut.
-- [x] **Isomorphic Utility Layer (`packages/tokens/utils/`)**: Consolidated OKLCH/sRGB color conversion (`color.js`), official APCA-W3 + WCAG 2.1 contrast math (`contrast.js`), DTCG traversal (`token.js`), theme resolution (`theme.js`), and string helpers (`helper.js`).
-- [x] **Automated Contrast & Contract Tests (`packages/tokens/test/`)**: Enforced `build-contract.test.js` (DTCG schema, alias resolution, 100% Light/Dark key parity) and `contrast.test.js` (APCA & WCAG gates across Light and Dark themes) on every build.
+- [x] **Isomorphic Utility Layer (`packages/tokens/utils/`)**: Consolidated OKLCH/sRGB color conversion (`color.js`), official APCA-W3 + WCAG 2.1 contrast math (`contrast.js`), DTCG traversal (`token.js`), and string helpers (`helper.js`).
+- [x] **Automated Contrast & Contract Tests (`packages/tokens/test/`)**: Enforced `token-contract.test.js` (official DTCG 2025.10 JSON Schema, alias `$type` safety, strict 3-tier dependency flow, key hygiene, OKLCH/hex sync, canonical formatting, and 100% Light/Dark key parity) and `contrast.test.js` (APCA & WCAG gates across Light and Dark themes).
 
 ---
 
@@ -38,14 +38,14 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 ### Phase 3 — Component Token Tier ✅ Completed
 
-- [x] **13 Scoped Component Token Modules (`packages/tokens/src/component/`)**: Authored `alert`, `badge`, `button`, `checkbox`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `table`, and `toast` tokens referencing `pd.system.*` semantics without hardcoding raw primitives.
+- [x] **14 Scoped Component Token Modules (`packages/tokens/src/component/`)**: Authored theme-agnostic `alert`, `badge`, `button`, `checkbox`, `chip`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `table`, and `toast` tokens referencing `pd.system.*` exclusively without hardcoding raw primitives or bypassing tiers.
 
 ---
 
 ### Phase 4 — Monorepo Architecture & Primer-Inspired Style Pipeline ✅ Completed
 
 - [x] **Workspace Split (`packages/*` + `site/`)**: Migrated to a private `pnpm` monorepo separating `@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react`, and `pact-site`.
-- [x] **Pure W3C DTCG JSON Distribution (`@pact-design/tokens`)**: Emits platform-agnostic DTCG JSON mirroring `src/` (`build/{global,system,component}/*.json`, with self-contained `*.light.json` / `*.dark.json` theme snapshots).
+- [x] **Pure W3C DTCG JSON Distribution (`@pact-design/tokens`)**: Publishes static, platform-agnostic DTCG 2025.10 JSON directly from `src/{global,system,component}/*.json` with symmetric `*.light.json` / `*.dark.json` theme files.
 - [x] **Style Dictionary v5 + Lightning CSS Compiler (`@pact-design/styles`)**: Compiles DTCG JSON into readable, standard CSS—Primer-style atomic token/theme files (`tokens/*`), shared `theme.css` (`color-scheme`, `--pd-dir` RTL support, `prefers-reduced-motion`, keyframes), scoped `:where(.pd-reset)`, 28 compiled `.pd-*` component stylesheets, all-in-one `./css` and Tailwind v4–ready `./css/layered` bundles, and an optional `./uno` preset—with zero Lightning CSS or PostCSS requirement for consumers.
 
 ---
