@@ -27,8 +27,8 @@ export interface TokenCatalog {
   darkTokens: Map<string, Token>
 }
 
-const EMITTED_TOKEN_MODULES = import.meta.glob<TokenGroupJson>(
-  '../../../packages/tokens/build/**/*.json',
+const TOKEN_MODULES = import.meta.glob<TokenGroupJson>(
+  '../../../packages/tokens/src/**/*.json',
   { eager: true, import: 'default' }
 )
 
@@ -64,8 +64,8 @@ export function loadTokenCatalog(): TokenCatalog {
 
   const files: TokenFiles = {}
 
-  for (const [rawPath, json] of Object.entries(EMITTED_TOKEN_MODULES)) {
-    const rel = rawPath.replace(/^.*\/packages\/tokens\/build\//, '')
+  for (const [rawPath, json] of Object.entries(TOKEN_MODULES)) {
+    const rel = rawPath.replace(/^.*\/packages\/tokens\/src\//, '')
     const parts = rel.split('/')
     if (parts.length !== 2) continue
 
