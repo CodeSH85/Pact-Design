@@ -189,7 +189,7 @@ auto-install-peers=true
 
 We intentionally avoid heavy monorepo orchestrators like **Nx** at this stage:
 
-- **Fast builds**: Building `@pact-design/tokens` (DTCG JSON emitter + APCA/WCAG contrast suite), `@pact-design/styles` (Style Dictionary v5 + Lightning CSS), and `@pact-design/react` (TypeScript + Rolldown) completes in seconds. Distributed task caching adds configuration overhead (`nx.json`, daemon state) without meaningful time savings yet.
+- **Fast builds**: Validating `@pact-design/tokens` (DTCG 2025.10 schema/contract + APCA/WCAG contrast suite) and building `@pact-design/styles` (Style Dictionary v5 + Lightning CSS) and `@pact-design/react` (TypeScript + Rolldown) completes in seconds. Distributed task caching adds configuration overhead (`nx.json`, daemon state) without meaningful time savings yet.
 - **Simple topological graph**: `pnpm --filter` and `pnpm -r` natively handle dependency-ordered execution across `@pact-design/tokens` → `@pact-design/styles` → `@pact-design/react` → `pact-site`.
 
 ### Future Tooling Milestones
@@ -203,7 +203,7 @@ We intentionally avoid heavy monorepo orchestrators like **Nx** at this stage:
 
 ## 7. Implementation Status
 
-- [x] Create `packages/tokens/` (`@pact-design/tokens`) with centralized token builders (`src/builders/`), pure W3C DTCG 2025.10 JSON emitter (`scripts/build.ts`), typed isomorphic `utils/`, and automated DTCG contract & APCA/WCAG contrast tests (`test/`).
+- [x] Create `packages/tokens/` (`@pact-design/tokens`) with static W3C DTCG 2025.10 JSON as SSOT (`src/`), vendored official DTCG 2025.10 schema (`schemas/`), canonical formatter (`scripts/format.js`), typed isomorphic `utils/`, and automated DTCG contract & APCA/WCAG contrast tests (`test/`).
 - [x] Convert root `package.json` to `"private": true`, keeping only root orchestration scripts and shared lint/tooling `devDependencies`.
 - [x] Update `pnpm-workspace.yaml` to include `site` and `packages/*`, and enforce strict pnpm linking in `.npmrc`.
 - [x] Create `packages/styles/` (`@pact-design/styles`) compiling `@pact-design/tokens` DTCG JSON via Style Dictionary v5 + Lightning CSS into Primer-style CSS token/theme files, 28 component stylesheets, `./css` & `./css/layered` bundles, and the `./uno` preset.

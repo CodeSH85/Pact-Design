@@ -46,12 +46,12 @@ Pact Design is actively developed as a `pnpm` monorepo with three core packages 
 ## Key Features
 
 ### W3C DTCG 2025.10 Token System (`@pact-design/tokens`)
-- **Typed TypeScript Token Builders (`src/builders/`)**: Authors tokens with compile-time path validation across 10 foundation categories (`color`, `typography`, `spacing`, `sizing`, `layout`, `radius`, `border`, `elevation`, `opacity`, `motion`) and all core DTCG `$type` schemas (`color`, `dimension`, `duration`, `fontFamily`, `fontWeight`, `number`, `strokeStyle`, `cubicBezier`, `typography`, `shadow`).
-- **3-Tier Token Architecture**:
+- **Static W3C DTCG 2025.10 JSON SSOT (`src/`)**: Pure, design-tool-interoperable JSON files across 10 foundation categories (`color`, `typography`, `spacing`, `sizing`, `layout`, `radius`, `border`, `elevation`, `opacity`, `motion`) and core DTCG `$type` schemas (`color`, `dimension`, `duration`, `fontFamily`, `fontWeight`, `number`, `strokeStyle`, `cubicBezier`, `typography`, `shadow`)—validated offline via `Ajv` against the official DTCG 2025.10 Format Schema (`schemas/dtcg-2025.10-format.json`) and linted with `@eslint/json`.
+- **Strict 3-Tier Token Architecture**:
   - **`global`**: 13 perceptually uniform **OKLCH** color palettes (`gray` `50`–`1200`; `coolGray`, `warmGray`, and 10 chromatic hues `100`–`1200`, step `600` anchored at `L = 0.55`, 100% sRGB in-gamut), scrims, shadow alphas, modular spacing/sizing/layout/radius/border/elevation/opacity/motion scales, and typography primitives.
-  - **`system`**: Semantic and theme-aware tokens modeled with `themed(light, dark)` and emitted as self-contained `*.light.json` / `*.dark.json` snapshots (surfaces, foregrounds, borders, dynamic `color-mix()` focus halos, semantic roles, elevation, typography, and layout breakpoints).
-  - **`component`**: 13 scoped component token modules (`alert`, `badge`, `button`, `checkbox`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `table`, `toast`).
-- **Automated APCA & WCAG Contrast Gates**: Verifies semantic foreground/background pairs across Light and Dark themes directly against emitted DTCG JSON on every build.
+  - **`system`**: Semantic and theme-aware tokens split into base `*.json` and symmetric `*.light.json` / `*.dark.json` theme files (surfaces, foregrounds, borders, overlay scrims, dynamic `color-mix()` focus halos, semantic roles, elevation, typography, and layout breakpoints).
+  - **`component`**: 14 theme-agnostic component token modules (`alert`, `badge`, `button`, `checkbox`, `chip`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `table`, `toast`) referencing `pd.system.*` exclusively.
+- **Automated Schema, Contract & APCA/WCAG Contrast Gates**: Validates DTCG 2025.10 schema conformance, alias `$type` compatibility, strict 3-tier dependency flow, OKLCH ↔ Hex sync, Light/Dark parity, canonical formatting, and APCA/WCAG contrast directly against source JSON.
 - **Precision Typography**: Pairs proportional sans-serif scales (`tabular-nums` ready) with dedicated monospace tokens (`system.font.mono.*`) for IDs, version strings, hashes, and numerical columns.
 
 ### Decoupled Web Styling Pipeline (`@pact-design/styles`)
@@ -80,12 +80,12 @@ Pact Design is actively developed as a `pnpm` monorepo with three core packages 
 ```txt
 Pact-Design/
 ├── packages/
-│   ├── tokens/              # @pact-design/tokens — pure W3C DTCG 2025.10 JSON & color/contrast utils
-│   │   ├── src/             # Typed token factory & 3-tier definitions (global, system, component)
-│   │   ├── scripts/         # Pure W3C DTCG JSON emitter mirroring src/
-│   │   ├── utils/           # Isomorphic color, APCA/WCAG contrast, token, theme & string utilities
-│   │   ├── test/            # Automated DTCG contract & APCA/WCAG contrast tests
-│   │   └── build/           # Emitted W3C DTCG JSON (global/*.json, system/*.json, component/*.json)
+│   ├── tokens/              # @pact-design/tokens — static W3C DTCG 2025.10 JSON & color/contrast utils
+│   │   ├── src/             # Static W3C DTCG 2025.10 JSON SSOT (global/*, system/*, component/*)
+│   │   ├── schemas/         # Vendored official W3C DTCG 2025.10 Format JSON Schema
+│   │   ├── scripts/         # Canonical token JSON formatter (`format.js`)
+│   │   ├── utils/           # Isomorphic color, APCA/WCAG contrast, token & string utilities
+│   │   └── test/            # DTCG schema/contract (`token-contract.test.js`) & APCA/WCAG contrast tests
 │   ├── styles/              # @pact-design/styles — Style Dictionary v5 + Lightning CSS compiler
 │   │   ├── src/             # Theme/reset CSS, 28 component stylesheets & UnoCSS rules (uno/)
 │   │   ├── scripts/         # Style Dictionary v5 formats/transforms & Lightning CSS build runner
@@ -118,7 +118,7 @@ pnpm install
 pnpm build:packages
 
 # Or build individual packages
-pnpm build:tokens            # Emit W3C DTCG JSON & run DTCG/APCA contrast tests
+pnpm build:tokens            # Validate W3C DTCG 2025.10 schema, contracts & APCA/WCAG contrast tests
 pnpm build:styles            # Compile CSS layers & UnoCSS preset & run contract tests
 pnpm build:react             # Build React components, hooks & TypeScript declarations
 

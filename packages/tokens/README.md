@@ -38,7 +38,7 @@ For compiled CSS custom properties, `@custom-media` breakpoints, component style
 - **Official Schema & Contract Validation**: Every token file is validated offline via `Ajv` against the vendored W3C DTCG 2025.10 Format Schema (`schemas/dtcg-2025.10-format.json`), linted with `@eslint/json`, and verified by `test/token-contract.test.js` for alias `$type` safety, strict unidirectional 3-tier references (`global` → `system` → `component`), OKLCH ↔ Hex sync, key naming hygiene, and canonical formatting.
 - **Perceptually Uniform OKLCH Palettes & Primer-Aligned Semantics**: 13 OKLCH color scales (`gray` `50`–`1200`; `coolGray`, `warmGray`, and 10 chromatic hues `100`–`1200` with step `600` anchored at `L = 0.55`, 100% within the sRGB gamut) mapped into opaque, property-first `pd.system.color.{bg, fg, border}.*` roles.
 - **Split Base & Light/Dark Theme JSON**: Non-themed tokens live in base `*.json` (`:root`), while themed tokens live in symmetric `*.light.json` / `*.dark.json` pairs (`system/color`, `system/opacity`) with verified 100% key and `$type` parity.
-- **13 Scoped Component Token Modules**: Dedicated, theme-agnostic component tokens (`alert`, `badge`, `button`, `checkbox`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `table`, `toast`) referencing `pd.system.*` exclusively.
+- **14 Scoped Component Token Modules**: Dedicated, theme-agnostic component tokens (`alert`, `badge`, `button`, `checkbox`, `chip`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `table`, `toast`) referencing `pd.system.*` exclusively.
 - **Typed Isomorphic Utilities (`./utils/*`)**: Runtime ESM modules with colocated `.d.ts` declarations for OKLCH/sRGB color conversion, APCA-W3 & WCAG 2.1 contrast calculation, DTCG token traversal, and string helpers—usable in both Node and browsers.
 
 ---
@@ -78,7 +78,7 @@ packages/tokens/
 ├── src/                     # Static W3C DTCG 2025.10 JSON single source of truth
 │   ├── global/              # 10 raw primitive JSON files (OKLCH palettes, scales, layout, motion, etc.)
 │   ├── system/              # 10 semantic domains + symmetric *.light.json / *.dark.json theme files
-│   └── component/           # 13 theme-agnostic component token JSON files
+│   └── component/           # 14 theme-agnostic component token JSON files
 ├── schemas/
 │   └── dtcg-2025.10-format.json # Vendored official W3C DTCG 2025.10 Format JSON Schema
 ├── scripts/
