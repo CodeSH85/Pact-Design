@@ -39,7 +39,6 @@ function readFileSafe(filePath: string): string | null {
 function pactWatchTokensAndStyles(): Plugin {
   const tokensSrcDir = path.join(TOKENS_PACKAGE_DIR, 'src')
   const stylesSrcDir = path.join(STYLES_PACKAGE_DIR, 'src')
-  const tokensBuildScript = path.join(TOKENS_PACKAGE_DIR, 'scripts/build.ts')
   const stylesBuildScript = path.join(STYLES_PACKAGE_DIR, 'scripts/build.ts')
   const stylesPresetPath = path.join(STYLES_PACKAGE_DIR, 'build/uno/preset.js')
   const stylesIndexCssPath = path.join(STYLES_PACKAGE_DIR, 'build/css/index.css')
@@ -52,27 +51,19 @@ function pactWatchTokensAndStyles(): Plugin {
       server.watcher.add([tokensSrcDir, stylesSrcDir])
 
       let running = false
-      let pendingTokens = false
-      let pendingStyles = false
+      let pendingRebuild = false
       let timer: ReturnType<typeof setTimeout> | null = null
 
       async function runRebuild(): Promise<void> {
         if (running) return
         running = true
 
-        while (pendingTokens || pendingStyles) {
-          const rebuildTokens = pendingTokens
-          pendingTokens = false
-          pendingStyles = false
+        while (pendingRebuild) {
+          pendingRebuild = false
 
           const prevPreset = readFileSafe(stylesPresetPath)
 
           try {
-            if (rebuildTokens) {
-              await execFileAsync(process.execPath, [tokensBuildScript], {
-                cwd: TOKENS_PACKAGE_DIR
-              })
-            }
             await execFileAsync(process.execPath, [stylesBuildScript], {
               cwd: STYLES_PACKAGE_DIR
             })
@@ -97,13 +88,13 @@ function pactWatchTokensAndStyles(): Plugin {
             }
 
             server.config.logger.info(
-              `[pact] Rebuilt ${rebuildTokens ? 'tokens + styles' : 'styles'}`,
+              '[pact] Rebuilt styles',
               { timestamp: true }
             )
           } catch(error) {
             const message = error instanceof Error ? error.message : String(error)
             server.config.logger.error(
-              `[pact] Token/style rebuild failed:\n${message}`,
+              `[pact] Style rebuild failed:\n${message}`,
               { timestamp: true }
             )
           }
@@ -118,8 +109,7 @@ function pactWatchTokensAndStyles(): Plugin {
         const inStyles = resolved.startsWith(`${stylesSrcDir}${path.sep}`)
         if (!inTokens && !inStyles) return
 
-        if (inTokens) pendingTokens = true
-        pendingStyles = true
+        pendingRebuild = true
 
         if (timer) clearTimeout(timer)
         timer = setTimeout(() => {
@@ -150,9 +140,9 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '@pact-design/tokens/global/': `${path.resolve(TOKENS_PACKAGE_DIR, 'build/global')}/`,
-      '@pact-design/tokens/system/': `${path.resolve(TOKENS_PACKAGE_DIR, 'build/system')}/`,
-      '@pact-design/tokens/component/': `${path.resolve(TOKENS_PACKAGE_DIR, 'build/component')}/`,
+      '@pact-design/tokens/global/': `${path.resolve(TOKENS_PACKAGE_DIR, 'src/global')}/`,
+      '@pact-design/tokens/system/': `${path.resolve(TOKENS_PACKAGE_DIR, 'src/system')}/`,
+      '@pact-design/tokens/component/': `${path.resolve(TOKENS_PACKAGE_DIR, 'src/component')}/`,
       '@pact-design/tokens': TOKENS_PACKAGE_DIR,
       '@pact-design/styles/css/layered': path.resolve(STYLES_PACKAGE_DIR, 'build/css/layered.css'),
       '@pact-design/styles/css/tokens/themes/light': path.resolve(STYLES_PACKAGE_DIR, 'build/css/tokens/themes/light.css'),
