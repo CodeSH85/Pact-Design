@@ -1,4 +1,5 @@
 import js from '@eslint/js'
+import json from '@eslint/json'
 import stylistic from '@stylistic/eslint-plugin'
 import reactPlugin from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
@@ -108,5 +109,21 @@ export default defineConfig([
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }
       ]
     }
+  },
+  {
+    files: ['packages/*/scripts/**/*.{js,mjs,cjs}'],
+    languageOptions: {
+      globals: {
+        ...globals.node
+      }
+    }
+  },
+  {
+    files: ['packages/tokens/src/**/*.json'],
+    language: 'json/json',
+    plugins: {
+      json
+    },
+    extends: ['json/recommended']
   }
 ])

@@ -15,10 +15,15 @@
   ],
   "scripts": {
     "build": "pnpm test",
+    "format": "node ./scripts/format.js",
+    "format:check": "node ./scripts/format.js --check",
     "typecheck": "tsc --noEmit",
     "test": "node --test 'test/**/*.test.js'"
   },
   "dependencies": {
     "chroma-js": "^3.1.2"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
   }
 }
