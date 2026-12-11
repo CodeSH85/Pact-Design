@@ -48,7 +48,7 @@
         },
         "dot": {
           "size": {
-            "$value": "{pd.global.size.02}",
+            "$value": "{pd.system.size.2xs}",
             "$type": "dimension"
           },
           "bg": {

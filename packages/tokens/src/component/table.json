@@ -250,7 +250,7 @@
         },
         "virtual": {
           "height": {
-            "$value": "{pd.global.size.16}",
+            "$value": "{pd.system.size.surface.md}",
             "$type": "dimension"
           }
         }

@@ -4,7 +4,7 @@
       "popover": {
         "surface": {
           "min-width": {
-            "$value": "{pd.global.size.14}",
+            "$value": "{pd.system.size.surface.xs}",
             "$type": "dimension"
           },
           "padding": {
@@ -38,7 +38,7 @@
         },
         "listbox": {
           "max-height": {
-            "$value": "{pd.global.size.15}",
+            "$value": "{pd.system.size.surface.sm}",
             "$type": "dimension"
           },
           "padding": {
@@ -108,7 +108,7 @@
         },
         "separator": {
           "height": {
-            "$value": "{pd.global.border.width.01}",
+            "$value": "{pd.system.border.width.sm}",
             "$type": "dimension"
           },
           "margin-y": {
