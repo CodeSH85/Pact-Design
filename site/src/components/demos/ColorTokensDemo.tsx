@@ -622,7 +622,7 @@ export function ColorGlobalPaletteDemo() {
       <div className="flex flex-wrap items-center justify-between gap-sm">
         <div className="flex flex-col gap-3xs">
           <h3 className="text-label-md font-medium text-fg m-0">
-            Global 12 階 OKLCH 色票
+            Global OKLCH 色票
           </h3>
           <span className="text-caption-md text-fg-subtle">點擊任一色票複製對應 CSS 變數</span>
         </div>
@@ -654,6 +654,8 @@ export function ColorGlobalPaletteDemo() {
       <div className="flex flex-col gap-xs">
         {palettes.map(([key, list]) => {
           const scaleName = key.split('.').at(-1) ?? key
+          const firstStep = list.at(0)?.path.at(-1) ?? '100'
+          const lastStep = list.at(-1)?.path.at(-1) ?? '1200'
           return (
             <div
               key={key}
@@ -662,10 +664,13 @@ export function ColorGlobalPaletteDemo() {
               <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
                 <strong className="text-label-sm text-fg">{scaleName}</strong>
                 <code className="text-mono-xs text-fg-subtle break-all">
-                  --pd-global-color-{scaleName.replace(/([A-Z])/g, '-$1').toLowerCase()}-{'{100..1200}'}
+                  --pd-global-color-{scaleName.replace(/([A-Z])/g, '-$1').toLowerCase()}-{`{${firstStep}..${lastStep}}`}
                 </code>
               </div>
-              <div className="grid grid-cols-[repeat(12,minmax(60px,1fr))] gap-3xs overflow-x-auto">
+              <div
+                className="grid gap-3xs overflow-x-auto"
+                style={{ gridTemplateColumns: `repeat(${list.length}, minmax(60px, 1fr))` }}
+              >
                 {list.map((t) => {
                   const value = val(t.id)
                   const hex = colorValueToHex(value)

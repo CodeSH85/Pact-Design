@@ -45,7 +45,7 @@ export interface SurfacePresetOption {
   id: SurfacePresetId
   label: string
   swatchColor: string
-  /** Resolved CSS value per surface stop (`0`, `100`..`1200`). */
+  /** Resolved CSS value per surface stop (`0`, `50`, `100`..`1200`). */
   stops: Record<SurfaceStopKey, string>
 }
 
@@ -95,13 +95,12 @@ const SURFACE_CHROMA: Record<Exclude<SurfaceStopKey, '0'>, number> = {
 
 function buildGlobalSurfaceStops(
   paletteKey: 'gray' | 'coolGray' | 'warmGray',
-  stop0: string,
-  stop50: string
+  stop0: string
 ): Record<SurfaceStopKey, string> {
   const slug = toKebabCase(paletteKey)
-  const stops = { 0: stop0, 50: stop50 } as Record<SurfaceStopKey, string>
+  const stops = { 0: stop0 } as Record<SurfaceStopKey, string>
   for (const key of SURFACE_STOP_KEYS) {
-    if (key === '0' || key === '50') continue
+    if (key === '0') continue
     stops[key] = `var(--pd-global-color-${slug}-${key})`
   }
   return stops
@@ -147,19 +146,19 @@ export const SURFACE_PRESETS: ReadonlyArray<SurfacePresetOption> = [
     id: 'gray',
     label: 'Neutral',
     swatchColor: 'var(--pd-global-color-gray-500)',
-    stops: buildGlobalSurfaceStops('gray', 'var(--pd-global-color-white)', 'var(--pd-global-color-gray-50)')
+    stops: buildGlobalSurfaceStops('gray', 'var(--pd-global-color-white)')
   },
   {
     id: 'coolGray',
     label: 'Slate',
     swatchColor: 'oklch(0.62 0.015 242)',
-    stops: buildGlobalSurfaceStops('coolGray', 'oklch(0.996 0.001 242)', 'oklch(0.984 0.0015 228.4322)')
+    stops: buildGlobalSurfaceStops('coolGray', 'oklch(0.996 0.001 242)')
   },
   {
     id: 'warmGray',
     label: 'Stone',
     swatchColor: 'oklch(0.62 0.018 104.8)',
-    stops: buildGlobalSurfaceStops('warmGray', 'oklch(0.996 0.0015 104.8)', 'oklch(0.984 0.003 106.2735)')
+    stops: buildGlobalSurfaceStops('warmGray', 'oklch(0.996 0.0015 104.8)')
   },
   {
     id: 'blue',
