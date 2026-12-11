@@ -1,0 +1,94 @@
+{
+  "pd": {
+    "component": {
+      "modal": {
+        "overlay": {
+          "padding": {
+            "$value": "{pd.system.spacing.md}",
+            "$type": "dimension"
+          },
+          "z-index": {
+            "$value": "{pd.system.elevation.z.modal}",
+            "$type": "number"
+          }
+        },
+        "content": {
+          "max-width": {
+            "sm": {
+              "$value": "{pd.global.size.16}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.global.size.17}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.global.size.18}",
+              "$type": "dimension"
+            },
+            "xl": {
+              "$value": "{pd.global.size.19}",
+              "$type": "dimension"
+            }
+          },
+          "padding": {
+            "$value": "{pd.system.spacing.lg}",
+            "$type": "dimension"
+          },
+          "gap": {
+            "$value": "{pd.system.spacing.md}",
+            "$type": "dimension"
+          },
+          "radius": {
+            "$value": "{pd.system.radius.md}",
+            "$type": "dimension"
+          },
+          "bg": {
+            "$value": "{pd.system.color.bg.$root}",
+            "$type": "color"
+          },
+          "text": {
+            "$value": "{pd.system.color.fg.$root}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": "{pd.system.color.border.$root}",
+            "$type": "color"
+          },
+          "shadow": {
+            "$value": "{pd.system.elevation.xl}",
+            "$type": "shadow"
+          }
+        },
+        "header": {
+          "gap": {
+            "$value": "{pd.system.spacing.md}",
+            "$type": "dimension"
+          },
+          "padding-bottom": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          },
+          "border": {
+            "$value": "{pd.system.color.border.subtle}",
+            "$type": "color"
+          }
+        },
+        "footer": {
+          "gap": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          },
+          "padding-top": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          },
+          "border": {
+            "$value": "{pd.system.color.border.subtle}",
+            "$type": "color"
+          }
+        }
+      }
+    }
+  }
+}

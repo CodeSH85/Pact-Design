@@ -1,0 +1,144 @@
+{
+  "pd": {
+    "component": {
+      "disclosure": {
+        "container": {
+          "radius": {
+            "$value": "{pd.system.radius.sm}",
+            "$type": "dimension"
+          },
+          "gap": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          },
+          "bg": {
+            "$value": "{pd.system.color.bg.subtle.$root}",
+            "$type": "color"
+          },
+          "border": {
+            "$value": "{pd.system.color.border.$root}",
+            "$type": "color"
+          },
+          "divider": {
+            "$value": "{pd.system.color.border.subtle}",
+            "$type": "color"
+          }
+        },
+        "trigger": {
+          "height": {
+            "$root": {
+              "$value": "{pd.system.size.control.md}",
+              "$type": "dimension"
+            },
+            "sm": {
+              "$value": "{pd.system.size.control.sm}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.size.control.md}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.size.control.lg}",
+              "$type": "dimension"
+            }
+          },
+          "padding-x": {
+            "$root": {
+              "$value": "{pd.system.spacing.md}",
+              "$type": "dimension"
+            },
+            "sm": {
+              "$value": "{pd.system.spacing.sm}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.spacing.md}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.spacing.lg}",
+              "$type": "dimension"
+            }
+          },
+          "gap": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          },
+          "radius": {
+            "$value": "{pd.system.radius.xs}",
+            "$type": "dimension"
+          },
+          "text": {
+            "$root": {
+              "$value": "{pd.system.color.fg.$root}",
+              "$type": "color"
+            },
+            "disabled": {
+              "$value": "{pd.system.color.fg.disabled}",
+              "$type": "color"
+            }
+          },
+          "bg": {
+            "hover": {
+              "$value": "{pd.system.color.bg.subtle.hover}",
+              "$type": "color"
+            },
+            "active": {
+              "$value": "{pd.system.color.bg.subtle.active}",
+              "$type": "color"
+            }
+          }
+        },
+        "chevron": {
+          "size": {
+            "$root": {
+              "$value": "{pd.system.size.icon.sm}",
+              "$type": "dimension"
+            },
+            "sm": {
+              "$value": "{pd.system.size.icon.xs}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.size.icon.sm}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.size.icon.sm}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "panel": {
+          "padding-x": {
+            "$value": "{pd.system.spacing.md}",
+            "$type": "dimension"
+          },
+          "padding-y": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          },
+          "indent": {
+            "sm": {
+              "$value": "{pd.system.spacing.md}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.spacing.xl}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.spacing.3xl}",
+              "$type": "dimension"
+            }
+          },
+          "text": {
+            "$value": "{pd.system.color.fg.muted}",
+            "$type": "color"
+          }
+        }
+      }
+    }
+  }
+}

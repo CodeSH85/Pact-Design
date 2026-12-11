@@ -1,0 +1,14 @@
+{
+  "pd": {
+    "component": {
+      "modal": {
+        "overlay": {
+          "bg": {
+            "$value": "{pd.global.color.scrim.01}",
+            "$type": "color"
+          }
+        }
+      }
+    }
+  }
+}

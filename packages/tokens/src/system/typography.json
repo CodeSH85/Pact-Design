@@ -1,0 +1,334 @@
+{
+  "pd": {
+    "system": {
+      "font": {
+        "family": {
+          "sans": {
+            "$value": "{pd.global.font.family.sans}",
+            "$type": "fontFamily"
+          },
+          "mono": {
+            "$value": "{pd.global.font.family.mono}",
+            "$type": "fontFamily"
+          }
+        },
+        "weight": {
+          "normal": {
+            "$value": "{pd.global.font.weight.02}",
+            "$type": "fontWeight"
+          },
+          "medium": {
+            "$value": "{pd.global.font.weight.03}",
+            "$type": "fontWeight"
+          },
+          "bold": {
+            "$value": "{pd.global.font.weight.04}",
+            "$type": "fontWeight"
+          }
+        },
+        "display": {
+          "sm": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.11}",
+              "fontWeight": "{pd.system.font.weight.bold}",
+              "lineHeight": "{pd.global.font.line-height.02}",
+              "letterSpacing": "{pd.global.font.letter-spacing.03}"
+            },
+            "$type": "typography"
+          },
+          "md": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.12}",
+              "fontWeight": "{pd.system.font.weight.bold}",
+              "lineHeight": "{pd.global.font.line-height.01}",
+              "letterSpacing": "{pd.global.font.letter-spacing.02}"
+            },
+            "$type": "typography"
+          }
+        },
+        "heading": {
+          "xs": {
+            "$root": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.05}",
+                "fontWeight": "{pd.system.font.weight.bold}",
+                "lineHeight": "{pd.global.font.line-height.06}",
+                "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              },
+              "$type": "typography"
+            },
+            "normal": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.05}",
+                "fontWeight": "{pd.system.font.weight.normal}",
+                "lineHeight": "{pd.global.font.line-height.06}",
+                "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              },
+              "$type": "typography"
+            },
+            "medium": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.05}",
+                "fontWeight": "{pd.system.font.weight.medium}",
+                "lineHeight": "{pd.global.font.line-height.06}",
+                "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              },
+              "$type": "typography"
+            }
+          },
+          "sm": {
+            "$root": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.06}",
+                "fontWeight": "{pd.system.font.weight.bold}",
+                "lineHeight": "{pd.global.font.line-height.06}",
+                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+              },
+              "$type": "typography"
+            },
+            "normal": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.06}",
+                "fontWeight": "{pd.system.font.weight.normal}",
+                "lineHeight": "{pd.global.font.line-height.06}",
+                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+              },
+              "$type": "typography"
+            },
+            "medium": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.06}",
+                "fontWeight": "{pd.system.font.weight.medium}",
+                "lineHeight": "{pd.global.font.line-height.06}",
+                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+              },
+              "$type": "typography"
+            }
+          },
+          "md": {
+            "$root": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.07}",
+                "fontWeight": "{pd.system.font.weight.bold}",
+                "lineHeight": "{pd.global.font.line-height.05}",
+                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+              },
+              "$type": "typography"
+            },
+            "normal": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.07}",
+                "fontWeight": "{pd.system.font.weight.normal}",
+                "lineHeight": "{pd.global.font.line-height.05}",
+                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+              },
+              "$type": "typography"
+            },
+            "medium": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.07}",
+                "fontWeight": "{pd.system.font.weight.medium}",
+                "lineHeight": "{pd.global.font.line-height.05}",
+                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+              },
+              "$type": "typography"
+            }
+          },
+          "lg": {
+            "$root": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.08}",
+                "fontWeight": "{pd.system.font.weight.bold}",
+                "lineHeight": "{pd.global.font.line-height.04}",
+                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+              },
+              "$type": "typography"
+            },
+            "normal": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.08}",
+                "fontWeight": "{pd.system.font.weight.normal}",
+                "lineHeight": "{pd.global.font.line-height.04}",
+                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+              },
+              "$type": "typography"
+            },
+            "medium": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.08}",
+                "fontWeight": "{pd.system.font.weight.medium}",
+                "lineHeight": "{pd.global.font.line-height.04}",
+                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+              },
+              "$type": "typography"
+            }
+          },
+          "xl": {
+            "$root": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.10}",
+                "fontWeight": "{pd.system.font.weight.bold}",
+                "lineHeight": "{pd.global.font.line-height.03}",
+                "letterSpacing": "{pd.global.font.letter-spacing.03}"
+              },
+              "$type": "typography"
+            },
+            "normal": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.10}",
+                "fontWeight": "{pd.system.font.weight.normal}",
+                "lineHeight": "{pd.global.font.line-height.03}",
+                "letterSpacing": "{pd.global.font.letter-spacing.03}"
+              },
+              "$type": "typography"
+            },
+            "medium": {
+              "$value": {
+                "fontFamily": "{pd.system.font.family.sans}",
+                "fontSize": "{pd.global.font.size.10}",
+                "fontWeight": "{pd.system.font.weight.medium}",
+                "lineHeight": "{pd.global.font.line-height.03}",
+                "letterSpacing": "{pd.global.font.letter-spacing.03}"
+              },
+              "$type": "typography"
+            }
+          }
+        },
+        "body": {
+          "sm": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.04}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.08}",
+              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+            },
+            "$type": "typography"
+          },
+          "md": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.05}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.08}",
+              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+            },
+            "$type": "typography"
+          },
+          "lg": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.06}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.09}",
+              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+            },
+            "$type": "typography"
+          }
+        },
+        "label": {
+          "xs": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.03}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.05}",
+              "letterSpacing": "{pd.global.font.letter-spacing.07}"
+            },
+            "$type": "typography"
+          },
+          "sm": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.04}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.05}",
+              "letterSpacing": "{pd.global.font.letter-spacing.06}"
+            },
+            "$type": "typography"
+          },
+          "md": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.05}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.05}",
+              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+            },
+            "$type": "typography"
+          },
+          "lg": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.06}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.05}",
+              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+            },
+            "$type": "typography"
+          }
+        },
+        "caption": {
+          "sm": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.02}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.06}",
+              "letterSpacing": "{pd.global.font.letter-spacing.07}"
+            },
+            "$type": "typography"
+          },
+          "md": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.sans}",
+              "fontSize": "{pd.global.font.size.03}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.06}",
+              "letterSpacing": "{pd.global.font.letter-spacing.06}"
+            },
+            "$type": "typography"
+          }
+        },
+        "mono": {
+          "xs": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.mono}",
+              "fontSize": "{pd.global.font.size.03}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.06}",
+              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+            },
+            "$type": "typography"
+          },
+          "sm": {
+            "$value": {
+              "fontFamily": "{pd.system.font.family.mono}",
+              "fontSize": "{pd.global.font.size.04}",
+              "fontWeight": "{pd.system.font.weight.normal}",
+              "lineHeight": "{pd.global.font.line-height.06}",
+              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+            },
+            "$type": "typography"
+          }
+        }
+      }
+    }
+  }
+}

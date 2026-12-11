@@ -1,0 +1,44 @@
+{
+  "pd": {
+    "system": {
+      "radius": {
+        "none": {
+          "$value": "{pd.global.radius.00}",
+          "$type": "dimension"
+        },
+        "2xs": {
+          "$value": "{pd.global.radius.01}",
+          "$type": "dimension"
+        },
+        "xs": {
+          "$value": "{pd.global.radius.02}",
+          "$type": "dimension"
+        },
+        "sm": {
+          "$value": "{pd.global.radius.03}",
+          "$type": "dimension"
+        },
+        "md": {
+          "$value": "{pd.global.radius.04}",
+          "$type": "dimension"
+        },
+        "lg": {
+          "$value": "{pd.global.radius.05}",
+          "$type": "dimension"
+        },
+        "xl": {
+          "$value": "{pd.global.radius.06}",
+          "$type": "dimension"
+        },
+        "2xl": {
+          "$value": "{pd.global.radius.07}",
+          "$type": "dimension"
+        },
+        "full": {
+          "$value": "{pd.global.radius.full}",
+          "$type": "dimension"
+        }
+      }
+    }
+  }
+}

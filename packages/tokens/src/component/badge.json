@@ -1,0 +1,48 @@
+{
+  "pd": {
+    "component": {
+      "badge": {
+        "radius": {
+          "$value": "{pd.system.radius.full}",
+          "$type": "dimension"
+        },
+        "dot": {
+          "size": {
+            "xs": {
+              "$value": "{pd.system.size.3xs}",
+              "$type": "dimension"
+            },
+            "sm": {
+              "$value": "{pd.system.size.2xs}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.size.icon.xs}",
+              "$type": "dimension"
+            }
+          }
+        },
+        "anchored": {
+          "size": {
+            "xs": {
+              "$value": "{pd.system.size.xs}",
+              "$type": "dimension"
+            },
+            "sm": {
+              "$value": "{pd.system.size.sm}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.size.md}",
+              "$type": "dimension"
+            }
+          },
+          "z-index": {
+            "$value": "{pd.system.elevation.z.docked}",
+            "$type": "number"
+          }
+        }
+      }
+    }
+  }
+}

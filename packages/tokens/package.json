@@ -4,17 +4,17 @@
   "description": "Domain-neutral W3C DTCG 2025.10 design token system engineered for dense, compact, and straightforward user interfaces",
   "type": "module",
   "exports": {
-    "./global/*": "./build/global/*",
-    "./system/*": "./build/system/*",
-    "./component/*": "./build/component/*",
+    "./global/*": "./src/global/*",
+    "./system/*": "./src/system/*",
+    "./component/*": "./src/component/*",
     "./utils/*": "./utils/*"
   },
   "files": [
-    "build",
+    "src",
     "utils"
   ],
   "scripts": {
-    "build": "node ./scripts/build.ts && pnpm test",
+    "build": "pnpm test",
     "typecheck": "tsc --noEmit",
     "test": "node --test 'test/**/*.test.js'"
   },

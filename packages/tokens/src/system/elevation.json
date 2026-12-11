@@ -1,0 +1,114 @@
+{
+  "pd": {
+    "system": {
+      "elevation": {
+        "xs": {
+          "$value": {
+            "offsetX": "{pd.global.elevation.offset.00}",
+            "offsetY": "{pd.global.elevation.offset.01}",
+            "blur": "{pd.global.elevation.blur.01}",
+            "spread": "{pd.global.elevation.spread.00}",
+            "color": "{pd.system.color.shadow.xs}"
+          },
+          "$type": "shadow"
+        },
+        "sm": {
+          "$value": {
+            "offsetX": "{pd.global.elevation.offset.00}",
+            "offsetY": "{pd.global.elevation.offset.02}",
+            "blur": "{pd.global.elevation.blur.02}",
+            "spread": "{pd.global.elevation.spread.00}",
+            "color": "{pd.system.color.shadow.sm}"
+          },
+          "$type": "shadow"
+        },
+        "md": {
+          "$value": {
+            "offsetX": "{pd.global.elevation.offset.00}",
+            "offsetY": "{pd.global.elevation.offset.03}",
+            "blur": "{pd.global.elevation.blur.03}",
+            "spread": "{pd.global.elevation.spread.inset-01}",
+            "color": "{pd.system.color.shadow.md}"
+          },
+          "$type": "shadow"
+        },
+        "lg": {
+          "$value": {
+            "offsetX": "{pd.global.elevation.offset.00}",
+            "offsetY": "{pd.global.elevation.offset.04}",
+            "blur": "{pd.global.elevation.blur.04}",
+            "spread": "{pd.global.elevation.spread.inset-02}",
+            "color": "{pd.system.color.shadow.lg}"
+          },
+          "$type": "shadow"
+        },
+        "xl": {
+          "$value": {
+            "offsetX": "{pd.global.elevation.offset.00}",
+            "offsetY": "{pd.global.elevation.offset.05}",
+            "blur": "{pd.global.elevation.blur.05}",
+            "spread": "{pd.global.elevation.spread.inset-03}",
+            "color": "{pd.system.color.shadow.xl}"
+          },
+          "$type": "shadow"
+        },
+        "focus": {
+          "$root": {
+            "$value": {
+              "offsetX": "{pd.global.elevation.offset.00}",
+              "offsetY": "{pd.global.elevation.offset.00}",
+              "blur": "{pd.global.elevation.blur.00}",
+              "spread": "{pd.global.elevation.spread.03}",
+              "color": "{pd.system.color.border.focus.halo}"
+            },
+            "$type": "shadow"
+          },
+          "danger": {
+            "$value": {
+              "offsetX": "{pd.global.elevation.offset.00}",
+              "offsetY": "{pd.global.elevation.offset.00}",
+              "blur": "{pd.global.elevation.blur.00}",
+              "spread": "{pd.global.elevation.spread.03}",
+              "color": "{pd.system.color.border.focus.danger-halo}"
+            },
+            "$type": "shadow"
+          }
+        },
+        "z": {
+          "base": {
+            "$value": "{pd.global.elevation.z-index.00}",
+            "$type": "number"
+          },
+          "docked": {
+            "$value": "{pd.global.elevation.z-index.01}",
+            "$type": "number"
+          },
+          "dropdown": {
+            "$value": "{pd.global.elevation.z-index.02}",
+            "$type": "number"
+          },
+          "sticky": {
+            "$value": "{pd.global.elevation.z-index.03}",
+            "$type": "number"
+          },
+          "drawer": {
+            "$value": "{pd.global.elevation.z-index.04}",
+            "$type": "number"
+          },
+          "modal": {
+            "$value": "{pd.global.elevation.z-index.05}",
+            "$type": "number"
+          },
+          "popover": {
+            "$value": "{pd.global.elevation.z-index.06}",
+            "$type": "number"
+          },
+          "toast": {
+            "$value": "{pd.global.elevation.z-index.07}",
+            "$type": "number"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "pd": {
+    "system": {
+      "border": {
+        "width": {
+          "none": {
+            "$value": "{pd.global.border.width.00}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.global.border.width.01}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.global.border.width.02}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.global.border.width.03}",
+            "$type": "dimension"
+          }
+        },
+        "focus": {
+          "width": {
+            "$value": "{pd.global.border.width.02}",
+            "$type": "dimension"
+          },
+          "style": {
+            "$value": "{pd.global.border.style.solid}",
+            "$type": "strokeStyle"
+          },
+          "offset": {
+            "$root": {
+              "$value": "{pd.global.border.offset.02}",
+              "$type": "dimension"
+            },
+            "flush": {
+              "$value": "{pd.global.border.offset.00}",
+              "$type": "dimension"
+            },
+            "inset": {
+              "$value": "{pd.global.border.offset.inset-02}",
+              "$type": "dimension"
+            }
+          }
+        }
+      }
+    }
+  }
+}

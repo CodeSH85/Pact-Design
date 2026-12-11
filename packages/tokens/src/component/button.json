@@ -1,0 +1,96 @@
+{
+  "pd": {
+    "component": {
+      "button": {
+        "height": {
+          "xs": {
+            "$value": "{pd.system.size.control.xs}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.system.size.control.sm}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.system.size.control.md}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.system.size.control.lg}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.system.size.control.xl}",
+            "$type": "dimension"
+          }
+        },
+        "padding-x": {
+          "xs": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.system.spacing.md}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.system.spacing.lg}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.system.spacing.xl}",
+            "$type": "dimension"
+          }
+        },
+        "gap": {
+          "xs": {
+            "$value": "{pd.system.spacing.2xs}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.system.spacing.xs}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          }
+        },
+        "radius": {
+          "xs": {
+            "$value": "{pd.system.radius.2xs}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.system.radius.xs}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.system.radius.sm}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.system.radius.md}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.system.radius.lg}",
+            "$type": "dimension"
+          }
+        }
+      }
+    }
+  }
+}

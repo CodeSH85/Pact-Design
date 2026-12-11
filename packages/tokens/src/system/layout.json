@@ -1,0 +1,60 @@
+{
+  "pd": {
+    "system": {
+      "layout": {
+        "breakpoint": {
+          "sm": {
+            "$value": "{pd.global.layout.breakpoint.01}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.global.layout.breakpoint.02}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.global.layout.breakpoint.03}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.global.layout.breakpoint.04}",
+            "$type": "dimension"
+          },
+          "2xl": {
+            "$value": "{pd.global.layout.breakpoint.05}",
+            "$type": "dimension"
+          }
+        },
+        "container": {
+          "xs": {
+            "$value": "{pd.global.layout.container.01}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.global.layout.container.02}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.global.layout.container.03}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.global.layout.container.04}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.global.layout.container.05}",
+            "$type": "dimension"
+          },
+          "2xl": {
+            "$value": "{pd.global.layout.container.06}",
+            "$type": "dimension"
+          },
+          "3xl": {
+            "$value": "{pd.global.layout.container.07}",
+            "$type": "dimension"
+          }
+        }
+      }
+    }
+  }
+}

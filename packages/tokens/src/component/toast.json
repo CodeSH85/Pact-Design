@@ -1,0 +1,34 @@
+{
+  "pd": {
+    "component": {
+      "toast": {
+        "container": {
+          "max-width": {
+            "$value": "{pd.global.size.16}",
+            "$type": "dimension"
+          },
+          "padding": {
+            "$value": "{pd.system.spacing.md}",
+            "$type": "dimension"
+          },
+          "gap": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          },
+          "radius": {
+            "$value": "{pd.system.radius.md}",
+            "$type": "dimension"
+          },
+          "shadow": {
+            "$value": "{pd.system.elevation.lg}",
+            "$type": "shadow"
+          },
+          "z-index": {
+            "$value": "{pd.system.elevation.z.toast}",
+            "$type": "number"
+          }
+        }
+      }
+    }
+  }
+}

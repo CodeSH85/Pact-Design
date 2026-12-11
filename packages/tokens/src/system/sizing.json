@@ -1,0 +1,96 @@
+{
+  "pd": {
+    "system": {
+      "size": {
+        "3xs": {
+          "$value": "{pd.global.size.01}",
+          "$type": "dimension"
+        },
+        "2xs": {
+          "$value": "{pd.global.size.02}",
+          "$type": "dimension"
+        },
+        "xs": {
+          "$value": "{pd.global.size.04}",
+          "$type": "dimension"
+        },
+        "sm": {
+          "$value": "{pd.global.size.05}",
+          "$type": "dimension"
+        },
+        "md": {
+          "$value": "{pd.global.size.06}",
+          "$type": "dimension"
+        },
+        "lg": {
+          "$value": "{pd.global.size.08}",
+          "$type": "dimension"
+        },
+        "xl": {
+          "$value": "{pd.global.size.09}",
+          "$type": "dimension"
+        },
+        "2xl": {
+          "$value": "{pd.global.size.10}",
+          "$type": "dimension"
+        },
+        "3xl": {
+          "$value": "{pd.global.size.11}",
+          "$type": "dimension"
+        },
+        "4xl": {
+          "$value": "{pd.global.size.12}",
+          "$type": "dimension"
+        },
+        "5xl": {
+          "$value": "{pd.global.size.13}",
+          "$type": "dimension"
+        },
+        "control": {
+          "xs": {
+            "$value": "{pd.global.size.06}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.global.size.07}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.global.size.08}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.global.size.09}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.global.size.10}",
+            "$type": "dimension"
+          }
+        },
+        "icon": {
+          "xs": {
+            "$value": "{pd.global.size.03}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.global.size.04}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.global.size.05}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.global.size.06}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.global.size.08}",
+            "$type": "dimension"
+          }
+        }
+      }
+    }
+  }
+}
