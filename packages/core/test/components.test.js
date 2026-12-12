@@ -84,6 +84,31 @@ import { getSheetOverlayLayoutStyle, getSheetPanelProps } from '../dist/componen
 import { getToastItemProps, getToastRegionProps, ToastQueue } from '../dist/components/toast/index.js'
 import { getSeparatorProps } from '../dist/components/separator/index.js'
 import { canShowTextFieldClear, createTextFieldCore } from '../dist/components/text-field/index.js'
+import {
+  CalendarDate,
+  formatCalendarHeading,
+  getCalendarCellProps,
+  getCalendarMonthMatrix,
+  getCalendarWeekdayNames,
+  resolveCalendarKeyDate
+} from '../dist/components/calendar/index.js'
+import {
+  applyDateSegmentDigit,
+  buildDateSegments,
+  clearDateSegment,
+  getDateSegmentProps,
+  stepDateSegment
+} from '../dist/components/date-field/index.js'
+import { createDatePickerIds, getDatePickerGroupProps, getDatePickerTriggerProps } from '../dist/components/date-picker/index.js'
+import { createTreeCore, getTreeItemProps, getTreeProps, resolveTreeKeyAction } from '../dist/components/tree/index.js'
+import { createVirtualizerCore } from '../dist/components/virtualizer/index.js'
+import {
+  computeNextTableSort,
+  createTanStackTableInstance,
+  getTableColumnProps,
+  getTableResizerProps,
+  sortDescriptorToTanStack
+} from '../dist/components/table/index.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PACKAGE_ROOT = path.resolve(__dirname, '..')
@@ -349,9 +374,116 @@ describe('@pact-design/core Wave 1 component cores', () => {
     assert.equal(cInput['aria-activedescendant'], 'opt-2')
   })
 
+  it('handles Wave 5 Calendar, DateField, DatePicker, Tree, Virtualizer, and Table cores', () => {
+    const dec = new CalendarDate(2026, 12, 13)
+    const weekdays = getCalendarWeekdayNames('en-US', 'UTC')
+    assert.equal(weekdays.length, 7)
+    const weeks = getCalendarMonthMatrix(dec, 'en-US')
+    assert.ok(weeks.length >= 4 && weeks.length <= 6)
+    assert.equal(weeks[0].length, 7)
+    assert.match(formatCalendarHeading(dec, 'en-US', 'UTC'), /2026/)
+    const nextDay = resolveCalendarKeyDate({ focusedDate: dec, key: 'ArrowRight', locale: 'en-US', dir: 'ltr' })
+    assert.equal(nextDay?.day, 14)
+    const cellProps = getCalendarCellProps({
+      date: dec,
+      visibleMonth: dec,
+      selected: true,
+      focused: true,
+      today: true,
+      ariaLabel: 'Sunday, December 13, 2026'
+    })
+    assert.equal(cellProps['aria-selected'], 'true')
+    assert.equal(cellProps['data-today'], '')
+
+    const segments = buildDateSegments({ value: dec, locale: 'en-US' })
+    assert.ok(segments.some((s) => s.type === 'year' && s.text === '2026'))
+    assert.ok(segments.some((s) => s.type === 'month' && s.text === '12'))
+    assert.ok(segments.some((s) => s.type === 'day' && s.text === '13'))
+    const stepped = stepDateSegment({ type: 'month', draft: { year: 2026, month: 12, day: 13 }, delta: 1 })
+    assert.equal(stepped.nextValue?.month, 1)
+    const typed = applyDateSegmentDigit({ type: 'day', draft: { year: 2026, month: 12 }, digit: '5', entered: '2' })
+    assert.equal(typed.nextValue?.day, 25)
+    assert.equal(typed.advance, true)
+    const cleared = clearDateSegment({ type: 'day', draft: { year: 2026, month: 12, day: 25 } })
+    assert.equal(cleared.nextValue, null)
+    const segProps = getDateSegmentProps({ segment: segments.find((s) => s.type === 'year') })
+    assert.equal(segProps.role, 'spinbutton')
+
+    const dpIds = createDatePickerIds('dp')
+    assert.equal(getDatePickerGroupProps({ ids: dpIds, hasLabel: true })['aria-labelledby'], 'dp-label')
+    assert.equal(getDatePickerTriggerProps({ ids: dpIds, open: true })['aria-controls'], 'dp-dialog')
+
+    const treeCore = createTreeCore({ defaultExpandedKeys: ['docs'] })
+    assert.deepEqual(treeCore.toggleExpand('docs'), [])
+    assert.deepEqual(treeCore.expand('docs'), ['docs'])
+    assert.deepEqual(treeCore.toggleSelect('readme', 'multiple'), ['readme'])
+    const treeEntries = [
+      { id: 'docs', textValue: 'Docs', level: 1, parentId: null, hasChildren: true, posInSet: 1, setSize: 1 },
+      { id: 'readme', textValue: 'README', level: 2, parentId: 'docs', hasChildren: false, posInSet: 1, setSize: 1 }
+    ]
+    assert.deepEqual(
+      resolveTreeKeyAction({ key: 'ArrowRight', items: treeEntries, currentIndex: 0, expandedKeys: ['docs'] }),
+      { type: 'focus', index: 1 }
+    )
+    assert.deepEqual(
+      resolveTreeKeyAction({ key: 'ArrowLeft', items: treeEntries, currentIndex: 1, expandedKeys: ['docs'] }),
+      { type: 'focus', index: 0 }
+    )
+    assert.equal(getTreeProps({ selectionMode: 'multiple' })['aria-multiselectable'], 'true')
+    assert.equal(
+      getTreeItemProps({
+        optionId: 't-1',
+        level: 2,
+        posInSet: 1,
+        setSize: 1,
+        hasChildren: false,
+        expanded: false,
+        selected: true,
+        focused: true
+      })['aria-level'],
+      2
+    )
+
+    const virt = createVirtualizerCore({
+      count: 100,
+      getScrollElement: () => null,
+      estimateSize: () => 40,
+      initialRect: { width: 600, height: 200 }
+    })
+    assert.equal(virt.store.getState().totalSize, 4000)
+    assert.ok(virt.store.getState().items.length > 0 && virt.store.getState().items.length < 100)
+
+    const table = createTanStackTableInstance({
+      data: [
+        { id: '2', name: 'Zeta' },
+        { id: '1', name: 'Alpha' }
+      ],
+      columns: [
+        { id: 'name', accessor: 'name', allowsSorting: true, resizable: true, size: 180 }
+      ],
+      getRowId: (row) => row.id,
+      sorting: sortDescriptorToTanStack({ column: 'name', direction: 'ascending' })
+    })
+    assert.deepEqual(table.getSortedRowModel().rows.map((r) => r.original.name), ['Alpha', 'Zeta'])
+    assert.deepEqual(computeNextTableSort({ column: 'name', direction: 'ascending' }, 'name'), {
+      column: 'name',
+      direction: 'descending'
+    })
+    assert.equal(getTableColumnProps({ allowsSorting: true, sortDirection: 'ascending' })['aria-sort'], 'ascending')
+    assert.equal(
+      getTableResizerProps({ resizing: true, columnLabel: 'Name', width: 180, minWidth: 60, maxWidth: 400 })['data-resizing'],
+      ''
+    )
+  })
+
   it('enforces framework-agnostic runtime dependencies and zero token/framework imports in dist/', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf-8'))
-    assert.deepEqual(Object.keys(pkg.dependencies), ['@zag-js/popper'])
+    assert.deepEqual(Object.keys(pkg.dependencies).sort(), [
+      '@internationalized/date',
+      '@tanstack/table-core',
+      '@tanstack/virtual-core',
+      '@zag-js/popper'
+    ])
     const distDir = path.join(PACKAGE_ROOT, 'dist')
     for (const filePath of walkFiles(distDir)) {
       if (!filePath.endsWith('.js') && !filePath.endsWith('.d.ts')) continue
