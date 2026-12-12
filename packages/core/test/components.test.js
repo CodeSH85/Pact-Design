@@ -65,7 +65,18 @@ import {
   getTooltipContentProps,
   getTooltipTriggerAriaProps
 } from '../dist/components/tooltip/index.js'
-import { normalizeFloatingPlacement } from '../dist/kernel/index.js'
+import { filterAutocompleteItems } from '../dist/components/autocomplete/index.js'
+import { createComboBoxIds, getComboBoxInputProps } from '../dist/components/combobox/index.js'
+import { createListBoxCore, getListBoxOptionProps, getListBoxProps } from '../dist/components/listbox/index.js'
+import { getMenuItemProps, getMenuProps } from '../dist/components/menu/index.js'
+import { createSelectIds, getSelectTriggerProps, getSelectValueProps } from '../dist/components/select/index.js'
+import {
+  createStringFilter,
+  createTypeaheadController,
+  findNextEnabledIndex,
+  normalizeFloatingPlacement,
+  toggleCollectionSelection
+} from '../dist/kernel/index.js'
 import { createDialogIds, createOverlayOpenCore, getDialogProps } from '../dist/components/dialog/index.js'
 import { getModalOverlayProps, getModalPanelProps } from '../dist/components/modal/index.js'
 import { getPopoverContentProps } from '../dist/components/popover/index.js'
@@ -283,6 +294,58 @@ describe('@pact-design/core Wave 1 component cores', () => {
     assert.equal(getToastRegionProps({ placement: 'top-end' })['data-placement'], 'top-end')
     assert.equal(getToastItemProps({ color: 'danger' }).role, 'alert')
     assert.equal(getToastItemProps({ color: 'info' }).role, 'status')
+  })
+
+  it('handles collection navigation, typeahead, filtering, and Wave 4 picker cores', () => {
+    const items = [
+      { id: 'alpha', textValue: 'Alpha' },
+      { id: 'beta', textValue: 'Beta', disabled: true },
+      { id: 'gamma', textValue: 'Gamma' },
+      { id: 'grape', textValue: 'Grape' }
+    ]
+    assert.equal(findNextEnabledIndex(items, 0, 1), 2)
+    assert.equal(findNextEnabledIndex(items, 0, -1), 3)
+
+    const typeahead = createTypeaheadController(500)
+    assert.equal(typeahead.push('g', items, 0), 2)
+    assert.equal(typeahead.push('r', items, 2), 3)
+    typeahead.reset()
+
+    const filter = createStringFilter({ sensitivity: 'base' })
+    assert.equal(filter.contains('Pact Design', 'design'), true)
+    assert.equal(filter.startsWith('Pact Design', 'pact'), true)
+    assert.equal(filter.contains('Pact Design', 'vue'), false)
+    assert.deepEqual(filterAutocompleteItems(items, 'gr').map((i) => i.id), ['grape'])
+
+    assert.deepEqual(
+      toggleCollectionSelection({ current: ['alpha'], id: 'alpha', selectionMode: 'single', disallowEmptySelection: true }),
+      ['alpha']
+    )
+    assert.deepEqual(
+      toggleCollectionSelection({ current: ['alpha'], id: 'gamma', selectionMode: 'multiple' }),
+      ['alpha', 'gamma']
+    )
+
+    const lb = createListBoxCore(['alpha'])
+    assert.deepEqual(lb.toggleKey('gamma', 'multiple'), ['alpha', 'gamma'])
+    assert.equal(getListBoxProps({ surface: 'bordered', selectionMode: 'multiple' })['aria-multiselectable'], 'true')
+    assert.equal(getListBoxOptionProps({ optionId: 'opt-1', selected: true, focused: true })['data-focused'], '')
+
+    assert.equal(getMenuProps({ ariaLabel: 'Actions' }).role, 'menu')
+    assert.equal(getMenuItemProps({ optionId: 'm-1', selectionMode: 'multiple', selected: true }).role, 'menuitemcheckbox')
+    assert.equal(getMenuItemProps({ optionId: 'm-2', color: 'danger' })['data-color'], 'danger')
+
+    const sIds = createSelectIds('sel')
+    const sTrigger = getSelectTriggerProps({ ids: sIds, open: true, hasClear: true, hasLabel: true })
+    assert.equal(sTrigger['aria-expanded'], 'true')
+    assert.equal(sTrigger['aria-controls'], 'sel-listbox')
+    assert.equal(sTrigger['data-has-clear'], '')
+    assert.equal(getSelectValueProps({ isPlaceholder: true })['data-placeholder'], '')
+
+    const cIds = createComboBoxIds('cbx')
+    const cInput = getComboBoxInputProps({ ids: cIds, open: true, activeDescendantId: 'opt-2' })
+    assert.equal(cInput.role, 'combobox')
+    assert.equal(cInput['aria-activedescendant'], 'opt-2')
   })
 
   it('enforces framework-agnostic runtime dependencies and zero token/framework imports in dist/', () => {

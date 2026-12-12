@@ -45,3 +45,17 @@ export {
   lockBodyScroll,
   trapFocus
 } from './overlay.ts'
+export {
+  createStringFilter,
+  createTypeaheadController,
+  findFirstEnabledIndex,
+  findLastEnabledIndex,
+  findNextEnabledIndex,
+  findTypeaheadMatch,
+  toggleCollectionSelection,
+  type CollectionItemEntry,
+  type CollectionSelectionMode,
+  type StringFilter,
+  type StringFilterOptions,
+  type TypeaheadController
+} from './collection.ts'
