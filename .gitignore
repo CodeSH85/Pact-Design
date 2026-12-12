@@ -6,3 +6,5 @@ node_modules
 build/
 dist/
 .astro/
+playwright-report/
+test-results/

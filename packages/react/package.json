@@ -39,6 +39,7 @@
   "scripts": {
     "build": "node ./scripts/build.ts",
     "test": "node --test 'test/**/*.test.js'",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
@@ -47,18 +48,23 @@
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
+    "@pact-design/core": "workspace:*",
     "@pact-design/styles": "workspace:*",
     "clsx": "^2.1.1",
     "react-aria-components": "^1.22.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@pact-design/tokens": "workspace:*",
+    "@playwright/test": "^1.66.0",
     "@remixicon/react": "^4.9.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rolldown": "^1.2.18",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "^8.3.7"
   }
 }

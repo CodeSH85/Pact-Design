@@ -6,6 +6,7 @@ import {
   type AutocompleteProps as AriaAutocompleteProps,
   type ListBoxProps as AriaListBoxProps
 } from 'react-aria-components'
+import { RacSearchField, type RacSearchFieldProps } from '../../internal/index.ts'
 import {
   resolveDisabled,
   type ClearableProp,
@@ -14,11 +15,7 @@ import {
 } from '../../utils/index.ts'
 import { type FieldSize } from '../Field/index.ts'
 import { ListBox, ListBoxItem, type ListBoxItemProps } from '../ListBox/index.ts'
-import {
-  SearchField,
-  type SearchFieldIcons,
-  type SearchFieldProps
-} from '../SearchField/index.ts'
+import { type SearchFieldIcons } from '../SearchField/index.ts'
 
 export type AutocompleteItemProps = ListBoxItemProps
 
@@ -26,10 +23,10 @@ export function AutocompleteItem(props: AutocompleteItemProps) {
   return <ListBoxItem {...props} />
 }
 
-export type AutocompleteSearchFieldProps = SearchFieldProps
+export type AutocompleteSearchFieldProps = RacSearchFieldProps
 
 export function AutocompleteSearchField(props: AutocompleteSearchFieldProps) {
-  return <SearchField {...props} />
+  return <RacSearchField {...props} />
 }
 
 export interface AutocompleteListBoxProps<T extends object = object> extends AriaListBoxProps<T> {

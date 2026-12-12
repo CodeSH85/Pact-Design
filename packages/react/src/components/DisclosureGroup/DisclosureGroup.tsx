@@ -1,15 +1,13 @@
-import { type ReactNode } from 'react'
+import { useRef, type HTMLAttributes, type ReactNode } from 'react'
+import { clsx } from 'clsx'
 import {
-  DisclosureGroup as AriaDisclosureGroup,
-  type DisclosureGroupProps as AriaDisclosureGroupProps,
-  type Key
-} from 'react-aria-components'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
-import {
-  resolveDisableableProps,
-  resolveDisabled,
-  type DisableableProps
-} from '../../utils/index.ts'
+  createDisclosureGroupCore,
+  getDisclosureGroupProps,
+  toggleDisclosureGroupKeys,
+  type DisclosureGroupCore,
+  type DisclosureGroupVariant
+} from '@pact-design/core/disclosure'
+import { useCoreStore } from '../../internal/index.ts'
 import { Disclosure } from '../Disclosure/Disclosure.tsx'
 import {
   DisclosureGroupContext,
@@ -19,22 +17,26 @@ import {
   type DisclosureSize
 } from '../Disclosure/DisclosureContext.ts'
 
-export type DisclosureGroupVariant = 'separated' | 'grouped'
+export type { DisclosureGroupVariant }
 
-export interface DisclosureGroupItemData extends DisableableProps {
-  id: Key
+export interface DisclosureGroupItemData {
+  id: string
   title: ReactNode
   content: ReactNode
+  disabled?: boolean
 }
 
-export interface DisclosureGroupProps
-  extends Omit<AriaDisclosureGroupProps, 'children'>,
-  DisableableProps {
+export interface DisclosureGroupProps extends HTMLAttributes<HTMLDivElement> {
   variant?: DisclosureGroupVariant
   size?: DisclosureSize
   iconPosition?: DisclosureIconPosition
   panelIndent?: DisclosurePanelIndent
   hideIcon?: boolean
+  value?: string[]
+  defaultValue?: string[]
+  onValueChange?: (value: string[]) => void
+  multiple?: boolean
+  disabled?: boolean
   items?: DisclosureGroupItemData[]
   icons?: DisclosureIcons
   children?: ReactNode
@@ -46,14 +48,35 @@ export function DisclosureGroup({
   iconPosition,
   panelIndent,
   hideIcon,
+  value,
+  defaultValue = [],
+  onValueChange,
+  multiple = false,
+  disabled = false,
   items,
   icons,
   className,
   children,
   ...props
 }: DisclosureGroupProps) {
+  const coreRef = useRef<DisclosureGroupCore | null>(null)
+  if (!coreRef.current) {
+    coreRef.current = createDisclosureGroupCore(defaultValue)
+  }
+  const coreState = useCoreStore(coreRef.current.store)
+  const isControlled = value !== undefined
+  const expandedKeys = isControlled ? value : coreState.expandedKeys
   const isGrouped = variant === 'grouped'
-  const ariaProps = resolveDisableableProps(props)
+
+  const isItemExpanded = (itemId: string) => expandedKeys.includes(itemId)
+
+  const toggleItem = (itemId: string) => {
+    if (disabled) return
+    const next = isControlled
+      ? toggleDisclosureGroupKeys(expandedKeys, itemId, multiple)
+      : coreRef.current!.toggleKey(itemId, multiple)
+    onValueChange?.(next)
+  }
 
   return (
     <DisclosureGroupContext.Provider
@@ -64,13 +87,16 @@ export function DisclosureGroup({
         panelIndent,
         hideIcon,
         icons,
-        isGrouped
+        isGrouped,
+        disabled,
+        isItemExpanded,
+        toggleItem
       }}
     >
-      <AriaDisclosureGroup
-        {...dataAttrs({ variant })}
-        className={pdClass(className, 'pd-disclosure-group')}
-        {...ariaProps}
+      <div
+        {...getDisclosureGroupProps({ variant })}
+        className={clsx('pd-disclosure-group', className)}
+        {...props}
       >
         {items
           ? items.map((item) => (
@@ -79,13 +105,13 @@ export function DisclosureGroup({
               id={item.id}
               title={item.title}
               icons={icons}
-              isDisabled={resolveDisabled(item)}
+              disabled={item.disabled}
             >
               {item.content}
             </Disclosure>
           ))
           : children}
-      </AriaDisclosureGroup>
+      </div>
     </DisclosureGroupContext.Provider>
   )
 }

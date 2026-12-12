@@ -1,5 +1,15 @@
 import { type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
 import { clsx } from 'clsx'
+import {
+  formatBadgeContent as formatCoreBadgeContent,
+  formatBadgeOffsetValue,
+  resolveBadgePlacement,
+  type BadgeLogicalPlacement,
+  type BadgeOffset,
+  type BadgeOverlap,
+  type BadgePhysicalPlacement,
+  type BadgePlacement
+} from '@pact-design/core/utils'
 import { dataAttrs } from '../../internal/index.ts'
 import { type PactColor, type PactVariant } from '../../utils/index.ts'
 
@@ -7,64 +17,22 @@ export type BadgeColor = PactColor
 export type BadgeVariant = Extract<PactVariant, 'solid' | 'subtle' | 'outline'>
 export type BadgeSize = 'xs' | 'sm' | 'md'
 
-export type BadgeLogicalPlacement =
-  | 'top-end'
-  | 'top-start'
-  | 'bottom-end'
-  | 'bottom-start'
-  | 'top'
-  | 'bottom'
-  | 'start'
-  | 'end'
-
-export type BadgePhysicalPlacement =
-  | 'top-right'
-  | 'top-left'
-  | 'bottom-right'
-  | 'bottom-left'
-  | 'right'
-  | 'left'
-
-export type BadgePlacement = BadgeLogicalPlacement | BadgePhysicalPlacement
-export type BadgeOverlap = 'rectangular' | 'circular'
-export type BadgeOffset = readonly [number | string, number | string]
-
-const PLACEMENT_ALIASES: Record<BadgePlacement, BadgeLogicalPlacement> = {
-  'top-end': 'top-end',
-  'top-start': 'top-start',
-  'bottom-end': 'bottom-end',
-  'bottom-start': 'bottom-start',
-  top: 'top',
-  bottom: 'bottom',
-  start: 'start',
-  end: 'end',
-  'top-right': 'top-end',
-  'top-left': 'top-start',
-  'bottom-right': 'bottom-end',
-  'bottom-left': 'bottom-start',
-  right: 'end',
-  left: 'start'
+export type {
+  BadgeLogicalPlacement,
+  BadgeOffset,
+  BadgeOverlap,
+  BadgePhysicalPlacement,
+  BadgePlacement
 }
 
-export function resolveBadgePlacement(placement: BadgePlacement = 'top-end'): BadgeLogicalPlacement {
-  return PLACEMENT_ALIASES[placement] ?? 'top-end'
-}
+export { resolveBadgePlacement }
 
 function formatOffsetValue(value: number | string): string {
-  return typeof value === 'number' ? `${value}px` : value
+  return formatBadgeOffsetValue(value)
 }
 
 export function formatBadgeContent(content: ReactNode, max: number): ReactNode {
-  if (typeof content !== 'number') {
-    return content
-  }
-  if (!Number.isFinite(content)) {
-    return null
-  }
-  if (Number.isFinite(max) && max >= 0 && content > max) {
-    return `${max}+`
-  }
-  return content
+  return formatCoreBadgeContent(content, max)
 }
 
 export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'content' | 'color'> {

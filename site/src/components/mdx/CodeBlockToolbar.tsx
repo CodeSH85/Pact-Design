@@ -33,7 +33,7 @@ export function CodeBlockToolbar({
             size="sm"
             icon
             aria-label={copyLabel}
-            onPress={onCopy}
+            onClick={onCopy}
             className={copied ? 'text-fg-primary' : undefined}
           >
             {copied ? <RiCheckLine /> : <RiFileCopyLine />}

@@ -170,7 +170,7 @@ export function Alert({
           icon
           aria-label={closeLabel}
           className="pd-alert-close"
-          onPress={handleClose}
+          onClick={handleClose}
         >
           {renderIcon(icons?.close, 'close', 'pd-alert-close-icon')}
         </Button>

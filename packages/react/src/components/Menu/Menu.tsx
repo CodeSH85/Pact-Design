@@ -15,14 +15,13 @@ import {
   type PopoverProps as AriaPopoverProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
+import { dataAttrs, pdClass, RacSlotButton, wrapRacTriggerChildren } from '../../internal/index.ts'
 import {
   resolveDisableableProps,
   resolveDisabled,
   type DisableableProps,
   type PactColor
 } from '../../utils/index.ts'
-import { Button } from '../Button/index.ts'
 import { PopoverContent } from '../Popover/index.ts'
 import { Separator, type SeparatorProps } from '../Separator/index.ts'
 
@@ -142,7 +141,13 @@ export function MenuPopover({ children, ...props }: AriaPopoverProps) {
   )
 }
 
-export const MenuTrigger = AriaMenuTrigger
+export function MenuTrigger({ children, ...props }: AriaMenuTriggerProps) {
+  return (
+    <AriaMenuTrigger {...props}>
+      {wrapRacTriggerChildren(children, 'pressable')}
+    </AriaMenuTrigger>
+  )
+}
 
 export interface MenuItemData extends DisableableProps {
   type?: 'item' | 'separator' | 'group'
@@ -196,12 +201,12 @@ export function Menu({
 
   if (items) {
     return (
-      <AriaMenuTrigger trigger={triggerType} {...props}>
+      <MenuTrigger trigger={triggerType} {...props}>
         {trigger ?? (
-          <Button variant="subtle" color="neutral" size="md" isDisabled={resolvedDisabled}>
+          <RacSlotButton variant="subtle" color="neutral" size="md" isDisabled={resolvedDisabled}>
             <span>{triggerLabel}</span>
             {renderIcon(icons?.chevron, 'chevronDown', 'pd-menu-trigger-icon')}
-          </Button>
+          </RacSlotButton>
         )}
 
         <PopoverContent placement={placement} offset={offset}>
@@ -262,15 +267,15 @@ export function Menu({
             })}
           </AriaMenu>
         </PopoverContent>
-      </AriaMenuTrigger>
+      </MenuTrigger>
     )
   }
 
   return (
-    <AriaMenuTrigger trigger={triggerType} {...props}>
+    <MenuTrigger trigger={triggerType} {...props}>
       {trigger}
       {children}
-    </AriaMenuTrigger>
+    </MenuTrigger>
   )
 }
 

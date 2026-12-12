@@ -102,21 +102,21 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
               label="位號 (RefDes)"
               size="sm"
               value={refDes}
-              onChange={setRefDes}
+              onValueChange={setRefDes}
               placeholder="例如 U9, R24"
             />
             <TextField
               label="製造商料號 (MPN)"
               size="sm"
               value={mpn}
-              onChange={setMpn}
+              onValueChange={setMpn}
               placeholder="例如 INA240A2PWR"
             />
             <TextField
               label="製造商"
               size="sm"
               value={manufacturer}
-              onChange={setManufacturer}
+              onValueChange={setManufacturer}
             />
             <Select
               label="所屬子系統"
@@ -134,20 +134,20 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
               label="單板用量 (Qty)"
               size="sm"
               value={qtyStr}
-              onChange={setQtyStr}
+              onValueChange={setQtyStr}
             />
             <TextField
               label="預估單價 (USD)"
               size="sm"
               value={priceStr}
-              onChange={setPriceStr}
+              onValueChange={setPriceStr}
             />
             <div className="sm:col-span-2">
               <TextField
                 label="規格摘要"
                 size="sm"
                 value={valueSpec}
-                onChange={setValueSpec}
+                onValueChange={setValueSpec}
               />
             </div>
             <Select
@@ -171,10 +171,10 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
           </div>
         </ModalBody>
         <ModalFooter>
-          <Button variant="subtle" color="neutral" size="sm" onPress={() => onOpenChange(false)}>
+          <Button variant="subtle" color="neutral" size="sm" onClick={() => onOpenChange(false)}>
             取消
           </Button>
-          <Button variant="solid" color="primary" size="sm" onPress={handleSubmit}>
+          <Button variant="solid" color="primary" size="sm" onClick={handleSubmit}>
             加入 BOM 清單
           </Button>
         </ModalFooter>

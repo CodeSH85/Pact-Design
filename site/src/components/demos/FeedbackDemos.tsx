@@ -15,7 +15,7 @@ export function AlertClosableDemo() {
           isOpen={open}
           onClose={() => setOpen(false)}
           action={
-            <Button size="xs" variant="subtle" color="neutral" onPress={() => setOpen(false)}>
+            <Button size="xs" variant="subtle" color="neutral" onClick={() => setOpen(false)}>
               Acknowledge
             </Button>
           }
@@ -25,7 +25,7 @@ export function AlertClosableDemo() {
       ) : (
         <div className="flex items-center justify-between gap-sm px-md py-sm rounded-sm border border-subtle bg-subtle text-body-sm text-fg-muted">
           <span>Alert dismissed.</span>
-          <Button size="xs" variant="subtle" color="neutral" onPress={() => setOpen(true)}>
+          <Button size="xs" variant="subtle" color="neutral" onClick={() => setOpen(true)}>
             Show Alert
           </Button>
         </div>
@@ -54,7 +54,7 @@ export function BadgeVisibilityDemo() {
             size="xs"
             icon
             aria-label="Decrease count"
-            onPress={() => setCount((c) => Math.max(0, c - 1))}
+            onClick={() => setCount((c) => Math.max(0, c - 1))}
           >
             <RiSubtractLine />
           </Button>
@@ -64,7 +64,7 @@ export function BadgeVisibilityDemo() {
             size="xs"
             icon
             aria-label="Increase count"
-            onPress={() => setCount((c) => c + 1)}
+            onClick={() => setCount((c) => c + 1)}
           >
             <RiAddLine />
           </Button>
@@ -112,7 +112,7 @@ export function ChipClosableDemo() {
           variant="subtle"
           color="neutral"
           size="xs"
-          onPress={() => setItems(INITIAL_CHIP_FILTERS)}
+          onClick={() => setItems(INITIAL_CHIP_FILTERS)}
         >
           重設標籤
         </Button>

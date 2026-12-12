@@ -351,10 +351,10 @@ export function PaginationControlledDemo() {
       </div>
       <div className="flex flex-wrap items-center justify-center gap-xs text-caption-sm text-fg-subtle">
         <span className="tabular-nums">Current page: {page} / {total}</span>
-        <Button size="xs" variant="subtle" onPress={() => setPage(1)} isDisabled={page === 1}>
+        <Button size="xs" variant="subtle" onClick={() => setPage(1)} disabled={page === 1}>
           Reset
         </Button>
-        <Button size="xs" variant="subtle" onPress={() => setPage(total)} isDisabled={page === total}>
+        <Button size="xs" variant="subtle" onClick={() => setPage(total)} disabled={page === total}>
           Jump to Last
         </Button>
       </div>

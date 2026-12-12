@@ -138,12 +138,12 @@ export function Pagination({
       color: isCurrent ? ('primary' as const) : ('neutral' as const),
       size,
       icon: iconOnly,
-      isDisabled: controlDisabled,
+      disabled: controlDisabled,
       'aria-label': label,
       'aria-current': isCurrent ? ('page' as const) : undefined,
       ...dataAttrs({ current: isCurrent }),
       className: 'pd-pagination-button',
-      onPress: () => goToPage(targetPage)
+      onClick: () => goToPage(targetPage)
     }
 
     if (href !== undefined) {

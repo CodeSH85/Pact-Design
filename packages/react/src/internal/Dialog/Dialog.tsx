@@ -9,14 +9,13 @@ import {
   type HeadingProps as AriaHeadingProps
 } from 'react-aria-components'
 import {
-  Button,
-  type ButtonActionProps,
   type ButtonColor,
   type ButtonRadius,
   type ButtonSize,
   type ButtonVariant
 } from '../../components/Button/index.ts'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
+import { RacSlotButton, wrapRacTriggerChildren, type RacSlotButtonProps } from '../racCompat.tsx'
 import { pdClass } from '../style.ts'
 
 export type DialogProps = AriaDialogProps
@@ -32,7 +31,13 @@ export function Dialog({ className, children, ...props }: DialogProps) {
   )
 }
 
-export const DialogTrigger = AriaDialogTrigger
+export function DialogTrigger({ children, ...props }: AriaDialogTriggerProps) {
+  return (
+    <AriaDialogTrigger {...props}>
+      {wrapRacTriggerChildren(children, 'pressable')}
+    </AriaDialogTrigger>
+  )
+}
 export type DialogTriggerProps = AriaDialogTriggerProps
 
 export interface DialogIcons {
@@ -40,7 +45,7 @@ export interface DialogIcons {
 }
 
 export interface DialogCloseButtonProps
-  extends Omit<ButtonActionProps, 'variant' | 'color' | 'size' | 'radius' | 'icon'> {
+  extends Omit<RacSlotButtonProps, 'variant' | 'color' | 'size' | 'radius' | 'icon'> {
   variant?: ButtonVariant
   color?: ButtonColor
   size?: ButtonSize
@@ -62,7 +67,7 @@ export function DialogCloseButton({
   ...props
 }: DialogCloseButtonProps) {
   return (
-    <Button
+    <RacSlotButton
       slot="close"
       variant={variant}
       color={color}
@@ -74,7 +79,7 @@ export function DialogCloseButton({
       {...props}
     >
       {children ?? renderIcon(icons?.close, 'close', 'pd-dialog-close-icon')}
-    </Button>
+    </RacSlotButton>
   )
 }
 

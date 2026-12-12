@@ -253,25 +253,25 @@ export function ComponentPlayground() {
         <div className="flex flex-col gap-sm">
           <span className="text-caption-sm text-fg-subtle font-medium">Variants & Colors (size=&quot;md&quot;)</span>
           <div className="flex flex-wrap items-center gap-sm">
-            <Button variant="solid" color="primary" onPress={() => setLastAction('Clicked Solid Primary Button')}>
+            <Button variant="solid" color="primary" onClick={() => setLastAction('Clicked Solid Primary Button')}>
               Solid Primary
             </Button>
-            <Button variant="subtle" color="neutral" onPress={() => setLastAction('Clicked Subtle Neutral Button')}>
+            <Button variant="subtle" color="neutral" onClick={() => setLastAction('Clicked Subtle Neutral Button')}>
               Subtle Neutral
             </Button>
-            <Button variant="outline" color="primary" onPress={() => setLastAction('Clicked Outline Primary Button')}>
+            <Button variant="outline" color="primary" onClick={() => setLastAction('Clicked Outline Primary Button')}>
               Outline Primary
             </Button>
-            <Button variant="ghost" color="neutral" onPress={() => setLastAction('Clicked Ghost Neutral Button')}>
+            <Button variant="ghost" color="neutral" onClick={() => setLastAction('Clicked Ghost Neutral Button')}>
               Ghost Neutral
             </Button>
-            <Button variant="link" color="primary" onPress={() => setLastAction('Clicked Link Button')}>
+            <Button variant="link" color="primary" onClick={() => setLastAction('Clicked Link Button')}>
               Link
             </Button>
-            <Button variant="solid" color="danger" onPress={() => setLastAction('Clicked Danger Button')}>
+            <Button variant="solid" color="danger" onClick={() => setLastAction('Clicked Danger Button')}>
               Danger
             </Button>
-            <Button variant="ghost" color="danger" onPress={() => setLastAction('Clicked Ghost Danger Button')}>
+            <Button variant="ghost" color="danger" onClick={() => setLastAction('Clicked Ghost Danger Button')}>
               Ghost Danger
             </Button>
             <Button color="primary" disabled>
@@ -283,7 +283,7 @@ export function ComponentPlayground() {
         <div className="flex flex-col gap-sm pt-xs border-t border-subtle">
           <span className="text-caption-sm text-fg-subtle font-medium">Icon & Link Buttons</span>
           <div className="flex flex-wrap items-center gap-sm">
-            <Button color="primary" onPress={() => setLastAction('Clicked Icon + Label Button')}>
+            <Button color="primary" onClick={() => setLastAction('Clicked Icon + Label Button')}>
               <RiAddLine />
               Create Token
             </Button>
@@ -294,7 +294,7 @@ export function ComponentPlayground() {
                 size="sm"
                 icon
                 aria-label="Settings"
-                onPress={() => setLastAction('Clicked Icon Button (sm)')}
+                onClick={() => setLastAction('Clicked Icon Button (sm)')}
               >
                 <RiSettings3Line />
               </Button>
@@ -321,19 +321,19 @@ export function ComponentPlayground() {
         <div className="flex flex-col gap-sm pt-xs border-t border-subtle">
           <span className="text-caption-sm text-fg-subtle font-medium">Control Height Scale (xs: 24px · sm: 28px · md: 32px · lg: 36px · xl: 40px)</span>
           <div className="flex flex-wrap items-end gap-sm">
-            <Button variant="subtle" color="neutral" size="xs" onPress={() => setLastAction('Size: xs (24px)')}>
+            <Button variant="subtle" color="neutral" size="xs" onClick={() => setLastAction('Size: xs (24px)')}>
               Control XS
             </Button>
-            <Button variant="subtle" color="neutral" size="sm" onPress={() => setLastAction('Size: sm (28px)')}>
+            <Button variant="subtle" color="neutral" size="sm" onClick={() => setLastAction('Size: sm (28px)')}>
               Control SM
             </Button>
-            <Button variant="subtle" color="neutral" size="md" onPress={() => setLastAction('Size: md (32px)')}>
+            <Button variant="subtle" color="neutral" size="md" onClick={() => setLastAction('Size: md (32px)')}>
               Control MD
             </Button>
-            <Button variant="subtle" color="neutral" size="lg" onPress={() => setLastAction('Size: lg (36px)')}>
+            <Button variant="subtle" color="neutral" size="lg" onClick={() => setLastAction('Size: lg (36px)')}>
               Control LG
             </Button>
-            <Button variant="subtle" color="neutral" size="xl" onPress={() => setLastAction('Size: xl (40px)')}>
+            <Button variant="subtle" color="neutral" size="xl" onClick={() => setLastAction('Size: xl (40px)')}>
               Control XL
             </Button>
           </div>
@@ -349,7 +349,7 @@ export function ComponentPlayground() {
                 color="neutral"
                 size="sm"
                 radius={radius}
-                onPress={() => setLastAction(`Radius: ${radius}`)}
+                onClick={() => setLastAction(`Radius: ${radius}`)}
               >
                 {radius}
               </Button>
@@ -650,10 +650,10 @@ export function ComponentPlayground() {
             description="Inspect system tokens and APCA contrast thresholds."
             footer={(
               <>
-                <Button variant="ghost" color="neutral" size="sm" onPress={() => setLastAction('Modal Cancel')}>
+                <Button variant="ghost" color="neutral" size="sm" onClick={() => setLastAction('Modal Cancel')}>
                   Cancel
                 </Button>
-                <Button color="primary" size="sm" onPress={() => setLastAction('Modal Confirmed')}>
+                <Button color="primary" size="sm" onClick={() => setLastAction('Modal Confirmed')}>
                   Confirm Changes
                 </Button>
               </>
@@ -671,7 +671,7 @@ export function ComponentPlayground() {
             title="Token Inspector Sheet"
             description="Swipeable edge drawer powered by React Aria Sheet."
             footer={(
-              <Button color="primary" size="sm" onPress={() => setLastAction('Sheet Action')}>
+              <Button color="primary" size="sm" onClick={() => setLastAction('Sheet Action')}>
                 Apply Tokens
               </Button>
             )}
@@ -692,7 +692,7 @@ export function ComponentPlayground() {
           </p>
         </div>
 
-        <DisclosureGroup iconPosition="start" panelIndent defaultExpandedKeys={['tokens']}>
+        <DisclosureGroup iconPosition="start" panelIndent defaultValue={['tokens']}>
           <Disclosure id="tokens" title="1. Design Token Architecture">
             Pact Design organizes tokens into a three-tier hierarchy: Global (raw primitives), System (themeable semantic roles), and Component (scoped slot overrides).
           </Disclosure>
@@ -783,7 +783,7 @@ export function ComponentPlayground() {
             label="Workspace Title"
             description="Enter a domain-neutral workspace name"
             value={textValue}
-            onChange={(val) => {
+            onValueChange={(val) => {
               setTextValue(val)
               setLastAction(`TextField: ${val}`)
             }}
@@ -846,7 +846,7 @@ export function ComponentPlayground() {
                 { id: 'components', label: 'Components', href: '#' },
                 { id: 'react', label: 'React Aria' }
               ]}
-              onAction={(key) => setLastAction(`Breadcrumb: ${key}`)}
+              onItemClick={(key) => setLastAction(`Breadcrumb: ${key}`)}
             />
           </div>
 
@@ -949,8 +949,8 @@ export function ComponentPlayground() {
           >
             <div className="flex flex-wrap items-center gap-sm sm:gap-md">
               <FileTrigger
-                acceptedFileTypes={['.json', '.svg', '.png']}
-                onSelect={(files) => {
+                accept=".json,.svg,.png"
+                onFilesChange={(files) => {
                   if (files && files.length > 0) {
                     setSelectedFile(files[0].name)
                     toast.info('File Selected', files[0].name)
@@ -969,7 +969,7 @@ export function ComponentPlayground() {
               type="button"
               variant="subtle"
               color="neutral"
-              onPress={() => {
+              onClick={() => {
                 setSelectedFile(null)
                 setLastAction('Form: Reset')
               }}
@@ -988,27 +988,27 @@ export function ComponentPlayground() {
             <Button
               variant="subtle"
               color="info"
-              onPress={() => toast.info('Information', 'A new token version is available.')}
+              onClick={() => toast.info('Information', 'A new token version is available.')}
             >
               Info Toast
             </Button>
             <Button
               variant="subtle"
               color="success"
-              onPress={() => toast.success('Saved Successfully', 'Token variables synced.')}
+              onClick={() => toast.success('Saved Successfully', 'Token variables synced.')}
             >
               Success Toast
             </Button>
             <Button
               variant="subtle"
               color="warning"
-              onPress={() => toast.warning('Low Contrast Warning', 'Subtle border requires check.')}
+              onClick={() => toast.warning('Low Contrast Warning', 'Subtle border requires check.')}
             >
               Warning Toast
             </Button>
             <Button
               color="danger"
-              onPress={() => toast.danger('Action Failed', 'Could not export DTCG format.')}
+              onClick={() => toast.danger('Action Failed', 'Could not export DTCG format.')}
             >
               Danger Toast
             </Button>

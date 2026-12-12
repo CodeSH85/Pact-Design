@@ -5,14 +5,19 @@ import {
   RadioGroup as AriaRadioGroup,
   type RadioGroupProps as AriaRadioGroupProps
 } from 'react-aria-components'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
+import {
+  dataAttrs,
+  pdClass,
+  RacFieldDescription as FieldDescription,
+  RacFieldError as FieldError,
+  RacLabel as Label
+} from '../../internal/index.ts'
 import {
   resolveDisableableProps,
   type DisableableProps,
   type FieldSharedProps,
   type SelectionControlProps
 } from '../../utils/index.ts'
-import { FieldDescription, FieldError, Label } from '../Field/index.ts'
 
 export interface RadioProps
   extends Omit<AriaRadioProps, 'children'>,

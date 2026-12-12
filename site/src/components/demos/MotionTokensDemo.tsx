@@ -95,7 +95,7 @@ export function MotionDurationDemo() {
               variant="subtle"
               color="neutral"
               size="xs"
-              onPress={() => setPlayingSys((prev) => !prev)}
+              onClick={() => setPlayingSys((prev) => !prev)}
             >
               {playingSys ? <RiRestartLine /> : <RiPlayLine />}
               {playingSys ? '重置位置' : '同步預覽'}
@@ -130,7 +130,7 @@ export function MotionDurationDemo() {
               variant="subtle"
               color="neutral"
               size="xs"
-              onPress={() => setPlayingGlobal((prev) => !prev)}
+              onClick={() => setPlayingGlobal((prev) => !prev)}
             >
               {playingGlobal ? <RiRestartLine /> : <RiPlayLine />}
               {playingGlobal ? '重置位置' : '同步預覽'}
@@ -180,7 +180,7 @@ export function MotionEasingDemo() {
               variant="subtle"
               color="neutral"
               size="xs"
-              onPress={() => setPlayingSys((prev) => !prev)}
+              onClick={() => setPlayingSys((prev) => !prev)}
             >
               {playingSys ? <RiRestartLine /> : <RiPlayLine />}
               {playingSys ? '重置位置' : '同步預覽'}
@@ -215,7 +215,7 @@ export function MotionEasingDemo() {
               variant="subtle"
               color="neutral"
               size="xs"
-              onPress={() => setPlayingGlobal((prev) => !prev)}
+              onClick={() => setPlayingGlobal((prev) => !prev)}
             >
               {playingGlobal ? <RiRestartLine /> : <RiPlayLine />}
               {playingGlobal ? '重置位置' : '同步預覽'}

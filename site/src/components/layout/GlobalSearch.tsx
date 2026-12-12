@@ -317,7 +317,7 @@ export function GlobalSearchModalTrigger() {
         size="sm"
         icon
         aria-label="搜尋文件"
-        onPress={() => setModalOpen(true)}
+        onClick={() => setModalOpen(true)}
         className="md:hidden"
       >
         <RiSearchLine />
@@ -357,7 +357,7 @@ export function GlobalSearchModalTrigger() {
                 size="sm"
                 icon
                 aria-label="關閉搜尋"
-                onPress={handleClose}
+                onClick={handleClose}
                 className="shrink-0"
               >
                 <RiCloseLine />

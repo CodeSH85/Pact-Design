@@ -1,8 +1,7 @@
 import { type ReactNode } from 'react'
 import { clsx } from 'clsx'
-import { ButtonContext } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../icons/index.ts'
-import { type FieldSharedProps, type ResolvedClearable } from '../utils/index.ts'
+import { type ResolvedClearable } from '../utils/index.ts'
 import {
   FieldButton,
   FieldDescription,
@@ -10,7 +9,10 @@ import {
   Label
 } from '../components/Field/index.ts'
 
-export interface FieldChromeProps extends FieldSharedProps {
+export interface FieldChromeProps {
+  label?: ReactNode
+  description?: ReactNode
+  errorMessage?: ReactNode
   children: ReactNode
   afterError?: ReactNode
 }
@@ -37,36 +39,22 @@ export interface FieldClearButtonProps {
   clearable: ResolvedClearable
   fallbackIcon?: IconSlot
   className?: string
-  /**
-   * Isolates the button from parent React Aria `ButtonContext` (required for
-   * TextField, Select, ComboBox, DateField, and DatePicker; set `false` for
-   * SearchField where RAC owns the clear button slot).
-   */
-  isolated?: boolean
-  onPress?: () => void
+  onClick?: () => void
 }
 
 export function FieldClearButton({
   clearable,
   fallbackIcon,
   className,
-  isolated = true,
-  onPress
+  onClick
 }: FieldClearButtonProps) {
-  const button = (
+  return (
     <FieldButton
-      slot={isolated ? null : undefined}
       className={clsx('pd-field-clear', className)}
       aria-label={clearable.label}
-      onPress={onPress}
+      onClick={onClick}
     >
       {renderIcon(clearable.icon ?? fallbackIcon, 'clear', 'pd-field-icon')}
     </FieldButton>
   )
-
-  return isolated ? (
-    <ButtonContext.Provider value={null}>
-      {button}
-    </ButtonContext.Provider>
-  ) : button
 }

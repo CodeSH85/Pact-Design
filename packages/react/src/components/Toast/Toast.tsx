@@ -12,9 +12,8 @@ import {
   type ToastRegionProps as AriaToastRegionProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot, type PactIconName } from '../../icons/index.ts'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
+import { dataAttrs, pdClass, RacSlotButton } from '../../internal/index.ts'
 import { type PactColor, type PactVariant } from '../../utils/index.ts'
-import { Button } from '../Button/index.ts'
 
 export type ToastColor = Extract<PactColor, 'neutral' | 'info' | 'success' | 'warning' | 'danger'>
 export type ToastVariant = Extract<PactVariant, 'subtle' | 'solid' | 'outline'>
@@ -82,7 +81,7 @@ export function Toast<T extends object = ToastData>({
         {children}
       </div>
 
-      <Button
+      <RacSlotButton
         slot="close"
         variant="ghost"
         color="neutral"
@@ -93,7 +92,7 @@ export function Toast<T extends object = ToastData>({
         className="pd-toast-close"
       >
         {renderIcon(icons?.close, 'close', 'pd-toast-close-icon')}
-      </Button>
+      </RacSlotButton>
     </AriaToast>
   )
 }

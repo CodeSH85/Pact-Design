@@ -18,9 +18,8 @@ import {
   type DateValue
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { pdClass } from '../../internal/index.ts'
+import { pdClass, RacSlotButton } from '../../internal/index.ts'
 import { resolveDisableableProps, type DisableableProps } from '../../utils/index.ts'
-import { Button } from '../Button/index.ts'
 
 export interface CalendarIcons {
   previous?: IconSlot
@@ -112,7 +111,7 @@ export function Calendar<T extends DateValue>({
       {children ?? (
         <>
           <header className="pd-calendar-header">
-            <Button
+            <RacSlotButton
               slot="previous"
               variant="ghost"
               color="neutral"
@@ -122,9 +121,9 @@ export function Calendar<T extends DateValue>({
               className="pd-calendar-nav-btn"
             >
               {renderIcon(icons?.previous, 'chevronLeft', 'pd-calendar-nav-icon')}
-            </Button>
+            </RacSlotButton>
             <CalendarHeading />
-            <Button
+            <RacSlotButton
               slot="next"
               variant="ghost"
               color="neutral"
@@ -134,7 +133,7 @@ export function Calendar<T extends DateValue>({
               className="pd-calendar-nav-btn"
             >
               {renderIcon(icons?.next, 'chevronRight', 'pd-calendar-nav-icon')}
-            </Button>
+            </RacSlotButton>
           </header>
           <CalendarGrid />
         </>

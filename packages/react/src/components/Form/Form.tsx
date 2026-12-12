@@ -1,13 +1,31 @@
-import { type ReactNode } from 'react'
+import {
+  createContext,
+  useEffect,
+  useRef,
+  type FormEvent,
+  type FormHTMLAttributes,
+  type ReactNode
+} from 'react'
 import { clsx } from 'clsx'
 import {
-  Form as AriaForm,
-  FormContext as AriaFormContext,
-  type FormProps as AriaFormProps
-} from 'react-aria-components'
+  createFormValidationCore,
+  getFormActionsProps,
+  getFormProps,
+  type FormActionsAlign,
+  type FormGap,
+  type FormValidationCore,
+  type FormValidationErrors
+} from '@pact-design/core/form'
 
-export type FormGap = 'sm' | 'md' | 'lg'
-export type FormActionsAlign = 'start' | 'center' | 'end' | 'between'
+export type { FormActionsAlign, FormGap, FormValidationErrors }
+
+export interface FormContextValue {
+  validationCore: FormValidationCore | null
+}
+
+export const FormContext = createContext<FormContextValue>({
+  validationCore: null
+})
 
 export interface FormSectionProps {
   title?: ReactNode
@@ -38,29 +56,52 @@ export interface FormActionsProps {
 
 export function FormActions({ align = 'end', className, children }: FormActionsProps) {
   return (
-    <div data-align={align} className={clsx('pd-form-actions', className)}>
+    <div {...getFormActionsProps({ align })} className={clsx('pd-form-actions', className)}>
       {children}
     </div>
   )
 }
 
-export interface FormProps extends AriaFormProps {
+export interface FormProps extends FormHTMLAttributes<HTMLFormElement> {
   gap?: FormGap
-  className?: string
+  validationErrors?: FormValidationErrors
   children?: ReactNode
 }
 
-export function Form({ gap = 'md', className, children, ...props }: FormProps) {
+export function Form({
+  gap = 'md',
+  validationErrors,
+  className,
+  onReset,
+  children,
+  ...props
+}: FormProps) {
+  const coreRef = useRef<FormValidationCore | null>(null)
+  if (!coreRef.current) {
+    coreRef.current = createFormValidationCore(validationErrors)
+  }
+
+  useEffect(() => {
+    coreRef.current?.syncExternalErrors(validationErrors)
+  }, [validationErrors])
+
+  const handleReset = (event: FormEvent<HTMLFormElement>) => {
+    coreRef.current?.resetClearedFields()
+    onReset?.(event)
+  }
+
   return (
-    <AriaForm
-      data-gap={gap}
-      className={clsx('pd-form', className)}
-      {...props}
-    >
-      {children}
-    </AriaForm>
+    <FormContext.Provider value={{ validationCore: coreRef.current }}>
+      <form
+        {...getFormProps({ gap })}
+        className={clsx('pd-form', className)}
+        onReset={handleReset}
+        {...props}
+      >
+        {children}
+      </form>
+    </FormContext.Provider>
   )
 }
 
-export const FormContext = AriaFormContext
 export default Form

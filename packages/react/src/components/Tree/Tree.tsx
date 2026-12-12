@@ -8,9 +8,8 @@ import {
   type TreeProps as AriaTreeProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { pdClass } from '../../internal/index.ts'
+import { pdClass, RacSlotButton } from '../../internal/index.ts'
 import { resolveDisableableProps, type DisableableProps } from '../../utils/index.ts'
-import { Button } from '../Button/index.ts'
 import { Checkbox } from '../Checkbox/index.ts'
 
 export interface TreeIcons {
@@ -74,7 +73,7 @@ export function TreeItemContent({ icons, children, ...props }: TreeItemContentPr
           )}
 
           {renderProps.hasChildItems ? (
-            <Button
+            <RacSlotButton
               slot="chevron"
               variant="ghost"
               color="neutral"
@@ -86,7 +85,7 @@ export function TreeItemContent({ icons, children, ...props }: TreeItemContentPr
               {renderIcon(icons?.chevron, 'chevronRight', 'pd-tree-chevron-icon', {
                 'data-expanded': renderProps.isExpanded ? '' : undefined
               })}
-            </Button>
+            </RacSlotButton>
           ) : (
             <span className="pd-tree-chevron-spacer" aria-hidden="true" />
           )}

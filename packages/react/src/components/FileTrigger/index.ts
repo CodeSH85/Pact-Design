@@ -1,5 +1,6 @@
 export {
   FileTrigger,
+  type FileCaptureMode,
   type FileTriggerIcons,
   type FileTriggerProps
 } from './FileTrigger.tsx'

@@ -1,23 +1,25 @@
-import { forwardRef, type ReactNode } from 'react'
+import {
+  createContext,
+  forwardRef,
+  useContext,
+  type ChangeEvent,
+  type FormEvent,
+  type HTMLAttributes,
+  type InputHTMLAttributes,
+  type KeyboardEvent,
+  type LabelHTMLAttributes,
+  type ReactNode
+} from 'react'
 import { clsx } from 'clsx'
 import {
-  FieldError as AriaFieldError,
-  type FieldErrorProps as AriaFieldErrorProps,
-  Group as AriaGroup,
-  type GroupProps as AriaGroupProps,
-  Input as AriaInput,
-  type InputProps as AriaInputProps,
-  Label as AriaLabel,
-  type LabelProps as AriaLabelProps,
-  Text as AriaText,
-  type TextProps as AriaTextProps
-} from 'react-aria-components'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
-import {
-  resolveDisableableProps,
-  resolveDisabled,
-  type DisableableProps
-} from '../../utils/index.ts'
+  getFieldDescriptionProps,
+  getFieldErrorProps,
+  getFieldGroupProps,
+  getFieldInputProps,
+  getFieldLabelProps,
+  type FieldIds,
+  type FieldSize
+} from '@pact-design/core/field'
 import {
   Button,
   type ButtonActionProps,
@@ -27,85 +29,200 @@ import {
   type ButtonVariant
 } from '../Button/index.ts'
 
-export type FieldSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+export type { FieldSize }
 
-export interface LabelProps extends AriaLabelProps {
-  className?: string
+export interface FieldContextValue {
+  ids?: FieldIds
+  hasDescription?: boolean
+  hasError?: boolean
+  errorMessages?: readonly string[]
+  disabled?: boolean
+  readOnly?: boolean
+  required?: boolean
+  invalid?: boolean
+  name?: string
+  type?: string
+  value?: string
+  onInputChange?: (event: ChangeEvent<HTMLInputElement>) => void
+  onInputInvalid?: (event: FormEvent<HTMLInputElement>) => void
+  onInputKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void
+}
+
+export const FieldContext = createContext<FieldContextValue>({})
+
+export interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {
   children?: ReactNode
 }
 
-export function Label({ className, children, ...props }: LabelProps) {
+export function Label({ className, id, htmlFor, children, ...props }: LabelProps) {
+  const ctx = useContext(FieldContext)
+  const coreProps = ctx.ids ? getFieldLabelProps({ ids: ctx.ids }) : undefined
+
   return (
-    <AriaLabel
+    <label
+      id={id ?? coreProps?.id}
+      htmlFor={htmlFor ?? coreProps?.htmlFor}
       className={clsx('pd-field-label', className)}
       {...props}
     >
       {children}
-    </AriaLabel>
+    </label>
   )
 }
 
-export interface FieldDescriptionProps extends AriaTextProps {
-  className?: string
+export interface FieldDescriptionProps extends HTMLAttributes<HTMLSpanElement> {
   children?: ReactNode
 }
 
-export function FieldDescription({ className, children, ...props }: FieldDescriptionProps) {
+export function FieldDescription({ className, id, children, ...props }: FieldDescriptionProps) {
+  const ctx = useContext(FieldContext)
+  const coreProps = ctx.ids ? getFieldDescriptionProps({ ids: ctx.ids }) : undefined
+
   return (
-    <AriaText
-      slot="description"
+    <span
+      id={id ?? coreProps?.id}
       className={clsx('pd-field-description', className)}
       {...props}
     >
       {children}
-    </AriaText>
+    </span>
   )
 }
 
-export interface FieldErrorProps extends Omit<AriaFieldErrorProps, 'children'> {
-  children?: ReactNode | AriaFieldErrorProps['children']
+export interface FieldErrorProps extends HTMLAttributes<HTMLSpanElement> {
+  children?: ReactNode
 }
 
-export function FieldError({ className, children, ...props }: FieldErrorProps) {
+export function FieldError({ className, id, children, ...props }: FieldErrorProps) {
+  const ctx = useContext(FieldContext)
+  const resolvedContent = children ?? (ctx.errorMessages && ctx.errorMessages.length > 0 ? ctx.errorMessages.join(' ') : null)
+
+  if (!ctx.invalid && resolvedContent === null) {
+    return null
+  }
+
+  if (resolvedContent === null || resolvedContent === undefined || resolvedContent === false) {
+    return null
+  }
+
+  const coreProps = ctx.ids ? getFieldErrorProps({ ids: ctx.ids }) : undefined
+
   return (
-    <AriaFieldError
-      className={pdClass(className, 'pd-field-error')}
+    <span
+      id={id ?? coreProps?.id}
+      role={coreProps?.role ?? 'alert'}
+      className={clsx('pd-field-error', className)}
+      {...props}
+    >
+      {resolvedContent}
+    </span>
+  )
+}
+
+export interface FieldGroupProps extends HTMLAttributes<HTMLDivElement> {
+  size?: FieldSize
+  disabled?: boolean
+  invalid?: boolean
+  children?: ReactNode
+}
+
+export function FieldGroup({
+  size = 'md',
+  disabled,
+  invalid,
+  className,
+  children,
+  ...props
+}: FieldGroupProps) {
+  const ctx = useContext(FieldContext)
+  const coreProps = getFieldGroupProps({
+    size,
+    disabled: disabled ?? ctx.disabled,
+    invalid: invalid ?? ctx.invalid
+  })
+
+  return (
+    <div
+      {...coreProps}
+      className={clsx('pd-field-group', className)}
       {...props}
     >
       {children}
-    </AriaFieldError>
+    </div>
   )
 }
 
-export interface FieldGroupProps extends AriaGroupProps, DisableableProps {
-  size?: FieldSize
-}
-
-export function FieldGroup({ size = 'md', className, children, ...props }: FieldGroupProps) {
-  const ariaProps = resolveDisableableProps(props)
-
-  return (
-    <AriaGroup
-      {...dataAttrs({ size })}
-      className={pdClass(className, 'pd-field-group')}
-      {...ariaProps}
-    >
-      {children}
-    </AriaGroup>
-  )
-}
-
-export interface InputProps extends AriaInputProps, DisableableProps {}
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {}
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { disabled, isDisabled, className, ...props },
+  {
+    id,
+    name,
+    type,
+    value,
+    disabled,
+    readOnly,
+    required,
+    'aria-describedby': ariaDescribedBy,
+    'aria-invalid': ariaInvalid,
+    className,
+    onChange,
+    onInvalid,
+    onKeyDown,
+    ...props
+  },
   ref
 ) {
+  const ctx = useContext(FieldContext)
+  const coreProps = ctx.ids
+    ? getFieldInputProps({
+      ids: ctx.ids,
+      hasDescription: ctx.hasDescription,
+      hasError: ctx.hasError,
+      externalDescribedBy: ariaDescribedBy,
+      disabled: disabled ?? ctx.disabled,
+      readOnly: readOnly ?? ctx.readOnly,
+      required: required ?? ctx.required,
+      invalid: ariaInvalid !== undefined ? ariaInvalid === true || ariaInvalid === 'true' : ctx.invalid
+    })
+    : {
+      id,
+      'aria-describedby': ariaDescribedBy,
+      'aria-invalid': ariaInvalid,
+      disabled,
+      readOnly,
+      required
+    }
+
+  const resolvedValue = value !== undefined ? value : ctx.value
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    ctx.onInputChange?.(event)
+    onChange?.(event)
+  }
+
+  const handleInvalid = (event: FormEvent<HTMLInputElement>) => {
+    ctx.onInputInvalid?.(event)
+    onInvalid?.(event)
+  }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    ctx.onInputKeyDown?.(event)
+    onKeyDown?.(event)
+  }
+
   return (
-    <AriaInput
+    <input
       ref={ref}
-      disabled={resolveDisabled({ disabled, isDisabled })}
-      className={pdClass(className, 'pd-reset', 'pd-field-input')}
+      {...coreProps}
+      id={id ?? coreProps.id}
+      name={name ?? ctx.name}
+      type={type ?? ctx.type}
+      {...(resolvedValue !== undefined ? { value: resolvedValue } : {})}
+      className={clsx('pd-reset', 'pd-field-input', className)}
+      onChange={ctx.onInputChange || onChange ? handleChange : undefined}
+      onInvalid={ctx.onInputInvalid || onInvalid ? handleInvalid : undefined}
+      onKeyDown={ctx.onInputKeyDown || onKeyDown ? handleKeyDown : undefined}
       {...props}
     />
   )
@@ -137,7 +254,7 @@ export function FieldButton({
       size={size}
       radius={radius}
       icon={icon}
-      className={pdClass(className, 'pd-field-button')}
+      className={clsx('pd-field-button', className)}
       {...props}
     >
       {children}

@@ -231,7 +231,7 @@ export function TokenPreviewer() {
             variant="ghost"
             color="neutral"
             size="sm"
-            onPress={() => navigate({ to: '/foundations/$id', params: { id: 'design-token' } })}
+            onClick={() => navigate({ to: '/foundations/$id', params: { id: 'design-token' } })}
             className="shrink-0"
           >
             <RiArrowLeftLine />
@@ -331,7 +331,7 @@ export function TokenPreviewer() {
             aria-label="搜尋 Token"
             placeholder="搜尋變數名稱、來源或輸出值…"
             value={query}
-            onChange={setQuery}
+            onValueChange={setQuery}
             onClear={() => setQuery('')}
             className="w-full sm:w-64 lg:w-72"
           />

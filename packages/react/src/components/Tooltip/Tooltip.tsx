@@ -6,7 +6,7 @@ import {
   TooltipTrigger as AriaTooltipTrigger,
   type TooltipTriggerComponentProps as AriaTooltipTriggerProps
 } from 'react-aria-components'
-import { pdClass } from '../../internal/index.ts'
+import { pdClass, wrapRacTriggerChildren } from '../../internal/index.ts'
 import { resolveDisableableProps, type DisableableProps } from '../../utils/index.ts'
 
 export interface TooltipTriggerProps
@@ -16,10 +16,15 @@ export interface TooltipTriggerProps
 export function TooltipTrigger({
   delay = 300,
   closeDelay = 0,
+  children,
   ...props
 }: TooltipTriggerProps) {
   const ariaProps = resolveDisableableProps(props)
-  return <AriaTooltipTrigger delay={delay} closeDelay={closeDelay} {...ariaProps} />
+  return (
+    <AriaTooltipTrigger delay={delay} closeDelay={closeDelay} {...ariaProps}>
+      {wrapRacTriggerChildren(children, 'focusable')}
+    </AriaTooltipTrigger>
+  )
 }
 
 export interface TooltipProps extends Omit<AriaTooltipProps, 'children'> {
