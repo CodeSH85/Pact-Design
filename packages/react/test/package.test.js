@@ -84,7 +84,13 @@ const CORE_POWERED_COMPONENTS = new Set([
   'Menu',
   'Select',
   'ComboBox',
-  'Autocomplete'
+  'Autocomplete',
+  'Calendar',
+  'DateField',
+  'DatePicker',
+  'Tree',
+  'Virtualizer',
+  'Table'
 ])
 
 const DISABLEABLE_COMPONENTS = [
@@ -195,10 +201,10 @@ describe('@pact-design/react package integrity', () => {
     }
   })
 
-  it('bundles build-time @remixicon/react and excludes @pact-design/tokens from runtime dependencies', () => {
+  it('bundles build-time @remixicon/react and excludes @pact-design/tokens and react-aria-components from runtime dependencies', () => {
     assert.ok(packageJson.dependencies['@pact-design/core'], 'must depend on @pact-design/core')
     assert.ok(packageJson.dependencies['@pact-design/styles'], 'must depend on @pact-design/styles')
-    assert.ok(packageJson.dependencies['react-aria-components'], 'must depend on react-aria-components')
+    assert.equal(packageJson.dependencies['react-aria-components'], undefined, 'must not depend on react-aria-components')
     assert.ok(packageJson.dependencies.clsx, 'must depend on clsx')
     assert.ok(packageJson.dependencies['@internationalized/date'], 'must depend on @internationalized/date')
     assert.equal(packageJson.dependencies['@remixicon/react'], undefined, 'must not list @remixicon/react in runtime dependencies')
@@ -226,6 +232,11 @@ describe('@pact-design/react package integrity', () => {
         content,
         /from\s+['"]@pact-design\/tokens(?:\/[^'"]*)?['"]/,
         `${path.relative(distRoot, filePath)} must not import @pact-design/tokens at runtime or in declarations`
+      )
+      assert.doesNotMatch(
+        content,
+        /from\s+['"]react-aria-components['"]/,
+        `${path.relative(distRoot, filePath)} must not import react-aria-components at runtime or in declarations`
       )
     }
   })
@@ -376,27 +387,25 @@ describe('@pact-design/react package integrity', () => {
     )
   })
 
-  it('composes Pact Design atomic Button and Separator instead of raw React Aria primitives', () => {
-    const allowedRawAriaButton = new Set([
-      'src/internal/racCompat.tsx'
-    ])
-    const allowedRawAriaSeparator = new Set()
+  it('composes Pact Design atomic Button and Separator with zero React Aria primitives', () => {
     const violations = []
     const filesToCheck = [
       ...COMPONENTS.map((name) => path.join(PACKAGE_ROOT, 'src/components', name, `${name}.tsx`)),
       path.join(PACKAGE_ROOT, 'src/internal/Dialog/Dialog.tsx'),
-      path.join(PACKAGE_ROOT, 'src/internal/FieldChrome.tsx'),
-      path.join(PACKAGE_ROOT, 'src/internal/racCompat.tsx')
+      path.join(PACKAGE_ROOT, 'src/internal/FieldChrome.tsx')
     ]
 
     for (const compPath of filesToCheck) {
       const rel = path.relative(PACKAGE_ROOT, compPath)
       const source = fs.readFileSync(compPath, 'utf-8')
-      if (!allowedRawAriaButton.has(rel) && /\bButton\s+as\s+AriaButton\b/.test(source)) {
+      if (/\bButton\s+as\s+AriaButton\b/.test(source)) {
         violations.push(`${rel} imports raw AriaButton instead of Pact Button`)
       }
-      if (!allowedRawAriaSeparator.has(rel) && /\bSeparator\s+as\s+AriaSeparator\b/.test(source)) {
+      if (/\bSeparator\s+as\s+AriaSeparator\b/.test(source)) {
         violations.push(`${rel} imports raw AriaSeparator instead of Pact Separator`)
+      }
+      if (/from\s+['"]react-aria-components['"]/.test(source)) {
+        violations.push(`${rel} imports react-aria-components`)
       }
     }
 

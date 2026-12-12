@@ -392,7 +392,7 @@ describe('@pact-design/core Wave 1 component cores', () => {
       today: true,
       ariaLabel: 'Sunday, December 13, 2026'
     })
-    assert.equal(cellProps['aria-selected'], 'true')
+    assert.equal(cellProps['data-selected'], '')
     assert.equal(cellProps['data-today'], '')
 
     const segments = buildDateSegments({ value: dec, locale: 'en-US' })

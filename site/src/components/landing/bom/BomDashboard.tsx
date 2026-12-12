@@ -839,11 +839,10 @@ export function BomDashboard() {
                   selectionMode="single"
                   disallowEmptySelection
                   defaultExpandedKeys={['all', 'io', 'mcu']}
-                  selectedKeys={new Set([treeSelectedId])}
-                  onSelectionChange={(keys) => {
-                    if (keys === 'all') return
-                    const next = [...keys][0]
-                    if (typeof next === 'string') {
+                  value={[treeSelectedId]}
+                  onValueChange={(keys) => {
+                    const next = keys[0]
+                    if (next) {
                       handleTreeSelection(next)
                     }
                   }}
@@ -1085,11 +1084,10 @@ export function BomDashboard() {
                 stickyHeader
                 selectionMode="single"
                 selectionBehavior="replace"
-                selectedKeys={selectedPart ? new Set([selectedPart.id]) : new Set()}
-                onSelectionChange={(keys) => {
-                  if (keys === 'all') return
-                  const next = [...keys][0]
-                  if (typeof next === 'string') {
+                value={selectedPart ? [selectedPart.id] : []}
+                onValueChange={(keys) => {
+                  const next = keys[0]
+                  if (next) {
                     setSelectedPartId(next)
                     setTreeSelectedId(next)
                   }

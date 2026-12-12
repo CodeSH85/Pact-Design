@@ -1,110 +1,47 @@
-import { type ReactNode } from 'react'
-import { PactVirtualizerContext } from '../../internal/index.ts'
+import { useMemo, type ReactNode } from 'react'
 import {
-  GridLayout,
-  ListLayout,
-  TableLayout,
-  Virtualizer as AriaVirtualizer,
-  WaterfallLayout,
-  type GridLayoutOptions,
-  type ListLayoutOptions,
-  type TableLayoutProps,
-  type VirtualizerProps as AriaVirtualizerProps,
-  type WaterfallLayoutOptions
-} from 'react-aria-components'
+  resolveVirtualLayoutPreset,
+  type VirtualLayoutOptions,
+  type VirtualLayoutPreset
+} from '@pact-design/core/virtualizer'
+import { PactVirtualizerContext } from '../../internal/index.ts'
 
-export type VirtualLayoutPreset = 'list' | 'table' | 'grid' | 'waterfall'
+export type { VirtualLayoutOptions, VirtualLayoutPreset }
 
-export interface VirtualizerListProps {
-  layout?: 'list'
-  layoutOptions?: ListLayoutOptions
+export interface VirtualizerProps {
+  layout?: VirtualLayoutPreset
+  layoutOptions?: VirtualLayoutOptions
   shouldObserveItemSize?: boolean
   children: ReactNode
 }
 
-export interface VirtualizerTableProps {
-  layout: 'table'
-  layoutOptions?: TableLayoutProps
-  shouldObserveItemSize?: boolean
-  children: ReactNode
+export function resolveVirtualLayout(
+  layout: VirtualLayoutPreset = 'list'
+): VirtualLayoutPreset {
+  return resolveVirtualLayoutPreset(layout)
 }
 
-export interface VirtualizerGridProps {
-  layout: 'grid'
-  layoutOptions?: GridLayoutOptions
-  shouldObserveItemSize?: boolean
-  children: ReactNode
-}
-
-export interface VirtualizerWaterfallProps {
-  layout: 'waterfall'
-  layoutOptions?: WaterfallLayoutOptions
-  shouldObserveItemSize?: boolean
-  children: ReactNode
-}
-
-export type VirtualizerCustomProps<O = unknown> = AriaVirtualizerProps<O>
-
-export type VirtualizerProps<O = unknown> =
-  | VirtualizerListProps
-  | VirtualizerTableProps
-  | VirtualizerGridProps
-  | VirtualizerWaterfallProps
-  | VirtualizerCustomProps<O>
-
-const PRESET_LAYOUTS: Record<VirtualLayoutPreset, AriaVirtualizerProps<never>['layout']> = {
-  list: ListLayout as unknown as AriaVirtualizerProps<never>['layout'],
-  table: TableLayout as unknown as AriaVirtualizerProps<never>['layout'],
-  grid: GridLayout as unknown as AriaVirtualizerProps<never>['layout'],
-  waterfall: WaterfallLayout as unknown as AriaVirtualizerProps<never>['layout']
-}
-
-export function resolveVirtualLayout<O>(
-  layout: VirtualLayoutPreset | AriaVirtualizerProps<O>['layout'] = 'list'
-): AriaVirtualizerProps<O>['layout'] {
-  if (typeof layout === 'string') {
-    return PRESET_LAYOUTS[layout] as unknown as AriaVirtualizerProps<O>['layout']
-  }
-  return layout
-}
-
-export function Virtualizer<O = unknown>({
+export function Virtualizer({
   layout = 'list',
   layoutOptions,
-  shouldObserveItemSize,
+  shouldObserveItemSize = false,
   children
-}: VirtualizerProps<O>) {
-  const resolvedLayout = resolveVirtualLayout(
-    layout as VirtualLayoutPreset | AriaVirtualizerProps<O>['layout']
+}: VirtualizerProps) {
+  const resolvedLayout = resolveVirtualLayout(layout)
+  const ctxValue = useMemo(
+    () => ({
+      layout: resolvedLayout,
+      layoutOptions,
+      observeItemSize: shouldObserveItemSize
+    }),
+    [resolvedLayout, layoutOptions, shouldObserveItemSize]
   )
 
   return (
-    <PactVirtualizerContext.Provider value={true}>
-      <AriaVirtualizer
-        layout={resolvedLayout}
-        layoutOptions={layoutOptions as O}
-        shouldObserveItemSize={shouldObserveItemSize}
-      >
-        {children}
-      </AriaVirtualizer>
+    <PactVirtualizerContext.Provider value={ctxValue}>
+      {children}
     </PactVirtualizerContext.Provider>
   )
 }
-
-export {
-  GridLayout,
-  Layout,
-  LayoutInfo,
-  ListLayout,
-  Point,
-  Rect,
-  Size,
-  TableLayout,
-  WaterfallLayout,
-  type GridLayoutOptions,
-  type ListLayoutOptions,
-  type TableLayoutProps,
-  type WaterfallLayoutOptions
-} from 'react-aria-components'
 
 export default Virtualizer

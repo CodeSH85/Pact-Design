@@ -17,7 +17,6 @@ import {
 } from '@pact-design/react'
 
 type SortDescriptor = NonNullable<TableProps['sortDescriptor']>
-type Selection = Parameters<NonNullable<TableProps['onSelectionChange']>>[0]
 type Key = TableColumnDef['id']
 
 interface ServiceRecord {
@@ -64,7 +63,7 @@ export function TableSortableDemo() {
     column: 'latencyMs',
     direction: 'ascending'
   })
-  const [selectedKeys, setSelectedKeys] = useState<Selection>(new Set(['svc-1']))
+  const [selectedKeys, setSelectedKeys] = useState<string[]>(['svc-1'])
 
   const sortedItems = useMemo(() => {
     const items = [...SAMPLE_SERVICES]
@@ -82,9 +81,9 @@ export function TableSortableDemo() {
     return items
   }, [sortDescriptor])
 
-  const selectedLabel = selectedKeys === 'all'
+  const selectedLabel = selectedKeys.length === SAMPLE_SERVICES.length
     ? `All (${SAMPLE_SERVICES.length})`
-    : `${selectedKeys.size} selected`
+    : `${selectedKeys.length} selected`
 
   return (
     <div className="flex flex-col gap-xs w-full">
@@ -96,8 +95,8 @@ export function TableSortableDemo() {
         aria-label="Sortable service table"
         bordered
         selectionMode="multiple"
-        selectedKeys={selectedKeys}
-        onSelectionChange={setSelectedKeys}
+        value={selectedKeys}
+        onValueChange={setSelectedKeys}
         sortDescriptor={sortDescriptor}
         onSortChange={setSortDescriptor}
       >

@@ -1,6 +1,8 @@
 import {
+  Children,
   createContext,
   useContext,
+  useEffect,
   useId,
   useMemo,
   useRef,
@@ -25,13 +27,15 @@ import {
   type ListBoxCore,
   type ListBoxSurface
 } from '@pact-design/core/listbox'
+import { createVirtualizerCore, type VirtualizerCore } from '@pact-design/core/virtualizer'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import {
   extractCollectionItems,
   extractTextFromNode,
   PactVirtualizerContext,
   resolveCollectionNodes,
-  useCoreStore
+  useCoreStore,
+  useOptionalCoreStore
 } from '../../internal/index.ts'
 import { Separator, type SeparatorProps } from '../Separator/index.ts'
 
@@ -102,7 +106,8 @@ export function ListBox<T extends object = object>({
   const generatedId = useId()
   const baseId = id ?? generatedId
   const listRef = useRef<HTMLDivElement>(null)
-  const isVirtualized = useContext(PactVirtualizerContext)
+  const virtualCtx = useContext(PactVirtualizerContext)
+  const isVirtualized = Boolean(virtualCtx)
   const typeaheadRef = useRef(createTypeaheadController(500))
 
   const coreRef = useRef<ListBoxCore | null>(null)
@@ -115,10 +120,56 @@ export function ListBox<T extends object = object>({
   const focusedKey = activeKey !== undefined ? activeKey : coreState.focusedKey
 
   const renderedChildren = resolveCollectionNodes(items, children)
+  const childArray = useMemo(() => Children.toArray(renderedChildren), [renderedChildren])
   const extractedItems = useMemo(() => {
     const all = extractCollectionItems(renderedChildren)
     return filterMatch ? all.filter((item) => filterMatch(item.textValue)) : all
   }, [renderedChildren, filterMatch])
+
+  const virtualRowHeight = virtualCtx?.layoutOptions?.rowHeight ?? virtualCtx?.layoutOptions?.estimatedRowHeight ?? 32
+  const virtualGap = virtualCtx?.layoutOptions?.gap ?? 0
+  const virtualPadding = virtualCtx?.layoutOptions?.padding ?? 0
+  const virtualOverscan = virtualCtx?.layoutOptions?.overscan ?? 5
+
+  const virtualCoreRef = useRef<VirtualizerCore | null>(null)
+  if (isVirtualized && !virtualCoreRef.current) {
+    virtualCoreRef.current = createVirtualizerCore({
+      count: childArray.length,
+      getScrollElement: () => listRef.current,
+      estimateSize: () => virtualRowHeight,
+      gap: virtualGap,
+      paddingStart: virtualPadding,
+      paddingEnd: virtualPadding,
+      overscan: virtualOverscan,
+      observeItemSize: virtualCtx?.observeItemSize,
+      initialRect: virtualCtx?.layoutOptions?.initialRect ?? { width: 320, height: 240 }
+    })
+  }
+
+  useEffect(() => {
+    if (!isVirtualized || !virtualCoreRef.current) return
+    return virtualCoreRef.current.mount()
+  }, [isVirtualized])
+
+  const virtualObserve = Boolean(virtualCtx?.observeItemSize)
+  const virtualInitialRect = virtualCtx?.layoutOptions?.initialRect
+
+  useEffect(() => {
+    if (!isVirtualized || !virtualCoreRef.current) return
+    virtualCoreRef.current.updateOptions({
+      count: childArray.length,
+      getScrollElement: () => listRef.current,
+      estimateSize: () => virtualRowHeight,
+      gap: virtualGap,
+      paddingStart: virtualPadding,
+      paddingEnd: virtualPadding,
+      overscan: virtualOverscan,
+      observeItemSize: virtualObserve,
+      initialRect: virtualInitialRect ?? { width: 320, height: 240 }
+    })
+  }, [isVirtualized, childArray.length, virtualRowHeight, virtualGap, virtualPadding, virtualOverscan, virtualObserve, virtualInitialRect])
+
+  const virtualSnapshot = useOptionalCoreStore(virtualCoreRef.current?.store)
 
   const setFocusedKey = (nextKey: string | null) => {
     if (activeKey === undefined) {
@@ -231,7 +282,25 @@ export function ListBox<T extends object = object>({
         onKeyDown={handleKeyDown}
         {...props}
       >
-        {renderedChildren}
+        {isVirtualized && virtualSnapshot ? (
+          <div style={{ position: 'relative', width: '100%', height: virtualSnapshot.totalSize }}>
+            {virtualSnapshot.items.map((vItem) => (
+              <div
+                key={String(vItem.key)}
+                data-index={vItem.index}
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  transform: `translateY(${vItem.start}px)`
+                }}
+              >
+                {childArray[vItem.index]}
+              </div>
+            ))}
+          </div>
+        ) : renderedChildren}
       </div>
     </ListBoxContext.Provider>
   )

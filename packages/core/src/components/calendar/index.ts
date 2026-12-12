@@ -210,10 +210,10 @@ export function getCalendarCellProps(options: {
     role: 'button' as const,
     tabIndex: isDisabled ? -1 : (options.focused ? 0 : -1),
     'aria-label': options.ariaLabel,
-    'aria-selected': options.selected ? ('true' as const) : undefined,
     'aria-disabled': isDisabled || options.unavailable ? ('true' as const) : undefined,
     'aria-invalid': options.invalid ? ('true' as const) : undefined,
     ...dataAttrs({
+      selected: options.selected ? true : undefined,
       today: options.today ? true : undefined,
       'outside-month': outsideMonth ? true : undefined,
       unavailable: options.unavailable ? true : undefined,

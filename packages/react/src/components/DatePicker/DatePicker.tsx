@@ -1,29 +1,25 @@
-import { useContext, type MouseEvent, type ReactNode } from 'react'
 import {
-  DatePicker as AriaDatePicker,
-  DatePickerStateContext,
-  type DatePickerProps as AriaDatePickerProps,
-  type DateValue,
-  type PopoverProps as AriaPopoverProps
-} from 'react-aria-components'
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type MouseEvent,
+  type ReactNode
+} from 'react'
+import { clsx } from 'clsx'
+import { type CalendarDate, type DateValue } from '@pact-design/core/calendar'
+import {
+  createDatePickerIds,
+  getDatePickerGroupProps,
+  getDatePickerTriggerProps
+} from '@pact-design/core/date-picker'
+import { dataAttrs } from '@pact-design/core/kernel'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import {
-  pdClass,
-  RacDialog as Dialog,
-  RacFieldButton as FieldButton,
-  RacFieldChrome as FieldChrome,
-  RacFieldClearButton as FieldClearButton,
-  RacFieldGroup as FieldGroup,
-  RacPopoverContent as PopoverContent
-} from '../../internal/index.ts'
-import {
-  resolveClearable,
-  resolveDisableableProps,
-  type ClearableProp,
-  type DisableableProps,
-  type FieldSharedProps,
-  type ResolvedClearable
-} from '../../utils/index.ts'
+import { Dialog } from '../../internal/Dialog/index.ts'
+import { FieldClearButton } from '../../internal/index.ts'
+import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
+import { Button } from '../Button/index.ts'
 import {
   Calendar,
   CalendarCell,
@@ -36,8 +32,14 @@ import {
   type CalendarIcons,
   type CalendarProps
 } from '../Calendar/index.ts'
-import { DateInput, type DateInputProps } from '../DateField/index.ts'
-import { type FieldSize } from '../Field/index.ts'
+import {
+  DateFieldContext,
+  DateInput,
+  useDateFieldController,
+  type DateInputProps
+} from '../DateField/DateField.tsx'
+import { FieldGroup, type FieldSize } from '../Field/index.ts'
+import { PopoverContent, type PopoverContentProps } from '../Popover/index.ts'
 
 export {
   Calendar,
@@ -57,75 +59,28 @@ export interface DatePickerIcons {
   clear?: IconSlot
 }
 
-export type DatePickerPopoverProps = AriaPopoverProps
+export type DatePickerPopoverProps = Omit<PopoverContentProps, 'open' | 'onOpenChange' | 'triggerRef'>
 
-interface DatePickerControlProps {
-  size: FieldSize
-  isDisabled?: boolean
-  isReadOnly?: boolean
-  clearable: ResolvedClearable
-  onClear?: () => void
-  icons?: DatePickerIcons
-  dateInputProps?: DateInputProps
-}
-
-function DatePickerControl({
-  size,
-  isDisabled,
-  isReadOnly,
-  clearable,
-  onClear,
-  icons,
-  dateInputProps
-}: DatePickerControlProps) {
-  const state = useContext(DatePickerStateContext)
-  const showClear = clearable.enabled && !isDisabled && !isReadOnly && state?.value != null
-
-  const handleGroupClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (isDisabled || isReadOnly || !state) return
-    const target = event.target as HTMLElement | null
-    if (target?.closest('.pd-date-segment') || target?.closest('button')) return
-
-    if (!state.isOpen) {
-      state.open()
-    }
-  }
-
-  const handleClear = () => {
-    if (!state) return
-    state.setValue(null)
-    onClear?.()
-    clearable.onClear?.()
-  }
-
-  return (
-    <FieldGroup
-      size={size}
-      isDisabled={isDisabled}
-      className="pd-field-group-compact-end pd-field-group-between"
-      onClick={handleGroupClick}
-    >
-      <DateInput {...dateInputProps} />
-      <span className="pd-field-actions">
-        {showClear && (
-          <FieldClearButton
-            clearable={clearable}
-            fallbackIcon={icons?.clear}
-            onPress={handleClear}
-          />
-        )}
-        <FieldButton aria-label="Open calendar">
-          {renderIcon(icons?.calendar, 'calendar', 'pd-field-icon')}
-        </FieldButton>
-      </span>
-    </FieldGroup>
-  )
-}
-
-export interface DatePickerProps<T extends DateValue>
-  extends Omit<AriaDatePickerProps<T>, 'children'>,
-  FieldSharedProps,
-  DisableableProps {
+export interface DatePickerProps<T extends DateValue = DateValue>
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange' | 'children'> {
+  label?: ReactNode
+  description?: ReactNode
+  errorMessage?: ReactNode
+  name?: string
+  value?: T | null
+  defaultValue?: T | null
+  onValueChange?: (value: CalendarDate | null) => void
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  minValue?: DateValue | null
+  maxValue?: DateValue | null
+  isDateUnavailable?: (date: DateValue) => boolean
+  disabled?: boolean
+  readOnly?: boolean
+  required?: boolean
+  invalid?: boolean
+  locale?: string
   size?: FieldSize
   clearable?: ClearableProp
   onClear?: () => void
@@ -136,10 +91,24 @@ export interface DatePickerProps<T extends DateValue>
   children?: ReactNode
 }
 
-export function DatePicker<T extends DateValue>({
+export function DatePicker<T extends DateValue = DateValue>({
   label,
   description,
   errorMessage,
+  name,
+  value,
+  defaultValue = null,
+  onValueChange,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  minValue,
+  maxValue,
+  isDateUnavailable,
+  disabled = false,
+  readOnly = false,
+  invalid = false,
+  locale,
   size = 'md',
   clearable,
   onClear,
@@ -148,41 +117,170 @@ export function DatePicker<T extends DateValue>({
   popoverProps,
   calendarProps,
   className,
+  'aria-label': ariaLabel,
   children,
   ...props
 }: DatePickerProps<T>) {
-  const ariaProps = resolveDisableableProps(props)
+  const baseId = useId()
+  const ids = useMemo(() => createDatePickerIds(baseId), [baseId])
+  const groupRef = useRef<HTMLDivElement>(null)
+  const triggerBtnRef = useRef<HTMLButtonElement>(null)
+
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
+  const isOpenControlled = open !== undefined
+  const isOpen = !disabled && !readOnly && (isOpenControlled ? open : uncontrolledOpen)
+
+  const setOpenState = (next: boolean) => {
+    if ((disabled || readOnly) && next) return
+    if (!isOpenControlled) setUncontrolledOpen(next)
+    onOpenChange?.(next)
+  }
+
+  const controller = useDateFieldController({
+    value,
+    defaultValue,
+    onValueChange,
+    locale,
+    disabled,
+    readOnly,
+    invalid,
+    containerRef: groupRef
+  })
+
   const resolvedClearable = resolveClearable(clearable, false)
+  const showClear = resolvedClearable.enabled && !disabled && !readOnly && controller.currentValue != null
+  const hasError = Boolean(invalid && errorMessage)
+
+  const handleGroupClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (disabled || readOnly) return
+    const target = event.target as HTMLElement | null
+    if (target?.closest('.pd-date-segment') || target?.closest('button')) return
+    if (!isOpen) setOpenState(true)
+  }
+
+  const handleClear = () => {
+    controller.clearAll()
+    onClear?.()
+    resolvedClearable.onClear?.()
+  }
+
+  const groupAria = getDatePickerGroupProps({
+    ids,
+    disabled,
+    invalid,
+    hasLabel: Boolean(label),
+    hasDescription: Boolean(description),
+    hasError,
+    ariaLabel
+  })
+
+  const triggerProps = getDatePickerTriggerProps({
+    ids,
+    open: isOpen,
+    disabled: disabled || readOnly
+  })
 
   return (
-    <AriaDatePicker
-      className={pdClass(className, 'pd-field')}
-      {...ariaProps}
-    >
-      <FieldChrome label={label} description={description} errorMessage={errorMessage}>
+    <DateFieldContext.Provider value={controller.contextValue}>
+      <div
+        className={clsx('pd-field', className)}
+        aria-disabled={disabled ? 'true' : undefined}
+        {...dataAttrs({ invalid: invalid ? true : undefined })}
+        {...props}
+      >
+        {label && (
+          <span id={ids.labelId} className="pd-field-label">
+            {label}
+          </span>
+        )}
+        {name && (
+          <input
+            type="hidden"
+            name={name}
+            value={controller.currentValue ? controller.currentValue.toString() : ''}
+          />
+        )}
+
         {children ?? (
           <>
-            <DatePickerControl
-              size={size}
-              isDisabled={ariaProps.isDisabled}
-              isReadOnly={ariaProps.isReadOnly}
-              clearable={resolvedClearable}
-              onClear={onClear}
-              icons={icons}
-              dateInputProps={dateInputProps}
-            />
+            <div ref={groupRef}>
+              <FieldGroup
+                size={size}
+                disabled={disabled}
+                invalid={invalid}
+                {...groupAria}
+                className="pd-field-group-compact-end pd-field-group-between"
+                onClick={handleGroupClick}
+              >
+                <DateInput {...dateInputProps} />
+                <span className="pd-field-actions">
+                  {showClear && (
+                    <FieldClearButton
+                      clearable={resolvedClearable}
+                      fallbackIcon={icons?.clear}
+                      onClick={handleClear}
+                    />
+                  )}
+                  <Button
+                    ref={triggerBtnRef}
+                    variant="ghost"
+                    color="neutral"
+                    size="xs"
+                    radius="2xs"
+                    icon
+                    className="pd-field-button"
+                    {...triggerProps}
+                    onClick={() => setOpenState(!isOpen)}
+                  >
+                    {renderIcon(icons?.calendar, 'calendar', 'pd-field-icon')}
+                  </Button>
+                </span>
+              </FieldGroup>
+            </div>
 
-            <PopoverContent placement="bottom start" {...popoverProps}>
-              <Dialog className="pd-date-picker-dialog">
-                <Calendar {...calendarProps} />
+            <PopoverContent
+              open={isOpen}
+              onOpenChange={setOpenState}
+              triggerRef={groupRef}
+              placement="bottom-start"
+              {...popoverProps}
+            >
+              <Dialog id={ids.dialogId} aria-label="Calendar" className="pd-date-picker-dialog">
+                <Calendar
+                  value={controller.currentValue}
+                  onValueChange={(nextDate) => {
+                    controller.setCompleteDate(nextDate)
+                    setOpenState(false)
+                    triggerBtnRef.current?.focus()
+                  }}
+                  minValue={minValue}
+                  maxValue={maxValue}
+                  isDateUnavailable={isDateUnavailable}
+                  disabled={disabled}
+                  readOnly={readOnly}
+                  invalid={invalid}
+                  locale={locale}
+                  {...calendarProps}
+                />
               </Dialog>
             </PopoverContent>
           </>
         )}
-      </FieldChrome>
-    </AriaDatePicker>
+
+        {description && (
+          <span id={ids.descriptionId} className="pd-field-description">
+            {description}
+          </span>
+        )}
+        {hasError && (
+          <span id={ids.errorId} role="alert" className="pd-field-error">
+            {errorMessage}
+          </span>
+        )}
+      </div>
+    </DateFieldContext.Provider>
   )
 }
 
 export default DatePicker
-export type { DateValue }
+export type { CalendarDate, DateValue }

@@ -30,10 +30,8 @@ import {
   clampPage,
   formatBadgeContent,
   getPaginationRange,
-  GridLayout,
   ListBox,
   ListBoxItem,
-  ListLayout,
   ModalCloseButton,
   Pagination,
   ResizableTableContainer,
@@ -50,12 +48,10 @@ import {
   TableColumn,
   TableColumnResizer,
   TableHeader,
-  TableLayout,
   TableRow,
   TextField,
   ToggleButton,
-  Virtualizer,
-  WaterfallLayout
+  Virtualizer
 } from '../dist/index.js'
 
 const h = React.createElement
@@ -80,7 +76,8 @@ describe('@pact-design/react component contracts (SSR)', () => {
     const datePickerDisabled = renderToStaticMarkup(
       h(DatePicker, { label: 'Release', disabled: true, defaultValue: parseDate('2026-11-18') })
     )
-    assert.match(datePickerDisabled, /pd-field-group[^>]*data-disabled="true"/)
+    assert.match(datePickerDisabled, /aria-disabled="true"/)
+    assert.match(datePickerDisabled, /<button[^>]*disabled=""/)
 
     const autocompleteDisabled = renderToStaticMarkup(
       h(
@@ -271,17 +268,16 @@ describe('@pact-design/react component contracts (SSR)', () => {
   })
 
   it('resolves Virtualizer layout presets and virtualizes collections', () => {
-    assert.equal(resolveVirtualLayout(), ListLayout)
-    assert.equal(resolveVirtualLayout('list'), ListLayout)
-    assert.equal(resolveVirtualLayout('table'), TableLayout)
-    assert.equal(resolveVirtualLayout('grid'), GridLayout)
-    assert.equal(resolveVirtualLayout('waterfall'), WaterfallLayout)
-    assert.equal(resolveVirtualLayout(GridLayout), GridLayout)
+    assert.equal(resolveVirtualLayout(), 'list')
+    assert.equal(resolveVirtualLayout('list'), 'list')
+    assert.equal(resolveVirtualLayout('table'), 'table')
+    assert.equal(resolveVirtualLayout('grid'), 'grid')
+    assert.equal(resolveVirtualLayout('waterfall'), 'waterfall')
 
     const virtualListHtml = renderToStaticMarkup(
       h(
         Virtualizer,
-        { layout: 'list', layoutOptions: { rowSize: 32 } },
+        { layout: 'list', layoutOptions: { rowHeight: 32 } },
         h(
           ListBox,
           { 'aria-label': 'Virtual items', items: [{ id: '1', name: 'Alpha' }, { id: '2', name: 'Beta' }] },
@@ -463,7 +459,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
     )
     assert.equal((preWrappedResizableHtml.match(/pd-table-container/g) ?? []).length, 1)
 
-    // Shorthand Table scopes cell keys per row (idScope) and forwards dependencies/value
+    // Shorthand Table renders all rows and cells with semantic gridcell/rowheader roles
     const multiRowHtml = renderToStaticMarkup(
       h(Table, {
         'aria-label': 'Scoped cells',
@@ -477,20 +473,21 @@ describe('@pact-design/react component contracts (SSR)', () => {
         ]
       })
     )
-    assert.match(multiRowHtml, /data-key="row-a:name"/)
-    assert.match(multiRowHtml, /data-key="row-b:role"/)
+    assert.match(multiRowHtml, /role="rowheader"[^>]*>Ada</)
+    assert.match(multiRowHtml, /role="gridcell"[^>]*>Lead</)
 
-    // Single selection mode gives the selection column header a stable id and accessible label
+    // Single selection mode with toggle behavior renders visually hidden selection column header label
     const singleSelectHtml = renderToStaticMarkup(
       h(Table, {
         'aria-label': 'Single select',
         selectionMode: 'single',
+        selectionBehavior: 'toggle',
         selectionColumnLabel: 'Select row',
         columns: [{ id: 'name', header: 'Name', isRowHeader: true }],
         items: [{ id: 'r1', name: 'Ada' }]
       })
     )
-    assert.match(singleSelectHtml, /data-key="__pd-selection"/)
+    assert.match(singleSelectHtml, /pd-table-selection-column/)
     assert.match(singleSelectHtml, /pd-table-visually-hidden[^>]*>Select row</)
 
     // Resizable unbordered table does not mark container as bordered, while bordered does

@@ -1,5 +1,4 @@
 import { type ReactNode } from 'react'
-import { type ValidationResult } from 'react-aria-components'
 import {
   resolveClearable as resolveCoreClearable,
   type ClearableOptions as CoreClearableOptions,
@@ -11,6 +10,11 @@ import {
   type SelectionMode
 } from '@pact-design/core/utils'
 import { type IconSlot } from '../icons/types.ts'
+
+export interface FieldValidationResult {
+  isInvalid: boolean
+  validationErrors: string[]
+}
 
 export type { ControlSize, PactColor, PactVariant, SelectionMode }
 
@@ -28,7 +32,7 @@ export function hasSelection(
 export interface FieldSharedProps {
   label?: ReactNode
   description?: ReactNode
-  errorMessage?: ReactNode | ((validation: ValidationResult) => ReactNode)
+  errorMessage?: ReactNode | ((validation: FieldValidationResult) => ReactNode)
 }
 
 /**
