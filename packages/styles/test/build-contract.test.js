@@ -183,8 +183,8 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.match(componentsCss, /\.pd-pagination-button\s*\{[^}]*--pd-component-button-height-sm/)
     assert.doesNotMatch(
       componentsCss,
-      /--_(?:bg|fg|border|height|icon-size|color-|sel-|solid-|subtle-|ghost-|text|focus-color)\b/,
-      'Expected all remaining private CSS variables to be namespaced by component'
+      /--_[a-z0-9-]+/,
+      'Expected zero --_* private CSS variable indirection in components.css'
     )
     assert.doesNotMatch(
       componentsCss,
