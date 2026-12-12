@@ -1352,7 +1352,7 @@ export function BomDashboard() {
         size="md"
         title="料件風險與報價檢視"
         description={selectedPart ? `${selectedPart.refDes} · ${selectedPart.mpn}` : undefined}
-        isOpen={mobileInspectorOpen}
+        open={mobileInspectorOpen}
         onOpenChange={setMobileInspectorOpen}
         contentClassName="p-md"
       >

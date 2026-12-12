@@ -90,7 +90,7 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
   }
 
   return (
-    <ModalContent isOpen={isOpen} onOpenChange={onOpenChange} size="md">
+    <ModalContent open={isOpen} onOpenChange={onOpenChange} size="md">
       <ModalDialog>
         <ModalHeader
           title="新增 BOM 料件"

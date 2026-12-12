@@ -1,51 +1,182 @@
-import { type ReactNode } from 'react'
+import {
+  Children,
+  cloneElement,
+  createContext,
+  isValidElement,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type MouseEvent,
+  type ReactElement,
+  type ReactNode,
+  type Ref
+} from 'react'
 import { clsx } from 'clsx'
 import {
-  Dialog as AriaDialog,
-  type DialogProps as AriaDialogProps,
-  DialogTrigger as AriaDialogTrigger,
-  type DialogTriggerProps as AriaDialogTriggerProps,
-  Heading as AriaHeading,
-  type HeadingProps as AriaHeadingProps
-} from 'react-aria-components'
+  createDialogIds,
+  createOverlayOpenCore,
+  getDialogProps,
+  type DialogIds,
+  type DialogRole,
+  type OverlayOpenCore
+} from '@pact-design/core/dialog'
 import {
+  Button,
+  type ButtonActionProps,
   type ButtonColor,
   type ButtonRadius,
   type ButtonSize,
   type ButtonVariant
 } from '../../components/Button/index.ts'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { RacSlotButton, wrapRacTriggerChildren, type RacSlotButtonProps } from '../racCompat.tsx'
-import { pdClass } from '../style.ts'
+import { useCoreStore } from '../useCoreStore.ts'
 
-export type DialogProps = AriaDialogProps
+export interface OverlayTriggerContextValue {
+  open: boolean
+  setOpen: (nextOpen: boolean) => void
+  close: () => void
+  triggerEl: HTMLElement | null
+  modal: boolean
+}
 
-export function Dialog({ className, children, ...props }: DialogProps) {
+export const OverlayTriggerContext = createContext<OverlayTriggerContextValue | null>(null)
+
+interface DialogContextValue {
+  ids: DialogIds
+  close: () => void
+  setHasTitle: (present: boolean) => void
+  setHasDescription: (present: boolean) => void
+}
+
+const DialogContext = createContext<DialogContextValue | null>(null)
+
+function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {
+  if (!ref) return
+  if (typeof ref === 'function') {
+    ref(value)
+  } else {
+    (ref as { current: T | null }).current = value
+  }
+}
+
+export interface DialogTriggerProps {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  children?: ReactNode
+}
+
+export function DialogTrigger({
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  children
+}: DialogTriggerProps) {
+  const [triggerEl, setTriggerEl] = useState<HTMLElement | null>(null)
+  const coreRef = useRef<OverlayOpenCore | null>(null)
+  if (!coreRef.current) {
+    coreRef.current = createOverlayOpenCore(defaultOpen)
+  }
+  const coreState = useCoreStore(coreRef.current.store)
+  const isControlled = open !== undefined
+  const isOpen = isControlled ? open : coreState.open
+
+  const setOpen = useCallback((nextOpen: boolean) => {
+    if (!isControlled) {
+      coreRef.current?.setOpen(nextOpen)
+    }
+    onOpenChange?.(nextOpen)
+  }, [isControlled, onOpenChange])
+
+  const close = useCallback(() => setOpen(false), [setOpen])
+
+  const nodes = Children.toArray(children)
+  const [rawTrigger, ...rest] = nodes
+  let triggerNode: ReactNode = rawTrigger
+
+  if (isValidElement(rawTrigger)) {
+    const el = rawTrigger as ReactElement<{
+      ref?: Ref<HTMLElement>
+      onClick?: (event: MouseEvent<HTMLElement>) => void
+      'aria-expanded'?: boolean | 'true' | 'false'
+      'aria-haspopup'?: string
+    }>
+
+    triggerNode = cloneElement(el, {
+      ref: (node: HTMLElement | null) => {
+        setTriggerEl(node)
+        assignRef(el.props.ref, node)
+      },
+      'aria-expanded': isOpen,
+      'aria-haspopup': el.props['aria-haspopup'] ?? 'dialog',
+      onClick: (event: MouseEvent<HTMLElement>) => {
+        el.props.onClick?.(event)
+        if (!event.defaultPrevented) {
+          setOpen(!isOpen)
+        }
+      }
+    })
+  }
+
   return (
-    <AriaDialog
-      className={clsx('pd-dialog', className)}
-      {...props}
-    >
-      {children}
-    </AriaDialog>
+    <OverlayTriggerContext.Provider value={{ open: isOpen, setOpen, close, triggerEl, modal: false }}>
+      {triggerNode}
+      {rest}
+    </OverlayTriggerContext.Provider>
   )
 }
 
-export function DialogTrigger({ children, ...props }: AriaDialogTriggerProps) {
+export interface DialogProps extends Omit<HTMLAttributes<HTMLElement>, 'role'> {
+  role?: DialogRole
+  children?: ReactNode
+}
+
+export function Dialog({
+  role = 'dialog',
+  'aria-label': ariaLabel,
+  className,
+  children,
+  ...props
+}: DialogProps) {
+  const baseId = useId()
+  const ids = useMemo(() => createDialogIds(baseId), [baseId])
+  const overlayCtx = useContext(OverlayTriggerContext)
+  const [hasTitle, setHasTitle] = useState(false)
+  const [hasDescription, setHasDescription] = useState(false)
+  const close = useCallback(() => overlayCtx?.close(), [overlayCtx])
+
+  const coreProps = getDialogProps({
+    ids,
+    role,
+    modal: overlayCtx?.modal ?? false,
+    hasTitle,
+    hasDescription,
+    ariaLabel
+  })
+
   return (
-    <AriaDialogTrigger {...props}>
-      {wrapRacTriggerChildren(children, 'pressable')}
-    </AriaDialogTrigger>
+    <DialogContext.Provider value={{ ids, close, setHasTitle, setHasDescription }}>
+      <section
+        {...coreProps}
+        className={clsx('pd-dialog', className)}
+        {...props}
+      >
+        {children}
+      </section>
+    </DialogContext.Provider>
   )
 }
-export type DialogTriggerProps = AriaDialogTriggerProps
 
 export interface DialogIcons {
   close?: IconSlot
 }
 
 export interface DialogCloseButtonProps
-  extends Omit<RacSlotButtonProps, 'variant' | 'color' | 'size' | 'radius' | 'icon'> {
+  extends Omit<ButtonActionProps, 'variant' | 'color' | 'size' | 'radius' | 'icon'> {
   variant?: ButtonVariant
   color?: ButtonColor
   size?: ButtonSize
@@ -63,27 +194,39 @@ export function DialogCloseButton({
   icon = true,
   icons,
   className,
+  onClick,
   children,
   ...props
 }: DialogCloseButtonProps) {
+  const dialogCtx = useContext(DialogContext)
+  const overlayCtx = useContext(OverlayTriggerContext)
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event)
+    if (!event.defaultPrevented) {
+      if (dialogCtx) dialogCtx.close()
+      else overlayCtx?.close()
+    }
+  }
+
   return (
-    <RacSlotButton
-      slot="close"
+    <Button
       variant={variant}
       color={color}
       size={size}
       radius={radius}
       icon={icon}
       aria-label={ariaLabel}
-      className={pdClass(className, 'pd-dialog-close')}
+      className={clsx('pd-dialog-close', className)}
+      onClick={handleClick}
       {...props}
     >
       {children ?? renderIcon(icons?.close, 'close', 'pd-dialog-close-icon')}
-    </RacSlotButton>
+    </Button>
   )
 }
 
-export interface DialogHeaderProps extends Omit<AriaHeadingProps, 'title'> {
+export interface DialogHeaderProps extends Omit<HTMLAttributes<HTMLHeadingElement>, 'title'> {
   title?: ReactNode
   description?: ReactNode
   showCloseButton?: boolean
@@ -101,16 +244,31 @@ export function DialogHeader({
   children,
   ...props
 }: DialogHeaderProps) {
+  const dialogCtx = useContext(DialogContext)
+  const titleId = dialogCtx?.ids.titleId
+  const descriptionId = dialogCtx?.ids.descriptionId
+
+  // Synchronize aria-labelledby/aria-describedby flags on initial render via ref callback
+  const titleRef = useCallback((node: HTMLHeadingElement | null) => {
+    dialogCtx?.setHasTitle(Boolean(node))
+  }, [dialogCtx])
+
+  const descriptionRef = useCallback((node: HTMLParagraphElement | null) => {
+    dialogCtx?.setHasDescription(Boolean(node))
+  }, [dialogCtx])
+
   return (
     <div className={clsx('pd-dialog-header', className)}>
       <div className="pd-dialog-header-content">
         {title && (
-          <AriaHeading slot="title" className="pd-dialog-title" {...props}>
+          <h2 ref={titleRef} id={titleId} className="pd-dialog-title" {...props}>
             {title}
-          </AriaHeading>
+          </h2>
         )}
         {description && (
-          <p className="pd-dialog-description">{description}</p>
+          <p ref={descriptionRef} id={descriptionId} className="pd-dialog-description">
+            {description}
+          </p>
         )}
         {children}
       </div>

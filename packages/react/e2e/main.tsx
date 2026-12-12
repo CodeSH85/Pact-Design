@@ -20,6 +20,7 @@ import {
   RadioGroup,
   SearchField,
   Separator,
+  Sheet,
   Slider,
   Switch,
   Tab,
@@ -28,10 +29,13 @@ import {
   TabPanels,
   Tabs,
   TextField,
+  ToastRegion,
   ToggleButton,
   ToggleButtonGroup,
   Tooltip,
-  TooltipTrigger
+  TooltipTrigger,
+  toast,
+  toastQueue
 } from '@pact-design/react'
 
 function ButtonFixture() {
@@ -344,6 +348,62 @@ function SliderAndTooltipFixture() {
   )
 }
 
+function OverlaysAndToastFixture() {
+  const [sheetOpen, setSheetOpen] = useState(false)
+
+  return (
+    <main style={{ padding: 32 }}>
+      <h1>Overlays and Toast Fixture</h1>
+
+      <Modal
+        trigger={<Button data-testid="nested-modal-trigger">Open Nested Modal</Button>}
+        title="Deployment Settings"
+        description="Configure rollout parameters."
+        footer={<Button data-testid="modal-confirm-btn" color="primary">Confirm</Button>}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <Button data-testid="modal-first-action" variant="subtle">First Action</Button>
+          <Popover trigger={<Button data-testid="nested-popover-trigger">Open Inner Popover</Button>}>
+            <p>Inner popover content</p>
+          </Popover>
+        </div>
+      </Modal>
+
+      <Button data-testid="open-sheet-btn" onClick={() => setSheetOpen(true)}>
+        Open Sheet
+      </Button>
+      <Sheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        position="left"
+        size="sm"
+        title="Navigation Drawer"
+        description="Workspace navigation"
+      >
+        <p>Sheet drawer content</p>
+      </Sheet>
+
+      <Button
+        data-testid="add-info-toast"
+        onClick={() => toast.info('Saved', 'Configuration persisted.', { timeout: 0 })}
+      >
+        Add Info Toast
+      </Button>
+      <Button
+        data-testid="add-danger-toast"
+        onClick={() => toast.danger('Failed', 'Network timeout.', { timeout: 0 })}
+      >
+        Add Danger Toast
+      </Button>
+      <Button data-testid="clear-toasts" onClick={() => toastQueue.clear()}>
+        Clear Toasts
+      </Button>
+
+      <ToastRegion />
+    </main>
+  )
+}
+
 const FIXTURES: Record<string, () => React.JSX.Element> = {
   button: ButtonFixture,
   separator: SeparatorFixture,
@@ -354,7 +414,8 @@ const FIXTURES: Record<string, () => React.JSX.Element> = {
   'overlay-interop': OverlayInteropFixture,
   'selection-controls': SelectionControlsFixture,
   'toggle-tabs': ToggleAndTabsFixture,
-  'slider-tooltip': SliderAndTooltipFixture
+  'slider-tooltip': SliderAndTooltipFixture,
+  'overlays-toast': OverlaysAndToastFixture
 }
 
 function App() {

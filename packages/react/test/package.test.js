@@ -75,7 +75,11 @@ const CORE_POWERED_COMPONENTS = new Set([
   'ToggleButton',
   'Tab',
   'Slider',
-  'Tooltip'
+  'Tooltip',
+  'Popover',
+  'Modal',
+  'Sheet',
+  'Toast'
 ])
 
 const DISABLEABLE_COMPONENTS = [

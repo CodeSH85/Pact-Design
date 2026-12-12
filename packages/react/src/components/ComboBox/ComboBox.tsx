@@ -19,6 +19,7 @@ import {
   RacFieldClearButton as FieldClearButton,
   RacFieldGroup as FieldGroup,
   RacInput as Input,
+  RacPopoverContent as PopoverContent,
   type RacInputProps as InputProps
 } from '../../internal/index.ts'
 import {
@@ -38,7 +39,6 @@ import {
   ListBoxSection,
   type ListBoxItemProps
 } from '../ListBox/index.ts'
-import { PopoverContent } from '../Popover/index.ts'
 
 export type ComboBoxSelectionMode = SelectionMode
 

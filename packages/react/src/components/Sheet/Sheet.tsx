@@ -1,103 +1,168 @@
-import { type ReactNode } from 'react'
+import {
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  type HTMLAttributes,
+  type MouseEvent,
+  type ReactNode
+} from 'react'
+import { createPortal } from 'react-dom'
 import { clsx } from 'clsx'
 import {
-  Sheet as AriaSheet,
-  SheetBackdrop as AriaSheetBackdrop,
-  type SheetBackdropProps as AriaSheetBackdropProps,
-  SheetContent as AriaSheetContent,
-  type SheetContentProps as AriaSheetContentProps,
-  SheetOverlay as AriaSheetOverlay,
-  type SheetOverlayProps as AriaSheetOverlayProps,
-  type SheetProps as AriaSheetProps,
-  SheetTrigger as AriaSheetTrigger,
-  type SheetTriggerProps as AriaSheetTriggerProps
-} from 'react-aria-components'
-import { dataAttrs, pdClass, wrapRacTriggerChildren } from '../../internal/index.ts'
-import { type OverlaySharedProps } from '../../utils/index.ts'
+  bindDismissableLayer,
+  isolateOutsideContent,
+  lockBodyScroll,
+  trapFocus
+} from '@pact-design/core/kernel'
 import {
+  getSheetBackdropStyle,
+  getSheetOverlayLayoutStyle,
+  getSheetPanelProps,
+  type SheetPosition,
+  type SheetSize
+} from '@pact-design/core/sheet'
+import {
+  Dialog,
   DialogBody,
-  type DialogBodyProps,
   DialogCloseButton,
-  type DialogCloseButtonProps,
   DialogFooter,
-  type DialogFooterProps,
   DialogHeader,
+  DialogTrigger,
+  OverlayTriggerContext,
+  type DialogBodyProps,
+  type DialogCloseButtonProps,
+  type DialogFooterProps,
   type DialogHeaderProps,
-  type DialogIcons
+  type DialogIcons,
+  type DialogProps,
+  type DialogTriggerProps
 } from '../../internal/Dialog/index.ts'
 
-export type SheetPosition = 'right' | 'left' | 'end' | 'start' | 'bottom' | 'top' | 'center'
-export type SheetSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
+export type { SheetPosition, SheetSize }
 export type SheetIcons = DialogIcons
+export type SheetTriggerProps = DialogTriggerProps
 
-export function SheetTrigger({ children, ...props }: AriaSheetTriggerProps) {
+export const SheetTrigger = DialogTrigger
+
+export interface SheetBackdropProps extends HTMLAttributes<HTMLDivElement> {}
+
+export function SheetBackdrop({ className, style, ...props }: SheetBackdropProps) {
   return (
-    <AriaSheetTrigger {...props}>
-      {wrapRacTriggerChildren(children, 'pressable')}
-    </AriaSheetTrigger>
-  )
-}
-
-export type SheetBackdropProps = AriaSheetBackdropProps
-
-export function SheetBackdrop({
-  swipeAnimation = 'pd-fade-in',
-  className,
-  ...props
-}: SheetBackdropProps) {
-  return (
-    <AriaSheetBackdrop
-      swipeAnimation={swipeAnimation}
-      className={pdClass(className, 'pd-sheet-backdrop')}
+    <div
+      data-stack-index="0"
+      className={clsx('pd-sheet-backdrop', className)}
+      style={{ ...getSheetBackdropStyle(), ...style }}
+      aria-hidden="true"
       {...props}
     />
   )
 }
 
-export interface SheetOverlayProps extends Omit<AriaSheetOverlayProps, 'children'> {
-  backdropClassName?: AriaSheetBackdropProps['className']
+export interface SheetOverlayProps extends HTMLAttributes<HTMLDivElement> {
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  position?: SheetPosition
+  dismissable?: boolean
+  backdropClassName?: string
   backdropProps?: SheetBackdropProps
-  children?: ReactNode | AriaSheetOverlayProps['children']
+  children?: ReactNode
 }
 
 export function SheetOverlay({
+  open,
+  onOpenChange,
   position = 'right',
-  snapPoints,
+  dismissable = true,
   className,
   backdropClassName,
   backdropProps,
+  style,
   children,
   ...props
 }: SheetOverlayProps) {
-  const defaultBackdropRange = snapPoints?.length
-    ? { start: snapPoints.length - 1 }
-    : undefined
+  const layerId = useId()
+  const overlayCtx = useContext(OverlayTriggerContext)
+  const overlayRef = useRef<HTMLDivElement>(null)
 
-  return (
-    <AriaSheetOverlay
-      position={position}
-      snapPoints={snapPoints}
-      className={pdClass(className, 'pd-sheet-overlay')}
-      {...props}
+  const isOpen = open ?? overlayCtx?.open ?? false
+  const close = () => {
+    onOpenChange?.(false)
+    overlayCtx?.close()
+  }
+
+  useEffect(() => {
+    if (!isOpen) return
+    const panelEl = overlayRef.current?.querySelector<HTMLElement>('.pd-sheet-panel') ?? overlayRef.current
+    // Capture focus before marking background inert, and remove inert before restoring focus
+    const releaseFocus = trapFocus(panelEl)
+    const releaseInert = isolateOutsideContent(overlayRef.current)
+    const unlockScroll = lockBodyScroll()
+    const unbindLayer = bindDismissableLayer({
+      id: layerId,
+      contains: (target) => Boolean(target instanceof Node && panelEl?.contains(target)),
+      onDismiss: (reason) => {
+        if (reason === 'escape' && dismissable) {
+          onOpenChange?.(false)
+          overlayCtx?.close()
+        }
+      }
+    })
+
+    return () => {
+      unbindLayer()
+      unlockScroll()
+      releaseInert()
+      releaseFocus()
+    }
+  }, [isOpen, layerId, dismissable, onOpenChange, overlayCtx])
+
+  if (!isOpen || typeof document === 'undefined') {
+    return null
+  }
+
+  const handleBackdropMouseDown = (event: MouseEvent<HTMLDivElement>) => {
+    backdropProps?.onMouseDown?.(event)
+    if (!event.defaultPrevented && dismissable) {
+      close()
+    }
+  }
+
+  return createPortal(
+    <OverlayTriggerContext.Provider
+      value={{
+        open: isOpen,
+        setOpen: (next) => {
+          onOpenChange?.(next)
+          overlayCtx?.setOpen(next)
+        },
+        close,
+        triggerEl: overlayCtx?.triggerEl ?? null,
+        modal: true
+      }}
     >
-      {(renderProps) => (
-        <>
-          <SheetBackdrop
-            swipeAnimationRange={defaultBackdropRange}
-            {...backdropProps}
-            className={backdropClassName ?? backdropProps?.className}
-          />
-          {typeof children === 'function' ? children(renderProps) : children}
-        </>
-      )}
-    </AriaSheetOverlay>
+      <div
+        ref={overlayRef}
+        className={clsx('pd-sheet-overlay', className)}
+        style={{ ...getSheetOverlayLayoutStyle(position), ...style }}
+        {...props}
+      >
+        <SheetBackdrop
+          {...backdropProps}
+          className={backdropClassName ?? backdropProps?.className}
+          onMouseDown={handleBackdropMouseDown}
+        />
+        {children}
+      </div>
+    </OverlayTriggerContext.Provider>,
+    document.body
   )
 }
 
-export interface SheetPanelProps extends Omit<AriaSheetProps, 'children'> {
+export interface SheetPanelProps extends HTMLAttributes<HTMLDivElement> {
   position?: SheetPosition
   size?: SheetSize
-  children?: ReactNode | AriaSheetProps['children']
+  children?: ReactNode
 }
 
 export function SheetPanel({
@@ -108,29 +173,26 @@ export function SheetPanel({
   ...props
 }: SheetPanelProps) {
   return (
-    <AriaSheet
-      {...dataAttrs({ position, size })}
-      className={pdClass(className, 'pd-sheet-panel')}
+    <div
+      {...getSheetPanelProps({ position, size })}
+      className={clsx('pd-sheet-panel', className)}
       {...props}
     >
       {children}
-    </AriaSheet>
+    </div>
   )
 }
 
-export interface SheetContentProps extends AriaSheetContentProps {
+export interface SheetContentProps extends DialogProps {
   className?: string
   children?: ReactNode
 }
 
 export function SheetContent({ className, children, ...props }: SheetContentProps) {
   return (
-    <AriaSheetContent
-      className={clsx('pd-sheet-content', className)}
-      {...props}
-    >
+    <Dialog className={clsx('pd-sheet-content', className)} {...props}>
       {children}
-    </AriaSheetContent>
+    </Dialog>
   )
 }
 
@@ -158,11 +220,13 @@ export function SheetFooter(props: SheetFooterProps) {
   return <DialogFooter {...props} />
 }
 
-export interface SheetProps
-  extends Omit<AriaSheetTriggerProps, 'children'>,
-  Pick<AriaSheetOverlayProps, 'position' | 'swipeDirection' | 'snapPoints' | 'preventDismissal'>,
-  Pick<AriaSheetProps, 'swipeAnimation' | 'swipeAnimationRange' | 'stackAnimation' | 'overscrollPadding'>,
-  OverlaySharedProps {
+export interface SheetProps extends Omit<DialogTriggerProps, 'children'> {
+  trigger?: ReactNode
+  title?: ReactNode
+  description?: ReactNode
+  footer?: ReactNode
+  position?: SheetPosition
+  dismissable?: boolean
   size?: SheetSize
   icons?: SheetIcons
   overlayClassName?: string
@@ -177,45 +241,28 @@ export function Sheet({
   description,
   footer,
   position = 'right',
-  swipeDirection,
-  snapPoints,
-  preventDismissal,
-  swipeAnimation,
-  swipeAnimationRange,
-  stackAnimation,
-  overscrollPadding,
-  isDismissable = true,
+  dismissable = true,
   size = 'md',
   icons,
   overlayClassName,
   panelClassName,
   contentClassName,
-  isOpen,
+  open,
   defaultOpen,
   onOpenChange,
   children
 }: SheetProps) {
-  const resolvedPreventDismissal = preventDismissal ?? !isDismissable
-  const resolvedPosition = position ?? 'right'
-
   const overlay = (
     <SheetOverlay
-      position={resolvedPosition}
-      swipeDirection={swipeDirection}
-      snapPoints={snapPoints}
-      preventDismissal={resolvedPreventDismissal}
-      isOpen={trigger ? undefined : isOpen}
-      defaultOpen={trigger ? undefined : defaultOpen}
+      position={position}
+      dismissable={dismissable}
+      open={trigger ? undefined : open}
       onOpenChange={trigger ? undefined : onOpenChange}
       className={overlayClassName}
     >
       <SheetPanel
-        position={resolvedPosition}
+        position={position}
         size={size}
-        swipeAnimation={swipeAnimation}
-        swipeAnimationRange={swipeAnimationRange}
-        stackAnimation={stackAnimation}
-        overscrollPadding={overscrollPadding}
         className={panelClassName}
       >
         <SheetContent className={contentClassName}>
@@ -231,29 +278,22 @@ export function Sheet({
 
   if (trigger) {
     return (
-      <AriaSheetTrigger isOpen={isOpen} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+      <SheetTrigger open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
         {trigger}
         {overlay}
-      </AriaSheetTrigger>
+      </SheetTrigger>
     )
   }
 
-  if (isOpen !== undefined || defaultOpen !== undefined) {
+  if (open !== undefined) {
     return overlay
   }
 
   return (
-    <AriaSheetTrigger isOpen={isOpen} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
+    <SheetTrigger open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {children}
-    </AriaSheetTrigger>
+    </SheetTrigger>
   )
 }
 
-export type {
-  AriaSheetBackdropProps as RawSheetBackdropProps,
-  AriaSheetContentProps as RawSheetContentProps,
-  AriaSheetOverlayProps as RawSheetOverlayProps,
-  AriaSheetProps as RawSheetProps,
-  AriaSheetTriggerProps as SheetTriggerProps
-}
 export default Sheet

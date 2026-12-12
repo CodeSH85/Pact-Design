@@ -240,9 +240,8 @@ export function GlobalSearch() {
         />
 
         <PopoverContent
-          isNonModal
           triggerRef={triggerRef}
-          isOpen={shouldShowPopover}
+          open={shouldShowPopover}
           onOpenChange={(open) => {
             if (!open) setIsOpen(false)
           }}
@@ -325,7 +324,7 @@ export function GlobalSearchModalTrigger() {
 
       <ModalContent
         size="md"
-        isOpen={isDialogOpen}
+        open={isDialogOpen}
         onOpenChange={(open) => {
           if (!open) handleClose()
           else setModalOpen(true)
