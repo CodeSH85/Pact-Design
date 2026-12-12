@@ -48,6 +48,18 @@ importers:
         specifier: ^8.72.2
         version: 8.72.2(eslint@10.8.1(jiti@2.7.0))(typescript@6.0.3)
 
+  packages/core:
+    devDependencies:
+      '@pact-design/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+      rolldown:
+        specifier: ^1.2.18
+        version: 1.2.18
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+
   packages/react:
     dependencies:
       '@internationalized/date':

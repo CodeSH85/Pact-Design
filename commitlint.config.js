@@ -38,6 +38,7 @@ export default {
       [
         'tokens',
         'styles',
+        'core',
         'react',
         'vue',
         'site',

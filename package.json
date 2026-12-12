@@ -6,9 +6,10 @@
   "scripts": {
     "prepare": "husky",
     "build": "pnpm build:packages && pnpm --filter pact-site build",
-    "build:packages": "pnpm build:tokens && pnpm build:styles && pnpm build:react",
+    "build:packages": "pnpm build:tokens && pnpm build:styles && pnpm build:core && pnpm build:react",
     "build:tokens": "pnpm --filter @pact-design/tokens build",
     "build:styles": "pnpm --filter @pact-design/styles build",
+    "build:core": "pnpm --filter @pact-design/core build",
     "build:react": "pnpm --filter @pact-design/react build",
     "pretest": "pnpm build:packages",
     "test": "pnpm -r test",
