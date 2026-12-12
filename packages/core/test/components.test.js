@@ -339,6 +339,7 @@ describe('@pact-design/core Wave 1 component cores', () => {
     const sTrigger = getSelectTriggerProps({ ids: sIds, open: true, hasClear: true, hasLabel: true })
     assert.equal(sTrigger['aria-expanded'], 'true')
     assert.equal(sTrigger['aria-controls'], 'sel-listbox')
+    assert.equal(sTrigger['aria-labelledby'], 'sel-label sel-value')
     assert.equal(sTrigger['data-has-clear'], '')
     assert.equal(getSelectValueProps({ isPlaceholder: true })['data-placeholder'], '')
 

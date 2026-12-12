@@ -65,26 +65,17 @@ function CustomSvgIcon({ className }) {
 }
 
 describe('@pact-design/react component contracts (SSR)', () => {
-  it('binds disabled and isDisabled identically across interactive controls', () => {
+  it('binds disabled consistently across core-powered and RAC controls', () => {
     const selectDisabled = renderToStaticMarkup(
       h(
         Select,
-        { label: 'Role', disabled: true, defaultSelectedKey: 'admin' },
+        { label: 'Role', disabled: true, defaultValue: 'admin' },
         h(SelectItem, { id: 'admin' }, 'Admin')
       )
     )
-    const selectIsDisabled = renderToStaticMarkup(
-      h(
-        Select,
-        { label: 'Role', isDisabled: true, defaultSelectedKey: 'admin' },
-        h(SelectItem, { id: 'admin' }, 'Admin')
-      )
-    )
-    assert.match(selectDisabled, /data-disabled="true"/)
+    assert.match(selectDisabled, /aria-disabled="true"/)
     assert.match(selectDisabled, /<button[^>]*disabled=""/)
     assert.doesNotMatch(selectDisabled, /<div[^>]*\sdisabled(?:=|\s|>)/)
-    assert.match(selectIsDisabled, /data-disabled="true"/)
-    assert.match(selectIsDisabled, /<button[^>]*disabled=""/)
 
     const datePickerDisabled = renderToStaticMarkup(
       h(DatePicker, { label: 'Release', disabled: true, defaultValue: parseDate('2026-11-18') })
@@ -98,7 +89,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
         h(AutocompleteItem, { id: 'a' }, 'Alpha')
       )
     )
-    assert.match(autocompleteDisabled, /class="pd-field" data-disabled=""/)
+    assert.match(autocompleteDisabled, /class="pd-field" aria-disabled="true"/)
     assert.match(autocompleteDisabled, /<input[^>]*disabled=""/)
 
     const fileTriggerDisabled = renderToStaticMarkup(
@@ -144,7 +135,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
     const selectClear = renderToStaticMarkup(
       h(
         Select,
-        { label: 'Role', clearable: true, defaultSelectedKey: 'admin' },
+        { label: 'Role', clearable: true, defaultValue: 'admin' },
         h(SelectItem, { id: 'admin' }, 'Admin')
       )
     )
@@ -156,7 +147,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
     const comboClear = renderToStaticMarkup(
       h(
         ComboBox,
-        { label: 'Region', clearable: true, defaultSelectedKey: 'taipei' },
+        { label: 'Region', clearable: true, defaultValue: 'taipei' },
         h(ComboBoxItem, { id: 'taipei' }, 'Taipei')
       )
     )
@@ -256,7 +247,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
     const comboHtml = renderToStaticMarkup(
       h(
         ComboBox,
-        { label: 'Region', clearable: true, defaultSelectedKey: 'taipei' },
+        { label: 'Region', clearable: true, defaultValue: 'taipei' },
         h(ComboBoxItem, { id: 'taipei' }, 'Taipei')
       )
     )
@@ -266,11 +257,11 @@ describe('@pact-design/react component contracts (SSR)', () => {
     const comboDisabledHtml = renderToStaticMarkup(
       h(
         ComboBox,
-        { label: 'Region', disabled: true, defaultSelectedKey: 'taipei' },
+        { label: 'Region', disabled: true, defaultValue: 'taipei' },
         h(ComboBoxItem, { id: 'taipei' }, 'Taipei')
       )
     )
-    assert.match(comboDisabledHtml, /<button[^>]*pd-button pd-field-button[^>]*disabled=""/)
+    assert.match(comboDisabledHtml, /<button[^>]*disabled=""[^>]*pd-button pd-field-button/)
 
     const calendarHtml = renderToStaticMarkup(h(Calendar, { 'aria-label': 'Calendar' }))
     assert.match(calendarHtml, /pd-button pd-calendar-nav-btn/)

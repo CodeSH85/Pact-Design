@@ -2,23 +2,37 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@pact-design/react/styles.css'
 import {
+  Autocomplete,
+  AutocompleteItem,
   Breadcrumb,
   BreadcrumbLink,
   Breadcrumbs,
   Button,
   Checkbox,
   CheckboxGroup,
+  ComboBox,
+  ComboBoxItem,
   Disclosure,
   DisclosureGroup,
   FileTrigger,
   Form,
   FormActions,
   FormSection,
+  ListBox,
+  ListBoxItem,
+  MenuHeader,
+  MenuItem,
+  MenuList,
+  MenuPopover,
+  MenuSection,
+  MenuTrigger,
   Modal,
   Popover,
   Radio,
   RadioGroup,
   SearchField,
+  Select,
+  SelectItem,
   Separator,
   Sheet,
   Slider,
@@ -35,7 +49,8 @@ import {
   Tooltip,
   TooltipTrigger,
   toast,
-  toastQueue
+  toastQueue,
+  useFilter
 } from '@pact-design/react'
 
 function ButtonFixture() {
@@ -404,6 +419,153 @@ function OverlaysAndToastFixture() {
   )
 }
 
+function ListBoxAndMenuFixture() {
+  const [singleVal, setSingleVal] = useState<string[]>([])
+  const [multiVal, setMultiVal] = useState<string[]>(['alpha'])
+  const [lastAction, setLastAction] = useState('')
+  const [sortMode, setSortMode] = useState<string[]>(['name'])
+
+  return (
+    <main style={{ padding: 32 }}>
+      <h1>ListBox and Menu Fixture</h1>
+
+      <ListBox
+        aria-label="Single List"
+        selectionMode="single"
+        value={singleVal}
+        onValueChange={setSingleVal}
+      >
+        <ListBoxItem id="apple">Apple</ListBoxItem>
+        <ListBoxItem id="banana" disabled>Banana</ListBoxItem>
+        <ListBoxItem id="cherry">Cherry</ListBoxItem>
+        <ListBoxItem id="mango">Mango</ListBoxItem>
+      </ListBox>
+      <output data-testid="single-listbox-val">{singleVal.join(',')}</output>
+
+      <ListBox
+        aria-label="Multi List"
+        selectionMode="multiple"
+        value={multiVal}
+        onValueChange={setMultiVal}
+      >
+        <ListBoxItem id="alpha">Alpha</ListBoxItem>
+        <ListBoxItem id="beta">Beta</ListBoxItem>
+        <ListBoxItem id="gamma">Gamma</ListBoxItem>
+      </ListBox>
+      <output data-testid="multi-listbox-val">{multiVal.join(',')}</output>
+
+      <MenuTrigger>
+        <Button data-testid="menu-trigger">Actions Menu</Button>
+        <MenuPopover>
+          <MenuList aria-label="Row Actions" onAction={setLastAction}>
+            <MenuItem id="edit">Edit</MenuItem>
+            <MenuItem id="disabled-item" disabled>Disabled Action</MenuItem>
+            <MenuItem id="delete">Delete</MenuItem>
+          </MenuList>
+        </MenuPopover>
+      </MenuTrigger>
+      <output data-testid="menu-action-val">{lastAction}</output>
+
+      <MenuTrigger>
+        <Button data-testid="sort-menu-trigger">Sort Menu</Button>
+        <MenuPopover>
+          <MenuList
+            aria-label="Sort Options"
+            selectionMode="single"
+            value={sortMode}
+            onValueChange={setSortMode}
+          >
+            <MenuSection>
+              <MenuHeader>Sort By</MenuHeader>
+              <MenuItem id="name">Name</MenuItem>
+              <MenuItem id="date">Date</MenuItem>
+            </MenuSection>
+          </MenuList>
+        </MenuPopover>
+      </MenuTrigger>
+      <output data-testid="menu-sort-val">{sortMode.join(',')}</output>
+    </main>
+  )
+}
+
+function SelectAndComboBoxFixture() {
+  const [framework, setFramework] = useState<string | null>('react')
+  const [regions, setRegions] = useState<string[]>(['us'])
+  const [component, setComponent] = useState<string | null>(null)
+  const [tags, setTags] = useState<string[]>(['ui', 'core'])
+  const [autoAction, setAutoAction] = useState('')
+  const { contains } = useFilter({ sensitivity: 'base' })
+
+  return (
+    <main style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 420 }}>
+      <h1>Select, ComboBox, and Autocomplete Fixture</h1>
+
+      <Select
+        label="Framework"
+        clearable
+        value={framework}
+        onValueChange={setFramework}
+      >
+        <SelectItem id="react">React</SelectItem>
+        <SelectItem id="vue">Vue</SelectItem>
+        <SelectItem id="svelte" disabled>Svelte</SelectItem>
+        <SelectItem id="solid">Solid</SelectItem>
+      </Select>
+      <output data-testid="select-single-val">{framework ?? 'none'}</output>
+
+      <Select
+        label="Regions"
+        selectionMode="multiple"
+        clearable
+        value={regions}
+        onValueChange={setRegions}
+      >
+        <SelectItem id="us">US East</SelectItem>
+        <SelectItem id="eu">EU West</SelectItem>
+        <SelectItem id="ap">AP South</SelectItem>
+      </Select>
+      <output data-testid="select-multi-val">{regions.join(',')}</output>
+
+      <ComboBox
+        label="Component Picker"
+        clearable
+        value={component}
+        onValueChange={setComponent}
+      >
+        <ComboBoxItem id="button">Button</ComboBoxItem>
+        <ComboBoxItem id="checkbox">Checkbox</ComboBoxItem>
+        <ComboBoxItem id="dialog">Dialog</ComboBoxItem>
+      </ComboBox>
+      <output data-testid="combobox-single-val">{component ?? 'none'}</output>
+
+      <ComboBox
+        label="Tags Picker"
+        selectionMode="multiple"
+        value={tags}
+        onValueChange={setTags}
+      >
+        <ComboBoxItem id="ui">UI</ComboBoxItem>
+        <ComboBoxItem id="core">Core</ComboBoxItem>
+        <ComboBoxItem id="tokens">Tokens</ComboBoxItem>
+      </ComboBox>
+      <output data-testid="combobox-multi-val">{tags.join(',')}</output>
+
+      <Autocomplete
+        filter={contains}
+        placeholder="Filter commands..."
+        searchFieldProps={{ 'aria-label': 'Command filter' }}
+        listBoxProps={{ 'aria-label': 'Commands' }}
+        onAction={setAutoAction}
+      >
+        <AutocompleteItem id="deploy">Deploy Production</AutocompleteItem>
+        <AutocompleteItem id="rollback">Rollback Release</AutocompleteItem>
+        <AutocompleteItem id="status">Inspect Status</AutocompleteItem>
+      </Autocomplete>
+      <output data-testid="autocomplete-action">{autoAction}</output>
+    </main>
+  )
+}
+
 const FIXTURES: Record<string, () => React.JSX.Element> = {
   button: ButtonFixture,
   separator: SeparatorFixture,
@@ -415,7 +577,9 @@ const FIXTURES: Record<string, () => React.JSX.Element> = {
   'selection-controls': SelectionControlsFixture,
   'toggle-tabs': ToggleAndTabsFixture,
   'slider-tooltip': SliderAndTooltipFixture,
-  'overlays-toast': OverlaysAndToastFixture
+  'overlays-toast': OverlaysAndToastFixture,
+  'listbox-menu': ListBoxAndMenuFixture,
+  'select-combobox': SelectAndComboBoxFixture
 }
 
 function App() {

@@ -80,6 +80,8 @@ export function TextField({
   onClear,
   icons,
   inputProps,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   className,
   children,
   ...props
@@ -187,6 +189,8 @@ export function TextField({
                 ref={inputRef}
                 placeholder={placeholder}
                 autoComplete={autoComplete}
+                aria-label={ariaLabel}
+                aria-labelledby={ariaLabelledBy}
                 {...inputProps}
               />
               {showClear && (

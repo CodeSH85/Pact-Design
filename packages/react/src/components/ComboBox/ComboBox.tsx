@@ -1,46 +1,53 @@
-import { useContext, useRef, type MouseEvent, type ReactNode } from 'react'
+import {
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode
+} from 'react'
 import { clsx } from 'clsx'
 import {
-  ButtonContext,
-  ComboBox as AriaComboBox,
-  ComboBoxStateContext,
-  ComboBoxValue as AriaComboBoxValue,
-  type ComboBoxProps as AriaComboBoxProps,
-  type ComboBoxValueProps as AriaComboBoxValueProps,
-  type Key,
-  type ListBoxProps as AriaListBoxProps,
-  type PopoverProps as AriaPopoverProps
-} from 'react-aria-components'
+  createComboBoxIds,
+  getComboBoxInputProps,
+  type ComboBoxMenuTrigger,
+  type ComboBoxSelectionMode
+} from '@pact-design/core/combobox'
+import {
+  createStringFilter,
+  findFirstEnabledIndex,
+  findLastEnabledIndex,
+  findNextEnabledIndex,
+  toggleCollectionSelection
+} from '@pact-design/core/kernel'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import {
-  pdClass,
-  RacFieldButton as FieldButton,
-  RacFieldChrome as FieldChrome,
-  RacFieldClearButton as FieldClearButton,
-  RacFieldGroup as FieldGroup,
-  RacInput as Input,
-  RacPopoverContent as PopoverContent,
-  type RacInputProps as InputProps
+  dataAttrs,
+  extractCollectionItems,
+  FieldClearButton,
+  resolveCollectionNodes
 } from '../../internal/index.ts'
+import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
 import {
-  hasSelection,
-  resolveClearable,
-  resolveDisableableProps,
-  type ClearableProp,
-  type DisableableProps,
-  type FieldSharedProps,
-  type ResolvedClearable,
-  type SelectionMode
-} from '../../utils/index.ts'
-import { type FieldSize } from '../Field/index.ts'
+  FieldButton,
+  FieldGroup,
+  type FieldSize,
+  type InputProps
+} from '../Field/index.ts'
 import {
+  buildListBoxOptionId,
   ListBox,
   ListBoxItem,
   ListBoxSection,
-  type ListBoxItemProps
+  type ListBoxItemProps,
+  type ListBoxProps
 } from '../ListBox/index.ts'
+import { PopoverContent, type PopoverContentProps } from '../Popover/index.ts'
 
-export type ComboBoxSelectionMode = SelectionMode
+export type { ComboBoxMenuTrigger, ComboBoxSelectionMode }
 
 export interface ComboBoxIcons {
   chevron?: IconSlot
@@ -53,17 +60,25 @@ export type ComboBoxItemProps = ListBoxItemProps
 export function ComboBoxItem(props: ComboBoxItemProps) {
   return <ListBoxItem {...props} />
 }
+ComboBoxItem.__pactCollectionItem = true
 
 export const ComboBoxSection = ListBoxSection
-export const ComboBoxValue = AriaComboBoxValue
-export type ComboBoxValueProps<T extends object = object> = AriaComboBoxValueProps<T>
 
-export type ComboBoxPopoverProps = AriaPopoverProps
+export interface ComboBoxValueProps extends HTMLAttributes<HTMLSpanElement> {
+  children?: ReactNode
+}
 
-export function ComboBoxPopover({ className, children, ...props }: ComboBoxPopoverProps) {
+export function ComboBoxValue({ className, children, ...props }: ComboBoxValueProps) {
+  return <span className={className} {...props}>{children}</span>
+}
+
+export type ComboBoxPopoverProps = PopoverContentProps
+
+export function ComboBoxPopover({ className, sameWidth = true, children, ...props }: ComboBoxPopoverProps) {
   return (
     <PopoverContent
-      className={pdClass(className, 'pd-popover-trigger-width')}
+      sameWidth={sameWidth}
+      className={clsx('pd-popover-trigger-width', className)}
       {...props}
     >
       {children}
@@ -71,136 +86,46 @@ export function ComboBoxPopover({ className, children, ...props }: ComboBoxPopov
   )
 }
 
-export function ComboBoxListBox<T extends object>({ children, ...props }: AriaListBoxProps<T>) {
+export function ComboBoxListBox<T extends object>({ children, ...props }: ListBoxProps<T>) {
   return <ListBox {...props}>{children}</ListBox>
 }
 
-interface ComboBoxControlProps {
-  size: FieldSize
-  placeholder?: string
-  selectionMode?: ComboBoxSelectionMode
-  isDisabled?: boolean
-  isReadOnly?: boolean
-  clearable: ResolvedClearable
-  onClear?: () => void
-  icons?: ComboBoxIcons
-  inputProps?: InputProps
-}
+type ComboBoxValueType<M extends ComboBoxSelectionMode> = M extends 'multiple' ? string[] : string | null
 
-function ComboBoxControl({
-  size,
-  placeholder,
-  selectionMode = 'single',
-  isDisabled,
-  isReadOnly,
-  clearable,
-  onClear,
-  icons,
-  inputProps
-}: ComboBoxControlProps) {
-  const state = useContext(ComboBoxStateContext)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const isMultiple = selectionMode === 'multiple'
-
-  const selectedItems = state?.selectedItems ?? []
-  const hasValue = hasSelection(state) || Boolean(state?.inputValue)
-  const showClear = clearable.enabled && !isDisabled && !isReadOnly && hasValue
-
-  const handleGroupClick = (event: MouseEvent<HTMLDivElement>) => {
-    if (isDisabled || isReadOnly) return
-    const target = event.target as HTMLElement | null
-    if (target?.closest('button')) return
-
-    inputRef.current?.focus()
-    if (state && !state.isOpen) {
-      state.open(null, 'manual')
-    }
-  }
-
-  const handleRemoveTag = (key: Key) => {
-    if (!state || isDisabled || isReadOnly) return
-    const current = Array.isArray(state.value) ? state.value : []
-    state.setValue(current.filter((itemKey) => itemKey !== key))
-    inputRef.current?.focus()
-  }
-
-  const handleClear = () => {
-    if (!state) return
-    state.setValue(isMultiple ? [] : null)
-    state.setInputValue('')
-    onClear?.()
-    clearable.onClear?.()
-    inputRef.current?.focus()
-  }
-
-  return (
-    <FieldGroup
-      size={size}
-      className={clsx(
-        'pd-field-group-compact-end',
-        isMultiple && 'pd-field-group-multiline'
-      )}
-      onClick={handleGroupClick}
-    >
-      {isMultiple ? (
-        <div className="pd-combobox-tags">
-          {selectedItems.map((item) => (
-            <span key={String(item.key)} className="pd-combobox-tag">
-              <span className="pd-combobox-tag-label">{item.textValue}</span>
-              {!isDisabled && !isReadOnly && (
-                <ButtonContext.Provider value={null}>
-                  <FieldButton
-                    slot={null}
-                    className="pd-combobox-tag-remove"
-                    aria-label={`Remove ${item.textValue}`}
-                    onPress={() => handleRemoveTag(item.key)}
-                  >
-                    {renderIcon(icons?.removeTag ?? icons?.clear, 'clear', 'pd-combobox-tag-remove-icon')}
-                  </FieldButton>
-                </ButtonContext.Provider>
-              )}
-            </span>
-          ))}
-          <Input
-            ref={inputRef}
-            placeholder={selectedItems.length === 0 ? placeholder : undefined}
-            {...inputProps}
-          />
-        </div>
-      ) : (
-        <Input ref={inputRef} placeholder={placeholder} {...inputProps} />
-      )}
-
-      <span className="pd-field-actions">
-        {showClear && (
-          <FieldClearButton
-            clearable={clearable}
-            fallbackIcon={icons?.clear}
-            onPress={handleClear}
-          />
-        )}
-        <FieldButton>
-          {renderIcon(icons?.chevron, 'chevronDown', 'pd-field-icon')}
-        </FieldButton>
-      </span>
-    </FieldGroup>
-  )
+function toKeyArray(val: string | string[] | null | undefined): string[] {
+  if (val == null) return []
+  return Array.isArray(val) ? val : [val]
 }
 
 export interface ComboBoxProps<
   T extends object = object,
   M extends ComboBoxSelectionMode = 'single'
-> extends Omit<AriaComboBoxProps<T, M>, 'children'>,
-  FieldSharedProps,
-  DisableableProps {
-  size?: FieldSize
+> extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange' | 'children'> {
+  label?: ReactNode
+  description?: ReactNode
+  errorMessage?: ReactNode
+  name?: string
   placeholder?: string
+  size?: FieldSize
+  selectionMode?: M
+  value?: ComboBoxValueType<M>
+  defaultValue?: ComboBoxValueType<M>
+  onValueChange?: (value: ComboBoxValueType<M>) => void
+  inputValue?: string
+  defaultInputValue?: string
+  onInputValueChange?: (value: string) => void
+  menuTrigger?: ComboBoxMenuTrigger
+  disabled?: boolean
+  readOnly?: boolean
+  required?: boolean
+  invalid?: boolean
   clearable?: ClearableProp
   onClear?: () => void
   icons?: ComboBoxIcons
   inputProps?: InputProps
-  popoverProps?: ComboBoxPopoverProps
-  listBoxProps?: AriaListBoxProps<T>
+  popoverProps?: Omit<ComboBoxPopoverProps, 'open' | 'onOpenChange' | 'triggerRef'>
+  listBoxProps?: Omit<ListBoxProps<T>, 'items' | 'children' | 'value' | 'onValueChange'>
+  items?: Iterable<T>
   children: ReactNode | ((item: T) => ReactNode)
 }
 
@@ -211,9 +136,21 @@ export function ComboBox<
   label,
   description,
   errorMessage,
+  name,
   placeholder,
   size = 'md',
+  selectionMode = 'single' as M,
+  value,
+  defaultValue,
+  onValueChange,
+  inputValue,
+  defaultInputValue,
+  onInputValueChange,
   menuTrigger = 'focus',
+  disabled = false,
+  readOnly = false,
+  required = false,
+  invalid = false,
   clearable,
   onClear,
   icons,
@@ -225,43 +162,341 @@ export function ComboBox<
   items,
   ...props
 }: ComboBoxProps<T, M>) {
-  const ariaProps = resolveDisableableProps(props)
+  const baseId = useId()
+  const ids = useMemo(() => createComboBoxIds(baseId), [baseId])
+  const groupRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const isMultiple = selectionMode === 'multiple'
+
+  const renderedChildren = resolveCollectionNodes(items, children)
+  const allItems = useMemo(() => extractCollectionItems(renderedChildren), [renderedChildren])
+
+  const [uncontrolledKeys, setUncontrolledKeys] = useState<string[]>(() => toKeyArray(defaultValue))
+  const isValueControlled = value !== undefined
+  const selectedKeys = isValueControlled ? toKeyArray(value) : uncontrolledKeys
+
+  const initialText = defaultInputValue
+    ?? (!isMultiple && selectedKeys[0]
+      ? allItems.find((item) => item.id === selectedKeys[0])?.textValue ?? ''
+      : '')
+
+  const [uncontrolledInput, setUncontrolledInput] = useState(initialText)
+  const isInputControlled = inputValue !== undefined
+  const currentInput = isInputControlled ? inputValue : uncontrolledInput
+
+  const [isOpen, setIsOpen] = useState(false)
+  const [activeKey, setActiveKey] = useState<string | null>(null)
+  const [isFiltering, setIsFiltering] = useState(false)
+
+  const filter = useMemo(() => createStringFilter({ sensitivity: 'base' }), [])
+  const filterMatch = useMemo(() => {
+    if (!isFiltering || currentInput.trim().length === 0) return undefined
+    return (text: string) => filter.contains(text, currentInput)
+  }, [isFiltering, currentInput, filter])
+
+  const visibleItems = useMemo(
+    () => (filterMatch ? allItems.filter((item) => filterMatch(item.textValue)) : allItems),
+    [allItems, filterMatch]
+  )
+
+  const selectedItems = useMemo(
+    () => allItems.filter((item) => selectedKeys.includes(item.id)),
+    [allItems, selectedKeys]
+  )
+
+  const setInput = (nextText: string) => {
+    if (!isInputControlled) setUncontrolledInput(nextText)
+    onInputValueChange?.(nextText)
+  }
+
+  const commitKeys = (nextKeys: string[]) => {
+    if (!isValueControlled) setUncontrolledKeys(nextKeys)
+    const payload = (isMultiple ? nextKeys : (nextKeys[0] ?? null)) as ComboBoxValueType<M>
+    onValueChange?.(payload)
+  }
+
+  const selectItem = (itemId: string) => {
+    if (disabled || readOnly) return
+    const nextKeys = toggleCollectionSelection({
+      current: selectedKeys,
+      id: itemId,
+      selectionMode
+    })
+    commitKeys(nextKeys)
+
+    if (isMultiple) {
+      setInput('')
+      setIsFiltering(false)
+      inputRef.current?.focus()
+    } else {
+      const matched = allItems.find((i) => i.id === nextKeys[0])
+      setInput(matched ? matched.textValue : '')
+      setIsFiltering(false)
+      setIsOpen(false)
+    }
+  }
+
   const resolvedClearable = resolveClearable(clearable, false)
+  const hasValue = selectedKeys.length > 0 || currentInput.length > 0
+  const showClear = resolvedClearable.enabled && !disabled && !readOnly && hasValue
+  const hasError = Boolean(invalid && errorMessage)
+
+  const handleGroupClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (disabled || readOnly) return
+    const target = event.target as HTMLElement | null
+    if (target?.closest('button')) return
+    inputRef.current?.focus()
+    if (!isOpen && menuTrigger !== 'manual') {
+      setIsFiltering(false)
+      setIsOpen(true)
+    }
+  }
+
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const nextText = event.target.value
+    setInput(nextText)
+    setIsFiltering(true)
+    if (!isOpen && !disabled && !readOnly) {
+      setIsOpen(true)
+    }
+    const nextVisible = nextText.trim()
+      ? allItems.filter((i) => filter.contains(i.textValue, nextText))
+      : allItems
+    const firstEnabled = findFirstEnabledIndex(nextVisible)
+    setActiveKey(firstEnabled >= 0 ? nextVisible[firstEnabled].id : null)
+    inputProps?.onChange?.(event)
+  }
+
+  const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    inputProps?.onKeyDown?.(event)
+    if (event.defaultPrevented || disabled || readOnly || event.nativeEvent.isComposing) return
+
+    const currentIdx = activeKey !== null
+      ? visibleItems.findIndex((i) => i.id === activeKey)
+      : -1
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      if (!isOpen) {
+        setIsOpen(true)
+        const first = findFirstEnabledIndex(visibleItems)
+        setActiveKey(first >= 0 ? visibleItems[first].id : null)
+      } else {
+        const nextIdx = findNextEnabledIndex(visibleItems, currentIdx, 1)
+        if (nextIdx >= 0) setActiveKey(visibleItems[nextIdx].id)
+      }
+      return
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      if (!isOpen) {
+        setIsOpen(true)
+        const last = findLastEnabledIndex(visibleItems)
+        setActiveKey(last >= 0 ? visibleItems[last].id : null)
+      } else {
+        const nextIdx = findNextEnabledIndex(visibleItems, currentIdx, -1)
+        if (nextIdx >= 0) setActiveKey(visibleItems[nextIdx].id)
+      }
+      return
+    }
+    if (event.key === 'Enter' && isOpen && activeKey !== null) {
+      const activeItem = visibleItems.find((i) => i.id === activeKey)
+      if (activeItem && !activeItem.disabled) {
+        event.preventDefault()
+        selectItem(activeItem.id)
+      }
+      return
+    }
+    if (event.key === 'Escape' && isOpen) {
+      event.preventDefault()
+      setIsOpen(false)
+      return
+    }
+    if (event.key === 'Backspace' && isMultiple && currentInput === '' && selectedKeys.length > 0) {
+      commitKeys(selectedKeys.slice(0, -1))
+    }
+  }
+
+  const handleClear = () => {
+    commitKeys([])
+    setInput('')
+    setIsFiltering(false)
+    onClear?.()
+    resolvedClearable.onClear?.()
+    inputRef.current?.focus()
+  }
+
+  const activeDescendantId = isOpen && activeKey !== null
+    ? buildListBoxOptionId(ids.listboxId, activeKey)
+    : undefined
+
+  const coreInputProps = getComboBoxInputProps({
+    ids,
+    open: isOpen,
+    activeDescendantId,
+    disabled,
+    readOnly,
+    required,
+    invalid,
+    hasDescription: Boolean(description),
+    hasError,
+    externalDescribedBy: inputProps?.['aria-describedby']
+  })
 
   return (
-    <AriaComboBox<T, M>
-      className={pdClass(className, 'pd-field')}
-      menuTrigger={menuTrigger}
-      items={items}
-      {...ariaProps}
+    <div
+      className={clsx('pd-field', className)}
+      aria-disabled={disabled ? 'true' : undefined}
+      {...dataAttrs({ invalid: invalid ? true : undefined })}
+      {...props}
     >
-      <FieldChrome
-        label={label}
-        description={description}
-        errorMessage={errorMessage}
-        afterError={(
-          <ComboBoxPopover {...popoverProps}>
-            <ComboBoxListBox {...listBoxProps}>
-              {typeof children === 'function'
-                ? children
-                : (children as ReactNode)}
-            </ComboBoxListBox>
-          </ComboBoxPopover>
-        )}
-      >
-        <ComboBoxControl
-          size={size}
-          placeholder={placeholder}
-          selectionMode={ariaProps.selectionMode}
-          isDisabled={ariaProps.isDisabled}
-          isReadOnly={ariaProps.isReadOnly}
-          clearable={resolvedClearable}
-          onClear={onClear}
-          icons={icons}
-          inputProps={inputProps}
+      {label && (
+        <label id={ids.labelId} htmlFor={ids.inputId} className="pd-field-label">
+          {label}
+        </label>
+      )}
+
+      {name && (
+        <input
+          type="hidden"
+          name={name}
+          value={isMultiple ? selectedKeys.join(',') : (selectedKeys[0] ?? '')}
         />
-      </FieldChrome>
-    </AriaComboBox>
+      )}
+
+      <div ref={groupRef}>
+        <FieldGroup
+          size={size}
+          disabled={disabled}
+          invalid={invalid}
+          className={clsx(
+            'pd-field-group-compact-end',
+            isMultiple && 'pd-field-group-multiline'
+          )}
+          onClick={handleGroupClick}
+        >
+          {isMultiple ? (
+            <div className="pd-combobox-tags">
+              {selectedItems.map((item) => (
+                <span key={item.id} className="pd-combobox-tag">
+                  <span className="pd-combobox-tag-label">{item.textValue}</span>
+                  {!disabled && !readOnly && (
+                    <FieldButton
+                      className="pd-combobox-tag-remove"
+                      aria-label={`Remove ${item.textValue}`}
+                      onClick={() => {
+                        commitKeys(selectedKeys.filter((k) => k !== item.id))
+                        inputRef.current?.focus()
+                      }}
+                    >
+                      {renderIcon(icons?.removeTag ?? icons?.clear, 'clear', 'pd-combobox-tag-remove-icon')}
+                    </FieldButton>
+                  )}
+                </span>
+              ))}
+              <input
+                ref={inputRef}
+                {...inputProps}
+                {...coreInputProps}
+                value={currentInput}
+                placeholder={selectedItems.length === 0 ? placeholder : undefined}
+                className={clsx('pd-reset', 'pd-field-input', inputProps?.className)}
+                onChange={handleInputChange}
+                onKeyDown={handleInputKeyDown}
+                onFocus={(event) => {
+                  inputProps?.onFocus?.(event)
+                  if (menuTrigger === 'focus' && !disabled && !readOnly) {
+                    setIsFiltering(false)
+                    setIsOpen(true)
+                  }
+                }}
+              />
+            </div>
+          ) : (
+            <input
+              ref={inputRef}
+              {...inputProps}
+              {...coreInputProps}
+              value={currentInput}
+              placeholder={placeholder}
+              className={clsx('pd-reset', 'pd-field-input', inputProps?.className)}
+              onChange={handleInputChange}
+              onKeyDown={handleInputKeyDown}
+              onFocus={(event) => {
+                inputProps?.onFocus?.(event)
+                if (menuTrigger === 'focus' && !disabled && !readOnly) {
+                  setIsFiltering(false)
+                  setIsOpen(true)
+                }
+              }}
+            />
+          )}
+
+          <span className="pd-field-actions">
+            {showClear && (
+              <FieldClearButton
+                clearable={resolvedClearable}
+                fallbackIcon={icons?.clear}
+                onClick={handleClear}
+              />
+            )}
+            <FieldButton
+              disabled={disabled || readOnly}
+              aria-label="Toggle options"
+              tabIndex={-1}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => {
+                if (disabled || readOnly) return
+                setIsFiltering(false)
+                setIsOpen((prev) => !prev)
+                inputRef.current?.focus()
+              }}
+            >
+              {renderIcon(icons?.chevron, 'chevronDown', 'pd-field-icon')}
+            </FieldButton>
+          </span>
+        </FieldGroup>
+      </div>
+
+      {description && (
+        <span id={ids.descriptionId} className="pd-field-description">
+          {description}
+        </span>
+      )}
+      {hasError && (
+        <span id={ids.errorId} role="alert" className="pd-field-error">
+          {errorMessage}
+        </span>
+      )}
+
+      <ComboBoxPopover
+        open={isOpen}
+        onOpenChange={setIsOpen}
+        triggerRef={groupRef}
+        {...popoverProps}
+      >
+        <ListBox
+          id={ids.listboxId}
+          selectionMode={selectionMode}
+          value={selectedKeys}
+          activeKey={activeKey}
+          onActiveKeyChange={setActiveKey}
+          virtualFocus
+          filterMatch={filterMatch}
+          onValueChange={(nextKeys) => {
+            const changedId = nextKeys.find((k) => !selectedKeys.includes(k))
+              ?? selectedKeys.find((k) => !nextKeys.includes(k))
+            if (changedId) {
+              selectItem(changedId)
+            }
+          }}
+          aria-labelledby={label ? ids.labelId : undefined}
+          {...listBoxProps}
+        >
+          {renderedChildren}
+        </ListBox>
+      </ComboBoxPopover>
+    </div>
   )
 }
 

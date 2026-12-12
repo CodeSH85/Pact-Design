@@ -695,9 +695,10 @@ export function BomDashboard() {
             <Select
               aria-label="選擇 BOM 版本"
               size="xs"
-              selectedKey={revisionId}
-              onSelectionChange={(k) => {
-                const next = String(k) as BomRevisionId
+              value={revisionId}
+              onValueChange={(k) => {
+                if (!k) return
+                const next = k as BomRevisionId
                 setRevisionId(next)
                 const targetRev = BOM_REVISIONS.find((r) => r.id === next)
                 if (targetRev) {
@@ -952,9 +953,10 @@ export function BomDashboard() {
                 <Select
                   aria-label="篩選子系統"
                   size="xs"
-                  selectedKey={subsystem}
-                  onSelectionChange={(k) => {
-                    const next = String(k) as SubsystemId
+                  value={subsystem}
+                  onValueChange={(k) => {
+                    if (!k) return
+                    const next = k as SubsystemId
                     setSubsystem(next)
                     setTreeSelectedId(next)
                     setPage(1)
@@ -972,9 +974,10 @@ export function BomDashboard() {
                 <Select
                   aria-label="篩選生命週期"
                   size="xs"
-                  selectedKey={lifecycleFilter}
-                  onSelectionChange={(k) => {
-                    setLifecycleFilter(String(k) as 'all' | LifecycleStatus)
+                  value={lifecycleFilter}
+                  onValueChange={(k) => {
+                    if (!k) return
+                    setLifecycleFilter(k as 'all' | LifecycleStatus)
                     setPage(1)
                   }}
                   className="w-[7rem]"
@@ -989,9 +992,10 @@ export function BomDashboard() {
                 <Select
                   aria-label="篩選供應風險"
                   size="xs"
-                  selectedKey={riskFilter}
-                  onSelectionChange={(k) => {
-                    setRiskFilter(String(k) as 'all' | RiskLevel)
+                  value={riskFilter}
+                  onValueChange={(k) => {
+                    if (!k) return
+                    setRiskFilter(k as 'all' | RiskLevel)
                     setPage(1)
                   }}
                   className="w-[6.5rem]"

@@ -40,6 +40,7 @@ export interface PopoverContentProps extends HTMLAttributes<HTMLDivElement> {
   placement?: PopoverPlacement | 'top start' | 'top end' | 'bottom start' | 'bottom end' | 'left top' | 'left bottom' | 'right top' | 'right bottom' | 'start' | 'end'
   offset?: number
   crossOffset?: number
+  sameWidth?: boolean
   showArrow?: boolean
   triggerRef?: { current: HTMLElement | null }
   children?: ReactNode
@@ -51,6 +52,7 @@ export function PopoverContent({
   placement = 'bottom',
   offset = 6,
   crossOffset = 0,
+  sameWidth = false,
   showArrow = false,
   triggerRef,
   className,
@@ -79,15 +81,18 @@ export function PopoverContent({
       placement: normalizedPlacement,
       offset,
       crossOffset,
+      sameWidth,
       strategy: 'fixed',
       onPlacementChange: (_p, side) => setResolvedSide(side)
     })
-  }, [isOpen, anchorEl, normalizedPlacement, offset, crossOffset])
+  }, [isOpen, anchorEl, normalizedPlacement, offset, crossOffset, sameWidth])
 
   useEffect(() => {
     if (!isOpen) return
     const floatingEl = floatingRef.current
-    const previouslyFocused = document.activeElement
+    const active = document.activeElement
+    const previouslyFocused = active && !floatingEl?.contains(active) ? active : anchorEl
+    let dismissedByOutsidePointer = false
     const unbind = bindDismissableLayer({
       id: layerId,
       contains: (target) => {
@@ -97,7 +102,8 @@ export function PopoverContent({
           anchorEl?.contains(target)
         )
       },
-      onDismiss: () => {
+      onDismiss: (reason) => {
+        dismissedByOutsidePointer = reason === 'pointer-outside'
         onOpenChange?.(false)
         overlayCtx?.close()
       }
@@ -105,7 +111,10 @@ export function PopoverContent({
 
     return () => {
       unbind()
-      if (floatingEl?.contains(document.activeElement)) {
+      if (
+        !dismissedByOutsidePointer &&
+        (!document.activeElement || document.activeElement === document.body || floatingEl?.contains(document.activeElement))
+      ) {
         restoreFocus(previouslyFocused)
       }
     }
@@ -118,7 +127,8 @@ export function PopoverContent({
   const contentProps = getPopoverContentProps({ side: resolvedSide })
   const floatingStyle = getFloatingContainerStyle({
     placement: normalizedPlacement,
-    strategy: 'fixed'
+    strategy: 'fixed',
+    sameWidth
   })
 
   return createPortal(

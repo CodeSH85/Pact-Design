@@ -121,8 +121,10 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
             <Select
               label="所屬子系統"
               size="sm"
-              selectedKey={subsystem}
-              onSelectionChange={(k) => setSubsystem(String(k) as Exclude<SubsystemId, 'all'>)}
+              value={subsystem}
+              onValueChange={(k) => {
+                if (k) setSubsystem(k as Exclude<SubsystemId, 'all'>)
+              }}
             >
               {SUBSYSTEM_NODES.map((node) => (
                 <SelectItem key={node.id} id={node.id}>
@@ -153,8 +155,10 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
             <Select
               label="生命週期狀態"
               size="sm"
-              selectedKey={lifecycle}
-              onSelectionChange={(k) => setLifecycle(String(k) as LifecycleStatus)}
+              value={lifecycle}
+              onValueChange={(k) => {
+                if (k) setLifecycle(k as LifecycleStatus)
+              }}
             >
               <SelectItem id="active">量產中 (Active)</SelectItem>
               <SelectItem id="nrnd">不建議新設計 (NRND)</SelectItem>
