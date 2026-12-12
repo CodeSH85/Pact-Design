@@ -111,7 +111,20 @@ export default defineConfig([
     }
   },
   {
-    files: ['packages/*/scripts/**/*.{js,mjs,cjs}'],
+    files: [
+      'packages/core/**/*.{js,mjs,cjs,ts,mts,cts}'
+    ],
+    languageOptions: {
+      globals: {
+        ...globals.browser
+      }
+    }
+  },
+  {
+    files: [
+      'packages/*/scripts/**/*.{js,mjs,cjs,ts,mts,cts}',
+      'packages/*/test/**/*.{js,mjs,cjs,ts,mts,cts}'
+    ],
     languageOptions: {
       globals: {
         ...globals.node
