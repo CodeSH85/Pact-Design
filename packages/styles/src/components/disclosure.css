@@ -45,20 +45,20 @@
     justify-content: flex-start;
   }
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     background-color: var(--pd-component-disclosure-trigger-bg-hover);
   }
 
-  &:where(:active, [data-pressed]) {
+  &:active {
     background-color: var(--pd-component-disclosure-trigger-bg-active);
   }
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:focus-visible {
     outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
     outline-offset: var(--pd-system-border-focus-offset-inset);
   }
 
-  &:where(:disabled, [data-disabled]) {
+  &:where(:disabled, [aria-disabled="true"]) {
     background-color: transparent;
     border-color: transparent;
     color: var(--pd-component-disclosure-trigger-text-disabled);

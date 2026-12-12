@@ -60,7 +60,7 @@
     }
   }
 
-  &:where([data-disabled]) {
+  &:where([aria-disabled="true"], :has(input:disabled)) {
     background-color: var(--pd-system-color-bg-disabled);
     border-color: var(--pd-system-color-border-disabled);
     cursor: not-allowed;
@@ -90,10 +90,10 @@
   border-radius: var(--pd-system-radius-full);
   background-color: var(--pd-system-color-border-primary-strong);
   pointer-events: none;
+}
 
-  &:where([data-disabled]) {
-    background-color: var(--pd-system-color-fg-disabled);
-  }
+.pd-slider:where([aria-disabled="true"], :has(input:disabled)) .pd-slider-fill {
+  background-color: var(--pd-system-color-fg-disabled);
 }
 
 .pd-slider-thumb {
@@ -117,7 +117,7 @@
     left: 50%;
   }
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     scale: 1.08;
     border-color: var(--pd-system-color-fg-primary-strong);
   }
@@ -128,12 +128,12 @@
     border-color: var(--pd-system-color-fg-primary-stronger);
   }
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:where(:focus-visible, :has(input:focus-visible)) {
     outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
     outline-offset: var(--pd-system-border-focus-offset);
   }
 
-  &:where([data-disabled]) {
+  &:where([aria-disabled="true"], :has(input:disabled)) {
     background-color: var(--pd-system-color-bg-disabled);
     border-color: var(--pd-system-color-fg-disabled);
     cursor: not-allowed;
@@ -147,7 +147,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pd-slider-thumb:where(:hover, [data-hovered], [data-dragging]) {
+  .pd-slider-thumb:where(:hover, [data-dragging]) {
     scale: 1;
   }
 }
@@ -156,7 +156,7 @@
   .pd-slider-track {
     border-color: ButtonText;
 
-    &:where([data-disabled]) {
+    &:where([aria-disabled="true"], :has(input:disabled)) {
       border-color: GrayText;
     }
   }
@@ -164,10 +164,10 @@
   .pd-slider-fill {
     forced-color-adjust: none;
     background-color: Highlight;
+  }
 
-    &:where([data-disabled]) {
-      background-color: GrayText;
-    }
+  .pd-slider:where([aria-disabled="true"], :has(input:disabled)) .pd-slider-fill {
+    background-color: GrayText;
   }
 
   .pd-slider-thumb {
@@ -175,7 +175,7 @@
     background-color: Canvas;
     border-color: Highlight;
 
-    &:where([data-disabled]) {
+    &:where([aria-disabled="true"], :has(input:disabled)) {
       border-color: GrayText;
     }
   }

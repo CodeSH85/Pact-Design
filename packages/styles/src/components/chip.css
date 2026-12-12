@@ -134,7 +134,7 @@
   }
 
   /* Disabled state */
-  &:where([data-disabled]) {
+  &:where([aria-disabled="true"]) {
     background-color: var(--pd-system-color-bg-disabled);
     color: var(--pd-system-color-fg-disabled);
     border-color: var(--pd-system-color-border-disabled);
@@ -177,15 +177,15 @@
   padding: 0;
   color: currentColor;
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     background-color: var(--_chip-close-hover);
   }
 
-  &:where(:active, [data-pressed]) {
+  &:active {
     background-color: var(--_chip-close-active);
   }
 
-  &:where(:disabled, [data-disabled]) {
+  &:where(:disabled, [aria-disabled="true"]) {
     background-color: transparent;
     border-color: transparent;
     color: currentColor;

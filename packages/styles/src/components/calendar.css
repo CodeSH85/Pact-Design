@@ -23,12 +23,12 @@
 .pd-calendar-nav-btn {
   color: var(--pd-system-color-fg-muted);
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     color: var(--pd-system-color-fg);
     background-color: var(--pd-system-color-bg-subtle-hover);
   }
 
-  &:where(:disabled, [data-disabled]) {
+  &:where(:disabled, [aria-disabled="true"]) {
     background-color: transparent;
     border-color: transparent;
     color: var(--pd-system-color-fg-disabled);
@@ -71,11 +71,11 @@
   transition-property: color, background-color, border-color;
   transition-duration: var(--pd-system-motion-duration-fast);
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     background-color: var(--pd-system-color-bg-subtle-hover);
   }
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:focus-visible {
     outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
     outline-offset: var(--pd-system-border-focus-offset);
   }
@@ -85,15 +85,16 @@
     border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border-strong);
   }
 
-  &:where([data-selected]) {
+  &:where([aria-selected="true"]),
+  :where(td[aria-selected="true"]) > & {
     background-color: var(--pd-system-color-bg-primary-solid);
     color: var(--pd-system-color-fg-on-solid);
 
-    &:where(:hover, [data-hovered]) {
+    &:hover {
       background-color: var(--pd-system-color-bg-primary-solid-hover);
     }
 
-    &:where([data-invalid]) {
+    &:where([aria-invalid="true"], [data-invalid]) {
       background-color: var(--pd-system-color-bg-danger-solid);
       color: var(--pd-system-color-fg-on-solid);
     }
@@ -104,7 +105,7 @@
     pointer-events: none;
   }
 
-  &:where([data-disabled]) {
+  &:where([aria-disabled="true"]) {
     color: var(--pd-system-color-fg-disabled);
     cursor: not-allowed;
     pointer-events: none;
@@ -138,11 +139,11 @@
     color: var(--pd-component-field-text-placeholder);
   }
 
-  &:where([data-focused]) {
+  &:where(:focus, [data-focused]) {
     background-color: var(--pd-system-color-bg-primary-solid);
     color: var(--pd-system-color-fg-on-solid);
 
-    &:where([data-invalid]) {
+    &:where([aria-invalid="true"], [data-invalid]) {
       background-color: var(--pd-system-color-bg-danger-solid);
       color: var(--pd-system-color-fg-on-solid);
     }
@@ -154,8 +155,9 @@
 }
 
 @media (forced-colors: active) {
-  .pd-calendar-cell:where([data-selected]),
-  .pd-date-segment:where([data-focused]) {
+  .pd-calendar-cell:where([aria-selected="true"]),
+  :where(td[aria-selected="true"]) > .pd-calendar-cell,
+  .pd-date-segment:where(:focus, [data-focused]) {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
@@ -165,7 +167,7 @@
     border-color: CanvasText;
   }
 
-  .pd-calendar-cell:where([data-disabled], [data-unavailable], [data-outside-month]) {
+  .pd-calendar-cell:where([aria-disabled="true"], [data-unavailable], [data-outside-month]) {
     color: GrayText;
   }
 }

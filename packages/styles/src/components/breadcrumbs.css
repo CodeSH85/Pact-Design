@@ -42,12 +42,12 @@
   transition-property: color;
   transition-duration: var(--pd-system-motion-duration-fast);
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     color: var(--pd-system-color-fg);
     text-decoration: underline;
   }
 
-  &:where([data-current]) {
+  &:where([aria-current="page"]) {
     color: var(--pd-system-color-fg);
     font-weight: var(--pd-system-font-weight-medium);
     text-decoration: none;
@@ -55,12 +55,12 @@
     pointer-events: none;
   }
 
-  &:where([data-disabled]) {
+  &:where([aria-disabled="true"]) {
     color: var(--pd-system-color-fg-disabled);
     cursor: not-allowed;
   }
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:focus-visible {
     outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
     outline-offset: var(--pd-system-border-focus-offset);
   }

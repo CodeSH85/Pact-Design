@@ -186,6 +186,58 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
       /--_(?:bg|fg|border|height|icon-size|color-|sel-|solid-|subtle-|ghost-|text|focus-color)\b/,
       'Expected all remaining private CSS variables to be namespaced by component'
     )
+    assert.doesNotMatch(
+      componentsCss,
+      /\[data-(?:hovered|pressed|focus-visible|focus-within|disabled|selected|indeterminate|expanded|current|open)\b/,
+      'Expected standard CSS pseudo-classes and WAI-ARIA attributes instead of framework-specific data-* state mirrors'
+    )
+    const ALLOWED_DATA_ATTRS = new Set([
+      'data-active',
+      'data-align',
+      'data-allows-sorting',
+      'data-bordered',
+      'data-closable',
+      'data-color',
+      'data-dot',
+      'data-dragging',
+      'data-emphasis',
+      'data-empty',
+      'data-entering',
+      'data-even',
+      'data-exiting',
+      'data-focused',
+      'data-gap',
+      'data-grouped',
+      'data-has-clear',
+      'data-icon',
+      'data-icon-position',
+      'data-indent',
+      'data-invalid',
+      'data-invisible',
+      'data-orientation',
+      'data-outside-month',
+      'data-overlap',
+      'data-placeholder',
+      'data-placement',
+      'data-position',
+      'data-radius',
+      'data-resizing',
+      'data-rotate',
+      'data-size',
+      'data-sort-direction',
+      'data-stack-index',
+      'data-sticky-header',
+      'data-striped',
+      'data-surface',
+      'data-today',
+      'data-truncate',
+      'data-unavailable',
+      'data-variant',
+      'data-virtual'
+    ])
+    const unknownDataAttrs = [...new Set([...componentsCss.matchAll(/\[(data-[a-z0-9-]+)/g)].map((m) => m[1]))]
+      .filter((attr) => !ALLOWED_DATA_ATTRS.has(attr))
+    assert.deepEqual(unknownDataAttrs, [], `Unexpected non-contract data-* selectors in components.css: ${unknownDataAttrs.join(', ')}`)
     assert.match(componentsCss, /@media\s*\(forced-colors:\s*active\)/)
     assert.match(componentsCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/)
     assert.doesNotMatch(componentsCss, /@custom-media/, 'Expected Lightning CSS to compile away all @custom-media rules')

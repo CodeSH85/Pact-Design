@@ -23,17 +23,17 @@
   }
 }
 
-:where(.pd-switch[data-focus-visible]) .pd-switch-track {
+:where(.pd-switch:has(input:focus-visible)) .pd-switch-track {
   outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-component-switch-track-border-focus);
   outline-offset: var(--pd-system-border-focus-offset);
 }
 
-:where(.pd-switch[data-selected]) .pd-switch-track {
+:where(.pd-switch:has(input:checked)) .pd-switch-track {
   background-color: var(--pd-component-switch-track-bg-checked);
   border-color: var(--pd-component-switch-track-border-checked);
 }
 
-:where(.pd-switch[data-disabled]) .pd-switch-track {
+:where(.pd-switch:has(input:disabled)) .pd-switch-track {
   background-color: var(--pd-component-switch-track-bg-disabled);
   border-color: var(--pd-component-switch-track-border-disabled);
   cursor: not-allowed;
@@ -60,11 +60,11 @@
   }
 }
 
-:where(.pd-switch[data-selected]) .pd-switch-thumb:where([data-size="sm"]) {
+:where(.pd-switch:has(input:checked)) .pd-switch-thumb:where([data-size="sm"]) {
   transform: translateX(calc(var(--pd-component-switch-thumb-translate-sm) * var(--pd-dir, 1)));
 }
 
-:where(.pd-switch[data-selected]) .pd-switch-thumb:where([data-size="md"], :not([data-size])) {
+:where(.pd-switch:has(input:checked)) .pd-switch-thumb:where([data-size="md"], :not([data-size])) {
   transform: translateX(calc(var(--pd-component-switch-thumb-translate-md) * var(--pd-dir, 1)));
 }
 
@@ -73,13 +73,13 @@
     border-color: ButtonText;
   }
 
-  :where(.pd-switch[data-selected]) .pd-switch-track {
+  :where(.pd-switch:has(input:checked)) .pd-switch-track {
     forced-color-adjust: none;
     background-color: Highlight;
     border-color: Highlight;
   }
 
-  :where(.pd-switch[data-disabled]) .pd-switch-track {
+  :where(.pd-switch:has(input:disabled)) .pd-switch-track {
     forced-color-adjust: none;
     background-color: Canvas;
     border-color: GrayText;
@@ -90,11 +90,11 @@
     background-color: ButtonText;
   }
 
-  :where(.pd-switch[data-selected]) .pd-switch-thumb {
+  :where(.pd-switch:has(input:checked)) .pd-switch-thumb {
     background-color: HighlightText;
   }
 
-  :where(.pd-switch[data-disabled]) .pd-switch-thumb {
+  :where(.pd-switch:has(input:disabled)) .pd-switch-thumb {
     background-color: GrayText;
   }
 }

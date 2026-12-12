@@ -38,11 +38,11 @@
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     border-color: var(--pd-component-field-border-hover);
   }
 
-  &:where([data-focused], [data-focus-within], :focus-visible, [data-focus-visible]) {
+  &:where(:focus-within, :focus-visible) {
     border-color: var(--pd-component-field-border-focus);
     box-shadow: var(--pd-component-field-shadow-focus);
 
@@ -52,20 +52,20 @@
     }
   }
 
-  &:where([data-invalid]) {
+  &:where([aria-invalid="true"], [data-invalid], :has([aria-invalid="true"])) {
     border-color: var(--pd-component-field-border-invalid);
 
-    &:where(:hover, [data-hovered]) {
+    &:hover {
       border-color: var(--pd-component-field-border-invalid-hover);
     }
 
-    &:where([data-focused], [data-focus-within], :focus-visible, [data-focus-visible]) {
+    &:where(:focus-within, :focus-visible) {
       border-color: var(--pd-component-field-border-invalid-focus);
       box-shadow: var(--pd-component-field-shadow-invalid-focus);
     }
   }
 
-  &:where([data-disabled]) {
+  &:where(:disabled, [aria-disabled="true"], :has(:disabled, [aria-disabled="true"])) {
     background-color: var(--pd-component-field-bg-disabled);
     border-color: var(--pd-component-field-border-disabled);
     color: var(--pd-component-field-text-disabled);
@@ -214,11 +214,11 @@
     height: var(--pd-system-size-icon-sm);
   }
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     color: var(--pd-component-field-text);
   }
 
-  &:where(:disabled, [data-disabled]) {
+  &:where(:disabled, [aria-disabled="true"]) {
     background-color: transparent;
     border-color: transparent;
     color: var(--pd-component-field-text-disabled);
@@ -313,7 +313,7 @@
     height: var(--pd-system-size-icon-xs);
   }
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     color: var(--pd-component-field-text);
     background-color: var(--pd-system-color-bg-muted-hover);
   }
@@ -325,7 +325,7 @@
   flex-shrink: 0;
 }
 
-:where(.pd-field[data-disabled]) .pd-field-group {
+:where(.pd-field[aria-disabled="true"]) .pd-field-group {
   background-color: var(--pd-component-field-bg-disabled);
   border-color: var(--pd-component-field-border-disabled);
   color: var(--pd-component-field-text-disabled);
@@ -365,7 +365,7 @@
   .pd-combobox-tag-remove {
     color: ButtonText;
 
-    &:where(:disabled, [data-disabled]) {
+    &:where(:disabled, [aria-disabled="true"]) {
       color: GrayText;
     }
   }

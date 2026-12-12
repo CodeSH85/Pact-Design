@@ -22,10 +22,10 @@
   min-width: var(--pd-component-button-height-sm);
   font-variant-numeric: tabular-nums;
 
-  &:where([data-current]) {
+  &:where([aria-current="page"]) {
     cursor: default;
 
-    &:where(:not(:disabled, [data-disabled])):where(:hover, [data-hovered], :active, [data-pressed]) {
+    &:where(:not(:disabled, [aria-disabled="true"])):where(:hover, :active) {
       background-color: var(--pd-system-color-bg-primary-solid);
     }
   }
@@ -120,13 +120,13 @@
   }
 }
 
-.pd-pagination:where([data-disabled]) .pd-pagination-compact-status,
-.pd-pagination:where([data-disabled]) .pd-pagination-ellipsis {
+.pd-pagination:where([aria-disabled="true"], :has(.pd-pagination-button:disabled)) .pd-pagination-compact-status,
+.pd-pagination:where([aria-disabled="true"], :has(.pd-pagination-button:disabled)) .pd-pagination-ellipsis {
   color: var(--pd-system-color-fg-disabled);
 }
 
 @media (forced-colors: active) {
-  .pd-pagination-button:where([data-current]) {
+  .pd-pagination-button:where([aria-current="page"]) {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
