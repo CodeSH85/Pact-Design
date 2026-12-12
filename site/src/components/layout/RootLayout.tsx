@@ -237,9 +237,9 @@ export function RootLayout() {
                 <MenuList
                   aria-label="主題模式"
                   selectionMode="single"
-                  selectedKeys={new Set([themePreference])}
-                  onSelectionChange={(keys) => {
-                    const next = [...keys][0]
+                  value={[themePreference]}
+                  onValueChange={(keys) => {
+                    const next = keys[0]
                     if (next === 'light' || next === 'dark' || next === 'system') {
                       setThemePreference(next)
                     }

@@ -79,7 +79,12 @@ const CORE_POWERED_COMPONENTS = new Set([
   'Popover',
   'Modal',
   'Sheet',
-  'Toast'
+  'Toast',
+  'ListBox',
+  'Menu',
+  'Select',
+  'ComboBox',
+  'Autocomplete'
 ])
 
 const DISABLEABLE_COMPONENTS = [

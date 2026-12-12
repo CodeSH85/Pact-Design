@@ -216,7 +216,7 @@ export function GlobalSearch() {
     <div ref={triggerRef} className="hidden md:block w-56 lg:w-72 shrink-0">
       <Autocomplete
         inputValue={query}
-        onInputChange={handleInputChange}
+        onInputValueChange={handleInputChange}
         filter={() => true}
       >
         <AutocompleteSearchField
@@ -338,7 +338,7 @@ export function GlobalSearchModalTrigger() {
         >
           <Autocomplete
             inputValue={query}
-            onInputChange={setQuery}
+            onInputValueChange={setQuery}
             filter={() => true}
           >
             <div className="flex items-center gap-xs p-sm border-b border-default shrink-0">

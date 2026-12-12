@@ -445,8 +445,10 @@ function ClusterConfigCard() {
             <Select
               label="Primary region"
               size="sm"
-              selectedKey={region}
-              onSelectionChange={(key) => setRegion(String(key))}
+              value={region}
+              onValueChange={(key) => {
+                if (key) setRegion(key)
+              }}
             >
               <SelectItem id="us-east-1">us-east-1 (N. Virginia)</SelectItem>
               <SelectItem id="eu-west-1">eu-west-1 (Ireland)</SelectItem>

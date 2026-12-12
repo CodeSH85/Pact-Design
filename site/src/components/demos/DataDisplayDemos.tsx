@@ -277,12 +277,10 @@ export function VirtualizerListDemo() {
           surface="bordered"
           selectionMode="single"
           disallowEmptySelection
-          selectedKeys={[selected]}
-          onSelectionChange={(keys) => {
-            if (keys !== 'all') {
-              const first = keys.values().next().value
-              if (first !== undefined) setSelected(first)
-            }
+          value={[String(selected)]}
+          onValueChange={(keys) => {
+            const first = keys[0]
+            if (first !== undefined) setSelected(first)
           }}
           items={items}
         >

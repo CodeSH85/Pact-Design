@@ -303,9 +303,9 @@ export function TokenPreviewer() {
           <Select
             size="sm"
             aria-label="篩選 Token 類型"
-            selectedKey={effectiveFilter}
-            onSelectionChange={(key) => {
-              if (key !== null) handleFilterChange(String(key))
+            value={effectiveFilter}
+            onValueChange={(key) => {
+              if (key !== null) handleFilterChange(key)
             }}
             className="w-full sm:w-56 shrink-0"
           >

@@ -793,9 +793,10 @@ export function ComponentPlayground() {
             label="Default Region"
             description="Select application deployment region"
             items={cities}
-            selectedKey={selectedCity}
-            onSelectionChange={(key) => {
-              setSelectedCity(String(key))
+            value={selectedCity}
+            onValueChange={(key) => {
+              if (!key) return
+              setSelectedCity(key)
               setLastAction(`ComboBox: ${key}`)
             }}
           >
@@ -899,9 +900,10 @@ export function ComponentPlayground() {
           <Select
             label="Assigned Role"
             description="Choose access level for collaborator"
-            selectedKey={selectedRole}
-            onSelectionChange={(key) => {
-              setSelectedRole(String(key))
+            value={selectedRole}
+            onValueChange={(key) => {
+              if (!key) return
+              setSelectedRole(key)
               setLastAction(`Select: ${key}`)
             }}
           >
@@ -1182,13 +1184,11 @@ export function ComponentPlayground() {
               aria-label="Virtualized playground list"
               surface="bordered"
               selectionMode="single"
-              defaultSelectedKeys={['v-item-1']}
-              onSelectionChange={(keys) => {
-                if (keys !== 'all') {
-                  const first = keys.values().next().value
-                  if (first !== undefined) {
-                    setLastAction(`Virtualizer ListBox: ${String(first)}`)
-                  }
+              defaultValue={['v-item-1']}
+              onValueChange={(keys) => {
+                const first = keys[0]
+                if (first !== undefined) {
+                  setLastAction(`Virtualizer ListBox: ${first}`)
                 }
               }}
               items={virtualListItems}

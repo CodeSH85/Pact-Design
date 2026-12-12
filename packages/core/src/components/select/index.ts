@@ -6,16 +6,18 @@ export type SelectSelectionMode = SelectionMode
 export interface SelectIds {
   triggerId: string
   labelId: string
+  valueId: string
   descriptionId: string
   errorId: string
   listboxId: string
 }
 
 export function createSelectIds(baseId: string): SelectIds {
-  const parts = buildPartIds(baseId, ['trigger', 'label', 'description', 'error', 'listbox'] as const)
+  const parts = buildPartIds(baseId, ['trigger', 'label', 'value', 'description', 'error', 'listbox'] as const)
   return {
     triggerId: parts.trigger,
     labelId: parts.label,
+    valueId: parts.value,
     descriptionId: parts.description,
     errorId: parts.error,
     listboxId: parts.listbox
@@ -40,7 +42,9 @@ export function getSelectTriggerProps(options: {
     'aria-expanded': options.open ? ('true' as const) : ('false' as const),
     'aria-controls': options.open ? options.ids.listboxId : undefined,
     'aria-label': options.ariaLabel,
-    'aria-labelledby': !options.ariaLabel && options.hasLabel ? options.ids.labelId : undefined,
+    'aria-labelledby': !options.ariaLabel && options.hasLabel
+      ? mergeAriaIds(options.ids.labelId, options.ids.valueId)
+      : undefined,
     'aria-describedby': mergeAriaIds(
       options.hasError ? options.ids.errorId : undefined,
       options.hasDescription ? options.ids.descriptionId : undefined

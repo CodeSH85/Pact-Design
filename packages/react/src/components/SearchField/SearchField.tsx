@@ -75,6 +75,8 @@ export function SearchField({
   clearable,
   icons,
   inputProps,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   className,
   ...props
 }: SearchFieldProps) {
@@ -197,6 +199,8 @@ export function SearchField({
             <Input
               ref={inputRef}
               placeholder={placeholder}
+              aria-label={ariaLabel}
+              aria-labelledby={ariaLabelledBy}
               {...inputProps}
             />
             {resolvedClearable.enabled && !disabled && !readOnly && (

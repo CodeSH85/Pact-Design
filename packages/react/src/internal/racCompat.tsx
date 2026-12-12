@@ -1,4 +1,4 @@
-import { Children, forwardRef, isValidElement, type DOMAttributes, type ReactElement, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { clsx } from 'clsx'
 import {
   Button as AriaButton,
@@ -6,24 +6,18 @@ import {
   Checkbox as AriaCheckbox,
   Dialog as AriaDialog,
   FieldError as AriaFieldError,
-  Focusable as AriaFocusable,
   Group as AriaGroup,
-  Input as AriaInput,
   Label as AriaLabel,
   OverlayArrow as AriaOverlayArrow,
   Popover as AriaPopover,
-  Pressable as AriaPressable,
-  SearchField as AriaSearchField,
   Text as AriaText,
   type ButtonProps as AriaButtonProps,
   type CheckboxProps as AriaCheckboxProps,
   type DialogProps as AriaDialogProps,
   type FieldErrorProps as AriaFieldErrorProps,
   type GroupProps as AriaGroupProps,
-  type InputProps as AriaInputProps,
   type LabelProps as AriaLabelProps,
   type PopoverProps as AriaPopoverProps,
-  type SearchFieldProps as AriaSearchFieldProps,
   type TextProps as AriaTextProps
 } from 'react-aria-components'
 import { dataAttrs } from '@pact-design/core/kernel'
@@ -36,17 +30,15 @@ import {
 import { type FieldSize } from '@pact-design/core/field'
 import { renderIcon, type IconSlot } from '../icons/index.ts'
 import {
-  resolveClearable,
   resolveDisableableProps,
   resolveDisabled,
-  type ClearableProp,
   type DisableableProps,
   type FieldSharedProps,
   type ResolvedClearable
 } from '../utils/index.ts'
 import { pdClass } from './style.ts'
 
-// Temporary compatibility bridge for unmigrated Wave 2-5 React Aria containers
+// Temporary compatibility bridge for unmigrated Wave 5 React Aria containers
 // that bind child controls via React Aria context slots (deleted after Wave 5).
 
 export interface RacSlotButtonProps
@@ -162,22 +154,6 @@ export function RacFieldGroup({ size = 'md', className, children, ...props }: Ra
   )
 }
 
-export interface RacInputProps extends AriaInputProps, DisableableProps {}
-
-export const RacInput = forwardRef<HTMLInputElement, RacInputProps>(function RacInput(
-  { disabled, isDisabled, className, ...props },
-  ref
-) {
-  return (
-    <AriaInput
-      ref={ref}
-      disabled={resolveDisabled({ disabled, isDisabled })}
-      className={pdClass(className, 'pd-reset', 'pd-field-input')}
-      {...props}
-    />
-  )
-})
-
 export interface RacFieldChromeProps extends FieldSharedProps {
   children: ReactNode
   afterError?: ReactNode
@@ -232,32 +208,6 @@ export function RacFieldClearButton({
       {button}
     </ButtonContext.Provider>
   ) : button
-}
-
-export interface RacSearchFieldProps
-  extends Omit<AriaSearchFieldProps, 'children'>,
-  FieldSharedProps,
-  DisableableProps {
-  size?: FieldSize
-  placeholder?: string
-  clearable?: ClearableProp
-  icons?: { search?: IconSlot; clear?: IconSlot }
-}
-
-export function wrapRacTriggerChildren(
-  children: ReactNode,
-  mode: 'pressable' | 'focusable'
-): ReactNode {
-  const nodes = Children.toArray(children)
-  if (nodes.length === 0) return children
-  const [first, ...rest] = nodes
-  if (!isValidElement(first)) return children
-  const Wrapper = mode === 'pressable' ? AriaPressable : AriaFocusable
-  const triggerElement = first as ReactElement<DOMAttributes<HTMLElement>, string>
-  return [
-    <Wrapper key="__rac-trigger">{triggerElement}</Wrapper>,
-    ...rest
-  ]
 }
 
 export function RacSelectionCheckbox({ className, ...props }: AriaCheckboxProps) {
@@ -318,52 +268,5 @@ export function RacDialog({ className, children, ...props }: AriaDialogProps) {
     <AriaDialog className={clsx('pd-dialog', className)} {...props}>
       {children}
     </AriaDialog>
-  )
-}
-
-export function RacSearchField({
-  label,
-  description,
-  errorMessage,
-  placeholder = 'Search...',
-  size = 'md',
-  clearable,
-  icons,
-  onClear,
-  className,
-  ...props
-}: RacSearchFieldProps) {
-  const ariaProps = resolveDisableableProps(props)
-  const resolvedClearable = resolveClearable(clearable, true)
-
-  const handleClear = () => {
-    onClear?.()
-    resolvedClearable.onClear?.()
-  }
-
-  return (
-    <AriaSearchField
-      className={pdClass(className, 'pd-field', 'pd-search-field')}
-      onClear={handleClear}
-      {...ariaProps}
-    >
-      <RacFieldChrome label={label} description={description} errorMessage={errorMessage}>
-        <RacFieldGroup
-          size={size}
-          className={clsx(resolvedClearable.enabled && 'pd-field-group-compact-end')}
-        >
-          {renderIcon(icons?.search, 'search', 'pd-search-field-icon')}
-          <RacInput placeholder={placeholder} />
-          {resolvedClearable.enabled && (
-            <RacFieldClearButton
-              clearable={resolvedClearable}
-              fallbackIcon={icons?.clear}
-              className="pd-search-field-clear"
-              isolated={false}
-            />
-          )}
-        </RacFieldGroup>
-      </RacFieldChrome>
-    </AriaSearchField>
   )
 }

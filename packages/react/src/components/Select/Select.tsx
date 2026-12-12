@@ -1,49 +1,54 @@
-import { useContext, type ReactNode } from 'react'
 import {
-  Select as AriaSelect,
-  SelectStateContext,
-  SelectValue as AriaSelectValue
-} from 'react-aria-components'
-import type {
-  HeaderProps as AriaHeaderProps,
-  ListBoxProps as AriaListBoxProps,
-  ListBoxSectionProps as AriaListBoxSectionProps,
-  PopoverProps as AriaPopoverProps,
-  SelectProps as AriaSelectProps,
-  SelectValueProps as AriaSelectValueProps
-} from 'react-aria-components'
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode
+} from 'react'
+import { clsx } from 'clsx'
+import {
+  findFirstEnabledIndex,
+  toggleCollectionSelection
+} from '@pact-design/core/kernel'
+import {
+  createSelectIds,
+  getSelectTriggerProps,
+  getSelectValueProps,
+  type SelectSelectionMode
+} from '@pact-design/core/select'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import {
   dataAttrs,
-  pdClass,
-  RacFieldChrome as FieldChrome,
-  RacFieldClearButton as FieldClearButton,
-  RacPopoverContent as PopoverContent,
-  RacSlotButton,
-  type RacSlotButtonProps
+  extractCollectionItems,
+  FieldClearButton,
+  resolveCollectionNodes,
+  type ExtractedCollectionItem
 } from '../../internal/index.ts'
 import {
-  hasSelection,
   resolveClearable,
-  resolveDisableableProps,
-  type ClearableProp,
-  type DisableableProps,
-  type FieldSharedProps,
-  type ResolvedClearable,
-  type SelectionMode
+  type ClearableProp
 } from '../../utils/index.ts'
+import { Button, type ButtonActionProps } from '../Button/index.ts'
 import { type FieldSize } from '../Field/index.ts'
 import {
+  buildListBoxOptionId,
   ListBox,
   ListBoxHeader,
   ListBoxItem,
   ListBoxSection,
   ListBoxSeparator,
-  type ListBoxItemProps
+  type ListBoxHeaderProps,
+  type ListBoxItemProps,
+  type ListBoxProps,
+  type ListBoxSectionProps
 } from '../ListBox/index.ts'
+import { PopoverContent, type PopoverContentProps } from '../Popover/index.ts'
 import { type SeparatorProps } from '../Separator/index.ts'
 
-export type SelectSelectionMode = SelectionMode
+export type { SelectSelectionMode }
 
 export interface SelectIcons {
   chevron?: IconSlot
@@ -51,10 +56,9 @@ export interface SelectIcons {
 }
 
 export interface SelectTriggerProps
-  extends Omit<RacSlotButtonProps, 'variant' | 'size' | 'radius' | 'icon' | 'children'>,
-  DisableableProps {
+  extends Omit<ButtonActionProps, 'variant' | 'size' | 'radius' | 'icon' | 'children'> {
   size?: FieldSize
-  children?: RacSlotButtonProps['children']
+  children?: ReactNode
 }
 
 export function SelectTrigger({
@@ -64,26 +68,32 @@ export function SelectTrigger({
   ...props
 }: SelectTriggerProps) {
   return (
-    <RacSlotButton
+    <Button
       variant="ghost"
       color="neutral"
       size={size}
-      className={pdClass(className, 'pd-field-group', 'pd-field-group-compact-end', 'pd-select-trigger')}
+      className={clsx('pd-field-group', 'pd-field-group-compact-end', 'pd-select-trigger', className)}
       {...props}
     >
       {children}
-    </RacSlotButton>
+    </Button>
   )
 }
 
-export type SelectValueProps<T extends object = object> = AriaSelectValueProps<T>
+export interface SelectValueProps extends HTMLAttributes<HTMLSpanElement> {
+  isPlaceholder?: boolean
+  children?: ReactNode
+}
 
-export function SelectValue<T extends object = object>({ className, ...props }: SelectValueProps<T>) {
+export function SelectValue({ isPlaceholder = false, className, children, ...props }: SelectValueProps) {
   return (
-    <AriaSelectValue
-      className={pdClass(className, 'pd-select-value')}
+    <span
+      {...getSelectValueProps({ isPlaceholder })}
+      className={clsx('pd-select-value', className)}
       {...props}
-    />
+    >
+      {children}
+    </span>
   )
 }
 
@@ -92,13 +102,15 @@ export type SelectItemProps = ListBoxItemProps
 export function SelectItem(props: SelectItemProps) {
   return <ListBoxItem {...props} />
 }
+SelectItem.__pactCollectionItem = true
 
-export type SelectPopoverProps = AriaPopoverProps
+export type SelectPopoverProps = PopoverContentProps
 
-export function SelectPopover({ className, children, ...props }: SelectPopoverProps) {
+export function SelectPopover({ className, sameWidth = true, children, ...props }: SelectPopoverProps) {
   return (
     <PopoverContent
-      className={pdClass(className, 'pd-popover-trigger-width')}
+      sameWidth={sameWidth}
+      className={clsx('pd-popover-trigger-width', className)}
       {...props}
     >
       {children}
@@ -109,11 +121,11 @@ export function SelectPopover({ className, children, ...props }: SelectPopoverPr
 export function SelectListBox<T extends object = object>({
   children,
   ...props
-}: AriaListBoxProps<T>) {
+}: ListBoxProps<T>) {
   return <ListBox {...props}>{children}</ListBox>
 }
 
-export function SelectHeader({ children, ...props }: AriaHeaderProps) {
+export function SelectHeader({ children, ...props }: ListBoxHeaderProps) {
   return <ListBoxHeader {...props}>{children}</ListBoxHeader>
 }
 
@@ -121,86 +133,46 @@ export function SelectSeparator(props: SeparatorProps) {
   return <ListBoxSeparator {...props} />
 }
 
-export function SelectSection<T extends object = object>({
-  children,
-  ...props
-}: AriaListBoxSectionProps<T>) {
+export function SelectSection({ children, ...props }: ListBoxSectionProps) {
   return <ListBoxSection {...props}>{children}</ListBoxSection>
 }
 
-interface SelectControlProps<T extends object> {
-  size: FieldSize
-  selectionMode?: SelectSelectionMode
-  isDisabled?: boolean
-  clearable: ResolvedClearable
-  onClear?: () => void
-  icons?: SelectIcons
-  renderValue?: SelectValueProps<T>['children']
-  triggerProps?: SelectTriggerProps
-}
-
-function SelectControl<T extends object>({
-  size,
-  selectionMode = 'single',
-  isDisabled,
-  clearable,
-  onClear,
-  icons,
-  renderValue,
-  triggerProps
-}: SelectControlProps<T>) {
-  const state = useContext(SelectStateContext)
-  const showClear = clearable.enabled && !isDisabled && hasSelection(state)
-
-  const handleClear = () => {
-    if (!state) return
-    state.setValue(selectionMode === 'multiple' ? [] : null)
-    onClear?.()
-    clearable.onClear?.()
-  }
-
-  return (
-    <div className="pd-select-control" {...dataAttrs({ size })}>
-      <SelectTrigger
-        size={size}
-        {...dataAttrs({ 'has-clear': showClear })}
-        {...triggerProps}
-      >
-        <SelectValue<T>>{renderValue}</SelectValue>
-        <span className="pd-select-chevron-slot" aria-hidden="true">
-          {renderIcon(icons?.chevron, 'chevronDown', 'pd-select-chevron')}
-        </span>
-      </SelectTrigger>
-
-      {showClear && (
-        <FieldClearButton
-          clearable={clearable}
-          fallbackIcon={icons?.clear}
-          className="pd-select-clear"
-          onPress={handleClear}
-        />
-      )}
-    </div>
-  )
-}
+type SelectValueType<M extends SelectSelectionMode> = M extends 'multiple' ? string[] : string | null
 
 export interface SelectProps<
   T extends object = object,
   M extends SelectSelectionMode = 'single'
-> extends Omit<AriaSelectProps<T, M>, 'children'>,
-  FieldSharedProps,
-  DisableableProps {
-  size?: FieldSize
+> extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange' | 'children'> {
+  label?: ReactNode
+  description?: ReactNode
+  errorMessage?: ReactNode
+  name?: string
   placeholder?: string
+  size?: FieldSize
+  selectionMode?: M
+  value?: SelectValueType<M>
+  defaultValue?: SelectValueType<M>
+  onValueChange?: (value: SelectValueType<M>) => void
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  disabled?: boolean
+  required?: boolean
+  invalid?: boolean
   items?: Iterable<T>
   clearable?: ClearableProp
   onClear?: () => void
   icons?: SelectIcons
-  renderValue?: SelectValueProps<T>['children']
+  renderValue?: (selectedItems: ExtractedCollectionItem[]) => ReactNode
   triggerProps?: SelectTriggerProps
-  popoverProps?: SelectPopoverProps
-  listBoxProps?: AriaListBoxProps<T>
+  popoverProps?: Omit<SelectPopoverProps, 'open' | 'onOpenChange' | 'triggerRef'>
+  listBoxProps?: Omit<ListBoxProps<T>, 'items' | 'children' | 'value' | 'onValueChange'>
   children: ReactNode | ((item: T) => ReactNode)
+}
+
+function toKeyArray(val: string | string[] | null | undefined): string[] {
+  if (val == null) return []
+  return Array.isArray(val) ? val : [val]
 }
 
 export function Select<
@@ -210,8 +182,18 @@ export function Select<
   label,
   description,
   errorMessage,
-  placeholder,
+  name,
+  placeholder = 'Select an option',
   size = 'md',
+  selectionMode = 'single' as M,
+  value,
+  defaultValue,
+  onValueChange,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  disabled = false,
+  invalid = false,
   items,
   clearable,
   onClear,
@@ -221,47 +203,201 @@ export function Select<
   popoverProps,
   listBoxProps,
   className,
+  'aria-label': ariaLabel,
   children,
   ...props
 }: SelectProps<T, M>) {
-  const ariaProps = resolveDisableableProps(props)
+  const baseId = useId()
+  const ids = useMemo(() => createSelectIds(baseId), [baseId])
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const popoverBodyRef = useRef<HTMLDivElement>(null)
+
+  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
+  const isOpenControlled = open !== undefined
+  const isOpen = !disabled && (isOpenControlled ? open : uncontrolledOpen)
+
+  const [uncontrolledKeys, setUncontrolledKeys] = useState<string[]>(() => toKeyArray(defaultValue))
+  const isValueControlled = value !== undefined
+  const selectedKeys = isValueControlled ? toKeyArray(value) : uncontrolledKeys
+  const [focusedKey, setFocusedKey] = useState<string | null>(null)
+
+  const renderedChildren = resolveCollectionNodes(items, children)
+  const extractedItems = useMemo(() => extractCollectionItems(renderedChildren), [renderedChildren])
+
+  const selectedItems = useMemo(
+    () => extractedItems.filter((item) => selectedKeys.includes(item.id)),
+    [extractedItems, selectedKeys]
+  )
+
+  const setOpenState = (next: boolean) => {
+    if (disabled && next) return
+    if (!isOpenControlled) setUncontrolledOpen(next)
+    onOpenChange?.(next)
+  }
+
+  const commitKeys = (nextKeys: string[]) => {
+    if (!isValueControlled) setUncontrolledKeys(nextKeys)
+    const payload = (selectionMode === 'multiple' ? nextKeys : (nextKeys[0] ?? null)) as SelectValueType<M>
+    onValueChange?.(payload)
+  }
+
+  useEffect(() => {
+    if (!isOpen) return
+    const initialKey = selectedKeys[0] ?? extractedItems[findFirstEnabledIndex(extractedItems)]?.id ?? null
+    setFocusedKey(initialKey)
+    if (!initialKey) return
+    requestAnimationFrame(() => {
+      const el = popoverBodyRef.current?.querySelector<HTMLElement>(
+        `#${CSS.escape(buildListBoxOptionId(ids.listboxId, initialKey))}`
+      )
+      el?.focus()
+    })
+  }, [isOpen, ids.listboxId, extractedItems, selectedKeys])
+
+  const handleSelectOption = (nextKeys: string[]) => {
+    commitKeys(nextKeys)
+    if (selectionMode === 'single') {
+      setOpenState(false)
+      triggerRef.current?.focus()
+    }
+  }
+
+  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    triggerProps?.onKeyDown?.(event)
+    if (event.defaultPrevented || disabled) return
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      setOpenState(true)
+    }
+  }
+
   const resolvedClearable = resolveClearable(clearable, false)
+  const showClear = resolvedClearable.enabled && !disabled && selectedKeys.length > 0
+  const hasError = Boolean(invalid && errorMessage)
+
+  const handleClear = () => {
+    commitKeys([])
+    onClear?.()
+    resolvedClearable.onClear?.()
+    triggerRef.current?.focus()
+  }
+
+  const displayedValue = selectedItems.length > 0
+    ? (renderValue ? renderValue(selectedItems) : selectedItems.map((i) => i.textValue).join(', '))
+    : placeholder
+
+  const coreTriggerProps = getSelectTriggerProps({
+    ids,
+    open: isOpen,
+    disabled,
+    invalid,
+    hasClear: showClear,
+    hasLabel: Boolean(label),
+    hasDescription: Boolean(description),
+    hasError,
+    ariaLabel
+  })
 
   return (
-    <AriaSelect<T, M>
-      className={pdClass(className, 'pd-field')}
-      placeholder={placeholder}
-      {...ariaProps}
+    <div
+      className={clsx('pd-field', className)}
+      aria-disabled={disabled ? 'true' : undefined}
+      {...dataAttrs({ invalid: invalid ? true : undefined })}
+      {...props}
     >
-      <FieldChrome
-        label={label}
-        description={description}
-        errorMessage={errorMessage}
-        afterError={(
-          <SelectPopover {...popoverProps}>
-            <SelectListBox
-              items={items}
-              {...listBoxProps}
-            >
-              {typeof children === 'function'
-                ? children
-                : (children as ReactNode)}
-            </SelectListBox>
-          </SelectPopover>
-        )}
-      >
-        <SelectControl<T>
-          size={size}
-          selectionMode={ariaProps.selectionMode}
-          isDisabled={ariaProps.isDisabled}
-          clearable={resolvedClearable}
-          onClear={onClear}
-          icons={icons}
-          renderValue={renderValue}
-          triggerProps={triggerProps}
+      {label && (
+        <label id={ids.labelId} htmlFor={ids.triggerId} className="pd-field-label">
+          {label}
+        </label>
+      )}
+
+      {name && (
+        <input
+          type="hidden"
+          name={name}
+          value={selectionMode === 'multiple' ? selectedKeys.join(',') : (selectedKeys[0] ?? '')}
         />
-      </FieldChrome>
-    </AriaSelect>
+      )}
+
+      <div className="pd-select-control" {...dataAttrs({ size })}>
+        <Button
+          ref={triggerRef}
+          variant="ghost"
+          color="neutral"
+          size={size}
+          {...coreTriggerProps}
+          className={clsx(
+            'pd-field-group',
+            'pd-field-group-compact-end',
+            'pd-select-trigger',
+            triggerProps?.className
+          )}
+          onClick={() => setOpenState(!isOpen)}
+          onKeyDown={handleTriggerKeyDown}
+        >
+          <SelectValue id={ids.valueId} isPlaceholder={selectedItems.length === 0}>
+            {displayedValue}
+          </SelectValue>
+          <span className="pd-select-chevron-slot" aria-hidden="true">
+            {renderIcon(icons?.chevron, 'chevronDown', 'pd-select-chevron')}
+          </span>
+        </Button>
+
+        {showClear && (
+          <FieldClearButton
+            clearable={resolvedClearable}
+            fallbackIcon={icons?.clear}
+            className="pd-select-clear"
+            onClick={handleClear}
+          />
+        )}
+      </div>
+
+      {description && (
+        <span id={ids.descriptionId} className="pd-field-description">
+          {description}
+        </span>
+      )}
+      {hasError && (
+        <span id={ids.errorId} role="alert" className="pd-field-error">
+          {errorMessage}
+        </span>
+      )}
+
+      <SelectPopover
+        open={isOpen}
+        onOpenChange={setOpenState}
+        triggerRef={triggerRef}
+        {...popoverProps}
+      >
+        <div ref={popoverBodyRef}>
+          <ListBox
+            id={ids.listboxId}
+            selectionMode={selectionMode}
+            value={selectedKeys}
+            activeKey={focusedKey}
+            onActiveKeyChange={setFocusedKey}
+            onValueChange={(nextKeys) => {
+              const resolved = selectionMode === 'single'
+                ? nextKeys
+                : toggleCollectionSelection({
+                  current: selectedKeys,
+                  id: nextKeys.find((k) => !selectedKeys.includes(k))
+                    ?? selectedKeys.find((k) => !nextKeys.includes(k))
+                    ?? '',
+                  selectionMode
+                })
+              handleSelectOption(selectionMode === 'single' ? nextKeys : resolved)
+            }}
+            aria-label={ariaLabel}
+            aria-labelledby={!ariaLabel && label ? ids.labelId : undefined}
+            {...listBoxProps}
+          >
+            {renderedChildren}
+          </ListBox>
+        </div>
+      </SelectPopover>
+    </div>
   )
 }
 

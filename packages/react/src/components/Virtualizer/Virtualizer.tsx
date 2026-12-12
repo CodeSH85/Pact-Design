@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react'
+import { PactVirtualizerContext } from '../../internal/index.ts'
 import {
   GridLayout,
   ListLayout,
@@ -78,13 +79,15 @@ export function Virtualizer<O = unknown>({
   )
 
   return (
-    <AriaVirtualizer
-      layout={resolvedLayout}
-      layoutOptions={layoutOptions as O}
-      shouldObserveItemSize={shouldObserveItemSize}
-    >
-      {children}
-    </AriaVirtualizer>
+    <PactVirtualizerContext.Provider value={true}>
+      <AriaVirtualizer
+        layout={resolvedLayout}
+        layoutOptions={layoutOptions as O}
+        shouldObserveItemSize={shouldObserveItemSize}
+      >
+        {children}
+      </AriaVirtualizer>
+    </PactVirtualizerContext.Provider>
   )
 }
 

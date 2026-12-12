@@ -219,8 +219,10 @@ export function BomInspectorPanel({
             <Select
               aria-label="選擇走勢指標"
               size="xs"
-              selectedKey={trendMetric}
-              onSelectionChange={(k) => setTrendMetric(String(k) as TrendMetric)}
+              value={trendMetric}
+              onValueChange={(k) => {
+                if (k) setTrendMetric(k as TrendMetric)
+              }}
               className="w-[6.5rem]"
             >
               <SelectItem id="unitPrice">單價走勢</SelectItem>
@@ -230,8 +232,10 @@ export function BomInspectorPanel({
             <Select
               aria-label="選擇時間範圍"
               size="xs"
-              selectedKey={timeframe}
-              onSelectionChange={(k) => setTimeframe(String(k) as '3' | '6' | '12')}
+              value={timeframe}
+              onValueChange={(k) => {
+                if (k) setTimeframe(k as '3' | '6' | '12')
+              }}
               className="w-[4.75rem]"
             >
               <SelectItem id="3">3 個月</SelectItem>

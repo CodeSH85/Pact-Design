@@ -1,144 +1,329 @@
-import { type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode
+} from 'react'
 import { clsx } from 'clsx'
 import {
-  Header as AriaHeader,
-  type HeaderProps as AriaHeaderProps,
-  Keyboard as AriaKeyboard,
-  Menu as AriaMenu,
-  MenuItem as AriaMenuItem,
-  type MenuItemProps as AriaMenuItemProps,
-  type MenuProps as AriaMenuProps,
-  MenuSection as AriaMenuSection,
-  type MenuSectionProps as AriaMenuSectionProps,
-  MenuTrigger as AriaMenuTrigger,
-  type MenuTriggerProps as AriaMenuTriggerProps,
-  type PopoverProps as AriaPopoverProps
-} from 'react-aria-components'
+  createTypeaheadController,
+  findFirstEnabledIndex,
+  findLastEnabledIndex,
+  findNextEnabledIndex,
+  toggleCollectionSelection,
+  type CollectionSelectionMode
+} from '@pact-design/core/kernel'
+import {
+  getMenuItemProps,
+  getMenuProps,
+  type MenuItemColor
+} from '@pact-design/core/menu'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import {
-  dataAttrs,
-  pdClass,
-  RacPopoverContent as PopoverContent,
-  RacSlotButton,
-  wrapRacTriggerChildren
-} from '../../internal/index.ts'
-import {
-  resolveDisableableProps,
-  resolveDisabled,
-  type DisableableProps,
-  type PactColor
-} from '../../utils/index.ts'
+  DialogTrigger,
+  OverlayTriggerContext,
+  type DialogTriggerProps
+} from '../../internal/Dialog/index.ts'
+import { extractCollectionItems } from '../../internal/index.ts'
+import { Button } from '../Button/index.ts'
+import { PopoverContent, type PopoverContentProps } from '../Popover/index.ts'
 import { Separator, type SeparatorProps } from '../Separator/index.ts'
 
-export type MenuItemColor = Extract<PactColor, 'neutral' | 'danger'>
+export type { MenuItemColor }
 
 export interface MenuIcons {
   chevron?: IconSlot
   check?: IconSlot
 }
 
-export interface MenuItemProps
-  extends Omit<AriaMenuItemProps, 'children'>,
-  DisableableProps {
+interface MenuContextValue {
+  baseId: string
+  selectionMode: CollectionSelectionMode
+  selectedKeys: readonly string[]
+  focusedKey: string | null
+  onActivateItem: (id: string) => void
+  onFocusItem: (id: string) => void
+}
+
+const MenuContext = createContext<MenuContextValue | null>(null)
+
+function buildMenuOptionId(baseId: string, id: string): string {
+  return `${baseId}-item-${id.replace(/\s+/g, '-')}`
+}
+
+export interface MenuItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'id' | 'color'> {
+  id?: string
+  textValue?: string
+  icon?: IconSlot
+  icons?: MenuIcons
   color?: MenuItemColor
-  icon?: ReactNode
-  icons?: Pick<MenuIcons, 'check'>
   shortcut?: string
-  children?: ReactNode | AriaMenuItemProps['children']
+  disabled?: boolean
+  onAction?: () => void
+  children?: ReactNode
 }
 
 export function MenuItem({
-  color = 'neutral',
+  id,
   icon,
   icons,
+  color = 'neutral',
   shortcut,
-  textValue,
+  disabled = false,
+  onAction,
   className,
+  onClick,
+  onMouseEnter,
+  onFocus,
   children,
   ...props
 }: MenuItemProps) {
-  const ariaProps = resolveDisableableProps(props)
-  const resolvedTextValue = textValue ?? (
-    typeof children === 'string' || typeof children === 'number'
-      ? String(children)
-      : undefined
-  )
+  const generatedId = useId()
+  const itemId = id ?? generatedId
+  const ctx = useContext(MenuContext)
+  const isSelected = ctx ? ctx.selectedKeys.includes(itemId) : false
+  const isFocused = ctx ? ctx.focusedKey === itemId : false
+  const optionId = ctx ? buildMenuOptionId(ctx.baseId, itemId) : itemId
+
+  const handleClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (disabled) return
+    onClick?.(event)
+    if (event.defaultPrevented) return
+    onAction?.()
+    ctx?.onActivateItem(itemId)
+  }
+
+  const itemProps = getMenuItemProps({
+    optionId,
+    selectionMode: ctx?.selectionMode ?? 'none',
+    selected: isSelected,
+    focused: isFocused,
+    disabled,
+    color
+  })
 
   return (
-    <AriaMenuItem
-      {...dataAttrs({ color })}
-      textValue={resolvedTextValue}
-      className={pdClass(className, 'pd-collection-item')}
-      {...ariaProps}
+    <div
+      {...itemProps}
+      className={clsx('pd-collection-item', className)}
+      onMouseEnter={(event) => {
+        onMouseEnter?.(event)
+        if (!disabled) ctx?.onFocusItem(itemId)
+      }}
+      onFocus={(event) => {
+        onFocus?.(event)
+        if (!disabled) ctx?.onFocusItem(itemId)
+      }}
+      onClick={handleClick}
+      {...props}
     >
-      {(renderProps) => (
-        <>
-          <span className="pd-menu-item-content">
-            {icon && (
-              <span className="pd-menu-item-icon" aria-hidden="true">
-                {icon}
-              </span>
-            )}
-            <span className="pd-collection-item-label">
-              {typeof children === 'function' ? children(renderProps) : children}
-            </span>
+      <span className="pd-menu-item-content">
+        {icon && (
+          <span className="pd-menu-item-icon" aria-hidden="true">
+            {renderIcon(icon, 'check')}
           </span>
-          {shortcut && (
-            <AriaKeyboard className="pd-menu-shortcut">
-              {shortcut}
-            </AriaKeyboard>
-          )}
-          {renderProps.isSelected &&
-            renderIcon(icons?.check, 'check', 'pd-collection-item-check')}
-        </>
-      )}
-    </AriaMenuItem>
+        )}
+        <span className="pd-collection-item-label">
+          {children}
+        </span>
+      </span>
+      {shortcut && <kbd className="pd-menu-shortcut">{shortcut}</kbd>}
+      {isSelected && renderIcon(icons?.check, 'check', 'pd-collection-item-check')}
+    </div>
+  )
+}
+
+MenuItem.__pactCollectionItem = true
+
+export interface MenuSectionProps extends HTMLAttributes<HTMLDivElement> {
+  children?: ReactNode
+}
+
+export function MenuSection({ className, children, ...props }: MenuSectionProps) {
+  return (
+    <div role="group" className={clsx('pd-collection-section', className)} {...props}>
+      {children}
+    </div>
+  )
+}
+
+export interface MenuHeaderProps extends HTMLAttributes<HTMLDivElement> {
+  children?: ReactNode
+}
+
+export function MenuHeader({ className, children, ...props }: MenuHeaderProps) {
+  return (
+    <div role="presentation" className={clsx('pd-collection-header', className)} {...props}>
+      {children}
+    </div>
   )
 }
 
 export function MenuSeparator({ className, ...props }: SeparatorProps) {
   return (
-    <Separator
-      className={clsx('pd-collection-separator', className)}
-      {...props}
-    />
+    <Separator className={clsx('pd-collection-separator', className)} {...props} />
   )
 }
 
-export function MenuHeader({ className, children, ...props }: AriaHeaderProps) {
+export interface MenuListProps extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue'> {
+  selectionMode?: CollectionSelectionMode
+  value?: string[]
+  defaultValue?: string[]
+  onValueChange?: (value: string[]) => void
+  disallowEmptySelection?: boolean
+  onAction?: (id: string) => void
+  children?: ReactNode
+}
+
+export function MenuList({
+  id,
+  selectionMode = 'none',
+  value,
+  defaultValue = [],
+  onValueChange,
+  disallowEmptySelection = false,
+  onAction,
+  className,
+  'aria-label': ariaLabel,
+  onKeyDown,
+  children,
+  ...props
+}: MenuListProps) {
+  const generatedId = useId()
+  const baseId = id ?? generatedId
+  const menuRef = useRef<HTMLDivElement>(null)
+  const overlayCtx = useContext(OverlayTriggerContext)
+  const typeaheadRef = useRef(createTypeaheadController(500))
+
+  const [uncontrolledKeys, setUncontrolledKeys] = useState<string[]>(defaultValue)
+  const isControlled = value !== undefined
+  const selectedKeys = isControlled ? value : uncontrolledKeys
+  const [focusedKey, setFocusedKey] = useState<string | null>(null)
+
+  const extractedItems = useMemo(() => extractCollectionItems(children), [children])
+
+  useEffect(() => {
+    const firstIdx = findFirstEnabledIndex(extractedItems)
+    if (firstIdx < 0) {
+      menuRef.current?.focus()
+      return
+    }
+    const first = extractedItems[firstIdx]
+    setFocusedKey(first.id)
+    const el = menuRef.current?.querySelector<HTMLElement>(
+      `#${CSS.escape(buildMenuOptionId(baseId, first.id))}`
+    )
+    el?.focus()
+  }, [baseId, extractedItems])
+
+  const focusItemByIndex = (idx: number) => {
+    if (idx < 0 || idx >= extractedItems.length) return
+    const target = extractedItems[idx]
+    setFocusedKey(target.id)
+    const el = menuRef.current?.querySelector<HTMLElement>(
+      `#${CSS.escape(buildMenuOptionId(baseId, target.id))}`
+    )
+    el?.focus()
+  }
+
+  const handleActivateItem = (itemId: string) => {
+    if (selectionMode !== 'none') {
+      const next = toggleCollectionSelection({
+        current: selectedKeys,
+        id: itemId,
+        selectionMode,
+        disallowEmptySelection
+      })
+      if (!isControlled) setUncontrolledKeys(next)
+      onValueChange?.(next)
+    }
+    onAction?.(itemId)
+    if (selectionMode !== 'multiple') {
+      overlayCtx?.close()
+      overlayCtx?.triggerEl?.focus()
+    }
+  }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(event)
+    if (event.defaultPrevented || extractedItems.length === 0) return
+
+    const currentIndex = focusedKey !== null
+      ? extractedItems.findIndex((item) => item.id === focusedKey)
+      : -1
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault()
+      focusItemByIndex(findNextEnabledIndex(extractedItems, currentIndex, 1))
+      return
+    }
+    if (event.key === 'ArrowUp') {
+      event.preventDefault()
+      focusItemByIndex(findNextEnabledIndex(extractedItems, currentIndex, -1))
+      return
+    }
+    if (event.key === 'Home') {
+      event.preventDefault()
+      focusItemByIndex(findFirstEnabledIndex(extractedItems))
+      return
+    }
+    if (event.key === 'End') {
+      event.preventDefault()
+      focusItemByIndex(findLastEnabledIndex(extractedItems))
+      return
+    }
+    if (event.key === 'Enter' || event.key === ' ') {
+      if (currentIndex >= 0 && !extractedItems[currentIndex].disabled) {
+        event.preventDefault()
+        const target = extractedItems[currentIndex]
+        const el = menuRef.current?.querySelector<HTMLElement>(
+          `#${CSS.escape(buildMenuOptionId(baseId, target.id))}`
+        )
+        el?.click()
+      }
+      return
+    }
+    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const matchIdx = typeaheadRef.current.push(event.key, extractedItems, currentIndex)
+      if (matchIdx >= 0) {
+        event.preventDefault()
+        focusItemByIndex(matchIdx)
+      }
+    }
+  }
+
   return (
-    <AriaHeader
-      className={clsx('pd-collection-header', className)}
-      {...props}
+    <MenuContext.Provider
+      value={{
+        baseId,
+        selectionMode,
+        selectedKeys,
+        focusedKey,
+        onActivateItem: handleActivateItem,
+        onFocusItem: setFocusedKey
+      }}
     >
-      {children}
-    </AriaHeader>
+      <div
+        ref={menuRef}
+        {...getMenuProps({ id: baseId, ariaLabel })}
+        className={clsx('pd-menu', className)}
+        onKeyDown={handleKeyDown}
+        {...props}
+      >
+        {children}
+      </div>
+    </MenuContext.Provider>
   )
 }
 
-export function MenuSection<T extends object>({ className, children, ...props }: AriaMenuSectionProps<T>) {
-  return (
-    <AriaMenuSection
-      className={clsx('pd-collection-section', className)}
-      {...props}
-    >
-      {children}
-    </AriaMenuSection>
-  )
-}
-
-export function MenuList<T extends object>({ className, children, ...props }: AriaMenuProps<T>) {
-  return (
-    <AriaMenu
-      className={pdClass(className, 'pd-menu')}
-      {...props}
-    >
-      {children}
-    </AriaMenu>
-  )
-}
-
-export function MenuPopover({ children, ...props }: AriaPopoverProps) {
+export function MenuPopover({ children, ...props }: PopoverContentProps) {
   return (
     <PopoverContent {...props}>
       {children}
@@ -146,81 +331,70 @@ export function MenuPopover({ children, ...props }: AriaPopoverProps) {
   )
 }
 
-export function MenuTrigger({ children, ...props }: AriaMenuTriggerProps) {
-  return (
-    <AriaMenuTrigger {...props}>
-      {wrapRacTriggerChildren(children, 'pressable')}
-    </AriaMenuTrigger>
-  )
-}
+export const MenuTrigger = DialogTrigger
 
-export interface MenuItemData extends DisableableProps {
+export interface MenuItemData {
   type?: 'item' | 'separator' | 'group'
   id?: string
   label?: string
-  icon?: ReactNode
+  icon?: IconSlot
   color?: MenuItemColor
   shortcut?: string
+  disabled?: boolean
   onClick?: () => void
   items?: MenuItemData[]
 }
 
-export interface MenuProps
-  extends Omit<AriaMenuTriggerProps, 'children' | 'trigger'>,
-  Pick<
-    AriaMenuProps<object>,
-    'selectionMode' | 'selectedKeys' | 'defaultSelectedKeys' | 'onSelectionChange' | 'disallowEmptySelection' | 'onAction'
-  >,
-  DisableableProps {
+export interface MenuProps extends Omit<DialogTriggerProps, 'children'> {
   trigger?: ReactNode
-  triggerType?: AriaMenuTriggerProps['trigger']
   triggerLabel?: string
   items?: MenuItemData[]
   icons?: MenuIcons
-  placement?: AriaPopoverProps['placement']
+  placement?: PopoverContentProps['placement']
   offset?: number
-  className?: string
+  disabled?: boolean
+  selectionMode?: CollectionSelectionMode
+  value?: string[]
+  defaultValue?: string[]
+  onValueChange?: (value: string[]) => void
+  disallowEmptySelection?: boolean
+  onAction?: (id: string) => void
   children?: ReactNode
 }
 
 export function Menu({
   trigger,
-  triggerType,
   triggerLabel = 'Actions',
   items,
   icons,
-  placement = 'bottom start',
+  placement = 'bottom-start',
   offset = 6,
   selectionMode,
-  selectedKeys,
-  defaultSelectedKeys,
-  onSelectionChange,
+  value,
+  defaultValue,
+  onValueChange,
   disallowEmptySelection,
   onAction,
-  disabled,
-  isDisabled,
+  disabled = false,
   children,
   ...props
 }: MenuProps) {
-  const resolvedDisabled = resolveDisabled({ disabled, isDisabled })
-
   if (items) {
     return (
-      <MenuTrigger trigger={triggerType} {...props}>
+      <MenuTrigger {...props}>
         {trigger ?? (
-          <RacSlotButton variant="subtle" color="neutral" size="md" isDisabled={resolvedDisabled}>
+          <Button variant="subtle" color="neutral" size="md" disabled={disabled}>
             <span>{triggerLabel}</span>
             {renderIcon(icons?.chevron, 'chevronDown', 'pd-menu-trigger-icon')}
-          </RacSlotButton>
+          </Button>
         )}
 
-        <PopoverContent placement={placement} offset={offset}>
-          <AriaMenu
-            className="pd-menu"
+        <MenuPopover placement={placement} offset={offset}>
+          <MenuList
             selectionMode={selectionMode}
-            selectedKeys={selectedKeys}
-            defaultSelectedKeys={defaultSelectedKeys}
-            onSelectionChange={onSelectionChange}
+            value={value}
+            defaultValue={defaultValue}
+            onValueChange={onValueChange}
             disallowEmptySelection={disallowEmptySelection}
             onAction={onAction}
           >
@@ -231,17 +405,20 @@ export function Menu({
 
               if (item.type === 'group') {
                 return (
-                  <MenuSection key={`group-${idx}`}>
+                  <MenuSection key={item.id ?? item.label ?? `grp-${idx}`}>
                     {item.label && <MenuHeader>{item.label}</MenuHeader>}
-                    {item.items?.map((subItem) => {
-                      const subKey = subItem.id ?? subItem.label
+                    {item.items?.map((subItem, subIdx) => {
+                      if (subItem.type === 'separator') {
+                        return <MenuSeparator key={`sub-sep-${subIdx}`} />
+                      }
+                      const subKey = subItem.id ?? subItem.label ?? `sub-${subIdx}`
                       return (
                         <MenuItem
                           key={subKey}
                           id={subKey}
                           icon={subItem.icon}
                           icons={icons}
-                          isDisabled={resolveDisabled(subItem)}
+                          disabled={subItem.disabled}
                           color={subItem.color}
                           shortcut={subItem.shortcut}
                           onAction={subItem.onClick}
@@ -254,14 +431,14 @@ export function Menu({
                 )
               }
 
-              const itemKey = item.id ?? item.label
+              const itemKey = item.id ?? item.label ?? `item-${idx}`
               return (
                 <MenuItem
                   key={itemKey}
                   id={itemKey}
                   icon={item.icon}
                   icons={icons}
-                  isDisabled={resolveDisabled(item)}
+                  disabled={item.disabled}
                   color={item.color}
                   shortcut={item.shortcut}
                   onAction={item.onClick}
@@ -270,14 +447,14 @@ export function Menu({
                 </MenuItem>
               )
             })}
-          </AriaMenu>
-        </PopoverContent>
+          </MenuList>
+        </MenuPopover>
       </MenuTrigger>
     )
   }
 
   return (
-    <MenuTrigger trigger={triggerType} {...props}>
+    <MenuTrigger {...props}>
       {trigger}
       {children}
     </MenuTrigger>
