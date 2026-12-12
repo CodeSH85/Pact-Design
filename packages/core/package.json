@@ -42,7 +42,9 @@
     "test": "node --test 'test/**/*.test.js'",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@zag-js/popper": "^1.49.2"
+  },
   "devDependencies": {
     "@pact-design/tokens": "workspace:*",
     "rolldown": "^1.2.18",
