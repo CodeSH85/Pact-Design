@@ -1470,7 +1470,7 @@
               "components": [
                 0.968,
                 0.011,
-                54.5531
+                54
               ],
               "alpha": 1,
               "hex": "#fbf3ee"
@@ -1482,8 +1482,8 @@
               "colorSpace": "oklch",
               "components": [
                 0.93,
-                0.0265,
-                54.5703
+                0.0262,
+                53
               ],
               "alpha": 1,
               "hex": "#f7e4d8"
@@ -1495,11 +1495,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.87,
-                0.0751,
-                54.6836
+                0.0726,
+                52
               ],
               "alpha": 1,
-              "hex": "#fcc8a6"
+              "hex": "#fcc8a9"
             },
             "$type": "color"
           },
@@ -1508,11 +1508,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.79,
-                0.1354,
-                54.9967
+                0.129,
+                50
               ],
               "alpha": 1,
-              "hex": "#fda260"
+              "hex": "#fda16c"
             },
             "$type": "color"
           },
@@ -1521,11 +1521,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.698,
-                0.1556,
-                55.0114
+                0.1864,
+                46
               ],
               "alpha": 1,
-              "hex": "#e57f2b"
+              "hex": "#f7701c"
             },
             "$type": "color"
           },
@@ -1534,11 +1534,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.55,
-                0.1355,
-                54.9894
+                0.1651,
+                42
               ],
               "alpha": 1,
-              "hex": "#ac5802"
+              "hex": "#bc4602"
             },
             "$type": "color"
           },
@@ -1547,11 +1547,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.468,
-                0.1155,
-                55
+                0.1432,
+                41
               ],
               "alpha": 1,
-              "hex": "#8a4501"
+              "hex": "#993501"
             },
             "$type": "color"
           },
@@ -1560,11 +1560,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.396,
-                0.096,
-                55
+                0.1181,
+                41
               ],
               "alpha": 1,
-              "hex": "#6d3603"
+              "hex": "#782a04"
             },
             "$type": "color"
           },
@@ -1573,11 +1573,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.344,
-                0.076,
-                55
+                0.0942,
+                41
               ],
               "alpha": 1,
-              "hex": "#562d0a"
+              "hex": "#60240a"
             },
             "$type": "color"
           },
@@ -1586,11 +1586,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.288,
-                0.058,
-                55
+                0.0717,
+                41
               ],
               "alpha": 1,
-              "hex": "#40220b"
+              "hex": "#471c0b"
             },
             "$type": "color"
           },
@@ -1599,11 +1599,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.244,
-                0.042,
-                55
+                0.0525,
+                41
               ],
               "alpha": 1,
-              "hex": "#2f1a0b"
+              "hex": "#35160b"
             },
             "$type": "color"
           },
@@ -1612,11 +1612,11 @@
               "colorSpace": "oklch",
               "components": [
                 0.208,
-                0.026,
-                55
+                0.0319,
+                41
               ],
               "alpha": 1,
-              "hex": "#21150c"
+              "hex": "#24130c"
             },
             "$type": "color"
           }
