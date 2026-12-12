@@ -369,8 +369,8 @@ export function ComponentPlayground() {
 
         <div className="flex flex-wrap items-center gap-lg">
           <ToggleButton
-            isSelected={toggleState}
-            onChange={(selected) => {
+            pressed={toggleState}
+            onPressedChange={(selected) => {
               setToggleState(selected)
               setLastAction(`ToggleButton: ${selected ? 'Selected' : 'Unselected'}`)
             }}
@@ -378,14 +378,14 @@ export function ComponentPlayground() {
             Pin Panel ({toggleState ? 'Pinned' : 'Unpinned'})
           </ToggleButton>
 
-          <ToggleButtonGroup selectionMode="single" defaultSelectedKeys={['grid']}>
-            <ToggleButton id="list" size="sm" onPress={() => setLastAction('View: List')}>
+          <ToggleButtonGroup selectionMode="single" defaultValue={['grid']}>
+            <ToggleButton id="list" size="sm" onClick={() => setLastAction('View: List')}>
               List View
             </ToggleButton>
-            <ToggleButton id="grid" size="sm" onPress={() => setLastAction('View: Grid')}>
+            <ToggleButton id="grid" size="sm" onClick={() => setLastAction('View: Grid')}>
               Grid View
             </ToggleButton>
-            <ToggleButton id="table" size="sm" onPress={() => setLastAction('View: Table')}>
+            <ToggleButton id="table" size="sm" onClick={() => setLastAction('View: Table')}>
               Table View
             </ToggleButton>
           </ToggleButtonGroup>
@@ -396,7 +396,7 @@ export function ComponentPlayground() {
               size="sm"
               icon
               aria-label="Toggle Code"
-              onChange={(selected) => setLastAction(`Icon ToggleButton: ${selected ? 'On' : 'Off'}`)}
+              onPressedChange={(selected) => setLastAction(`Icon ToggleButton: ${selected ? 'On' : 'Off'}`)}
             >
               <RiCodeSSlashLine />
             </ToggleButton>
@@ -453,17 +453,17 @@ export function ComponentPlayground() {
               label="Opacity"
               showValue
               defaultValue={65}
-              onChangeEnd={(v) => setLastAction(`Slider Opacity: ${v}`)}
+              onValueCommit={(v) => setLastAction(`Slider Opacity: ${v}`)}
             />
             <Slider
               size="sm"
               label="Hue Offset"
               showValue
               fillOffset={0}
-              minValue={-60}
-              maxValue={60}
+              min={-60}
+              max={60}
               defaultValue={15}
-              onChangeEnd={(v) => setLastAction(`Slider Hue Offset: ${v}`)}
+              onValueCommit={(v) => setLastAction(`Slider Hue Offset: ${v}`)}
             />
           </div>
         </div>
@@ -529,7 +529,7 @@ export function ComponentPlayground() {
             <Switch
               size="sm"
               defaultChecked={false}
-              onChange={(val) => setLastAction(`Switch (sm): ${val ? 'On' : 'Off'}`)}
+              onCheckedChange={(val) => setLastAction(`Switch (sm): ${val ? 'On' : 'Off'}`)}
               label="Compact Switch (size=sm)"
             />
 
@@ -556,7 +556,7 @@ export function ComponentPlayground() {
             label="Token Tier Scope"
             description="Choose which token layer to inspect"
             value={radioTier}
-            onChange={(val) => {
+            onValueChange={(val) => {
               setRadioTier(val)
               setLastAction(`RadioGroup: ${val}`)
             }}
@@ -852,7 +852,7 @@ export function ComponentPlayground() {
 
           <div className="flex flex-col gap-sm">
             <span className="text-caption-sm text-fg-subtle font-medium">Tabs (Underline Variant)</span>
-            <Tabs defaultSelectedKey="tab-tokens">
+            <Tabs defaultValue="tab-tokens">
               <TabList>
                 <Tab id="tab-tokens">Design Tokens</Tab>
                 <Tab id="tab-components">React Components</Tab>
@@ -872,7 +872,7 @@ export function ComponentPlayground() {
 
           <div className="flex flex-col gap-sm">
             <span className="text-caption-sm text-fg-subtle font-medium">Tabs (Segmented Variant)</span>
-            <Tabs variant="segmented" defaultSelectedKey="preview">
+            <Tabs variant="segmented" defaultValue="preview">
               <TabList>
                 <Tab id="preview">Interactive Preview</Tab>
                 <Tab id="code">TSX Source</Tab>
@@ -1029,9 +1029,9 @@ export function ComponentPlayground() {
           <ToggleButtonGroup
             selectionMode="single"
             disallowEmptySelection
-            selectedKeys={[tableSize]}
-            onSelectionChange={(keys) => {
-              const next = [...keys][0] as TableSize | undefined
+            value={[tableSize]}
+            onValueChange={(keys) => {
+              const next = keys[0] as TableSize | undefined
               if (next) {
                 setTableSize(next)
                 setLastAction(`Table Size: ${next}`)

@@ -77,7 +77,7 @@ export function BadgeVisibilityDemo() {
         </Button>
       </Badge>
 
-      <Switch isSelected={visible} onChange={setVisible}>
+      <Switch checked={visible} onCheckedChange={setVisible}>
         Show badges
       </Switch>
     </div>

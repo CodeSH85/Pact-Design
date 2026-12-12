@@ -6,6 +6,8 @@ import {
   BreadcrumbLink,
   Breadcrumbs,
   Button,
+  Checkbox,
+  CheckboxGroup,
   Disclosure,
   DisclosureGroup,
   FileTrigger,
@@ -14,9 +16,20 @@ import {
   FormSection,
   Modal,
   Popover,
+  Radio,
+  RadioGroup,
   SearchField,
   Separator,
+  Slider,
+  Switch,
+  Tab,
+  TabList,
+  TabPanel,
+  TabPanels,
+  Tabs,
   TextField,
+  ToggleButton,
+  ToggleButtonGroup,
   Tooltip,
   TooltipTrigger
 } from '@pact-design/react'
@@ -219,6 +232,118 @@ function OverlayInteropFixture() {
   )
 }
 
+function SelectionControlsFixture() {
+  const [groupVal, setGroupVal] = useState<string[]>(['a'])
+  const [radioVal, setRadioVal] = useState('canary')
+  const [switchOn, setSwitchOn] = useState(false)
+
+  return (
+    <main>
+      <h1>Selection Controls Fixture</h1>
+      <Checkbox label="Mixed option" indeterminate />
+      <CheckboxGroup label="Permissions" value={groupVal} onValueChange={setGroupVal}>
+        <Checkbox value="a" label="Read" />
+        <Checkbox value="b" label="Write" />
+        <Checkbox value="c" label="Admin" disabled />
+      </CheckboxGroup>
+      <output data-testid="checkbox-group-val">{groupVal.join(',')}</output>
+
+      <RadioGroup label="Deployment" value={radioVal} onValueChange={setRadioVal}>
+        <Radio value="canary" label="Canary" />
+        <Radio value="rolling" label="Rolling" />
+        <Radio value="locked" label="Locked" disabled />
+      </RadioGroup>
+      <output data-testid="radio-group-val">{radioVal}</output>
+
+      <Switch label="Enable alerts" checked={switchOn} onCheckedChange={setSwitchOn} />
+      <output data-testid="switch-val">{switchOn ? 'on' : 'off'}</output>
+    </main>
+  )
+}
+
+function ToggleAndTabsFixture() {
+  const [groupVal, setGroupVal] = useState<string[]>(['grid'])
+  const [activeTab, setActiveTab] = useState('overview')
+
+  return (
+    <main>
+      <h1>Toggle and Tabs Fixture</h1>
+      <ToggleButtonGroup
+        aria-label="Layout mode"
+        selectionMode="single"
+        disallowEmptySelection
+        value={groupVal}
+        onValueChange={setGroupVal}
+      >
+        <ToggleButton id="list">List</ToggleButton>
+        <ToggleButton id="grid">Grid</ToggleButton>
+        <ToggleButton id="disabled" disabled>Disabled</ToggleButton>
+        <ToggleButton id="table">Table</ToggleButton>
+      </ToggleButtonGroup>
+      <output data-testid="toggle-group-val">{groupVal.join(',')}</output>
+
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <TabList aria-label="Sections">
+          <Tab id="overview">Overview</Tab>
+          <Tab id="tokens">Tokens</Tab>
+          <Tab id="locked" disabled>Locked</Tab>
+          <Tab id="api">API</Tab>
+        </TabList>
+        <TabPanels>
+          <TabPanel id="overview">Overview content</TabPanel>
+          <TabPanel id="tokens">Tokens content</TabPanel>
+          <TabPanel id="locked">Locked content</TabPanel>
+          <TabPanel id="api">API content</TabPanel>
+        </TabPanels>
+      </Tabs>
+      <output data-testid="active-tab">{activeTab}</output>
+    </main>
+  )
+}
+
+function SliderAndTooltipFixture() {
+  const [singleVal, setSingleVal] = useState(50)
+  const [rangeVal, setRangeVal] = useState([20, 80])
+
+  return (
+    <main style={{ padding: 64 }}>
+      <h1>Slider and Tooltip Fixture</h1>
+      <Slider
+        label="Volume"
+        min={0}
+        max={100}
+        step={5}
+        value={singleVal}
+        onValueChange={setSingleVal}
+        showValue
+      />
+      <output data-testid="single-slider-val">{singleVal}</output>
+
+      <Slider
+        label="Range"
+        min={0}
+        max={100}
+        step={5}
+        value={rangeVal}
+        onValueChange={setRangeVal}
+        showValue
+      />
+      <output data-testid="range-slider-val">{rangeVal.join('-')}</output>
+
+      <div style={{ marginTop: 32, display: 'flex', gap: 16 }}>
+        <TooltipTrigger delay={0} closeDelay={0}>
+          <Button data-testid="tip-btn-1">First Tip</Button>
+          <Tooltip placement="bottom" showArrow>First tooltip body</Tooltip>
+        </TooltipTrigger>
+        <TooltipTrigger delay={0} closeDelay={0}>
+          <Button data-testid="tip-btn-2">Second Tip</Button>
+          <Tooltip placement="top">Second tooltip body</Tooltip>
+        </TooltipTrigger>
+      </div>
+    </main>
+  )
+}
+
 const FIXTURES: Record<string, () => React.JSX.Element> = {
   button: ButtonFixture,
   separator: SeparatorFixture,
@@ -226,7 +351,10 @@ const FIXTURES: Record<string, () => React.JSX.Element> = {
   breadcrumbs: BreadcrumbsFixture,
   'fields-form': FieldsAndFormFixture,
   disclosure: DisclosureFixture,
-  'overlay-interop': OverlayInteropFixture
+  'overlay-interop': OverlayInteropFixture,
+  'selection-controls': SelectionControlsFixture,
+  'toggle-tabs': ToggleAndTabsFixture,
+  'slider-tooltip': SliderAndTooltipFixture
 }
 
 function App() {

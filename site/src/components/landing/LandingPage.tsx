@@ -434,7 +434,7 @@ function ClusterConfigCard() {
         <Chip size="xs" color="success">Healthy</Chip>
       </div>
 
-      <Tabs variant="segmented" defaultSelectedKey="runtime">
+      <Tabs variant="segmented" defaultValue="runtime">
         <TabList aria-label="Cluster configuration sections">
           <Tab id="runtime">Runtime</Tab>
           <Tab id="limits">Limits</Tab>
@@ -458,9 +458,9 @@ function ClusterConfigCard() {
               <ToggleButtonGroup
                 selectionMode="single"
                 disallowEmptySelection
-                selectedKeys={[tier]}
-                onSelectionChange={(keys) => {
-                  const next = [...keys][0] as 'standard' | 'dedicated' | undefined
+                value={[tier]}
+                onValueChange={(keys) => {
+                  const next = keys[0] as 'standard' | 'dedicated' | undefined
                   if (next) setTier(next)
                 }}
               >
@@ -476,11 +476,11 @@ function ClusterConfigCard() {
             <Slider
               label="Max concurrency"
               size="sm"
-              minValue={16}
-              maxValue={256}
+              min={16}
+              max={256}
               step={16}
               value={concurrency}
-              onChange={(val) => setConcurrency(typeof val === 'number' ? val : val[0])}
+              onValueChange={setConcurrency}
             />
             <Switch
               size="sm"
@@ -510,7 +510,7 @@ function ReleasePolicyCard() {
       <RadioGroup
         aria-label="Rollout strategy"
         value={strategy}
-        onChange={setStrategy}
+        onValueChange={setStrategy}
       >
         <Radio
           value="canary"

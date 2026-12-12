@@ -119,8 +119,8 @@ export function BomInspectorPanel({
             <TooltipTrigger>
               <ToggleButton
                 size="xs"
-                isSelected={Boolean(part.locked)}
-                onChange={() => onToggleLock(part.id)}
+                pressed={Boolean(part.locked)}
+                onPressedChange={() => onToggleLock(part.id)}
                 aria-label={part.locked ? '解除料號鎖定' : '鎖定工程料號'}
               >
                 {part.locked ? <RiLockLine /> : <RiLockUnlockLine />}
@@ -321,11 +321,11 @@ export function BomInspectorPanel({
         <Slider
           label={`目標投產規模（${batchQty.toLocaleString()} 板）`}
           size="sm"
-          minValue={100}
-          maxValue={5000}
+          min={100}
+          max={5000}
           step={100}
           value={batchQty}
-          onChange={(val) => onBatchQtyChange(typeof val === 'number' ? val : val[0])}
+          onValueChange={onBatchQtyChange}
         />
         <div className="grid grid-cols-2 gap-xs p-xs rounded-2xs bg-subtle border border-subtle text-caption-sm">
           <div className="flex flex-col gap-3xs">

@@ -255,9 +255,9 @@ export function TokenPreviewer() {
           aria-label="預覽主題模式"
           selectionMode="single"
           disallowEmptySelection
-          selectedKeys={new Set([previewTheme])}
-          onSelectionChange={(keys) => {
-            const next = [...keys][0]
+          value={[previewTheme]}
+          onValueChange={(keys) => {
+            const next = keys[0]
             if (next === 'light' || next === 'dark') {
               setPreviewTheme(next)
             }
@@ -279,11 +279,10 @@ export function TokenPreviewer() {
         <Tabs
           variant="segmented"
           size="sm"
-          selectedKey={tier}
-          onSelectionChange={(key) => {
-            const next = String(key)
-            if (next === 'global' || next === 'system' || next === 'component') {
-              handleTierChange(next)
+          value={tier}
+          onValueChange={(key) => {
+            if (key === 'global' || key === 'system' || key === 'component') {
+              handleTierChange(key)
             }
           }}
           className="shrink-0"

@@ -3,6 +3,7 @@ import { clsx } from 'clsx'
 import {
   Button as AriaButton,
   ButtonContext,
+  Checkbox as AriaCheckbox,
   FieldError as AriaFieldError,
   Focusable as AriaFocusable,
   Group as AriaGroup,
@@ -12,6 +13,7 @@ import {
   SearchField as AriaSearchField,
   Text as AriaText,
   type ButtonProps as AriaButtonProps,
+  type CheckboxProps as AriaCheckboxProps,
   type FieldErrorProps as AriaFieldErrorProps,
   type GroupProps as AriaGroupProps,
   type InputProps as AriaInputProps,
@@ -251,6 +253,25 @@ export function wrapRacTriggerChildren(
     <Wrapper key="__rac-trigger">{triggerElement}</Wrapper>,
     ...rest
   ]
+}
+
+export function RacSelectionCheckbox({ className, ...props }: AriaCheckboxProps) {
+  return (
+    <AriaCheckbox
+      {...props}
+      className={pdClass(className, 'pd-selection-control', 'pd-checkbox')}
+    >
+      {({ isSelected, isIndeterminate }) => (
+        <span className="pd-checkbox-box">
+          {isIndeterminate
+            ? renderIcon(undefined, 'indeterminate', 'pd-checkbox-icon')
+            : isSelected
+              ? renderIcon(undefined, 'check', 'pd-checkbox-icon')
+              : null}
+        </span>
+      )}
+    </AriaCheckbox>
+  )
 }
 
 export function RacSearchField({
