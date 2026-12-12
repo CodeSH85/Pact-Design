@@ -51,11 +51,11 @@
 .pd-dialog-close {
   color: var(--pd-system-color-fg-subtle);
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     color: var(--pd-system-color-fg);
   }
 
-  &:where(:disabled, [data-disabled]) {
+  &:where(:disabled, [aria-disabled="true"]) {
     background-color: transparent;
     border-color: transparent;
   }

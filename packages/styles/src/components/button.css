@@ -26,20 +26,20 @@
   }
 
   /* Interactive states */
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     background-color: var(--_btn-bg-hover);
   }
 
-  &:where(:active, [data-pressed]) {
+  &:active {
     background-color: var(--_btn-bg-active);
   }
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:focus-visible {
     outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--_btn-focus);
     outline-offset: var(--pd-system-border-focus-offset);
   }
 
-  &:where(:disabled, [data-disabled]) {
+  &:where(:disabled, [aria-disabled="true"]) {
     background-color: var(--pd-system-color-bg-disabled);
     color: var(--pd-system-color-fg-disabled);
     border-color: var(--pd-system-color-border-disabled);
@@ -206,7 +206,7 @@
     --_btn-fg: var(--_btn-text);
     --_btn-border: var(--_btn-border-color);
 
-    &:where(:disabled, [data-disabled]) {
+    &:where(:disabled, [aria-disabled="true"]) {
       background-color: transparent;
       border-color: var(--pd-system-color-border-disabled);
     }
@@ -219,7 +219,7 @@
     --_btn-fg: var(--_btn-text);
     --_btn-border: transparent;
 
-    &:where(:disabled, [data-disabled]) {
+    &:where(:disabled, [aria-disabled="true"]) {
       background-color: transparent;
       border-color: transparent;
     }
@@ -232,17 +232,17 @@
     --_btn-fg: var(--_btn-text);
     --_btn-border: transparent;
 
-    &:where(:hover, [data-hovered]) {
+    &:hover {
       color: var(--_btn-text-hover);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
 
-    &:where(:active, [data-pressed]) {
+    &:active {
       color: var(--_btn-text-active);
     }
 
-    &:where(:disabled, [data-disabled]) {
+    &:where(:disabled, [aria-disabled="true"]) {
       background-color: transparent;
       border-color: transparent;
       text-decoration: none;
@@ -383,12 +383,12 @@
     border-color: ButtonText;
   }
 
-  .pd-button:where(:disabled, [data-disabled]) {
+  .pd-button:where(:disabled, [aria-disabled="true"]) {
     border-color: GrayText;
     color: GrayText;
   }
 
-  .pd-button:where([data-variant="link"]):where(:disabled, [data-disabled]) {
+  .pd-button:where([data-variant="link"]):where(:disabled, [aria-disabled="true"]) {
     border-color: transparent;
   }
 }

@@ -29,7 +29,8 @@
   min-height: var(--pd-component-popover-item-height);
 }
 
-:where(.pd-field[data-disabled]) .pd-listbox {
+:where(.pd-field:has(:disabled, [aria-disabled="true"])) .pd-listbox,
+.pd-listbox:where([aria-disabled="true"]) {
   opacity: var(--pd-system-opacity-disabled);
   pointer-events: none;
   cursor: not-allowed;
@@ -72,7 +73,7 @@
   cursor: pointer;
   outline: none;
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:focus-visible {
     outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
     outline-offset: var(--pd-system-border-focus-offset-inset);
   }
@@ -80,15 +81,15 @@
   &:where([data-color="neutral"], :not([data-color])) {
     color: var(--pd-component-popover-item-text);
 
-    &:where([data-hovered], :hover) {
+    &:hover {
       background-color: var(--pd-component-popover-item-bg-hover);
     }
 
-    &:where([data-focused]) {
+    &:where(:focus, [data-focused]) {
       background-color: var(--pd-component-popover-item-bg-focus);
     }
 
-    &:where([data-selected]) {
+    &:where([aria-selected="true"]) {
       background-color: var(--pd-component-popover-item-bg-selected);
       font-weight: var(--pd-system-font-weight-medium);
     }
@@ -97,12 +98,12 @@
   &:where([data-color="danger"]) {
     color: var(--pd-component-popover-item-text-danger);
 
-    &:where([data-focused], [data-hovered], :hover) {
+    &:where(:focus, [data-focused], :hover) {
       background-color: var(--pd-component-popover-item-bg-danger-hover);
     }
   }
 
-  &:where([data-disabled]) {
+  &:where([aria-disabled="true"]) {
     color: var(--pd-component-popover-item-text-disabled);
     cursor: not-allowed;
   }
@@ -127,17 +128,17 @@
     background-color: CanvasText;
   }
 
-  .pd-collection-item:where([data-selected], [data-focused]) {
+  .pd-collection-item:where([aria-selected="true"], :focus, [data-focused]) {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }
 
-  .pd-collection-item:where([data-selected], [data-focused]) .pd-collection-item-check {
+  .pd-collection-item:where([aria-selected="true"], :focus, [data-focused]) .pd-collection-item-check {
     color: HighlightText;
   }
 
-  .pd-collection-item:where([data-disabled]) {
+  .pd-collection-item:where([aria-disabled="true"]) {
     color: GrayText;
   }
 }

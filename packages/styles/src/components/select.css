@@ -105,33 +105,32 @@
   cursor: pointer;
   outline: none;
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     background-color: var(--pd-component-field-bg);
     border-color: var(--pd-component-field-border-hover);
   }
 
-  &:where(:active, [data-pressed]) {
+  &:active {
     background-color: var(--pd-component-field-bg);
   }
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:focus-visible {
     outline: none;
     border-color: var(--pd-component-field-border-focus);
     box-shadow: var(--pd-component-field-shadow-focus);
   }
 
-  &:where([data-open]) {
+  &:where([aria-expanded="true"]) {
     border-color: var(--pd-component-field-border-focus);
     box-shadow: var(--pd-component-field-shadow-focus);
   }
 
-  &:where([data-invalid][data-open]),
-  &:where([data-invalid]:focus-visible, [data-invalid][data-focus-visible]) {
+  &:where([aria-invalid="true"], [data-invalid]):where([aria-expanded="true"], :focus-visible) {
     border-color: var(--pd-component-field-border-invalid-focus);
     box-shadow: var(--pd-component-field-shadow-invalid-focus);
   }
 
-  &:where(:disabled, [data-disabled]) {
+  &:where(:disabled, [aria-disabled="true"]) {
     background-color: var(--pd-component-field-bg-disabled);
     border-color: var(--pd-component-field-border-disabled);
     color: var(--pd-component-field-text-disabled);
@@ -180,7 +179,7 @@
   transition-timing-function: var(--pd-system-motion-easing);
 }
 
-:where(.pd-select-trigger[data-open]) .pd-select-chevron {
+:where(.pd-select-trigger[aria-expanded="true"]) .pd-select-chevron {
   transform: rotate(180deg);
 }
 

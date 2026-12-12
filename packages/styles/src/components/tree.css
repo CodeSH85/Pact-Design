@@ -11,7 +11,7 @@
   user-select: none;
   overflow: auto;
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:focus-visible {
     outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
     outline-offset: var(--pd-system-border-focus-offset-inset);
   }
@@ -40,25 +40,25 @@
   cursor: pointer;
   outline: none;
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:focus-visible {
     outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
     outline-offset: var(--pd-system-border-focus-offset-inset);
   }
 
-  &:where(:hover, [data-hovered], [data-focused]) {
+  &:where(:hover, :focus, [data-focused]) {
     background-color: var(--pd-system-color-bg-subtle-hover);
   }
 
-  &:where([data-selected]) {
+  &:where([aria-selected="true"]) {
     background-color: var(--pd-system-color-bg-subtle-selected);
     font-weight: var(--pd-system-font-weight-medium);
 
-    &:where(:hover, [data-hovered]) {
+    &:hover {
       background-color: var(--pd-system-color-bg-subtle-selected-hover);
     }
   }
 
-  &:where([data-disabled]) {
+  &:where([aria-disabled="true"]) {
     color: var(--pd-system-color-fg-disabled);
     cursor: not-allowed;
   }
@@ -76,12 +76,12 @@
   color: var(--pd-system-color-fg-subtle);
   margin-inline-start: calc(var(--pd-system-spacing-2xs) * -1);
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     color: var(--pd-system-color-fg);
     background-color: var(--pd-system-color-bg-subtle-hover);
   }
 
-  &:where(:disabled, [data-disabled]) {
+  &:where(:disabled, [aria-disabled="true"]) {
     background-color: transparent;
     border-color: transparent;
   }
@@ -94,10 +94,10 @@
   transition-property: transform;
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
+}
 
-  &:where([data-expanded]) {
-    transform: scaleX(var(--pd-dir, 1)) rotate(90deg);
-  }
+:where(.pd-tree-item[aria-expanded="true"]) .pd-tree-chevron-icon {
+  transform: scaleX(var(--pd-dir, 1)) rotate(90deg);
 }
 
 .pd-tree-chevron-spacer {
@@ -115,17 +115,17 @@
 }
 
 @media (forced-colors: active) {
-  .pd-tree-item:where([data-selected]) {
+  .pd-tree-item:where([aria-selected="true"]) {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }
 
-  .pd-tree-item:where([data-selected]) .pd-tree-chevron-btn {
+  .pd-tree-item:where([aria-selected="true"]) .pd-tree-chevron-btn {
     color: HighlightText;
   }
 
-  .pd-tree-item:where([data-disabled]) {
+  .pd-tree-item:where([aria-disabled="true"]) {
     color: GrayText;
   }
 }

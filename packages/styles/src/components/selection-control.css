@@ -7,7 +7,7 @@
   outline: none;
   cursor: pointer;
 
-  &:where([data-disabled]) {
+  &:where([aria-disabled="true"], :has(input:disabled)) {
     cursor: not-allowed;
   }
 }
@@ -24,7 +24,7 @@
   color: var(--pd-system-color-fg);
 }
 
-:where(.pd-selection-control[data-disabled]) .pd-selection-control-label {
+:where(.pd-selection-control:where([aria-disabled="true"], :has(input:disabled))) .pd-selection-control-label {
   color: var(--pd-system-color-fg-disabled);
 }
 
@@ -34,6 +34,6 @@
   color: var(--pd-system-color-fg-subtle);
 }
 
-:where(.pd-selection-control[data-disabled]) .pd-selection-control-description {
+:where(.pd-selection-control:where([aria-disabled="true"], :has(input:disabled))) .pd-selection-control-description {
   color: var(--pd-system-color-fg-disabled);
 }

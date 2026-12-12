@@ -150,12 +150,12 @@
   opacity: var(--pd-system-opacity-muted);
   transition-property: opacity, background-color;
 
-  &:where(:hover, [data-hovered]) {
+  &:hover {
     opacity: 1;
     background-color: var(--_alert-close-hover);
   }
 
-  &:where(:focus-visible, [data-focus-visible]) {
+  &:focus-visible {
     opacity: 1;
   }
 }

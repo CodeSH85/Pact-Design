@@ -75,7 +75,7 @@
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
 
-  &:where([data-disabled]) {
+  &:where([aria-disabled="true"]) {
     color: var(--pd-component-tab-trigger-text-disabled);
     cursor: not-allowed;
   }
@@ -87,11 +87,11 @@
     margin-block-end: -1px;
     color: var(--pd-component-tab-trigger-text);
 
-    &:where(:hover, [data-hovered]) {
+    &:hover {
       color: var(--pd-component-tab-trigger-text-hover);
     }
 
-    &:where([data-selected]) {
+    &:where([aria-selected="true"]) {
       color: var(--pd-component-tab-trigger-text-selected);
       border-color: var(--pd-component-tab-trigger-border-selected);
     }
@@ -103,7 +103,7 @@
       margin-inline-end: -1px;
     }
 
-    &:where(:focus-visible, [data-focus-visible]) {
+    &:focus-visible {
       outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-component-tab-trigger-border-focus);
       outline-offset: var(--pd-system-border-focus-offset-inset);
     }
@@ -113,17 +113,17 @@
     border-radius: var(--pd-system-radius-xs);
     color: var(--pd-component-tab-trigger-text);
 
-    &:where(:hover, [data-hovered]) {
+    &:hover {
       color: var(--pd-component-tab-trigger-text-hover);
     }
 
-    &:where([data-selected]) {
+    &:where([aria-selected="true"]) {
       background-color: var(--pd-component-tab-trigger-segmented-bg-selected);
       color: var(--pd-component-tab-trigger-text-selected);
       box-shadow: var(--pd-component-tab-trigger-segmented-shadow-selected);
     }
 
-    &:where(:focus-visible, [data-focus-visible]) {
+    &:focus-visible {
       outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-component-tab-trigger-border-focus);
       outline-offset: var(--pd-system-border-focus-offset);
     }
@@ -133,17 +133,17 @@
     border-radius: var(--pd-system-radius-full);
     color: var(--pd-component-tab-trigger-text);
 
-    &:where(:hover, [data-hovered]) {
+    &:hover {
       color: var(--pd-component-tab-trigger-text-hover);
       background-color: var(--pd-component-tab-trigger-pill-bg-hover);
     }
 
-    &:where([data-selected]) {
+    &:where([aria-selected="true"]) {
       background-color: var(--pd-component-tab-trigger-pill-bg-selected);
       color: var(--pd-component-tab-trigger-pill-text-selected);
     }
 
-    &:where(:focus-visible, [data-focus-visible]) {
+    &:focus-visible {
       outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-component-tab-trigger-border-focus);
       outline-offset: var(--pd-system-border-focus-offset);
     }
@@ -188,17 +188,17 @@
 }
 
 @media (forced-colors: active) {
-  .pd-tab:where([data-variant="underline"], :not([data-variant])):where([data-selected]) {
+  .pd-tab:where([data-variant="underline"], :not([data-variant])):where([aria-selected="true"]) {
     border-color: Highlight;
   }
 
-  .pd-tab:where([data-variant="segmented"], [data-variant="pill"]):where([data-selected]) {
+  .pd-tab:where([data-variant="segmented"], [data-variant="pill"]):where([aria-selected="true"]) {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }
 
-  .pd-tab:where([data-disabled]) {
+  .pd-tab:where([aria-disabled="true"]) {
     color: GrayText;
   }
 }
