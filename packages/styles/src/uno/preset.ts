@@ -2,6 +2,7 @@ import { toKebabCase } from '@pact-design/tokens/utils/helper.js'
 import {
   normalizeTokenPath,
   resolveUnoRule,
+  UNO_SLOTS,
   type TokenMetaEntry,
   type UnoRule,
   type UnoSlot
@@ -9,34 +10,8 @@ import {
 
 export type FontSizeValue = string | [string, Record<string, string>]
 
-export interface UnoTheme {
-  breakpoints: Record<string, string>
-  containers: Record<string, string>
-  colors: Record<string, string>
-  borderColor: Record<string, string>
-  ringColor: Record<string, string>
-  outlineColor: Record<string, string>
-  spacing: Record<string, string>
-  width: Record<string, string>
-  height: Record<string, string>
-  minWidth: Record<string, string>
-  maxWidth: Record<string, string>
-  minHeight: Record<string, string>
-  maxHeight: Record<string, string>
-  borderRadius: Record<string, string>
-  borderWidth: Record<string, string>
-  lineWidth: Record<string, string>
-  ringWidth: Record<string, string>
-  boxShadow: Record<string, string>
-  zIndex: Record<string, string>
-  fontFamily: Record<string, string>
-  fontSize: Record<string, FontSizeValue>
-  fontWeight: Record<string, string>
-  lineHeight: Record<string, string>
-  letterSpacing: Record<string, string>
-  duration: Record<string, string>
-  easing: Record<string, string>
-  opacity: Record<string, string>
+export type UnoTheme = {
+  [K in UnoSlot]: K extends 'fontSize' ? Record<string, FontSizeValue> : Record<string, string>
 }
 
 const FILE_HEADER = `/**
@@ -45,35 +20,7 @@ const FILE_HEADER = `/**
 `
 
 function createEmptyTheme(): UnoTheme {
-  return {
-    breakpoints: {},
-    containers: {},
-    colors: {},
-    borderColor: {},
-    ringColor: {},
-    outlineColor: {},
-    spacing: {},
-    width: {},
-    height: {},
-    minWidth: {},
-    maxWidth: {},
-    minHeight: {},
-    maxHeight: {},
-    borderRadius: {},
-    borderWidth: {},
-    lineWidth: {},
-    ringWidth: {},
-    boxShadow: {},
-    zIndex: {},
-    fontFamily: {},
-    fontSize: {},
-    fontWeight: {},
-    lineHeight: {},
-    letterSpacing: {},
-    duration: {},
-    easing: {},
-    opacity: {}
-  }
+  return Object.fromEntries(UNO_SLOTS.map((slot) => [slot, {}])) as UnoTheme
 }
 
 function resolveBaseKey(rawPath: string[], keyFrom: UnoRule['keyFrom'] = 'category'): string {
@@ -100,7 +47,6 @@ function resolveKeys(rawPath: string[], rule: UnoRule): string[] {
   if (rule.defaultFor && baseKey === rule.defaultFor) {
     keys.push('DEFAULT')
   }
-
   if (rule.extraKeys) {
     keys.push(...rule.extraKeys)
   }
@@ -108,10 +54,6 @@ function resolveKeys(rawPath: string[], rule: UnoRule): string[] {
   return keys
 }
 
-/**
- * Declarative UnoCSS / Tailwind theme extractor.
- * Resolves rules from `src/uno/rules.ts` and fails fast if any token is unrecognized.
- */
 export function extractUnoTheme(tokens: TokenMetaEntry[]): UnoTheme {
   const theme = createEmptyTheme()
   const unclassified: string[] = []
@@ -150,7 +92,7 @@ export function extractUnoTheme(tokens: TokenMetaEntry[]): UnoTheme {
         value = `var(--${token.name})`
       }
 
-      for (const slot of rule.slots as UnoSlot[]) {
+      for (const slot of rule.slots) {
         const bucket = theme[slot] as Record<string, FontSizeValue>
         for (const key of keys) {
           bucket[key] = value
@@ -171,24 +113,16 @@ export function extractUnoTheme(tokens: TokenMetaEntry[]): UnoTheme {
 export function formatUnoTheme(tokens: TokenMetaEntry[]): string {
   const dynamicTheme = extractUnoTheme(tokens)
 
-  return `${FILE_HEADER}
-/**
- * Pact Design Token Theme for UnoCSS & Tailwind CSS
- * Dynamically generated from @pact-design/tokens DTCG JSON.
- * Maps semantic tokens directly to CSS Custom Properties (var(--*)).
- */
-export const pactTheme = ${JSON.stringify(dynamicTheme, null, 2)}
+  return `${FILE_HEADER}export const pactTheme = ${JSON.stringify(dynamicTheme, null, 2)}
 `
 }
 
 export function formatUnoPreset(themeCss: string): string {
-  const trimmedThemeCss = themeCss.trim()
-
   return `${FILE_HEADER}import { pactTheme } from './theme.js'
 
 export { pactTheme }
 
-export const pactThemeCss = ${JSON.stringify(trimmedThemeCss)}
+export const pactThemeCss = ${JSON.stringify(themeCss.trim())}
 
 export function pactPreset(options = {}) {
   const preset = {
@@ -212,43 +146,17 @@ export default pactPreset
 }
 
 export function formatUnoTypes(): string {
+  const themeFields = UNO_SLOTS.map((slot) =>
+    `  ${slot}: Record<string, ${slot === 'fontSize' ? 'PactFontSizeValue' : 'string'}>`
+  ).join('\n')
+
   return `${FILE_HEADER}export type PactFontSizeValue = string | [string, Record<string, string>]
 
 export interface PactTheme {
-  breakpoints: Record<string, string>
-  containers: Record<string, string>
-  colors: Record<string, string>
-  borderColor: Record<string, string>
-  ringColor: Record<string, string>
-  outlineColor: Record<string, string>
-  spacing: Record<string, string>
-  width: Record<string, string>
-  height: Record<string, string>
-  minWidth: Record<string, string>
-  maxWidth: Record<string, string>
-  minHeight: Record<string, string>
-  maxHeight: Record<string, string>
-  borderRadius: Record<string, string>
-  borderWidth: Record<string, string>
-  lineWidth: Record<string, string>
-  ringWidth: Record<string, string>
-  boxShadow: Record<string, string>
-  zIndex: Record<string, string>
-  fontFamily: Record<string, string>
-  fontSize: Record<string, PactFontSizeValue>
-  fontWeight: Record<string, string>
-  lineHeight: Record<string, string>
-  letterSpacing: Record<string, string>
-  duration: Record<string, string>
-  easing: Record<string, string>
-  opacity: Record<string, string>
+${themeFields}
 }
 
 export interface PactPresetOptions {
-  /**
-   * Opt-in UnoCSS preflight injecting theme \`color-scheme\` rules.
-   * Keep false (default) when also importing \`@pact-design/styles/css\`.
-   */
   preflights?: boolean
 }
 

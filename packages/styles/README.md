@@ -136,10 +136,9 @@ packages/styles/
 │       ├── preset.ts          # UnoCSS theme & preset formatters
 │       └── rules.ts           # Declarative token-path-to-UnoCSS slot rules
 ├── scripts/
-│   ├── build.ts               # Style Dictionary v5 + Lightning CSS build runner
-│   ├── sd.config.ts           # Light/Dark DTCG JSON loaders
-│   ├── transforms/dtcg.ts     # Custom DTCG transforms (OKLCH, duration, typography)
-│   └── formats/               # css.ts (Primer-style CSS splits) & custom-media.ts
+│   ├── build.ts               # Single-pass Lightning CSS & output runner
+│   ├── tokens.ts              # Style Dictionary v5 preprocessor, transforms, & CSS/Uno formats
+│   └── env.d.ts               # Minimal Node.js builtin declarations for typecheck
 ├── test/
 │   └── build-contract.test.js # CSS token/theme/component & UnoCSS contract tests
 └── build/                     # Generated CSS & UnoCSS preset (gitignored)
