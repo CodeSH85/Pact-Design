@@ -39,3 +39,9 @@ export {
   type FloatingSide,
   type TrackFloatingOptions
 } from './popper.ts'
+export {
+  bindDismissableLayer,
+  isolateOutsideContent,
+  lockBodyScroll,
+  trapFocus
+} from './overlay.ts'
