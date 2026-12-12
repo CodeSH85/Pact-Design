@@ -7,13 +7,14 @@ import {
   type PopoverProps as AriaPopoverProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { Dialog } from '../../internal/Dialog/index.ts'
 import {
   pdClass,
+  RacDialog as Dialog,
   RacFieldButton as FieldButton,
   RacFieldChrome as FieldChrome,
   RacFieldClearButton as FieldClearButton,
-  RacFieldGroup as FieldGroup
+  RacFieldGroup as FieldGroup,
+  RacPopoverContent as PopoverContent
 } from '../../internal/index.ts'
 import {
   resolveClearable,
@@ -37,7 +38,6 @@ import {
 } from '../Calendar/index.ts'
 import { DateInput, type DateInputProps } from '../DateField/index.ts'
 import { type FieldSize } from '../Field/index.ts'
-import { PopoverContent } from '../Popover/index.ts'
 
 export {
   Calendar,

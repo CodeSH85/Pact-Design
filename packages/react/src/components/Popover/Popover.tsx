@@ -1,44 +1,157 @@
-import { type ReactNode } from 'react'
 import {
-  type DialogTriggerProps as AriaDialogTriggerProps,
-  OverlayArrow as AriaOverlayArrow,
-  Popover as AriaPopover,
-  type PopoverProps as AriaPopoverProps
-} from 'react-aria-components'
-import { Dialog, type DialogProps, DialogTrigger } from '../../internal/Dialog/index.ts'
-import { pdClass } from '../../internal/index.ts'
+  useContext,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type ReactNode
+} from 'react'
+import { createPortal } from 'react-dom'
+import { clsx } from 'clsx'
+import {
+  bindDismissableLayer,
+  getFloatingContainerStyle,
+  getPlacementSide,
+  normalizeFloatingPlacement,
+  restoreFocus,
+  trackFloatingPosition,
+  type FloatingPlacement,
+  type FloatingSide
+} from '@pact-design/core/kernel'
+import {
+  getPopoverContentProps,
+  type PopoverPlacement
+} from '@pact-design/core/popover'
+import {
+  Dialog,
+  DialogTrigger,
+  OverlayTriggerContext,
+  type DialogProps,
+  type DialogTriggerProps
+} from '../../internal/Dialog/index.ts'
 
-export interface PopoverContentProps extends Omit<AriaPopoverProps, 'children'> {
+export type { PopoverPlacement }
+
+export interface PopoverContentProps extends HTMLAttributes<HTMLDivElement> {
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  placement?: PopoverPlacement | 'top start' | 'top end' | 'bottom start' | 'bottom end' | 'left top' | 'left bottom' | 'right top' | 'right bottom' | 'start' | 'end'
+  offset?: number
+  crossOffset?: number
   showArrow?: boolean
-  children?: ReactNode | AriaPopoverProps['children']
+  triggerRef?: { current: HTMLElement | null }
+  children?: ReactNode
 }
 
 export function PopoverContent({
+  open,
+  onOpenChange,
+  placement = 'bottom',
   offset = 6,
+  crossOffset = 0,
   showArrow = false,
+  triggerRef,
   className,
+  style,
   children,
   ...props
 }: PopoverContentProps) {
-  return (
-    <AriaPopover
-      offset={offset}
-      className={pdClass(className, 'pd-popover')}
-      {...props}
+  const layerId = useId()
+  const overlayCtx = useContext(OverlayTriggerContext)
+  const floatingRef = useRef<HTMLDivElement>(null)
+  const normalizedPlacement: FloatingPlacement = normalizeFloatingPlacement(placement)
+  const [resolvedSide, setResolvedSide] = useState<FloatingSide>(
+    () => getPlacementSide(normalizedPlacement)
+  )
+
+  const isOpen = open ?? overlayCtx?.open ?? false
+  const anchorEl = triggerRef?.current ?? overlayCtx?.triggerEl ?? null
+  const close = () => {
+    onOpenChange?.(false)
+    overlayCtx?.close()
+  }
+
+  useLayoutEffect(() => {
+    if (!isOpen || !anchorEl || !floatingRef.current) return
+    return trackFloatingPosition(anchorEl, floatingRef.current, {
+      placement: normalizedPlacement,
+      offset,
+      crossOffset,
+      strategy: 'fixed',
+      onPlacementChange: (_p, side) => setResolvedSide(side)
+    })
+  }, [isOpen, anchorEl, normalizedPlacement, offset, crossOffset])
+
+  useEffect(() => {
+    if (!isOpen) return
+    const floatingEl = floatingRef.current
+    const previouslyFocused = document.activeElement
+    const unbind = bindDismissableLayer({
+      id: layerId,
+      contains: (target) => {
+        if (!(target instanceof Node)) return false
+        return Boolean(
+          floatingEl?.contains(target) ||
+          anchorEl?.contains(target)
+        )
+      },
+      onDismiss: () => {
+        onOpenChange?.(false)
+        overlayCtx?.close()
+      }
+    })
+
+    return () => {
+      unbind()
+      if (floatingEl?.contains(document.activeElement)) {
+        restoreFocus(previouslyFocused)
+      }
+    }
+  }, [isOpen, layerId, anchorEl, onOpenChange, overlayCtx])
+
+  if (!isOpen || typeof document === 'undefined') {
+    return null
+  }
+
+  const contentProps = getPopoverContentProps({ side: resolvedSide })
+  const floatingStyle = getFloatingContainerStyle({
+    placement: normalizedPlacement,
+    strategy: 'fixed'
+  })
+
+  return createPortal(
+    <OverlayTriggerContext.Provider
+      value={{
+        open: isOpen,
+        setOpen: (next) => {
+          onOpenChange?.(next)
+          overlayCtx?.setOpen(next)
+        },
+        close,
+        triggerEl: anchorEl,
+        modal: false
+      }}
     >
-      {(renderProps) => (
-        <>
-          {showArrow && (
-            <AriaOverlayArrow className="pd-popover-arrow">
-              <svg width={12} height={12} viewBox="0 0 12 12">
-                <path d="M0 0 L6 6 L12 0" />
-              </svg>
-            </AriaOverlayArrow>
-          )}
-          {typeof children === 'function' ? children(renderProps) : children}
-        </>
-      )}
-    </AriaPopover>
+      <div
+        ref={floatingRef}
+        {...contentProps}
+        className={clsx('pd-popover', className)}
+        style={{ ...floatingStyle, ...style }}
+        {...props}
+      >
+        {showArrow && (
+          <span className="pd-popover-arrow" data-placement={resolvedSide} aria-hidden="true">
+            <svg width={12} height={12} viewBox="0 0 12 12">
+              <path d="M0 0 L6 6 L12 0" />
+            </svg>
+          </span>
+        )}
+        {children}
+      </div>
+    </OverlayTriggerContext.Provider>,
+    document.body
   )
 }
 
@@ -52,7 +165,7 @@ export function PopoverDialog({ children, ...props }: PopoverDialogProps) {
 
 export const PopoverTrigger = DialogTrigger
 
-export interface PopoverProps extends Omit<AriaDialogTriggerProps, 'children'> {
+export interface PopoverProps extends Omit<DialogTriggerProps, 'children'> {
   trigger?: ReactNode
   contentProps?: Omit<PopoverContentProps, 'children'>
   dialogProps?: PopoverDialogProps

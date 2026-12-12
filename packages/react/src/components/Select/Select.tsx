@@ -18,6 +18,7 @@ import {
   pdClass,
   RacFieldChrome as FieldChrome,
   RacFieldClearButton as FieldClearButton,
+  RacPopoverContent as PopoverContent,
   RacSlotButton,
   type RacSlotButtonProps
 } from '../../internal/index.ts'
@@ -40,7 +41,6 @@ import {
   ListBoxSeparator,
   type ListBoxItemProps
 } from '../ListBox/index.ts'
-import { PopoverContent } from '../Popover/index.ts'
 import { type SeparatorProps } from '../Separator/index.ts'
 
 export type SelectSelectionMode = SelectionMode

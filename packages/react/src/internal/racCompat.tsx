@@ -4,20 +4,25 @@ import {
   Button as AriaButton,
   ButtonContext,
   Checkbox as AriaCheckbox,
+  Dialog as AriaDialog,
   FieldError as AriaFieldError,
   Focusable as AriaFocusable,
   Group as AriaGroup,
   Input as AriaInput,
   Label as AriaLabel,
+  OverlayArrow as AriaOverlayArrow,
+  Popover as AriaPopover,
   Pressable as AriaPressable,
   SearchField as AriaSearchField,
   Text as AriaText,
   type ButtonProps as AriaButtonProps,
   type CheckboxProps as AriaCheckboxProps,
+  type DialogProps as AriaDialogProps,
   type FieldErrorProps as AriaFieldErrorProps,
   type GroupProps as AriaGroupProps,
   type InputProps as AriaInputProps,
   type LabelProps as AriaLabelProps,
+  type PopoverProps as AriaPopoverProps,
   type SearchFieldProps as AriaSearchFieldProps,
   type TextProps as AriaTextProps
 } from 'react-aria-components'
@@ -271,6 +276,48 @@ export function RacSelectionCheckbox({ className, ...props }: AriaCheckboxProps)
         </span>
       )}
     </AriaCheckbox>
+  )
+}
+
+export interface RacPopoverContentProps extends Omit<AriaPopoverProps, 'children'> {
+  showArrow?: boolean
+  children?: ReactNode | AriaPopoverProps['children']
+}
+
+export function RacPopoverContent({
+  offset = 6,
+  showArrow = false,
+  className,
+  children,
+  ...props
+}: RacPopoverContentProps) {
+  return (
+    <AriaPopover
+      offset={offset}
+      className={pdClass(className, 'pd-popover')}
+      {...props}
+    >
+      {(renderProps) => (
+        <>
+          {showArrow && (
+            <AriaOverlayArrow className="pd-popover-arrow">
+              <svg width={12} height={12} viewBox="0 0 12 12">
+                <path d="M0 0 L6 6 L12 0" />
+              </svg>
+            </AriaOverlayArrow>
+          )}
+          {typeof children === 'function' ? children(renderProps) : children}
+        </>
+      )}
+    </AriaPopover>
+  )
+}
+
+export function RacDialog({ className, children, ...props }: AriaDialogProps) {
+  return (
+    <AriaDialog className={clsx('pd-dialog', className)} {...props}>
+      {children}
+    </AriaDialog>
   )
 }
 

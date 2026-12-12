@@ -1,58 +1,140 @@
-import { type ReactNode } from 'react'
+import {
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  type HTMLAttributes,
+  type MouseEvent,
+  type ReactNode
+} from 'react'
+import { createPortal } from 'react-dom'
 import { clsx } from 'clsx'
 import {
-  type DialogTriggerProps as AriaDialogTriggerProps,
-  Modal as AriaModal,
-  ModalOverlay as AriaModalOverlay,
-  type ModalOverlayProps as AriaModalOverlayProps
-} from 'react-aria-components'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
-import { type OverlaySharedProps } from '../../utils/index.ts'
+  bindDismissableLayer,
+  isolateOutsideContent,
+  lockBodyScroll,
+  trapFocus
+} from '@pact-design/core/kernel'
+import {
+  getModalOverlayProps,
+  getModalPanelProps,
+  type ModalSize
+} from '@pact-design/core/modal'
 import {
   Dialog,
   DialogBody,
-  type DialogBodyProps,
   DialogCloseButton,
-  type DialogCloseButtonProps,
   DialogFooter,
-  type DialogFooterProps,
   DialogHeader,
+  DialogTrigger,
+  OverlayTriggerContext,
+  type DialogBodyProps,
+  type DialogCloseButtonProps,
+  type DialogFooterProps,
   type DialogHeaderProps,
   type DialogIcons,
   type DialogProps,
-  DialogTrigger
+  type DialogTriggerProps
 } from '../../internal/Dialog/index.ts'
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
+export type { ModalSize }
 export type ModalIcons = DialogIcons
 
-export interface ModalContentProps extends Omit<AriaModalOverlayProps, 'children'> {
+export interface ModalContentProps extends HTMLAttributes<HTMLDivElement> {
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
   size?: ModalSize
-  overlayClassName?: AriaModalOverlayProps['className']
-  children?: ReactNode | AriaModalOverlayProps['children']
+  dismissable?: boolean
+  overlayClassName?: string
+  children?: ReactNode
 }
 
 export function ModalContent({
+  open,
+  onOpenChange,
   size = 'md',
+  dismissable = true,
   className,
   overlayClassName,
-  isDismissable = true,
   children,
   ...props
 }: ModalContentProps) {
-  return (
-    <AriaModalOverlay
-      isDismissable={isDismissable}
-      className={pdClass(overlayClassName, 'pd-modal-overlay')}
-      {...props}
+  const layerId = useId()
+  const overlayCtx = useContext(OverlayTriggerContext)
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  const isOpen = open ?? overlayCtx?.open ?? false
+  const close = () => {
+    onOpenChange?.(false)
+    overlayCtx?.close()
+  }
+
+  useEffect(() => {
+    if (!isOpen) return
+    // Capture focus before marking background inert, and remove inert before restoring focus
+    const releaseFocus = trapFocus(panelRef.current)
+    const releaseInert = isolateOutsideContent(overlayRef.current)
+    const unlockScroll = lockBodyScroll()
+    const unbindLayer = bindDismissableLayer({
+      id: layerId,
+      contains: (target) => Boolean(target instanceof Node && panelRef.current?.contains(target)),
+      onDismiss: (reason) => {
+        if (reason === 'escape' && dismissable) {
+          onOpenChange?.(false)
+          overlayCtx?.close()
+        }
+      }
+    })
+
+    return () => {
+      unbindLayer()
+      unlockScroll()
+      releaseInert()
+      releaseFocus()
+    }
+  }, [isOpen, layerId, dismissable, onOpenChange, overlayCtx])
+
+  if (!isOpen || typeof document === 'undefined') {
+    return null
+  }
+
+  const handleOverlayMouseDown = (event: MouseEvent<HTMLDivElement>) => {
+    if (dismissable && event.target === event.currentTarget) {
+      close()
+    }
+  }
+
+  return createPortal(
+    <OverlayTriggerContext.Provider
+      value={{
+        open: isOpen,
+        setOpen: (next) => {
+          onOpenChange?.(next)
+          overlayCtx?.setOpen(next)
+        },
+        close,
+        triggerEl: overlayCtx?.triggerEl ?? null,
+        modal: true
+      }}
     >
-      <AriaModal
-        {...dataAttrs({ size })}
-        className={pdClass(className, 'pd-modal')}
+      <div
+        ref={overlayRef}
+        {...getModalOverlayProps()}
+        className={clsx('pd-modal-overlay', overlayClassName)}
+        onMouseDown={handleOverlayMouseDown}
       >
-        {children}
-      </AriaModal>
-    </AriaModalOverlay>
+        <div
+          ref={panelRef}
+          {...getModalPanelProps({ size })}
+          className={clsx('pd-modal', className)}
+          {...props}
+        >
+          {children}
+        </div>
+      </div>
+    </OverlayTriggerContext.Provider>,
+    document.body
   )
 }
 
@@ -97,9 +179,12 @@ export function ModalFooter(props: ModalFooterProps) {
 
 export const ModalTrigger = DialogTrigger
 
-export interface ModalProps
-  extends Omit<AriaDialogTriggerProps, 'children'>,
-  OverlaySharedProps {
+export interface ModalProps extends Omit<DialogTriggerProps, 'children'> {
+  trigger?: ReactNode
+  title?: ReactNode
+  description?: ReactNode
+  footer?: ReactNode
+  dismissable?: boolean
   size?: ModalSize
   icons?: ModalIcons
   children?: ReactNode
@@ -111,7 +196,7 @@ export function Modal({
   description,
   footer,
   size = 'md',
-  isDismissable = true,
+  dismissable = true,
   icons,
   children,
   ...props
@@ -120,7 +205,7 @@ export function Modal({
     return (
       <DialogTrigger {...props}>
         {trigger}
-        <ModalContent size={size} isDismissable={isDismissable}>
+        <ModalContent size={size} dismissable={dismissable}>
           <ModalDialog>
             {(title || description) && (
               <ModalHeader title={title} description={description} icons={icons} />

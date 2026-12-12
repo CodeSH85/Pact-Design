@@ -1,29 +1,28 @@
-import { type HTMLAttributes, type ReactElement, type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  type FocusEvent,
+  type HTMLAttributes,
+  type ReactElement,
+  type ReactNode
+} from 'react'
+import { createPortal } from 'react-dom'
 import { clsx } from 'clsx'
 import {
-  UNSTABLE_Toast as AriaToast,
-  UNSTABLE_ToastContent as AriaToastContent,
-  UNSTABLE_ToastList as AriaToastList,
-  UNSTABLE_ToastQueue,
-  UNSTABLE_ToastRegion as AriaToastRegion,
+  getToastItemProps,
+  getToastRegionProps,
+  ToastQueue,
   type QueuedToast,
+  type ToastColor,
   type ToastOptions,
-  type ToastProps as AriaToastProps,
-  type ToastRegionProps as AriaToastRegionProps
-} from 'react-aria-components'
+  type ToastPlacement,
+  type ToastVariant
+} from '@pact-design/core/toast'
 import { renderIcon, type IconSlot, type PactIconName } from '../../icons/index.ts'
-import { dataAttrs, pdClass, RacSlotButton } from '../../internal/index.ts'
-import { type PactColor, type PactVariant } from '../../utils/index.ts'
+import { useCoreStore } from '../../internal/index.ts'
+import { Button } from '../Button/index.ts'
 
-export type ToastColor = Extract<PactColor, 'neutral' | 'info' | 'success' | 'warning' | 'danger'>
-export type ToastVariant = Extract<PactVariant, 'subtle' | 'solid' | 'outline'>
-export type ToastPlacement =
-  | 'top'
-  | 'top-start'
-  | 'top-end'
-  | 'bottom'
-  | 'bottom-start'
-  | 'bottom-end'
+export { ToastQueue, type QueuedToast, type ToastColor, type ToastOptions, type ToastPlacement, type ToastVariant }
 
 export interface ToastIcons {
   neutral?: IconSlot
@@ -50,29 +49,45 @@ const toastColorIconNames: Record<ToastColor, PactIconName> = {
   danger: 'danger'
 }
 
-export interface ToastProps<T extends object = ToastData> extends Omit<AriaToastProps<T>, 'children'> {
+interface ToastRegionContextValue {
+  closeToast: (key: string) => void
+}
+
+const ToastRegionContext = createContext<ToastRegionContextValue | null>(null)
+
+export interface ToastProps<T extends object = ToastData> extends HTMLAttributes<HTMLDivElement> {
+  toast: QueuedToast<T>
   color?: ToastColor
   variant?: ToastVariant
   icon?: IconSlot
   icons?: ToastIcons
+  onClose?: () => void
   children?: ReactNode
 }
 
 export function Toast<T extends object = ToastData>({
+  toast: queuedToast,
   color = 'neutral',
   variant = 'subtle',
   icon,
   icons,
+  onClose,
   className,
   children,
   ...props
 }: ToastProps<T>) {
+  const regionCtx = useContext(ToastRegionContext)
   const colorIconSlot = icon ?? icons?.[color]
 
+  const handleClose = () => {
+    onClose?.()
+    regionCtx?.closeToast(queuedToast.key)
+  }
+
   return (
-    <AriaToast
-      {...dataAttrs({ color, variant })}
-      className={pdClass(className, 'pd-toast')}
+    <div
+      {...getToastItemProps({ color, variant })}
+      className={clsx('pd-toast', className)}
       {...props}
     >
       {renderIcon(colorIconSlot, toastColorIconNames[color], 'pd-toast-icon')}
@@ -81,8 +96,7 @@ export function Toast<T extends object = ToastData>({
         {children}
       </div>
 
-      <RacSlotButton
-        slot="close"
+      <Button
         variant="ghost"
         color="neutral"
         size="xs"
@@ -90,27 +104,39 @@ export function Toast<T extends object = ToastData>({
         icon
         aria-label="Close"
         className="pd-toast-close"
+        onClick={handleClose}
       >
         {renderIcon(icons?.close, 'close', 'pd-toast-close-icon')}
-      </RacSlotButton>
-    </AriaToast>
+      </Button>
+    </div>
   )
 }
 
 export interface ToastContentProps extends HTMLAttributes<HTMLDivElement> {
-  className?: string
   children?: ReactNode
 }
 
 export function ToastContent({ className, children, ...props }: ToastContentProps) {
   return (
-    <AriaToastContent className={clsx('pd-toast-content', className)} {...props}>
+    <div className={clsx('pd-toast-content', className)} {...props}>
       {children}
-    </AriaToastContent>
+    </div>
   )
 }
 
-export const toastQueue = new UNSTABLE_ToastQueue<ToastData>({
+export interface ToastListProps extends HTMLAttributes<HTMLDivElement> {
+  children?: ReactNode
+}
+
+export function ToastList({ className, children, ...props }: ToastListProps) {
+  return (
+    <div className={className} {...props}>
+      {children}
+    </div>
+  )
+}
+
+export const toastQueue = new ToastQueue<ToastData>({
   maxVisibleToasts: 5
 })
 
@@ -132,51 +158,71 @@ toast.danger = (title: string, description?: string, options?: ToastOptions) =>
   toastQueue.add({ title, description, color: 'danger' }, options)
 
 export interface ToastRegionProps<T extends object = ToastData>
-  extends Partial<Omit<AriaToastRegionProps<T>, 'children' | 'queue'>> {
-  queue?: UNSTABLE_ToastQueue<T>
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  queue?: ToastQueue<T>
   placement?: ToastPlacement
   icons?: ToastIcons
   children?: (renderProps: { toast: QueuedToast<T> }) => ReactElement
 }
 
 export function ToastRegion<T extends object = ToastData>({
-  queue = toastQueue as unknown as UNSTABLE_ToastQueue<T>,
+  queue = toastQueue as unknown as ToastQueue<T>,
   placement = 'bottom-end',
   icons,
   className,
+  'aria-label': ariaLabel,
   children,
   ...props
 }: ToastRegionProps<T>) {
-  return (
-    <AriaToastRegion
-      queue={queue}
-      {...dataAttrs({ placement })}
-      className={pdClass(className, 'pd-toast-region')}
-      {...props}
-    >
-      {children ??
-        ((renderProps: { toast: QueuedToast<T> }) => {
-          const toastData = renderProps.toast.content as unknown as ToastData
-          return (
-            <Toast
-              toast={renderProps.toast}
-              color={toastData?.color}
-              variant={toastData?.variant}
-              icon={toastData?.icon}
-              icons={icons}
-            >
-              {toastData?.title && (
-                <h4 className="pd-toast-title">{toastData.title}</h4>
-              )}
-              {toastData?.description && (
-                <p className="pd-toast-description">{toastData.description}</p>
-              )}
-            </Toast>
-          )
-        })}
-    </AriaToastRegion>
+  const state = useCoreStore(queue.store)
+
+  if (state.visibleToasts.length === 0 || typeof document === 'undefined') {
+    return null
+  }
+
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+      queue.resumeAll()
+    }
+  }
+
+  const renderToast = children ?? ((renderProps: { toast: QueuedToast<T> }) => {
+    const toastData = renderProps.toast.content as unknown as ToastData
+    return (
+      <Toast
+        key={renderProps.toast.key}
+        toast={renderProps.toast}
+        color={toastData?.color}
+        variant={toastData?.variant}
+        icon={toastData?.icon}
+        icons={icons}
+      >
+        {toastData?.title && (
+          <div className="pd-toast-title">{toastData.title}</div>
+        )}
+        {toastData?.description && (
+          <p className="pd-toast-description">{toastData.description}</p>
+        )}
+      </Toast>
+    )
+  })
+
+  return createPortal(
+    <ToastRegionContext.Provider value={{ closeToast: (key) => queue.close(key) }}>
+      <div
+        {...getToastRegionProps({ placement, label: ariaLabel })}
+        className={clsx('pd-toast-region', className)}
+        onMouseEnter={() => queue.pauseAll()}
+        onMouseLeave={() => queue.resumeAll()}
+        onFocus={() => queue.pauseAll()}
+        onBlur={handleBlur}
+        {...props}
+      >
+        {state.visibleToasts.map((item) => renderToast({ toast: item }))}
+      </div>
+    </ToastRegionContext.Provider>,
+    document.body
   )
 }
 
-export { AriaToastList as ToastList }
 export default Toast

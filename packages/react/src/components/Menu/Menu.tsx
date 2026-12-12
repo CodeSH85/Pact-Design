@@ -15,14 +15,19 @@ import {
   type PopoverProps as AriaPopoverProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { dataAttrs, pdClass, RacSlotButton, wrapRacTriggerChildren } from '../../internal/index.ts'
+import {
+  dataAttrs,
+  pdClass,
+  RacPopoverContent as PopoverContent,
+  RacSlotButton,
+  wrapRacTriggerChildren
+} from '../../internal/index.ts'
 import {
   resolveDisableableProps,
   resolveDisabled,
   type DisableableProps,
   type PactColor
 } from '../../utils/index.ts'
-import { PopoverContent } from '../Popover/index.ts'
 import { Separator, type SeparatorProps } from '../Separator/index.ts'
 
 export type MenuItemColor = Extract<PactColor, 'neutral' | 'danger'>

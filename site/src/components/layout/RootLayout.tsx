@@ -278,7 +278,7 @@ export function RootLayout() {
         position="left"
         size="sm"
         title="文件導覽"
-        isOpen={isSheetOpen}
+        open={isSheetOpen}
         onOpenChange={setMobileNavOpen}
         panelClassName="max-w-18rem"
         contentClassName="p-md gap-sm"
