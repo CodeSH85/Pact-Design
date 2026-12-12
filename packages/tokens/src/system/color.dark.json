@@ -210,11 +210,11 @@
             },
             "solid": {
               "$root": {
-                "$value": "{pd.global.color.orange.700}",
+                "$value": "{pd.global.color.orange.600}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.global.color.orange.600}",
+                "$value": "{pd.global.color.orange.700}",
                 "$type": "color"
               }
             }
