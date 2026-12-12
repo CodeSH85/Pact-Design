@@ -30,3 +30,12 @@ export {
   type DismissableLayer,
   type LayerStack
 } from './layer.ts'
+export {
+  getFloatingContainerStyle,
+  getPlacementSide,
+  normalizeFloatingPlacement,
+  trackFloatingPosition,
+  type FloatingPlacement,
+  type FloatingSide,
+  type TrackFloatingOptions
+} from './popper.ts'

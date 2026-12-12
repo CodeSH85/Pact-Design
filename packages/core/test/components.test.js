@@ -25,6 +25,47 @@ import {
   getSearchFieldRootProps,
   resolveSearchFieldKeyAction
 } from '../dist/components/search-field/index.js'
+import {
+  createCheckboxCore,
+  createCheckboxGroupCore,
+  createCheckboxGroupIds,
+  getCheckboxGroupProps,
+  getCheckboxInputProps
+} from '../dist/components/checkbox/index.js'
+import {
+  createRadioGroupCore,
+  createRadioGroupIds,
+  getRadioGroupProps,
+  getRadioInputProps
+} from '../dist/components/radio/index.js'
+import {
+  computeSliderFillRange,
+  findClosestThumbIndex,
+  resolveSliderKeyValue,
+  snapSliderValue,
+  updateThumbValue,
+  valueToPercent
+} from '../dist/components/slider/index.js'
+import { createSwitchCore, getSwitchInputProps } from '../dist/components/switch/index.js'
+import {
+  createTabPartIds,
+  createTabsCore,
+  getTabListProps,
+  getTabPanelProps,
+  getTabProps
+} from '../dist/components/tab/index.js'
+import {
+  createToggleButtonGroupCore,
+  getToggleButtonGroupProps,
+  getToggleButtonProps
+} from '../dist/components/toggle-button/index.js'
+import {
+  createTooltipCore,
+  createTooltipGroup,
+  getTooltipContentProps,
+  getTooltipTriggerAriaProps
+} from '../dist/components/tooltip/index.js'
+import { normalizeFloatingPlacement } from '../dist/kernel/index.js'
 import { getSeparatorProps } from '../dist/components/separator/index.js'
 import { canShowTextFieldClear, createTextFieldCore } from '../dist/components/text-field/index.js'
 
@@ -145,9 +186,68 @@ describe('@pact-design/core Wave 1 component cores', () => {
     assert.deepEqual(group.toggleKey('b', false), [])
   })
 
-  it('enforces zero runtime dependencies and zero token/framework imports in dist/', () => {
+  it('handles Checkbox, Radio, Switch, ToggleButton, Tab, Slider, and Tooltip cores', () => {
+    const cb = createCheckboxCore(false)
+    assert.equal(cb.toggle(), true)
+    assert.equal(getCheckboxInputProps({ checked: true, indeterminate: true })['aria-checked'], 'mixed')
+    const cbGroup = createCheckboxGroupCore(['a'])
+    assert.deepEqual(cbGroup.toggleItem('b'), ['a', 'b'])
+    assert.deepEqual(cbGroup.toggleItem('a'), ['b'])
+    const cbGroupProps = getCheckboxGroupProps({ ids: createCheckboxGroupIds('cg'), hasLabel: true, hasError: true })
+    assert.equal(cbGroupProps.role, 'group')
+    assert.equal(cbGroupProps['aria-labelledby'], 'cg-label')
+    assert.equal(cbGroupProps['aria-describedby'], 'cg-error')
+
+    const rg = createRadioGroupCore('opt1')
+    rg.setValue('opt2')
+    assert.equal(rg.store.getState().value, 'opt2')
+    assert.equal(getRadioGroupProps({ ids: createRadioGroupIds('rg'), orientation: 'horizontal' })['aria-orientation'], 'horizontal')
+    assert.equal(getRadioInputProps({ name: 'plan', value: 'opt2', checked: true }).checked, true)
+
+    const sw = createSwitchCore(false)
+    assert.equal(sw.toggle(), true)
+    const swProps = getSwitchInputProps({ checked: true })
+    assert.equal(swProps.role, 'switch')
+    assert.equal(swProps['aria-checked'], true)
+
+    const tbg = createToggleButtonGroupCore(['left'])
+    assert.deepEqual(tbg.toggleItem('left', { selectionMode: 'single', disallowEmptySelection: true }), ['left'])
+    assert.deepEqual(tbg.toggleItem('center', { selectionMode: 'single', disallowEmptySelection: true }), ['center'])
+    assert.deepEqual(tbg.toggleItem('right', { selectionMode: 'multiple', disallowEmptySelection: false }), ['center', 'right'])
+    assert.equal(getToggleButtonProps({ pressed: true })['aria-pressed'], 'true')
+    assert.equal(getToggleButtonGroupProps({ orientation: 'vertical' })['data-orientation'], 'vertical')
+
+    const tabs = createTabsCore('t1')
+    tabs.setValue('t2')
+    const tabIds = createTabPartIds('tabs', 't2')
+    assert.equal(getTabListProps({ variant: 'segmented', orientation: 'horizontal' })['aria-orientation'], 'horizontal')
+    assert.equal(getTabProps({ ids: tabIds, selected: true })['aria-selected'], 'true')
+    assert.equal(getTabProps({ ids: tabIds, selected: true })['aria-controls'], tabIds.panelId)
+    assert.equal(getTabPanelProps({ ids: tabIds, selected: true }).hidden, false)
+    assert.equal(getTabPanelProps({ ids: tabIds, selected: false }).hidden, true)
+
+    assert.equal(snapSliderValue(0.30000000004, 0, 1, 0.1), 0.3)
+    assert.equal(valueToPercent(25, 0, 100), 25)
+    assert.equal(findClosestThumbIndex([20, 80], 70), 1)
+    assert.deepEqual(updateThumbValue([20, 80], 0, 90, 0, 100, 1), [80, 80])
+    assert.equal(resolveSliderKeyValue({ current: 50, key: 'ArrowRight', min: 0, max: 100, step: 5, orientation: 'horizontal', dir: 'ltr' }), 55)
+    assert.equal(resolveSliderKeyValue({ current: 50, key: 'ArrowRight', min: 0, max: 100, step: 5, orientation: 'horizontal', dir: 'rtl' }), 45)
+    assert.deepEqual(computeSliderFillRange([20, 70], 0, 100), { startPercent: 20, sizePercent: 50 })
+
+    const tipGroup = createTooltipGroup(500)
+    const tip = createTooltipCore({ id: 'tip-1', delay: 0, closeDelay: 0, group: tipGroup })
+    tip.open()
+    assert.equal(tip.store.getState().open, true)
+    assert.equal(tipGroup.isWarm(), true)
+    assert.equal(getTooltipTriggerAriaProps({ tooltipId: 'tip-1', open: true })['aria-describedby'], 'tip-1')
+    assert.equal(getTooltipContentProps({ tooltipId: 'tip-1', side: 'bottom' })['data-placement'], 'bottom')
+    assert.equal(normalizeFloatingPlacement('top start'), 'top-start')
+    tip.cleanup()
+  })
+
+  it('enforces framework-agnostic runtime dependencies and zero token/framework imports in dist/', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf-8'))
-    assert.deepEqual(pkg.dependencies, {})
+    assert.deepEqual(Object.keys(pkg.dependencies), ['@zag-js/popper'])
     const distDir = path.join(PACKAGE_ROOT, 'dist')
     for (const filePath of walkFiles(distDir)) {
       if (!filePath.endsWith('.js') && !filePath.endsWith('.d.ts')) continue
