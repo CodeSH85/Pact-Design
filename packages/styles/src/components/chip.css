@@ -1,10 +1,4 @@
 .pd-chip {
-  --_chip-bg: var(--pd-system-color-bg-neutral-solid);
-  --_chip-fg: var(--pd-system-color-fg-on-solid);
-  --_chip-close-hover: var(--pd-system-color-bg-neutral-solid-hover);
-  --_chip-close-active: var(--pd-system-color-bg-neutral-solid-active);
-  --_chip-icon-size: var(--pd-component-chip-icon-size-sm);
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -15,8 +9,8 @@
   user-select: none;
   border-radius: var(--pd-component-chip-radius);
   border: var(--pd-system-border-width-sm) solid transparent;
-  background-color: var(--_chip-bg);
-  color: var(--_chip-fg);
+  background-color: var(--pd-system-color-bg-neutral-solid);
+  color: var(--pd-system-color-fg-on-solid);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   transition-property: color, background-color, border-color;
@@ -24,59 +18,92 @@
   transition-timing-function: var(--pd-system-motion-easing);
 
   & :where(svg) {
-    width: var(--_chip-icon-size);
-    height: var(--_chip-icon-size);
     flex-shrink: 0;
   }
 
   /* Semantic Colors — Solid background with light on-solid foreground */
   &:where([data-color="neutral"], :not([data-color])) {
-    --_chip-bg: var(--pd-system-color-bg-neutral-solid);
-    --_chip-fg: var(--pd-system-color-fg-on-solid);
-    --_chip-close-hover: var(--pd-system-color-bg-neutral-solid-hover);
-    --_chip-close-active: var(--pd-system-color-bg-neutral-solid-active);
+    background-color: var(--pd-system-color-bg-neutral-solid);
+
+    & .pd-chip-close:hover {
+      background-color: var(--pd-system-color-bg-neutral-solid-hover);
+    }
+
+    & .pd-chip-close:active {
+      background-color: var(--pd-system-color-bg-neutral-solid-active);
+    }
   }
 
   &:where([data-color="primary"]) {
-    --_chip-bg: var(--pd-system-color-bg-primary-solid);
-    --_chip-fg: var(--pd-system-color-fg-on-solid);
-    --_chip-close-hover: var(--pd-system-color-bg-primary-solid-hover);
-    --_chip-close-active: var(--pd-system-color-bg-primary-solid-active);
+    background-color: var(--pd-system-color-bg-primary-solid);
+
+    & .pd-chip-close:hover {
+      background-color: var(--pd-system-color-bg-primary-solid-hover);
+    }
+
+    & .pd-chip-close:active {
+      background-color: var(--pd-system-color-bg-primary-solid-active);
+    }
   }
 
   &:where([data-color="secondary"]) {
-    --_chip-bg: var(--pd-system-color-bg-secondary-solid);
-    --_chip-fg: var(--pd-system-color-fg-on-solid);
-    --_chip-close-hover: var(--pd-system-color-bg-secondary-solid-hover);
-    --_chip-close-active: var(--pd-system-color-bg-secondary-solid-active);
+    background-color: var(--pd-system-color-bg-secondary-solid);
+
+    & .pd-chip-close:hover {
+      background-color: var(--pd-system-color-bg-secondary-solid-hover);
+    }
+
+    & .pd-chip-close:active {
+      background-color: var(--pd-system-color-bg-secondary-solid-active);
+    }
   }
 
   &:where([data-color="info"]) {
-    --_chip-bg: var(--pd-system-color-bg-info-solid);
-    --_chip-fg: var(--pd-system-color-fg-on-solid);
-    --_chip-close-hover: var(--pd-system-color-bg-info-solid-hover);
-    --_chip-close-active: var(--pd-system-color-bg-info-solid-active);
+    background-color: var(--pd-system-color-bg-info-solid);
+
+    & .pd-chip-close:hover {
+      background-color: var(--pd-system-color-bg-info-solid-hover);
+    }
+
+    & .pd-chip-close:active {
+      background-color: var(--pd-system-color-bg-info-solid-active);
+    }
   }
 
   &:where([data-color="success"]) {
-    --_chip-bg: var(--pd-system-color-bg-success-solid);
-    --_chip-fg: var(--pd-system-color-fg-on-solid);
-    --_chip-close-hover: var(--pd-system-color-bg-success-solid-hover);
-    --_chip-close-active: var(--pd-system-color-bg-success-solid-active);
+    background-color: var(--pd-system-color-bg-success-solid);
+
+    & .pd-chip-close:hover {
+      background-color: var(--pd-system-color-bg-success-solid-hover);
+    }
+
+    & .pd-chip-close:active {
+      background-color: var(--pd-system-color-bg-success-solid-active);
+    }
   }
 
   &:where([data-color="warning"]) {
-    --_chip-bg: var(--pd-system-color-bg-warning-solid);
-    --_chip-fg: var(--pd-system-color-fg-on-solid);
-    --_chip-close-hover: var(--pd-system-color-bg-warning-solid-hover);
-    --_chip-close-active: var(--pd-system-color-bg-warning-solid-active);
+    background-color: var(--pd-system-color-bg-warning-solid);
+
+    & .pd-chip-close:hover {
+      background-color: var(--pd-system-color-bg-warning-solid-hover);
+    }
+
+    & .pd-chip-close:active {
+      background-color: var(--pd-system-color-bg-warning-solid-active);
+    }
   }
 
   &:where([data-color="danger"]) {
-    --_chip-bg: var(--pd-system-color-bg-danger-solid);
-    --_chip-fg: var(--pd-system-color-fg-on-solid);
-    --_chip-close-hover: var(--pd-system-color-bg-danger-solid-hover);
-    --_chip-close-active: var(--pd-system-color-bg-danger-solid-active);
+    background-color: var(--pd-system-color-bg-danger-solid);
+
+    & .pd-chip-close:hover {
+      background-color: var(--pd-system-color-bg-danger-solid-hover);
+    }
+
+    & .pd-chip-close:active {
+      background-color: var(--pd-system-color-bg-danger-solid-active);
+    }
   }
 
   /* Sizes */
@@ -86,7 +113,11 @@
     gap: var(--pd-component-chip-gap-xs);
     font: var(--pd-system-font-caption-sm);
     letter-spacing: var(--pd-system-font-caption-sm-letter-spacing);
-    --_chip-icon-size: var(--pd-component-chip-icon-size-xs);
+
+    & :where(svg) {
+      width: var(--pd-component-chip-icon-size-xs);
+      height: var(--pd-component-chip-icon-size-xs);
+    }
   }
 
   &:where([data-size="sm"], :not([data-size])) {
@@ -95,7 +126,11 @@
     gap: var(--pd-component-chip-gap-sm);
     font: var(--pd-system-font-caption-md);
     letter-spacing: var(--pd-system-font-caption-md-letter-spacing);
-    --_chip-icon-size: var(--pd-component-chip-icon-size-sm);
+
+    & :where(svg) {
+      width: var(--pd-component-chip-icon-size-sm);
+      height: var(--pd-component-chip-icon-size-sm);
+    }
   }
 
   &:where([data-size="md"]) {
@@ -104,7 +139,11 @@
     gap: var(--pd-component-chip-gap-md);
     font: var(--pd-system-font-label-xs);
     letter-spacing: var(--pd-system-font-label-xs-letter-spacing);
-    --_chip-icon-size: var(--pd-component-chip-icon-size-md);
+
+    & :where(svg) {
+      width: var(--pd-component-chip-icon-size-md);
+      height: var(--pd-component-chip-icon-size-md);
+    }
   }
 
   /* Radius overrides */
@@ -165,25 +204,13 @@
 }
 
 .pd-chip-close {
-  --_btn-bg: transparent;
-  --_btn-bg-hover: var(--_chip-close-hover);
-  --_btn-bg-active: var(--_chip-close-active);
-  --_btn-fg: currentColor;
-  --_btn-border: transparent;
-
   width: var(--pd-system-size-xs);
   height: var(--pd-system-size-xs);
   min-width: var(--pd-system-size-xs);
   padding: 0;
+  background-color: transparent;
+  border-color: transparent;
   color: currentColor;
-
-  &:hover {
-    background-color: var(--_chip-close-hover);
-  }
-
-  &:active {
-    background-color: var(--_chip-close-active);
-  }
 
   &:where(:disabled, [aria-disabled="true"]) {
     background-color: transparent;

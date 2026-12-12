@@ -7,14 +7,11 @@
 }
 
 .pd-badge {
-  --_badge-bg: var(--_badge-solid-bg);
-  --_badge-fg: var(--_badge-solid-fg);
-  --_badge-border: transparent;
-  --_badge-inset-x: 0%;
-  --_badge-inset-y: 0%;
-  --_badge-tx: calc(50% * var(--pd-dir, 1));
-  --_badge-ty: -50%;
-  --_badge-scale: 1;
+  --badge-inset-x: 0%;
+  --badge-inset-y: 0%;
+  --badge-tx: calc(50% * var(--pd-dir, 1));
+  --badge-ty: -50%;
+  --badge-scale: 1;
 
   position: absolute;
   z-index: var(--pd-component-badge-anchored-z-index);
@@ -26,15 +23,13 @@
   user-select: none;
   pointer-events: none;
   border-radius: var(--pd-component-badge-radius);
-  border: var(--pd-system-border-width-sm) solid var(--_badge-border);
-  background-color: var(--_badge-bg);
-  color: var(--_badge-fg);
+  border: var(--pd-system-border-width-sm) solid transparent;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   transform: translate(
-    calc(var(--_badge-tx) + var(--pd-badge-offset-x, 0px)),
-    calc(var(--_badge-ty) + var(--pd-badge-offset-y, 0px))
-  ) scale(var(--_badge-scale));
+    calc(var(--badge-tx) + var(--pd-badge-offset-x, 0px)),
+    calc(var(--badge-ty) + var(--pd-badge-offset-y, 0px))
+  ) scale(var(--badge-scale));
   transition-property: transform, opacity;
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
@@ -45,87 +40,134 @@
     flex-shrink: 0;
   }
 
-  /* Semantic Colors */
-  &:where([data-color="neutral"], :not([data-color])) {
-    --_badge-subtle-bg: var(--pd-system-color-bg-neutral-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-fg-neutral-strong);
-    --_badge-subtle-border: var(--pd-system-color-border-neutral-subtle);
-    --_badge-solid-bg: var(--pd-system-color-bg-neutral-solid);
-    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
-    --_badge-outline-fg: var(--pd-system-color-fg-neutral);
-  }
-
-  &:where([data-color="primary"]) {
-    --_badge-subtle-bg: var(--pd-system-color-bg-primary-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-fg-primary-strong);
-    --_badge-subtle-border: var(--pd-system-color-border-primary-subtle);
-    --_badge-solid-bg: var(--pd-system-color-bg-primary-solid);
-    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
-    --_badge-outline-fg: var(--pd-system-color-fg-primary);
-  }
-
-  &:where([data-color="secondary"]) {
-    --_badge-subtle-bg: var(--pd-system-color-bg-secondary-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-fg-secondary-strong);
-    --_badge-subtle-border: var(--pd-system-color-border-secondary-subtle);
-    --_badge-solid-bg: var(--pd-system-color-bg-secondary-solid);
-    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
-    --_badge-outline-fg: var(--pd-system-color-fg-secondary);
-  }
-
-  &:where([data-color="info"]) {
-    --_badge-subtle-bg: var(--pd-system-color-bg-info-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-fg-info-strong);
-    --_badge-subtle-border: var(--pd-system-color-border-info-subtle);
-    --_badge-solid-bg: var(--pd-system-color-bg-info-solid);
-    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
-    --_badge-outline-fg: var(--pd-system-color-fg-info);
-  }
-
-  &:where([data-color="success"]) {
-    --_badge-subtle-bg: var(--pd-system-color-bg-success-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-fg-success-strong);
-    --_badge-subtle-border: var(--pd-system-color-border-success-subtle);
-    --_badge-solid-bg: var(--pd-system-color-bg-success-solid);
-    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
-    --_badge-outline-fg: var(--pd-system-color-fg-success);
-  }
-
-  &:where([data-color="warning"]) {
-    --_badge-subtle-bg: var(--pd-system-color-bg-warning-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-fg-warning-strong);
-    --_badge-subtle-border: var(--pd-system-color-border-warning-subtle);
-    --_badge-solid-bg: var(--pd-system-color-bg-warning-solid);
-    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
-    --_badge-outline-fg: var(--pd-system-color-fg-warning);
-  }
-
-  &:where([data-color="danger"]) {
-    --_badge-subtle-bg: var(--pd-system-color-bg-danger-subtle);
-    --_badge-subtle-fg: var(--pd-system-color-fg-danger-strong);
-    --_badge-subtle-border: var(--pd-system-color-border-danger-subtle);
-    --_badge-solid-bg: var(--pd-system-color-bg-danger-solid);
-    --_badge-solid-fg: var(--pd-system-color-fg-on-solid);
-    --_badge-outline-fg: var(--pd-system-color-fg-danger);
-  }
-
-  /* Variants */
+  /* Shared variant defaults */
   &:where([data-variant="solid"], :not([data-variant])) {
-    --_badge-bg: var(--_badge-solid-bg);
-    --_badge-fg: var(--_badge-solid-fg);
-    --_badge-border: transparent;
-  }
-
-  &:where([data-variant="subtle"]) {
-    --_badge-bg: var(--_badge-subtle-bg);
-    --_badge-fg: var(--_badge-subtle-fg);
-    --_badge-border: var(--_badge-subtle-border);
+    color: var(--pd-system-color-fg-on-solid);
+    border-color: transparent;
   }
 
   &:where([data-variant="outline"]) {
-    --_badge-bg: var(--pd-system-color-bg);
-    --_badge-fg: var(--_badge-outline-fg);
-    --_badge-border: var(--_badge-subtle-border);
+    background-color: var(--pd-system-color-bg);
+  }
+
+  /* Semantic Colors */
+  &:where([data-color="neutral"], :not([data-color])) {
+    &:where([data-variant="solid"], :not([data-variant])) {
+      background-color: var(--pd-system-color-bg-neutral-solid);
+    }
+
+    &:where([data-variant="subtle"]) {
+      background-color: var(--pd-system-color-bg-neutral-subtle);
+      color: var(--pd-system-color-fg-neutral-strong);
+      border-color: var(--pd-system-color-border-neutral-subtle);
+    }
+
+    &:where([data-variant="outline"]) {
+      color: var(--pd-system-color-fg-neutral);
+      border-color: var(--pd-system-color-border-neutral-subtle);
+    }
+  }
+
+  &:where([data-color="primary"]) {
+    &:where([data-variant="solid"], :not([data-variant])) {
+      background-color: var(--pd-system-color-bg-primary-solid);
+    }
+
+    &:where([data-variant="subtle"]) {
+      background-color: var(--pd-system-color-bg-primary-subtle);
+      color: var(--pd-system-color-fg-primary-strong);
+      border-color: var(--pd-system-color-border-primary-subtle);
+    }
+
+    &:where([data-variant="outline"]) {
+      color: var(--pd-system-color-fg-primary);
+      border-color: var(--pd-system-color-border-primary-subtle);
+    }
+  }
+
+  &:where([data-color="secondary"]) {
+    &:where([data-variant="solid"], :not([data-variant])) {
+      background-color: var(--pd-system-color-bg-secondary-solid);
+    }
+
+    &:where([data-variant="subtle"]) {
+      background-color: var(--pd-system-color-bg-secondary-subtle);
+      color: var(--pd-system-color-fg-secondary-strong);
+      border-color: var(--pd-system-color-border-secondary-subtle);
+    }
+
+    &:where([data-variant="outline"]) {
+      color: var(--pd-system-color-fg-secondary);
+      border-color: var(--pd-system-color-border-secondary-subtle);
+    }
+  }
+
+  &:where([data-color="info"]) {
+    &:where([data-variant="solid"], :not([data-variant])) {
+      background-color: var(--pd-system-color-bg-info-solid);
+    }
+
+    &:where([data-variant="subtle"]) {
+      background-color: var(--pd-system-color-bg-info-subtle);
+      color: var(--pd-system-color-fg-info-strong);
+      border-color: var(--pd-system-color-border-info-subtle);
+    }
+
+    &:where([data-variant="outline"]) {
+      color: var(--pd-system-color-fg-info);
+      border-color: var(--pd-system-color-border-info-subtle);
+    }
+  }
+
+  &:where([data-color="success"]) {
+    &:where([data-variant="solid"], :not([data-variant])) {
+      background-color: var(--pd-system-color-bg-success-solid);
+    }
+
+    &:where([data-variant="subtle"]) {
+      background-color: var(--pd-system-color-bg-success-subtle);
+      color: var(--pd-system-color-fg-success-strong);
+      border-color: var(--pd-system-color-border-success-subtle);
+    }
+
+    &:where([data-variant="outline"]) {
+      color: var(--pd-system-color-fg-success);
+      border-color: var(--pd-system-color-border-success-subtle);
+    }
+  }
+
+  &:where([data-color="warning"]) {
+    &:where([data-variant="solid"], :not([data-variant])) {
+      background-color: var(--pd-system-color-bg-warning-solid);
+    }
+
+    &:where([data-variant="subtle"]) {
+      background-color: var(--pd-system-color-bg-warning-subtle);
+      color: var(--pd-system-color-fg-warning-strong);
+      border-color: var(--pd-system-color-border-warning-subtle);
+    }
+
+    &:where([data-variant="outline"]) {
+      color: var(--pd-system-color-fg-warning);
+      border-color: var(--pd-system-color-border-warning-subtle);
+    }
+  }
+
+  &:where([data-color="danger"]) {
+    &:where([data-variant="solid"], :not([data-variant])) {
+      background-color: var(--pd-system-color-bg-danger-solid);
+    }
+
+    &:where([data-variant="subtle"]) {
+      background-color: var(--pd-system-color-bg-danger-subtle);
+      color: var(--pd-system-color-fg-danger-strong);
+      border-color: var(--pd-system-color-border-danger-subtle);
+    }
+
+    &:where([data-variant="outline"]) {
+      color: var(--pd-system-color-fg-danger);
+      border-color: var(--pd-system-color-border-danger-subtle);
+    }
   }
 
   /* Sizes */
@@ -191,69 +233,69 @@
 
   /* Overlap */
   &:where([data-overlap="circular"]) {
-    --_badge-inset-x: 14%;
-    --_badge-inset-y: 14%;
+    --badge-inset-x: 14%;
+    --badge-inset-y: 14%;
   }
 
   /* Placements */
   &:where([data-placement="top-end"], :not([data-placement])) {
-    inset-block-start: var(--_badge-inset-y);
-    inset-inline-end: var(--_badge-inset-x);
-    --_badge-tx: calc(50% * var(--pd-dir, 1));
-    --_badge-ty: -50%;
+    inset-block-start: var(--badge-inset-y);
+    inset-inline-end: var(--badge-inset-x);
+    --badge-tx: calc(50% * var(--pd-dir, 1));
+    --badge-ty: -50%;
   }
 
   &:where([data-placement="top-start"]) {
-    inset-block-start: var(--_badge-inset-y);
-    inset-inline-start: var(--_badge-inset-x);
-    --_badge-tx: calc(-50% * var(--pd-dir, 1));
-    --_badge-ty: -50%;
+    inset-block-start: var(--badge-inset-y);
+    inset-inline-start: var(--badge-inset-x);
+    --badge-tx: calc(-50% * var(--pd-dir, 1));
+    --badge-ty: -50%;
   }
 
   &:where([data-placement="bottom-end"]) {
-    inset-block-end: var(--_badge-inset-y);
-    inset-inline-end: var(--_badge-inset-x);
-    --_badge-tx: calc(50% * var(--pd-dir, 1));
-    --_badge-ty: 50%;
+    inset-block-end: var(--badge-inset-y);
+    inset-inline-end: var(--badge-inset-x);
+    --badge-tx: calc(50% * var(--pd-dir, 1));
+    --badge-ty: 50%;
   }
 
   &:where([data-placement="bottom-start"]) {
-    inset-block-end: var(--_badge-inset-y);
-    inset-inline-start: var(--_badge-inset-x);
-    --_badge-tx: calc(-50% * var(--pd-dir, 1));
-    --_badge-ty: 50%;
+    inset-block-end: var(--badge-inset-y);
+    inset-inline-start: var(--badge-inset-x);
+    --badge-tx: calc(-50% * var(--pd-dir, 1));
+    --badge-ty: 50%;
   }
 
   &:where([data-placement="top"]) {
     inset-block-start: 0%;
     inset-inline-start: 50%;
-    --_badge-tx: calc(-50% * var(--pd-dir, 1));
-    --_badge-ty: -50%;
+    --badge-tx: calc(-50% * var(--pd-dir, 1));
+    --badge-ty: -50%;
   }
 
   &:where([data-placement="bottom"]) {
     inset-block-end: 0%;
     inset-inline-start: 50%;
-    --_badge-tx: calc(-50% * var(--pd-dir, 1));
-    --_badge-ty: 50%;
+    --badge-tx: calc(-50% * var(--pd-dir, 1));
+    --badge-ty: 50%;
   }
 
   &:where([data-placement="start"]) {
     inset-block-start: 50%;
     inset-inline-start: 0%;
-    --_badge-tx: calc(-50% * var(--pd-dir, 1));
-    --_badge-ty: -50%;
+    --badge-tx: calc(-50% * var(--pd-dir, 1));
+    --badge-ty: -50%;
   }
 
   &:where([data-placement="end"]) {
     inset-block-start: 50%;
     inset-inline-end: 0%;
-    --_badge-tx: calc(50% * var(--pd-dir, 1));
-    --_badge-ty: -50%;
+    --badge-tx: calc(50% * var(--pd-dir, 1));
+    --badge-ty: -50%;
   }
 
   &:where([data-invisible]) {
-    --_badge-scale: 0;
+    --badge-scale: 0;
     opacity: 0;
   }
 }
