@@ -58,6 +58,18 @@ const COMPONENTS = [
 const PURE_DISPLAY_COMPONENTS = new Set(['Badge'])
 const CUSTOM_COMPOSED_COMPONENTS = new Set(['Alert', 'Chip', 'Pagination'])
 const HEADLESS_COMPONENTS = new Set(['Virtualizer'])
+const CORE_POWERED_COMPONENTS = new Set([
+  'Separator',
+  'Button',
+  'FileTrigger',
+  'Breadcrumbs',
+  'Field',
+  'TextField',
+  'SearchField',
+  'Form',
+  'Disclosure',
+  'DisclosureGroup'
+])
 
 const DISABLEABLE_COMPONENTS = [
   'Autocomplete',
@@ -167,7 +179,8 @@ describe('@pact-design/react package integrity', () => {
     }
   })
 
-  it('bundles build-time @remixicon/react and @pact-design/tokens and excludes them from runtime dependencies', () => {
+  it('bundles build-time @remixicon/react and excludes @pact-design/tokens from runtime dependencies', () => {
+    assert.ok(packageJson.dependencies['@pact-design/core'], 'must depend on @pact-design/core')
     assert.ok(packageJson.dependencies['@pact-design/styles'], 'must depend on @pact-design/styles')
     assert.ok(packageJson.dependencies['react-aria-components'], 'must depend on react-aria-components')
     assert.ok(packageJson.dependencies.clsx, 'must depend on clsx')
@@ -225,7 +238,7 @@ describe('@pact-design/react package integrity', () => {
     }
   })
 
-  it('verifies every component directory contains <Component>.tsx and index.ts and supports disabled/isDisabled parity', () => {
+  it('verifies every component directory contains <Component>.tsx and index.ts and enforces core/RAC boundaries', () => {
     for (const name of COMPONENTS) {
       const compDir = path.join(PACKAGE_ROOT, 'src/components', name)
       const indexPath = path.join(compDir, 'index.ts')
@@ -235,11 +248,14 @@ describe('@pact-design/react package integrity', () => {
       assert.ok(fs.existsSync(compPath), `${name}/${name}.tsx must exist`)
 
       const compContent = fs.readFileSync(compPath, 'utf-8')
-      if (!PURE_DISPLAY_COMPONENTS.has(name) && !CUSTOM_COMPOSED_COMPONENTS.has(name)) {
+      if (CORE_POWERED_COMPONENTS.has(name)) {
+        assert.doesNotMatch(compContent, /react-aria-components/, `${name}.tsx must not import react-aria-components after core migration`)
+        assert.match(compContent, /@pact-design\/core\//, `${name}.tsx must consume @pact-design/core`)
+      } else if (!PURE_DISPLAY_COMPONENTS.has(name) && !CUSTOM_COMPOSED_COMPONENTS.has(name)) {
         assert.match(compContent, /react-aria-components/, `${name}.tsx must use react-aria-components`)
       }
 
-      if (DISABLEABLE_COMPONENTS.includes(name)) {
+      if (DISABLEABLE_COMPONENTS.includes(name) && !CORE_POWERED_COMPONENTS.has(name)) {
         assert.match(
           compContent,
           /DisableableProps|SelectionControlProps|ToggleControlProps/,
@@ -346,16 +362,15 @@ describe('@pact-design/react package integrity', () => {
 
   it('composes Pact Design atomic Button and Separator instead of raw React Aria primitives', () => {
     const allowedRawAriaButton = new Set([
-      'src/components/Button/Button.tsx'
+      'src/internal/racCompat.tsx'
     ])
-    const allowedRawAriaSeparator = new Set([
-      'src/components/Separator/Separator.tsx'
-    ])
+    const allowedRawAriaSeparator = new Set()
     const violations = []
     const filesToCheck = [
       ...COMPONENTS.map((name) => path.join(PACKAGE_ROOT, 'src/components', name, `${name}.tsx`)),
       path.join(PACKAGE_ROOT, 'src/internal/Dialog/Dialog.tsx'),
-      path.join(PACKAGE_ROOT, 'src/internal/FieldChrome.tsx')
+      path.join(PACKAGE_ROOT, 'src/internal/FieldChrome.tsx'),
+      path.join(PACKAGE_ROOT, 'src/internal/racCompat.tsx')
     ]
 
     for (const compPath of filesToCheck) {

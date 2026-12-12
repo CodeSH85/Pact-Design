@@ -12,7 +12,15 @@ import {
   type PopoverProps as AriaPopoverProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { FieldChrome, FieldClearButton, pdClass } from '../../internal/index.ts'
+import {
+  pdClass,
+  RacFieldButton as FieldButton,
+  RacFieldChrome as FieldChrome,
+  RacFieldClearButton as FieldClearButton,
+  RacFieldGroup as FieldGroup,
+  RacInput as Input,
+  type RacInputProps as InputProps
+} from '../../internal/index.ts'
 import {
   hasSelection,
   resolveClearable,
@@ -23,13 +31,7 @@ import {
   type ResolvedClearable,
   type SelectionMode
 } from '../../utils/index.ts'
-import {
-  FieldButton,
-  FieldGroup,
-  type FieldSize,
-  Input,
-  type InputProps
-} from '../Field/index.ts'
+import { type FieldSize } from '../Field/index.ts'
 import {
   ListBox,
   ListBoxItem,

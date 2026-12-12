@@ -200,8 +200,8 @@ export function MobileTableOfContents({ headings, activeId, onNavigate }: TableO
     <div className="xl:hidden sticky top-0 z-sticky -mt-md -mx-md px-md sm:-mx-lg sm:px-lg lg:-mx-xl lg:px-xl bg-default/95 backdrop-blur-xs border-b border-default">
       <Disclosure
         variant="ghost"
-        isExpanded={expanded}
-        onExpandedChange={setExpanded}
+        open={expanded}
+        onOpenChange={setExpanded}
         className="[&_.pd-disclosure-trigger]:px-0 [&_.pd-disclosure-trigger>span]:min-w-0 [&_.pd-disclosure-trigger>span]:flex-1"
         title={(
           <span className="flex items-center gap-xs min-w-0">

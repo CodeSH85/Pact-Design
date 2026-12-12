@@ -762,7 +762,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
           iconPosition: 'start',
           panelIndent: true,
           size: 'lg',
-          defaultExpanded: true
+          defaultOpen: true
         },
         'Route traffic across clusters.'
       )
@@ -775,13 +775,13 @@ describe('@pact-design/react component contracts (SSR)', () => {
     const customSlotHtml = renderToStaticMarkup(
       h(
         Disclosure,
-        { id: 'd2', panelIndent: 'md', defaultExpanded: true },
+        { id: 'd2', panelIndent: 'md', defaultOpen: true },
         h(
           DisclosureHeader,
           null,
           h(DisclosureIcon, { rotate: false }, h(CustomSvgIcon, null)),
           'Workspace Files',
-          h(DisclosureIcon, null, ({ isExpanded }) => (isExpanded ? '−' : '+'))
+          h(DisclosureIcon, null, ({ open }) => (open ? '−' : '+'))
         ),
         h(DisclosurePanel, null, 'Panel body')
       )
@@ -799,7 +799,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
           size: 'sm',
           iconPosition: 'start',
           panelIndent: 'lg',
-          defaultExpandedKeys: ['one']
+          defaultValue: ['one']
         },
         h(Disclosure, { id: 'one', title: 'Inherited' }, 'Body 1'),
         h(Disclosure, { id: 'two', title: 'Overridden', iconPosition: 'end', panelIndent: false }, 'Body 2')

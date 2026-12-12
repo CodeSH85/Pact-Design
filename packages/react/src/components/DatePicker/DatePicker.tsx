@@ -8,7 +8,13 @@ import {
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import { Dialog } from '../../internal/Dialog/index.ts'
-import { FieldChrome, FieldClearButton, pdClass } from '../../internal/index.ts'
+import {
+  pdClass,
+  RacFieldButton as FieldButton,
+  RacFieldChrome as FieldChrome,
+  RacFieldClearButton as FieldClearButton,
+  RacFieldGroup as FieldGroup
+} from '../../internal/index.ts'
 import {
   resolveClearable,
   resolveDisableableProps,
@@ -30,11 +36,7 @@ import {
   type CalendarProps
 } from '../Calendar/index.ts'
 import { DateInput, type DateInputProps } from '../DateField/index.ts'
-import {
-  FieldButton,
-  FieldGroup,
-  type FieldSize
-} from '../Field/index.ts'
+import { type FieldSize } from '../Field/index.ts'
 import { PopoverContent } from '../Popover/index.ts'
 
 export {

@@ -77,8 +77,8 @@ function SideNavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => v
 function SideNavContent({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <DisclosureGroup
-      allowsMultipleExpanded
-      defaultExpandedKeys={navSections.map((section) => section.title)}
+      multiple
+      defaultValue={navSections.map((section) => section.title)}
       className="gap-0 shrink-0"
     >
       {navSections.map((section) => (
@@ -183,7 +183,7 @@ export function RootLayout() {
             icon
             aria-label="開啟導覽選單"
             aria-expanded={isSheetOpen}
-            onPress={() => setMobileNavOpen(true)}
+            onClick={() => setMobileNavOpen(true)}
             className="lg:hidden shrink-0"
           >
             <RiMenuLine />
@@ -217,7 +217,7 @@ export function RootLayout() {
               <Button
                 variant="ghost" color="neutral"
                 size="sm"
-                onPress={() => navigate({ to: '/introduction' })}
+                onClick={() => navigate({ to: '/introduction' })}
                 className="hidden sm:inline-flex"
               >
                 文件

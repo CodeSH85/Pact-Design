@@ -1,33 +1,52 @@
-import { useRef, useState, type ReactNode } from 'react'
+import {
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type HTMLAttributes,
+  type ReactNode
+} from 'react'
 import { clsx } from 'clsx'
+import { createFieldIds } from '@pact-design/core/field'
 import {
-  TextField as AriaTextField,
-  type TextFieldProps as AriaTextFieldProps
-} from 'react-aria-components'
+  canShowTextFieldClear,
+  createTextFieldCore,
+  getTextFieldRootProps,
+  type TextFieldCore
+} from '@pact-design/core/text-field'
 import { type IconSlot } from '../../icons/index.ts'
-import { FieldChrome, FieldClearButton, pdClass } from '../../internal/index.ts'
+import { FieldChrome, FieldClearButton, useCoreStore, useOptionalCoreStore } from '../../internal/index.ts'
+import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
 import {
-  resolveClearable,
-  resolveDisableableProps,
-  type ClearableProp,
-  type DisableableProps,
-  type FieldSharedProps
-} from '../../utils/index.ts'
-import {
+  FieldContext,
   FieldGroup,
   type FieldSize,
   Input,
   type InputProps
 } from '../Field/index.ts'
+import { FormContext } from '../Form/index.ts'
 
 export interface TextFieldIcons {
   clear?: IconSlot
 }
 
-export interface TextFieldProps
-  extends Omit<AriaTextFieldProps, 'children'>,
-  FieldSharedProps,
-  DisableableProps {
+export interface TextFieldProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'prefix'> {
+  label?: ReactNode
+  description?: ReactNode
+  errorMessage?: ReactNode
+  name?: string
+  type?: InputProps['type']
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  disabled?: boolean
+  readOnly?: boolean
+  required?: boolean
+  invalid?: boolean
+  autoComplete?: string
   size?: FieldSize
   prefix?: ReactNode
   suffix?: ReactNode
@@ -43,6 +62,16 @@ export function TextField({
   label,
   description,
   errorMessage,
+  name,
+  type = 'text',
+  value,
+  defaultValue = '',
+  onValueChange,
+  disabled = false,
+  readOnly = false,
+  required = false,
+  invalid,
+  autoComplete,
   prefix,
   suffix,
   placeholder,
@@ -51,70 +80,128 @@ export function TextField({
   onClear,
   icons,
   inputProps,
-  value,
-  defaultValue,
-  onChange,
   className,
   children,
   ...props
 }: TextFieldProps) {
-  const ariaProps = resolveDisableableProps(props)
-  const resolvedClearable = resolveClearable(clearable, false)
+  const baseId = useId()
+  const ids = useMemo(() => createFieldIds(baseId), [baseId])
   const inputRef = useRef<HTMLInputElement>(null)
-  const isControlled = value !== undefined
-  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue ?? '')
-  const currentValue = isControlled ? value : uncontrolledValue
 
-  const handleChange = (nextValue: string) => {
+  const coreRef = useRef<TextFieldCore | null>(null)
+  if (!coreRef.current) {
+    coreRef.current = createTextFieldCore(defaultValue)
+  }
+  const coreState = useCoreStore(coreRef.current.store)
+  const isControlled = value !== undefined
+  const currentValue = isControlled ? value : coreState.value
+
+  const { validationCore } = useContext(FormContext)
+  const formErrors = useOptionalCoreStore(validationCore?.store)
+  const externalErrors = validationCore && formErrors ? validationCore.getFieldErrors(name) : []
+  const [nativeError, setNativeError] = useState<string | null>(null)
+
+  const combinedErrors = externalErrors.length > 0
+    ? externalErrors
+    : nativeError
+      ? [nativeError]
+      : []
+
+  const isInvalid = invalid ?? combinedErrors.length > 0
+  const resolvedErrorContent = isInvalid ? (errorMessage ?? (combinedErrors.length > 0 ? combinedErrors.join(' ') : undefined)) : undefined
+  const hasError = Boolean(resolvedErrorContent)
+
+  const resolvedClearable = resolveClearable(clearable, false)
+  const showClear = canShowTextFieldClear({
+    clearableEnabled: resolvedClearable.enabled,
+    disabled,
+    readOnly,
+    value: currentValue
+  })
+
+  const updateValue = (nextValue: string) => {
     if (!isControlled) {
-      setUncontrolledValue(nextValue)
+      coreRef.current?.setValue(nextValue)
     }
-    onChange?.(nextValue)
+    if (nativeError) {
+      setNativeError(null)
+    }
+    if (name && validationCore) {
+      validationCore.clearFieldError(name)
+    }
+    onValueChange?.(nextValue)
+  }
+
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
+    updateValue(event.target.value)
+  }
+
+  const handleInputInvalid = (event: FormEvent<HTMLInputElement>) => {
+    setNativeError(event.currentTarget.validationMessage || 'Invalid value')
   }
 
   const handleClear = () => {
-    handleChange('')
+    updateValue('')
     onClear?.()
     resolvedClearable.onClear?.()
     inputRef.current?.focus()
   }
 
-  const showClear =
-    resolvedClearable.enabled &&
-    !ariaProps.isDisabled &&
-    !ariaProps.isReadOnly &&
-    currentValue.length > 0
-
-  const valueBindingProps = resolvedClearable.enabled
-    ? { value: currentValue, onChange: handleChange }
-    : { value, defaultValue, onChange }
+  const rootProps = getTextFieldRootProps({ disabled, invalid: isInvalid })
 
   return (
-    <AriaTextField
-      className={pdClass(className, 'pd-field')}
-      {...valueBindingProps}
-      {...ariaProps}
+    <FieldContext.Provider
+      value={{
+        ids,
+        hasDescription: Boolean(description),
+        hasError,
+        errorMessages: combinedErrors,
+        disabled,
+        readOnly,
+        required,
+        invalid: isInvalid,
+        name,
+        type,
+        value: currentValue,
+        onInputChange: handleInputChange,
+        onInputInvalid: handleInputInvalid
+      }}
     >
-      <FieldChrome label={label} description={description} errorMessage={errorMessage}>
-        {children ?? (
-          <FieldGroup
-            size={size}
-            className={clsx(showClear && !suffix && 'pd-field-group-compact-end')}
-          >
-            {prefix && <span className="pd-field-affix">{prefix}</span>}
-            <Input ref={inputRef} placeholder={placeholder} {...inputProps} />
-            {showClear && (
-              <FieldClearButton
-                clearable={resolvedClearable}
-                fallbackIcon={icons?.clear}
-                onPress={handleClear}
+      <div
+        {...rootProps}
+        className={clsx('pd-field', className)}
+        {...props}
+      >
+        <FieldChrome
+          label={label}
+          description={description}
+          errorMessage={resolvedErrorContent}
+        >
+          {children ?? (
+            <FieldGroup
+              size={size}
+              className={clsx(showClear && !suffix && 'pd-field-group-compact-end')}
+            >
+              {prefix && <span className="pd-field-affix">{prefix}</span>}
+              <Input
+                ref={inputRef}
+                placeholder={placeholder}
+                autoComplete={autoComplete}
+                {...inputProps}
               />
-            )}
-            {suffix && <span className="pd-field-affix">{suffix}</span>}
-          </FieldGroup>
-        )}
-      </FieldChrome>
-    </AriaTextField>
+              {showClear && (
+                <FieldClearButton
+                  clearable={resolvedClearable}
+                  fallbackIcon={icons?.clear}
+                  onClick={handleClear}
+                />
+              )}
+              {suffix && <span className="pd-field-affix">{suffix}</span>}
+            </FieldGroup>
+          )}
+        </FieldChrome>
+      </div>
+    </FieldContext.Provider>
   )
 }
 

@@ -123,11 +123,14 @@ export default defineConfig([
   {
     files: [
       'packages/*/scripts/**/*.{js,mjs,cjs,ts,mts,cts}',
-      'packages/*/test/**/*.{js,mjs,cjs,ts,mts,cts}'
+      'packages/*/test/**/*.{js,mjs,cjs,ts,mts,cts}',
+      'packages/*/e2e/**/*.{js,mjs,cjs,ts,mts,cts,tsx}',
+      'packages/*/playwright.config.ts'
     ],
     languageOptions: {
       globals: {
-        ...globals.node
+        ...globals.node,
+        ...globals.browser
       }
     }
   },

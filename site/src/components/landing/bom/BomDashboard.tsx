@@ -558,7 +558,7 @@ export function BomDashboard() {
           variant="subtle"
           color="primary"
           size="xs"
-          onPress={() => {
+          onClick={() => {
             if (selectedPart) {
               handleSubstituteAlternate(selectedPart, alt)
             }
@@ -670,7 +670,7 @@ export function BomDashboard() {
                 size="xs"
                 icon
                 aria-label={showTree ? '收合 BOM 結構樹面板' : '展開 BOM 結構樹面板'}
-                onPress={() => setShowTree((prev) => !prev)}
+                onClick={() => setShowTree((prev) => !prev)}
                 className="hidden lg:inline-flex"
               >
                 <RiLayoutLeftLine />
@@ -680,10 +680,10 @@ export function BomDashboard() {
 
             <Breadcrumbs size="sm" aria-label="BOM 工作區路徑">
               <Breadcrumb>
-                <BreadcrumbLink onPress={() => resetFilters()}>硬體專案</BreadcrumbLink>
+                <BreadcrumbLink onClick={() => resetFilters()}>硬體專案</BreadcrumbLink>
               </Breadcrumb>
               <Breadcrumb>
-                <BreadcrumbLink onPress={() => resetFilters()}>NX-480 感測模組</BreadcrumbLink>
+                <BreadcrumbLink onClick={() => resetFilters()}>NX-480 感測模組</BreadcrumbLink>
               </Breadcrumb>
               <Breadcrumb>
                 <BreadcrumbLink>即時 BOM</BreadcrumbLink>
@@ -725,7 +725,7 @@ export function BomDashboard() {
                 variant="outline"
                 color="neutral"
                 size="xs"
-                onPress={handleScanSupplyChain}
+                onClick={handleScanSupplyChain}
               >
                 <RiRefreshLine />
                 <span className="hidden sm:inline">掃描供應鏈</span>
@@ -764,7 +764,7 @@ export function BomDashboard() {
               variant="solid"
               color="primary"
               size="xs"
-              onPress={() => setAddModalOpen(true)}
+              onClick={() => setAddModalOpen(true)}
             >
               <RiAddLine />
               新增料件
@@ -941,7 +941,7 @@ export function BomDashboard() {
                     size="xs"
                     placeholder="搜尋 MPN、位號、製造商..."
                     value={searchQuery}
-                    onChange={(val) => {
+                    onValueChange={(val) => {
                       setSearchQuery(val)
                       setPage(1)
                     }}
@@ -1017,7 +1017,7 @@ export function BomDashboard() {
                     variant="ghost"
                     color="neutral"
                     size="xs"
-                    onPress={resetFilters}
+                    onClick={resetFilters}
                   >
                     <RiFilterOffLine />
                     重設
@@ -1063,7 +1063,7 @@ export function BomDashboard() {
                   variant="outline"
                   color="neutral"
                   size="xs"
-                  onPress={() => setMobileInspectorOpen(true)}
+                  onClick={() => setMobileInspectorOpen(true)}
                   className="xl:hidden"
                 >
                   <RiLayoutRightLine />
@@ -1103,7 +1103,7 @@ export function BomDashboard() {
                     <span className="text-caption-md text-fg-subtle">
                       請調整搜尋關鍵字或清除篩選條件。
                     </span>
-                    <Button variant="subtle" color="neutral" size="xs" onPress={resetFilters}>
+                    <Button variant="subtle" color="neutral" size="xs" onClick={resetFilters}>
                       重設所有篩選
                     </Button>
                   </div>
@@ -1295,7 +1295,7 @@ export function BomDashboard() {
                                         variant="outline"
                                         color="danger"
                                         size="xs"
-                                        onPress={() => {
+                                        onClick={() => {
                                           if (matchedPart) {
                                             setSelectedPartId(matchedPart.id)
                                             setTreeSelectedId(matchedPart.id)

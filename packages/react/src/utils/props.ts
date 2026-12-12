@@ -1,11 +1,18 @@
 import { type ReactNode } from 'react'
 import { type ValidationResult } from 'react-aria-components'
+import {
+  resolveClearable as resolveCoreClearable,
+  type ClearableOptions as CoreClearableOptions,
+  type ClearableProp as CoreClearableProp,
+  type ControlSize,
+  type PactColor,
+  type PactVariant,
+  type ResolvedClearable as CoreResolvedClearable,
+  type SelectionMode
+} from '@pact-design/core/utils'
 import { type IconSlot } from '../icons/types.ts'
 
-export type ControlSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
-export type SelectionMode = 'single' | 'multiple'
-export type PactColor = 'neutral' | 'primary' | 'secondary' | 'info' | 'success' | 'warning' | 'danger'
-export type PactVariant = 'solid' | 'subtle' | 'outline' | 'ghost'
+export type { ControlSize, PactColor, PactVariant, SelectionMode }
 
 export function hasSelection(
   state: { value?: unknown, selectedKey?: unknown } | null | undefined
@@ -51,48 +58,15 @@ export function resolveDisableableProps<T extends DisableableProps>(
     : rest
 }
 
-/**
- * Clear button customization options for input and selection fields.
- */
-export interface ClearableOptions {
-  icon?: IconSlot
-  label?: string
-  onClear?: () => void
-}
-
-export type ClearableProp = boolean | ClearableOptions
-
-export interface ResolvedClearable {
-  enabled: boolean
-  icon?: IconSlot
-  label: string
-  onClear?: () => void
-}
+export type ClearableOptions = CoreClearableOptions<IconSlot>
+export type ClearableProp = CoreClearableProp<IconSlot>
+export type ResolvedClearable = CoreResolvedClearable<IconSlot>
 
 export function resolveClearable(
   clearable: ClearableProp | undefined,
   defaultEnabled = false
 ): ResolvedClearable {
-  if (clearable === undefined) {
-    return {
-      enabled: defaultEnabled,
-      label: 'Clear'
-    }
-  }
-
-  if (typeof clearable === 'boolean') {
-    return {
-      enabled: clearable,
-      label: 'Clear'
-    }
-  }
-
-  return {
-    enabled: true,
-    icon: clearable.icon,
-    label: clearable.label ?? 'Clear',
-    onClear: clearable.onClear
-  }
+  return resolveCoreClearable(clearable, defaultEnabled)
 }
 
 /**

@@ -12,7 +12,7 @@ import {
   SheetTrigger as AriaSheetTrigger,
   type SheetTriggerProps as AriaSheetTriggerProps
 } from 'react-aria-components'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
+import { dataAttrs, pdClass, wrapRacTriggerChildren } from '../../internal/index.ts'
 import { type OverlaySharedProps } from '../../utils/index.ts'
 import {
   DialogBody,
@@ -30,7 +30,13 @@ export type SheetPosition = 'right' | 'left' | 'end' | 'start' | 'bottom' | 'top
 export type SheetSize = 'sm' | 'md' | 'lg' | 'xl' | 'full'
 export type SheetIcons = DialogIcons
 
-export const SheetTrigger = AriaSheetTrigger
+export function SheetTrigger({ children, ...props }: AriaSheetTriggerProps) {
+  return (
+    <AriaSheetTrigger {...props}>
+      {wrapRacTriggerChildren(children, 'pressable')}
+    </AriaSheetTrigger>
+  )
+}
 
 export type SheetBackdropProps = AriaSheetBackdropProps
 

@@ -2,21 +2,23 @@ import {
   Children,
   isValidElement,
   useContext,
+  useId,
+  useMemo,
+  useRef,
   type HTMLAttributes,
   type ReactNode
 } from 'react'
 import { clsx } from 'clsx'
 import {
-  Disclosure as AriaDisclosure,
-  DisclosurePanel as AriaDisclosurePanel,
-  DisclosureStateContext,
-  type DisclosurePanelProps as AriaDisclosurePanelProps,
-  type DisclosureProps as AriaDisclosureProps,
-  Heading as AriaHeading
-} from 'react-aria-components'
+  createDisclosureCore,
+  createDisclosureIds,
+  getDisclosurePanelProps,
+  getDisclosureRootProps,
+  getDisclosureTriggerProps,
+  type DisclosureCore
+} from '@pact-design/core/disclosure'
 import { renderIcon } from '../../icons/index.ts'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
-import { resolveDisableableProps, type DisableableProps } from '../../utils/index.ts'
+import { dataAttrs, useCoreStore } from '../../internal/index.ts'
 import { Button } from '../Button/index.ts'
 import {
   DisclosureContext,
@@ -36,14 +38,10 @@ export type {
   DisclosureVariant
 }
 
-function resolveIndentAttr(indent?: DisclosurePanelIndent): string | undefined {
-  if (indent === true) return 'aligned'
-  if (indent === 'sm' || indent === 'md' || indent === 'lg') return indent
-  return undefined
-}
+export type DisclosureHeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 
 export interface DisclosureIconRenderProps {
-  isExpanded: boolean
+  open: boolean
 }
 
 export interface DisclosureIconProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
@@ -57,17 +55,16 @@ export function DisclosureIcon({
   children,
   ...props
 }: DisclosureIconProps) {
-  const disclosureState = useContext(DisclosureStateContext)
   const disclosureContext = useContext(DisclosureContext)
   const groupContext = useContext(DisclosureGroupContext)
 
-  const isExpanded = disclosureState?.isExpanded ?? false
+  const open = disclosureContext.open
   const isRenderProp = typeof children === 'function'
   const resolvedRotate = rotate ?? !isRenderProp
   const resolvedIcons = disclosureContext.icons ?? groupContext.icons
 
   const content = isRenderProp
-    ? children({ isExpanded })
+    ? children({ open })
     : children !== undefined
       ? children
       : renderIcon(resolvedIcons?.chevron, 'chevronRight')
@@ -84,7 +81,7 @@ export function DisclosureIcon({
   )
 }
 
-export interface DisclosurePanelProps extends Omit<AriaDisclosurePanelProps, 'children'> {
+export interface DisclosurePanelProps extends HTMLAttributes<HTMLDivElement> {
   indent?: DisclosurePanelIndent
   children?: ReactNode
 }
@@ -97,23 +94,29 @@ export function DisclosurePanel({
 }: DisclosurePanelProps) {
   const disclosureContext = useContext(DisclosureContext)
   const groupContext = useContext(DisclosureGroupContext)
-  const resolvedIndent = resolveIndentAttr(
-    indent ?? disclosureContext.panelIndent ?? groupContext.panelIndent
-  )
+  const resolvedIndent = indent ?? disclosureContext.panelIndent ?? groupContext.panelIndent
+  const panelProps = disclosureContext.ids
+    ? getDisclosurePanelProps({
+      ids: disclosureContext.ids,
+      open: disclosureContext.open,
+      indent: resolvedIndent
+    })
+    : { hidden: !disclosureContext.open }
 
   return (
-    <AriaDisclosurePanel
-      {...dataAttrs({ indent: resolvedIndent })}
-      className={pdClass(className, 'pd-disclosure-panel')}
+    <div
+      {...panelProps}
+      className={clsx('pd-disclosure-panel', className)}
       {...props}
     >
       {children}
-    </AriaDisclosurePanel>
+    </div>
   )
 }
 
 export interface DisclosureHeaderProps {
   title?: ReactNode
+  level?: DisclosureHeadingLevel
   icons?: DisclosureIcons
   iconPosition?: DisclosureIconPosition
   hideIcon?: boolean
@@ -153,6 +156,7 @@ function renderCustomHeaderChildren(children: ReactNode): ReactNode[] {
 
 export function DisclosureHeader({
   title,
+  level = 3,
   icons,
   iconPosition,
   hideIcon,
@@ -181,15 +185,29 @@ export function DisclosureHeader({
     ? null
     : renderIcon(resolvedIcons?.chevron, 'chevronRight', 'pd-disclosure-chevron')
 
+  const HeadingTag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
+  const triggerProps = disclosureContext.ids
+    ? getDisclosureTriggerProps({
+      ids: disclosureContext.ids,
+      open: disclosureContext.open,
+      disabled: disclosureContext.disabled,
+      iconPosition: resolvedIconPosition
+    })
+    : {
+      'aria-expanded': disclosureContext.open ? ('true' as const) : ('false' as const),
+      disabled: disclosureContext.disabled ? true : undefined,
+      ...dataAttrs({ 'icon-position': resolvedIconPosition })
+    }
+
   return (
-    <AriaHeading className="pd-disclosure-heading">
+    <HeadingTag className="pd-disclosure-heading">
       <Button
-        slot="trigger"
         variant="ghost"
         color="neutral"
         size={resolvedSize}
-        {...dataAttrs({ 'icon-position': resolvedIconPosition })}
-        className={pdClass(className, 'pd-disclosure-trigger')}
+        {...triggerProps}
+        className={clsx('pd-disclosure-trigger', className)}
+        onClick={disclosureContext.toggle}
       >
         {hasCustomIconSlot ? (
           renderCustomHeaderChildren(children)
@@ -201,13 +219,16 @@ export function DisclosureHeader({
           </>
         )}
       </Button>
-    </AriaHeading>
+    </HeadingTag>
   )
 }
 
-export interface DisclosureProps
-  extends Omit<AriaDisclosureProps, 'children'>,
-  DisableableProps {
+export interface DisclosureProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  id?: string
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  disabled?: boolean
   variant?: DisclosureVariant
   size?: DisclosureSize
   iconPosition?: DisclosureIconPosition
@@ -221,6 +242,11 @@ export interface DisclosureProps
 }
 
 export function Disclosure({
+  id,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  disabled,
   title,
   variant,
   size,
@@ -234,18 +260,57 @@ export function Disclosure({
   children,
   ...props
 }: DisclosureProps) {
+  const generatedId = useId()
+  const itemId = id ?? generatedId
+  const ids = useMemo(() => createDisclosureIds(generatedId), [generatedId])
   const groupContext = useContext(DisclosureGroupContext)
+
+  const coreRef = useRef<DisclosureCore | null>(null)
+  if (!coreRef.current) {
+    coreRef.current = createDisclosureCore(defaultOpen)
+  }
+  const coreState = useCoreStore(coreRef.current.store)
+
+  const isInGroup = Boolean(groupContext.isItemExpanded && groupContext.toggleItem)
+  const isControlled = open !== undefined
+  const resolvedOpen = isControlled
+    ? open
+    : isInGroup
+      ? groupContext.isItemExpanded!(itemId)
+      : coreState.open
+  const resolvedDisabled = Boolean(disabled ?? groupContext.disabled)
+
+  const toggle = () => {
+    if (resolvedDisabled) return
+    const nextOpen = !resolvedOpen
+    if (isInGroup && !isControlled) {
+      groupContext.toggleItem!(itemId)
+    } else if (!isControlled) {
+      coreRef.current?.setOpen(nextOpen)
+    }
+    onOpenChange?.(nextOpen)
+  }
+
   const resolvedVariant = variant ?? groupContext.variant ?? 'bordered'
   const resolvedSize = size ?? groupContext.size ?? 'md'
   const resolvedIconPosition = iconPosition ?? groupContext.iconPosition ?? 'end'
   const resolvedPanelIndent = panelIndent ?? groupContext.panelIndent ?? false
   const resolvedHideIcon = hideIcon ?? groupContext.hideIcon ?? false
   const resolvedIcons = icons ?? groupContext.icons
-  const ariaProps = resolveDisableableProps(props)
+
+  const rootProps = getDisclosureRootProps({
+    variant: resolvedVariant,
+    size: resolvedSize,
+    grouped: groupContext.isGrouped
+  })
 
   return (
     <DisclosureContext.Provider
       value={{
+        ids,
+        open: resolvedOpen,
+        disabled: resolvedDisabled,
+        toggle,
         size: resolvedSize,
         iconPosition: resolvedIconPosition,
         panelIndent: resolvedPanelIndent,
@@ -253,14 +318,11 @@ export function Disclosure({
         icons: resolvedIcons
       }}
     >
-      <AriaDisclosure
-        {...dataAttrs({
-          variant: resolvedVariant,
-          size: resolvedSize,
-          grouped: groupContext.isGrouped
-        })}
-        className={pdClass(className, 'pd-disclosure')}
-        {...ariaProps}
+      <div
+        id={id}
+        {...rootProps}
+        className={clsx('pd-disclosure', className)}
+        {...props}
       >
         {title ? (
           <>
@@ -279,7 +341,7 @@ export function Disclosure({
         ) : (
           children
         )}
-      </AriaDisclosure>
+      </div>
     </DisclosureContext.Provider>
   )
 }

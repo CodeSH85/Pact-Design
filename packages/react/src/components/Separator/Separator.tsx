@@ -1,31 +1,39 @@
+import { type HTMLAttributes } from 'react'
 import { clsx } from 'clsx'
 import {
-  Separator as AriaSeparator,
-  type SeparatorProps as AriaSeparatorProps
-} from 'react-aria-components'
+  getSeparatorProps,
+  type SeparatorEmphasis,
+  type SeparatorOrientation
+} from '@pact-design/core/separator'
 
-export type SeparatorOrientation = 'horizontal' | 'vertical'
-export type SeparatorEmphasis = 'subtle' | 'default' | 'strong'
+export type { SeparatorEmphasis, SeparatorOrientation }
 
-export interface SeparatorProps extends Omit<AriaSeparatorProps, 'orientation'> {
+export interface SeparatorProps extends HTMLAttributes<HTMLElement> {
   orientation?: SeparatorOrientation
   emphasis?: SeparatorEmphasis
-  className?: string
+  decorative?: boolean
+  elementType?: 'hr' | 'div' | 'span'
 }
 
 export function Separator({
   orientation = 'horizontal',
   emphasis = 'subtle',
+  decorative = false,
+  elementType,
   className,
   ...props
 }: SeparatorProps) {
-  const resolvedOrientation = orientation ?? 'horizontal'
+  const Tag = elementType ?? (orientation === 'horizontal' ? 'hr' : 'div')
+  const coreProps = getSeparatorProps({
+    orientation,
+    emphasis,
+    decorative,
+    elementType: Tag
+  })
 
   return (
-    <AriaSeparator
-      orientation={resolvedOrientation}
-      data-orientation={resolvedOrientation}
-      data-emphasis={emphasis}
+    <Tag
+      {...coreProps}
       className={clsx('pd-separator', className)}
       {...props}
     />

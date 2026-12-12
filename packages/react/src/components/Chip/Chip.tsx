@@ -80,10 +80,10 @@ export function Chip({
           size="xs"
           radius={radius === 'full' ? 'full' : '2xs'}
           icon
-          isDisabled={resolvedDisabled}
+          disabled={resolvedDisabled}
           aria-label={closeLabel}
           className="pd-chip-close"
-          onPress={onClose}
+          onClick={onClose}
         >
           {renderIcon(icons?.close, 'close', 'pd-chip-close-icon')}
         </Button>

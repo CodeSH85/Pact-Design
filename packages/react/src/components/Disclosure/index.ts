@@ -8,6 +8,7 @@ export {
   type DisclosureGroupProps,
   type DisclosureGroupVariant,
   type DisclosureHeaderProps,
+  type DisclosureHeadingLevel,
   type DisclosureIconPosition,
   type DisclosureIconProps,
   type DisclosureIconRenderProps,

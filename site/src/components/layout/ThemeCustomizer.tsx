@@ -142,9 +142,9 @@ export function ThemeCustomizer() {
               color="neutral"
               size="xs"
               icon
-              isDisabled={isDefault}
+              disabled={isDefault}
               aria-label="複製主題 CSS"
-              onPress={handleCopyCss}
+              onClick={handleCopyCss}
             >
               {copied ? <RiCheckLine /> : <RiFileCopyLine />}
             </Button>
@@ -156,9 +156,9 @@ export function ThemeCustomizer() {
               color="neutral"
               size="xs"
               icon
-              isDisabled={isDefault}
+              disabled={isDefault}
               aria-label="重設預設主題"
-              onPress={() => setSelection(DEFAULT_SITE_THEME)}
+              onClick={() => setSelection(DEFAULT_SITE_THEME)}
             >
               <RiRestartLine />
             </Button>

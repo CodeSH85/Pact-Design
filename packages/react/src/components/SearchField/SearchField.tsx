@@ -1,82 +1,216 @@
+import {
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode
+} from 'react'
 import { clsx } from 'clsx'
+import { createFieldIds } from '@pact-design/core/field'
 import {
-  SearchField as AriaSearchField,
-  type SearchFieldProps as AriaSearchFieldProps
-} from 'react-aria-components'
+  createSearchFieldCore,
+  getSearchFieldRootProps,
+  resolveSearchFieldKeyAction,
+  type SearchFieldCore
+} from '@pact-design/core/search-field'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { FieldChrome, FieldClearButton, pdClass } from '../../internal/index.ts'
+import { FieldChrome, FieldClearButton, useCoreStore, useOptionalCoreStore } from '../../internal/index.ts'
+import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
 import {
-  resolveClearable,
-  resolveDisableableProps,
-  type ClearableProp,
-  type DisableableProps,
-  type FieldSharedProps
-} from '../../utils/index.ts'
-import {
+  FieldContext,
   FieldGroup,
   type FieldSize,
-  Input
+  Input,
+  type InputProps
 } from '../Field/index.ts'
+import { FormContext } from '../Form/index.ts'
 
 export interface SearchFieldIcons {
   search?: IconSlot
   clear?: IconSlot
 }
 
-export interface SearchFieldProps
-  extends Omit<AriaSearchFieldProps, 'children'>,
-  FieldSharedProps,
-  DisableableProps {
+export interface SearchFieldProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'onSubmit'> {
+  label?: ReactNode
+  description?: ReactNode
+  errorMessage?: ReactNode
+  name?: string
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  onSubmit?: (value: string) => void
+  onClear?: () => void
+  disabled?: boolean
+  readOnly?: boolean
+  required?: boolean
+  invalid?: boolean
   size?: FieldSize
   placeholder?: string
   clearable?: ClearableProp
   icons?: SearchFieldIcons
+  inputProps?: InputProps
 }
 
 export function SearchField({
   label,
   description,
   errorMessage,
+  name,
+  value,
+  defaultValue = '',
+  onValueChange,
+  onSubmit,
+  onClear,
+  disabled = false,
+  readOnly = false,
+  required = false,
+  invalid,
   placeholder = 'Search...',
   size = 'md',
   clearable,
   icons,
-  onClear,
+  inputProps,
   className,
   ...props
 }: SearchFieldProps) {
-  const ariaProps = resolveDisableableProps(props)
-  const resolvedClearable = resolveClearable(clearable, true)
+  const baseId = useId()
+  const ids = useMemo(() => createFieldIds(baseId), [baseId])
+  const inputRef = useRef<HTMLInputElement>(null)
 
-  const handleClear = () => {
-    onClear?.()
-    resolvedClearable.onClear?.()
+  const coreRef = useRef<SearchFieldCore | null>(null)
+  if (!coreRef.current) {
+    coreRef.current = createSearchFieldCore(defaultValue)
+  }
+  const coreState = useCoreStore(coreRef.current.store)
+  const isControlled = value !== undefined
+  const currentValue = isControlled ? value : coreState.value
+
+  const { validationCore } = useContext(FormContext)
+  const formErrors = useOptionalCoreStore(validationCore?.store)
+  const externalErrors = validationCore && formErrors ? validationCore.getFieldErrors(name) : []
+  const [nativeError, setNativeError] = useState<string | null>(null)
+
+  const combinedErrors = externalErrors.length > 0
+    ? externalErrors
+    : nativeError
+      ? [nativeError]
+      : []
+
+  const isInvalid = invalid ?? combinedErrors.length > 0
+  const resolvedErrorContent = isInvalid ? (errorMessage ?? (combinedErrors.length > 0 ? combinedErrors.join(' ') : undefined)) : undefined
+  const hasError = Boolean(resolvedErrorContent)
+  const resolvedClearable = resolveClearable(clearable, true)
+  const isEmpty = currentValue.length === 0
+
+  const updateValue = (nextValue: string) => {
+    if (!isControlled) {
+      coreRef.current?.setValue(nextValue)
+    }
+    if (nativeError) {
+      setNativeError(null)
+    }
+    if (name && validationCore) {
+      validationCore.clearFieldError(name)
+    }
+    onValueChange?.(nextValue)
   }
 
+  const handleClear = () => {
+    if (disabled || readOnly) return
+    updateValue('')
+    onClear?.()
+    resolvedClearable.onClear?.()
+    inputRef.current?.focus()
+  }
+
+  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
+    updateValue(event.target.value)
+  }
+
+  const handleInputInvalid = (event: FormEvent<HTMLInputElement>) => {
+    setNativeError(event.currentTarget.validationMessage || 'Invalid value')
+  }
+
+  const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    const action = resolveSearchFieldKeyAction({
+      key: event.key,
+      value: currentValue,
+      disabled,
+      readOnly
+    })
+    if (action === 'clear') {
+      event.preventDefault()
+      handleClear()
+    } else if (action === 'submit') {
+      if (onSubmit) {
+        event.preventDefault()
+        onSubmit(currentValue)
+      }
+    }
+  }
+
+  const rootProps = getSearchFieldRootProps({
+    disabled,
+    invalid: isInvalid,
+    empty: isEmpty
+  })
+
   return (
-    <AriaSearchField
-      className={pdClass(className, 'pd-field', 'pd-search-field')}
-      onClear={handleClear}
-      {...ariaProps}
+    <FieldContext.Provider
+      value={{
+        ids,
+        hasDescription: Boolean(description),
+        hasError,
+        errorMessages: combinedErrors,
+        disabled,
+        readOnly,
+        required,
+        invalid: isInvalid,
+        name,
+        type: 'search',
+        value: currentValue,
+        onInputChange: handleInputChange,
+        onInputInvalid: handleInputInvalid,
+        onInputKeyDown: handleInputKeyDown
+      }}
     >
-      <FieldChrome label={label} description={description} errorMessage={errorMessage}>
-        <FieldGroup
-          size={size}
-          className={clsx(resolvedClearable.enabled && 'pd-field-group-compact-end')}
+      <div
+        {...rootProps}
+        className={clsx('pd-field', 'pd-search-field', className)}
+        {...props}
+      >
+        <FieldChrome
+          label={label}
+          description={description}
+          errorMessage={resolvedErrorContent}
         >
-          {renderIcon(icons?.search, 'search', 'pd-search-field-icon')}
-          <Input placeholder={placeholder} />
-          {resolvedClearable.enabled && (
-            <FieldClearButton
-              clearable={resolvedClearable}
-              fallbackIcon={icons?.clear}
-              className="pd-search-field-clear"
-              isolated={false}
+          <FieldGroup
+            size={size}
+            className={clsx(resolvedClearable.enabled && 'pd-field-group-compact-end')}
+          >
+            {renderIcon(icons?.search, 'search', 'pd-search-field-icon')}
+            <Input
+              ref={inputRef}
+              placeholder={placeholder}
+              {...inputProps}
             />
-          )}
-        </FieldGroup>
-      </FieldChrome>
-    </AriaSearchField>
+            {resolvedClearable.enabled && !disabled && !readOnly && (
+              <FieldClearButton
+                clearable={resolvedClearable}
+                fallbackIcon={icons?.clear}
+                className="pd-search-field-clear"
+                onClick={handleClear}
+              />
+            )}
+          </FieldGroup>
+        </FieldChrome>
+      </div>
+    </FieldContext.Provider>
   )
 }
 

@@ -13,7 +13,14 @@ import type {
   SelectValueProps as AriaSelectValueProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { dataAttrs, FieldChrome, FieldClearButton, pdClass } from '../../internal/index.ts'
+import {
+  dataAttrs,
+  pdClass,
+  RacFieldChrome as FieldChrome,
+  RacFieldClearButton as FieldClearButton,
+  RacSlotButton,
+  type RacSlotButtonProps
+} from '../../internal/index.ts'
 import {
   hasSelection,
   resolveClearable,
@@ -24,7 +31,6 @@ import {
   type ResolvedClearable,
   type SelectionMode
 } from '../../utils/index.ts'
-import { Button, type ButtonActionProps } from '../Button/index.ts'
 import { type FieldSize } from '../Field/index.ts'
 import {
   ListBox,
@@ -45,10 +51,10 @@ export interface SelectIcons {
 }
 
 export interface SelectTriggerProps
-  extends Omit<ButtonActionProps, 'variant' | 'size' | 'radius' | 'icon' | 'children'>,
+  extends Omit<RacSlotButtonProps, 'variant' | 'size' | 'radius' | 'icon' | 'children'>,
   DisableableProps {
   size?: FieldSize
-  children?: ButtonActionProps['children']
+  children?: RacSlotButtonProps['children']
 }
 
 export function SelectTrigger({
@@ -58,7 +64,7 @@ export function SelectTrigger({
   ...props
 }: SelectTriggerProps) {
   return (
-    <Button
+    <RacSlotButton
       variant="ghost"
       color="neutral"
       size={size}
@@ -66,7 +72,7 @@ export function SelectTrigger({
       {...props}
     >
       {children}
-    </Button>
+    </RacSlotButton>
   )
 }
 

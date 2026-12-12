@@ -1,61 +1,105 @@
-import { type ReactNode } from 'react'
 import {
-  Button as AriaButton,
-  Link as AriaLink,
-  type ButtonProps as AriaButtonProps,
-  type LinkProps as AriaLinkProps
-} from 'react-aria-components'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
+  forwardRef,
+  type AnchorHTMLAttributes,
+  type ButtonHTMLAttributes,
+  type MouseEvent,
+  type ReactNode,
+  type Ref
+} from 'react'
+import { clsx } from 'clsx'
 import {
-  resolveDisabled,
-  type DisableableProps,
-  type PactColor,
-  type PactVariant
-} from '../../utils/index.ts'
+  getButtonProps,
+  getLinkButtonProps,
+  type ButtonColor,
+  type ButtonRadius,
+  type ButtonSize,
+  type ButtonVariant
+} from '@pact-design/core/button'
 
-export type ButtonVariant = PactVariant | 'link'
-export type ButtonColor = PactColor
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
-export type ButtonRadius = 'none' | '2xs' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
+export type { ButtonColor, ButtonRadius, ButtonSize, ButtonVariant }
 
-interface ButtonBaseProps extends DisableableProps {
+interface ButtonBaseProps {
   variant?: ButtonVariant
   color?: ButtonColor
   size?: ButtonSize
   radius?: ButtonRadius
   icon?: boolean
+  disabled?: boolean
+  children?: ReactNode
 }
 
 export interface ButtonActionProps
-  extends Omit<AriaButtonProps, 'children'>,
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color' | 'children'>,
   ButtonBaseProps {
   href?: undefined
-  children?: ReactNode | AriaButtonProps['children']
 }
 
 export interface ButtonLinkProps
-  extends Omit<AriaLinkProps, 'children'>,
+  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'color' | 'children'>,
   ButtonBaseProps {
   href: string
-  children?: ReactNode | AriaLinkProps['children']
 }
 
 export type ButtonProps = ButtonActionProps | ButtonLinkProps
 
-export function Button(props: ButtonProps) {
-  const {
-    variant = 'solid',
-    color = 'neutral',
-    size = 'md',
-    radius = 'sm',
-    icon = false,
-    disabled,
-    isDisabled
-  } = props
-  const resolvedDisabled = resolveDisabled({ disabled, isDisabled })
-  const attrs = dataAttrs({ variant, color, size, radius, icon })
+export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
+  function Button(props, ref) {
+    const {
+      variant = 'solid',
+      color = 'neutral',
+      size = 'md',
+      radius = 'sm',
+      icon = false,
+      disabled = false
+    } = props
 
-  if (props.href !== undefined) {
+    if (props.href !== undefined) {
+      const {
+        variant: _variant,
+        color: _color,
+        size: _size,
+        radius: _radius,
+        icon: _icon,
+        disabled: _disabled,
+        href,
+        className,
+        onClick,
+        children,
+        ...linkProps
+      } = props
+
+      const coreProps = getLinkButtonProps({
+        variant,
+        color,
+        size,
+        radius,
+        icon,
+        disabled,
+        href
+      })
+
+      const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+        if (disabled) {
+          event.preventDefault()
+          event.stopPropagation()
+          return
+        }
+        onClick?.(event)
+      }
+
+      return (
+        <a
+          ref={ref as Ref<HTMLAnchorElement>}
+          {...coreProps}
+          className={clsx('pd-reset', 'pd-button', className)}
+          onClick={handleClick}
+          {...linkProps}
+        >
+          {children}
+        </a>
+      )
+    }
+
     const {
       variant: _variant,
       color: _color,
@@ -63,48 +107,34 @@ export function Button(props: ButtonProps) {
       radius: _radius,
       icon: _icon,
       disabled: _disabled,
-      isDisabled: _isDisabled,
+      href: _href,
+      type = 'button',
       className,
       children,
-      ...linkProps
+      ...buttonProps
     } = props
 
+    const coreProps = getButtonProps({
+      variant,
+      color,
+      size,
+      radius,
+      icon,
+      disabled,
+      type
+    })
+
     return (
-      <AriaLink
-        {...(resolvedDisabled !== undefined ? { isDisabled: resolvedDisabled } : {})}
-        {...attrs}
-        className={pdClass(className, 'pd-reset', 'pd-button')}
-        {...linkProps}
+      <button
+        ref={ref as Ref<HTMLButtonElement>}
+        {...coreProps}
+        className={clsx('pd-reset', 'pd-button', className)}
+        {...buttonProps}
       >
         {children}
-      </AriaLink>
+      </button>
     )
   }
-
-  const {
-    variant: _variant,
-    color: _color,
-    size: _size,
-    radius: _radius,
-    icon: _icon,
-    disabled: _disabled,
-    isDisabled: _isDisabled,
-    href: _href,
-    className,
-    children,
-    ...buttonProps
-  } = props
-
-  return (
-    <AriaButton
-      {...(resolvedDisabled !== undefined ? { isDisabled: resolvedDisabled } : {})}
-      {...attrs}
-      className={pdClass(className, 'pd-reset', 'pd-button')}
-      {...buttonProps}
-    >
-      {children}
-    </AriaButton>
-  )
-}
+)
 
 export default Button

@@ -135,10 +135,10 @@ function TeamMembersCard() {
             size="sm"
             placeholder="name@workspace.dev"
             value={inviteEmail}
-            onChange={setInviteEmail}
+            onValueChange={setInviteEmail}
           />
         </div>
-        <Button variant="solid" color="primary" size="sm" onPress={handleInvite}>
+        <Button variant="solid" color="primary" size="sm" onClick={handleInvite}>
           Invite
         </Button>
       </div>
@@ -380,14 +380,14 @@ function SignInCard() {
           size="sm"
           type="email"
           value={email}
-          onChange={setEmail}
+          onValueChange={setEmail}
         />
         <TextField
           label="Password"
           size="sm"
           type="password"
           value={password}
-          onChange={setPassword}
+          onValueChange={setPassword}
         />
         <Checkbox
           label="Keep session active for 30 days"
@@ -400,7 +400,7 @@ function SignInCard() {
         <Button
           variant="subtle" color="neutral"
           size="sm"
-          onPress={() => {
+          onClick={() => {
             setEmail('')
             setPassword('')
             setRemember(false)
@@ -408,7 +408,7 @@ function SignInCard() {
         >
           Reset
         </Button>
-        <Button variant="solid" color="primary" size="sm" onPress={handleSubmit}>
+        <Button variant="solid" color="primary" size="sm" onClick={handleSubmit}>
           Sign in
         </Button>
       </div>
@@ -536,7 +536,7 @@ function ReleasePolicyCard() {
         <Button
           variant="subtle" color="neutral"
           size="sm"
-          onPress={() => toast.info('Policy applied', `Deployment strategy set to ${strategy}.`)}
+          onClick={() => toast.info('Policy applied', `Deployment strategy set to ${strategy}.`)}
         >
           Apply policy
         </Button>
@@ -598,7 +598,7 @@ export function LandingPage() {
               variant="solid"
               color="primary"
               size="md"
-              onPress={() => void navigate({ to: '/introduction' })}
+              onClick={() => void navigate({ to: '/introduction' })}
             >
               開始使用
               <RiArrowRightLine />

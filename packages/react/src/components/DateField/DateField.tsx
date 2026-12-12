@@ -11,7 +11,12 @@ import {
   type DateValue
 } from 'react-aria-components'
 import { type IconSlot } from '../../icons/index.ts'
-import { FieldChrome, FieldClearButton, pdClass } from '../../internal/index.ts'
+import {
+  pdClass,
+  RacFieldChrome as FieldChrome,
+  RacFieldClearButton as FieldClearButton,
+  RacFieldGroup as FieldGroup
+} from '../../internal/index.ts'
 import {
   resolveClearable,
   resolveDisableableProps,
@@ -20,10 +25,7 @@ import {
   type FieldSharedProps,
   type ResolvedClearable
 } from '../../utils/index.ts'
-import {
-  FieldGroup,
-  type FieldSize
-} from '../Field/index.ts'
+import { type FieldSize } from '../Field/index.ts'
 
 export interface DateFieldIcons {
   clear?: IconSlot

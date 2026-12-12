@@ -105,7 +105,7 @@ export function BomInspectorPanel({
                   size="xs"
                   icon
                   aria-label="複製製造商料號"
-                  onPress={handleCopyMpn}
+                  onClick={handleCopyMpn}
                 >
                   {copied ? <RiCheckLine /> : <RiFileCopyLine />}
                 </Button>
@@ -134,7 +134,7 @@ export function BomInspectorPanel({
                 size="xs"
                 icon
                 aria-label="檢視原廠規格書"
-                onPress={() => toast.info('開啟規格書預覽', `已載入 ${part.mpn} 原廠 Datasheet 摘要。`)}
+                onClick={() => toast.info('開啟規格書預覽', `已載入 ${part.mpn} 原廠 Datasheet 摘要。`)}
               >
                 <RiExternalLinkLine />
               </Button>
@@ -175,7 +175,7 @@ export function BomInspectorPanel({
               variant="outline"
               color="neutral"
               size="xs"
-              onPress={onJumpToAlternates}
+              onClick={onJumpToAlternates}
             >
               <RiSwapLine />
               檢視 {part.alternates.length} 項替代料
@@ -304,7 +304,7 @@ export function BomInspectorPanel({
                     size="xs"
                     icon
                     aria-label={`向 ${q.vendor} 建立詢價`}
-                    onPress={() => toast.success('已加入採購詢價單', `${q.vendor} · ${part.mpn} (${batchQty * part.qty} pcs)`)}
+                    onClick={() => toast.success('已加入採購詢價單', `${q.vendor} · ${part.mpn} (${batchQty * part.qty} pcs)`)}
                   >
                     <RiShoppingCartLine />
                   </Button>
@@ -346,7 +346,7 @@ export function BomInspectorPanel({
           label="工程備註"
           size="sm"
           value={part.note}
-          onChange={(val) => onUpdateNote(part.id, val)}
+          onValueChange={(val) => onUpdateNote(part.id, val)}
           placeholder="輸入替代評估或採購注意事項..."
         />
       </div>

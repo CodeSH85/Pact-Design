@@ -11,12 +11,16 @@ import {
   type SliderThumbProps as AriaSliderThumbProps,
   type SliderTrackProps as AriaSliderTrackProps
 } from 'react-aria-components'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
+import {
+  dataAttrs,
+  pdClass,
+  RacFieldDescription as FieldDescription,
+  RacLabel as Label
+} from '../../internal/index.ts'
 import {
   resolveDisableableProps,
   type DisableableProps
 } from '../../utils/index.ts'
-import { FieldDescription, Label } from '../Field/index.ts'
 
 export type SliderSize = 'sm' | 'md'
 

@@ -6,7 +6,12 @@ import {
   type CheckboxGroupProps as AriaCheckboxGroupProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { pdClass } from '../../internal/index.ts'
+import {
+  pdClass,
+  RacFieldDescription as FieldDescription,
+  RacFieldError as FieldError,
+  RacLabel as Label
+} from '../../internal/index.ts'
 import {
   resolveDisableableProps,
   resolveToggleProps,
@@ -14,7 +19,6 @@ import {
   type FieldSharedProps,
   type ToggleControlProps
 } from '../../utils/index.ts'
-import { FieldDescription, FieldError, Label } from '../Field/index.ts'
 
 export interface CheckboxIcons {
   check?: IconSlot

@@ -13,6 +13,7 @@
     "build:react": "pnpm --filter @pact-design/react build",
     "pretest": "pnpm build:packages",
     "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @pact-design/react test:e2e",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",
     "site:dev": "pnpm build:packages && pnpm --filter pact-site dev",
