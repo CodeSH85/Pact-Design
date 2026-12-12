@@ -2,144 +2,119 @@ import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { bundle, Features, transform } from 'lightningcss'
-import type { Dictionary } from 'style-dictionary/types'
-import { formatUnoPreset, formatUnoTheme, formatUnoTypes } from '../src/uno/preset.ts'
-import type { TokenMetaEntry } from '../src/uno/rules.ts'
-import { buildTokenCssBundle } from './formats/css.ts'
-import { formatCustomMedia } from './formats/custom-media.ts'
-import { loadTokenDictionaries } from './sd.config.ts'
-import { getTokenType, getTokenValue } from './transforms/dtcg.ts'
+import { bundleAsync, Features } from 'lightningcss'
+import { formatUnoPreset, formatUnoTypes } from '../src/uno/preset.ts'
+import { buildTokens } from './tokens.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const PACKAGE_DIR = path.resolve(__dirname, '..')
 const BUILD_DIR = path.join(PACKAGE_DIR, 'build')
 const require = createRequire(import.meta.url)
 
-/**
- * Browser targets where @layer, :where(), and color-mix(in oklch, ...) are natively supported
- * while CSS nesting is flattened to standard selectors and vendor prefixes are emitted.
- */
+// Targets where @layer, :where(), and color-mix(in oklch, ...) are native
+// while CSS nesting is flattened and vendor prefixes are emitted.
 const CSS_TARGETS = {
   chrome: 111 << 16,
   firefox: 115 << 16,
   safari: (16 << 16) | (2 << 8)
 }
 
-function compileCss(css: string, filename: string): string {
-  const { code } = transform({
-    filename,
-    code: Buffer.from(css, 'utf-8'),
-    minify: false,
-    targets: CSS_TARGETS,
-    exclude: Features.LightDark,
-    drafts: {
-      customMedia: true
-    }
-  })
-  return Buffer.from(code).toString('utf-8').trimEnd()
-}
+const VIRTUAL_CUSTOM_MEDIA = '__pact_custom_media__.css'
 
-function bundleCssFile(entryPath: string, customMediaCss = ''): string {
-  const { code } = bundle({
+async function compileEntry(entryPath: string, customMediaCss?: string): Promise<string> {
+  const { code } = await bundleAsync({
     filename: entryPath,
     minify: false,
     targets: CSS_TARGETS,
     exclude: Features.LightDark,
-    drafts: {
-      customMedia: true
-    }
+    drafts: { customMedia: true },
+    resolver: customMediaCss
+      ? {
+        resolve(specifier, from) {
+          return specifier === VIRTUAL_CUSTOM_MEDIA
+            ? VIRTUAL_CUSTOM_MEDIA
+            : path.resolve(path.dirname(from), specifier)
+        },
+        read(filePath) {
+          if (filePath === VIRTUAL_CUSTOM_MEDIA) return customMediaCss
+          const content = fs.readFileSync(filePath, 'utf-8')
+          return filePath === entryPath ? `@import "${VIRTUAL_CUSTOM_MEDIA}";\n${content}` : content
+        }
+      }
+      : undefined
   })
-  const raw = Buffer.from(code).toString('utf-8')
-  return compileCss(customMediaCss ? `${customMediaCss}\n${raw}` : raw, entryPath)
+  return Buffer.from(code).toString('utf-8').trimEnd()
 }
 
-function dictionaryToMeta(dictionary: Dictionary): TokenMetaEntry[] {
-  return dictionary.allTokens.map((token) => {
-    const $type = getTokenType(token)
-    const rawValue = getTokenValue(token)
-    const value = typeof rawValue === 'string' || typeof rawValue === 'number'
-      ? String(rawValue)
-      : undefined
-    const tokenPath = token.path.filter((seg) => seg !== '$root')
-    const entry: TokenMetaEntry = { name: token.name, path: tokenPath }
-    if ($type) entry.$type = $type
-    if (value !== undefined) entry.value = value
-    return entry
-  })
+function wrapLayer(name: string, css: string): string {
+  const indented = css.split('\n').map((line) => (line ? `  ${line}` : '')).join('\n')
+  return `@layer ${name} {\n${indented}\n}`
+}
+
+function writeOutputs(rootDir: string, files: Record<string, string>): void {
+  fs.rmSync(rootDir, { recursive: true, force: true })
+  for (const [relativePath, content] of Object.entries(files)) {
+    const targetPath = path.join(rootDir, relativePath)
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true })
+    fs.writeFileSync(targetPath, content.endsWith('\n') ? content : `${content}\n`, 'utf-8')
+  }
 }
 
 export async function buildStyles(): Promise<void> {
-  const tokensBuildDir = path.resolve(
+  const tokensDir = path.resolve(
     path.dirname(require.resolve('@pact-design/tokens/global/color.json')),
     '..'
   )
-  const themeCssPath = path.join(PACKAGE_DIR, 'src/css/theme.css')
-  const resetCssPath = path.join(PACKAGE_DIR, 'src/css/reset.css')
-  const componentsIndexPath = path.join(PACKAGE_DIR, 'src/components/index.css')
 
-  const { lightDictionary, darkDictionary } = await loadTokenDictionaries(tokensBuildDir)
+  const tokens = await buildTokens(tokensDir)
 
-  const tokenCss = buildTokenCssBundle(lightDictionary, darkDictionary)
-  const internalCustomMediaCss = formatCustomMedia(lightDictionary)
-  const rawThemeCss = fs.readFileSync(themeCssPath, 'utf-8').trim()
+  const [themeCss, resetCss, componentsCss] = await Promise.all([
+    compileEntry(path.join(PACKAGE_DIR, 'src/css/theme.css')),
+    compileEntry(path.join(PACKAGE_DIR, 'src/css/reset.css')),
+    compileEntry(path.join(PACKAGE_DIR, 'src/components/index.css'), tokens.customMediaCss)
+  ])
 
-  const compiledTokensGlobal = compileCss(tokenCss.globalCss, 'tokens/global.css')
-  const compiledTokensSystem = compileCss(tokenCss.systemCss, 'tokens/system.css')
-  const compiledTokensLight = compileCss(tokenCss.lightThemeCss, 'tokens/themes/light.css')
-  const compiledTokensDark = compileCss(tokenCss.darkThemeCss, 'tokens/themes/dark.css')
-  const compiledTokensComponent = compileCss(tokenCss.componentCss, 'tokens/component.css')
-  const compiledTokensIndex = compileCss(tokenCss.indexCss, 'tokens/index.css')
+  const tokensIndexCss = [
+    tokens.globalCss,
+    tokens.systemCss,
+    tokens.lightThemeCss,
+    tokens.darkThemeCss,
+    tokens.componentCss
+  ].join('\n\n')
 
-  const compiledThemeCss = compileCss(rawThemeCss, 'theme.css')
-  const compiledResetCss = bundleCssFile(resetCssPath)
-  const compiledComponentsCss = bundleCssFile(componentsIndexPath, internalCustomMediaCss)
+  const tokensLayer = wrapLayer('pact.tokens', tokensIndexCss)
+  const themeLayer = wrapLayer('pact.theme', themeCss)
 
-  const indexRaw = [
-    '@layer pact.tokens, pact.theme;',
-    `@layer pact.tokens {\n${tokenCss.indexCss}\n}`,
-    `@layer pact.theme {\n${rawThemeCss}\n}`,
-    compiledResetCss,
-    compiledComponentsCss
-  ].join('\n')
-  const compiledIndexCss = compileCss(indexRaw, 'index.css')
+  const indexCss = [
+    tokensLayer,
+    themeLayer,
+    resetCss,
+    componentsCss
+  ].join('\n\n')
 
-  const layeredRaw = [
-    '@layer pact.tokens, pact.theme, pact.reset, pact.components;',
-    `@layer pact.tokens {\n${tokenCss.indexCss}\n}`,
-    `@layer pact.theme {\n${rawThemeCss}\n}`,
-    `@layer pact.reset {\n${compiledResetCss}\n}`,
-    `@layer pact.components {\n${compiledComponentsCss}\n}`
-  ].join('\n')
-  const compiledLayeredCss = compileCss(layeredRaw, 'layered.css')
+  const layeredCss = [
+    tokensLayer,
+    themeLayer,
+    wrapLayer('pact.reset', resetCss),
+    wrapLayer('pact.components', componentsCss)
+  ].join('\n\n')
 
-  fs.rmSync(BUILD_DIR, { recursive: true, force: true })
-
-  const cssBuildDir = path.join(BUILD_DIR, 'css')
-  const cssTokensBuildDir = path.join(cssBuildDir, 'tokens')
-  const cssThemesBuildDir = path.join(cssTokensBuildDir, 'themes')
-  const unoBuildDir = path.join(BUILD_DIR, 'uno')
-
-  fs.mkdirSync(cssThemesBuildDir, { recursive: true })
-  fs.mkdirSync(unoBuildDir, { recursive: true })
-
-  fs.writeFileSync(path.join(cssTokensBuildDir, 'global.css'), `${compiledTokensGlobal}\n`, 'utf-8')
-  fs.writeFileSync(path.join(cssTokensBuildDir, 'system.css'), `${compiledTokensSystem}\n`, 'utf-8')
-  fs.writeFileSync(path.join(cssThemesBuildDir, 'light.css'), `${compiledTokensLight}\n`, 'utf-8')
-  fs.writeFileSync(path.join(cssThemesBuildDir, 'dark.css'), `${compiledTokensDark}\n`, 'utf-8')
-  fs.writeFileSync(path.join(cssTokensBuildDir, 'component.css'), `${compiledTokensComponent}\n`, 'utf-8')
-  fs.writeFileSync(path.join(cssTokensBuildDir, 'index.css'), `${compiledTokensIndex}\n`, 'utf-8')
-
-  fs.writeFileSync(path.join(cssBuildDir, 'theme.css'), `${compiledThemeCss}\n`, 'utf-8')
-  fs.writeFileSync(path.join(cssBuildDir, 'reset.css'), `${compiledResetCss}\n`, 'utf-8')
-  fs.writeFileSync(path.join(cssBuildDir, 'components.css'), `${compiledComponentsCss}\n`, 'utf-8')
-  fs.writeFileSync(path.join(cssBuildDir, 'index.css'), `${compiledIndexCss}\n`, 'utf-8')
-  fs.writeFileSync(path.join(cssBuildDir, 'layered.css'), `${compiledLayeredCss}\n`, 'utf-8')
-
-  const tokenMeta = dictionaryToMeta(lightDictionary)
-  fs.writeFileSync(path.join(unoBuildDir, 'theme.js'), formatUnoTheme(tokenMeta), 'utf-8')
-  fs.writeFileSync(path.join(unoBuildDir, 'preset.js'), formatUnoPreset(compiledThemeCss), 'utf-8')
-  fs.writeFileSync(path.join(unoBuildDir, 'preset.d.ts'), formatUnoTypes(), 'utf-8')
+  writeOutputs(BUILD_DIR, {
+    'css/tokens/global.css': tokens.globalCss,
+    'css/tokens/system.css': tokens.systemCss,
+    'css/tokens/themes/light.css': tokens.lightThemeCss,
+    'css/tokens/themes/dark.css': tokens.darkThemeCss,
+    'css/tokens/component.css': tokens.componentCss,
+    'css/tokens/index.css': tokensIndexCss,
+    'css/theme.css': themeCss,
+    'css/reset.css': resetCss,
+    'css/components.css': componentsCss,
+    'css/index.css': indexCss,
+    'css/layered.css': layeredCss,
+    'uno/theme.js': tokens.unoThemeJs,
+    'uno/preset.js': formatUnoPreset(themeCss),
+    'uno/preset.d.ts': formatUnoTypes()
+  })
 }
 
 await buildStyles()

@@ -5,34 +5,37 @@ export interface TokenMetaEntry {
   value?: string
 }
 
-export type UnoSlot =
-  | 'breakpoints'
-  | 'containers'
-  | 'colors'
-  | 'borderColor'
-  | 'ringColor'
-  | 'outlineColor'
-  | 'spacing'
-  | 'width'
-  | 'height'
-  | 'minWidth'
-  | 'maxWidth'
-  | 'minHeight'
-  | 'maxHeight'
-  | 'borderRadius'
-  | 'borderWidth'
-  | 'lineWidth'
-  | 'ringWidth'
-  | 'boxShadow'
-  | 'zIndex'
-  | 'fontFamily'
-  | 'fontSize'
-  | 'fontWeight'
-  | 'lineHeight'
-  | 'letterSpacing'
-  | 'duration'
-  | 'easing'
-  | 'opacity'
+export const UNO_SLOTS = [
+  'breakpoints',
+  'containers',
+  'colors',
+  'borderColor',
+  'ringColor',
+  'outlineColor',
+  'spacing',
+  'width',
+  'height',
+  'minWidth',
+  'maxWidth',
+  'minHeight',
+  'maxHeight',
+  'borderRadius',
+  'borderWidth',
+  'lineWidth',
+  'ringWidth',
+  'boxShadow',
+  'zIndex',
+  'fontFamily',
+  'fontSize',
+  'fontWeight',
+  'lineHeight',
+  'letterSpacing',
+  'duration',
+  'easing',
+  'opacity'
+] as const
+
+export type UnoSlot = (typeof UNO_SLOTS)[number]
 
 export interface UnoRule {
   slots: UnoSlot[]
