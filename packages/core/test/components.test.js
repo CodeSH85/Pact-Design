@@ -66,6 +66,11 @@ import {
   getTooltipTriggerAriaProps
 } from '../dist/components/tooltip/index.js'
 import { normalizeFloatingPlacement } from '../dist/kernel/index.js'
+import { createDialogIds, createOverlayOpenCore, getDialogProps } from '../dist/components/dialog/index.js'
+import { getModalOverlayProps, getModalPanelProps } from '../dist/components/modal/index.js'
+import { getPopoverContentProps } from '../dist/components/popover/index.js'
+import { getSheetOverlayLayoutStyle, getSheetPanelProps } from '../dist/components/sheet/index.js'
+import { getToastItemProps, getToastRegionProps, ToastQueue } from '../dist/components/toast/index.js'
 import { getSeparatorProps } from '../dist/components/separator/index.js'
 import { canShowTextFieldClear, createTextFieldCore } from '../dist/components/text-field/index.js'
 
@@ -243,6 +248,41 @@ describe('@pact-design/core Wave 1 component cores', () => {
     assert.equal(getTooltipContentProps({ tooltipId: 'tip-1', side: 'bottom' })['data-placement'], 'bottom')
     assert.equal(normalizeFloatingPlacement('top start'), 'top-start')
     tip.cleanup()
+  })
+
+  it('handles Dialog, Popover, Modal, Sheet, and ToastQueue cores', () => {
+    const dIds = createDialogIds('dlg')
+    const dProps = getDialogProps({ ids: dIds, modal: true, hasTitle: true, hasDescription: true })
+    assert.equal(dProps.role, 'dialog')
+    assert.equal(dProps['aria-modal'], 'true')
+    assert.equal(dProps['aria-labelledby'], 'dlg-title')
+    assert.equal(dProps['aria-describedby'], 'dlg-description')
+
+    const overlayCore = createOverlayOpenCore(false)
+    assert.equal(overlayCore.toggle(), true)
+
+    assert.equal(getPopoverContentProps({ side: 'bottom' })['data-placement'], 'bottom')
+    assert.equal(getModalOverlayProps()['data-entering'], '')
+    assert.equal(getModalPanelProps({ size: 'lg' })['data-size'], 'lg')
+    assert.equal(getSheetOverlayLayoutStyle('left').justifyContent, 'flex-start')
+    assert.equal(getSheetOverlayLayoutStyle('bottom').alignItems, 'flex-end')
+    assert.equal(getSheetPanelProps({ position: 'right', size: 'sm' })['data-position'], 'right')
+
+    const closedKeys = []
+    const queue = new ToastQueue({ maxVisibleToasts: 2, defaultTimeout: 0 })
+    const k1 = queue.add({ title: 'One' }, { onClose: () => closedKeys.push('one') })
+    const k2 = queue.add({ title: 'Two' })
+    const k3 = queue.add({ title: 'Three' })
+    assert.equal(queue.store.getState().visibleToasts.length, 2)
+    queue.close(k1)
+    assert.deepEqual(closedKeys, ['one'])
+    assert.deepEqual(queue.store.getState().visibleToasts.map((t) => t.key), [k2, k3])
+    queue.clear()
+    assert.equal(queue.store.getState().visibleToasts.length, 0)
+
+    assert.equal(getToastRegionProps({ placement: 'top-end' })['data-placement'], 'top-end')
+    assert.equal(getToastItemProps({ color: 'danger' }).role, 'alert')
+    assert.equal(getToastItemProps({ color: 'info' }).role, 'status')
   })
 
   it('enforces framework-agnostic runtime dependencies and zero token/framework imports in dist/', () => {
