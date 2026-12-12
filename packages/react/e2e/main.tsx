@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { parseDate } from '@internationalized/date'
 import '@pact-design/react/styles.css'
 import {
   Autocomplete,
@@ -8,10 +9,13 @@ import {
   BreadcrumbLink,
   Breadcrumbs,
   Button,
+  Calendar,
   Checkbox,
   CheckboxGroup,
   ComboBox,
   ComboBoxItem,
+  DateField,
+  DatePicker,
   Disclosure,
   DisclosureGroup,
   FileTrigger,
@@ -38,6 +42,7 @@ import {
   Slider,
   Switch,
   Tab,
+  Table,
   TabList,
   TabPanel,
   TabPanels,
@@ -48,9 +53,15 @@ import {
   ToggleButtonGroup,
   Tooltip,
   TooltipTrigger,
+  Tree,
+  TreeItem,
+  TreeItemContent,
+  Virtualizer,
   toast,
   toastQueue,
-  useFilter
+  useFilter,
+  type CalendarDate,
+  type TableColumnDef
 } from '@pact-design/react'
 
 function ButtonFixture() {
@@ -566,6 +577,142 @@ function SelectAndComboBoxFixture() {
   )
 }
 
+function DatesAndTreeFixture() {
+  const [calDate, setCalDate] = useState<CalendarDate | null>(() => parseDate('2026-12-13'))
+  const [fieldDate, setFieldDate] = useState<CalendarDate | null>(() => parseDate('2026-12-13'))
+  const [pickerDate, setPickerDate] = useState<CalendarDate | null>(() => parseDate('2026-12-13'))
+  const [treeSelected, setTreeSelected] = useState<string[]>(['color'])
+  const [treeExpanded, setTreeExpanded] = useState<string[]>(['tokens'])
+
+  return (
+    <main style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 480 }}>
+      <h1>Dates and Tree Fixture</h1>
+
+      <Calendar
+        aria-label="Release Calendar"
+        locale="en-US"
+        value={calDate}
+        onValueChange={setCalDate}
+      />
+      <output data-testid="calendar-val">{calDate ? calDate.toString() : 'none'}</output>
+
+      <DateField
+        label="Audit Date"
+        locale="en-US"
+        clearable
+        value={fieldDate}
+        onValueChange={setFieldDate}
+      />
+      <output data-testid="datefield-val">{fieldDate ? fieldDate.toString() : 'none'}</output>
+
+      <DatePicker
+        label="Target Date"
+        locale="en-US"
+        clearable
+        value={pickerDate}
+        onValueChange={setPickerDate}
+      />
+      <output data-testid="datepicker-val">{pickerDate ? pickerDate.toString() : 'none'}</output>
+
+      <Tree
+        aria-label="Design Tokens"
+        selectionMode="multiple"
+        expandedKeys={treeExpanded}
+        onExpandedChange={setTreeExpanded}
+        value={treeSelected}
+        onValueChange={setTreeSelected}
+      >
+        <TreeItem id="tokens" textValue="Tokens">
+          <TreeItemContent>Tokens</TreeItemContent>
+          <TreeItem id="color" textValue="Color">
+            <TreeItemContent>Color</TreeItemContent>
+          </TreeItem>
+          <TreeItem id="spacing" textValue="Spacing">
+            <TreeItemContent>Spacing</TreeItemContent>
+          </TreeItem>
+        </TreeItem>
+        <TreeItem id="components" textValue="Components">
+          <TreeItemContent>Components</TreeItemContent>
+          <TreeItem id="button-doc" textValue="Button">
+            <TreeItemContent>Button</TreeItemContent>
+          </TreeItem>
+        </TreeItem>
+      </Tree>
+      <output data-testid="tree-selected">{treeSelected.join(',')}</output>
+      <output data-testid="tree-expanded">{treeExpanded.join(',')}</output>
+    </main>
+  )
+}
+
+interface E2eServiceRow {
+  id: string
+  name: string
+  latency: number
+}
+
+const E2E_TABLE_ROWS: E2eServiceRow[] = [
+  { id: 'r1', name: 'Gateway', latency: 45 },
+  { id: 'r2', name: 'Auth', latency: 12 },
+  { id: 'r3', name: 'Indexer', latency: 90 }
+]
+
+const E2E_VIRTUAL_ROWS: E2eServiceRow[] = Array.from({ length: 200 }, (_, i) => ({
+  id: `vr-${i + 1}`,
+  name: `Node ${i + 1}`,
+  latency: 10 + i
+}))
+
+const E2E_TABLE_COLS: TableColumnDef<E2eServiceRow>[] = [
+  { id: 'name', header: 'Service', accessor: 'name', isRowHeader: true, allowsSorting: true, resizable: true, defaultWidth: 160 },
+  { id: 'latency', header: 'Latency', accessor: 'latency', align: 'end', allowsSorting: true, defaultWidth: 120 }
+]
+
+function TableAndVirtualizerFixture() {
+  const [selectedRows, setSelectedRows] = useState<string[]>([])
+  const listItems = Array.from({ length: 200 }, (_, i) => ({
+    id: `vitem-${i + 1}`,
+    label: `Virtual Row ${i + 1}`
+  }))
+
+  return (
+    <main style={{ padding: 32, display: 'flex', flexDirection: 'column', gap: 24, maxWidth: 640 }}>
+      <h1>Table and Virtualizer Fixture</h1>
+
+      <Table
+        aria-label="Services Table"
+        bordered
+        striped
+        resizable
+        selectionMode="multiple"
+        value={selectedRows}
+        onValueChange={setSelectedRows}
+        columns={E2E_TABLE_COLS}
+        items={E2E_TABLE_ROWS}
+      />
+      <output data-testid="table-selected">{selectedRows.join(',')}</output>
+
+      <Table
+        aria-label="Virtual Services Table"
+        bordered
+        virtual={{ height: 200, rowHeight: 40 }}
+        columns={E2E_TABLE_COLS}
+        items={E2E_VIRTUAL_ROWS}
+      />
+
+      <Virtualizer layout="list" layoutOptions={{ rowHeight: 32 }}>
+        <ListBox
+          aria-label="Virtual List"
+          surface="bordered"
+          style={{ height: 180 }}
+          items={listItems}
+        >
+          {(item) => <ListBoxItem id={item.id}>{item.label}</ListBoxItem>}
+        </ListBox>
+      </Virtualizer>
+    </main>
+  )
+}
+
 const FIXTURES: Record<string, () => React.JSX.Element> = {
   button: ButtonFixture,
   separator: SeparatorFixture,
@@ -579,7 +726,9 @@ const FIXTURES: Record<string, () => React.JSX.Element> = {
   'slider-tooltip': SliderAndTooltipFixture,
   'overlays-toast': OverlaysAndToastFixture,
   'listbox-menu': ListBoxAndMenuFixture,
-  'select-combobox': SelectAndComboBoxFixture
+  'select-combobox': SelectAndComboBoxFixture,
+  'dates-tree': DatesAndTreeFixture,
+  'table-virtual': TableAndVirtualizerFixture
 }
 
 function App() {

@@ -743,7 +743,7 @@ export function ComponentPlayground() {
           aria-label="Token Files"
           selectionMode="multiple"
           defaultExpandedKeys={['tokens', 'system']}
-          onSelectionChange={(keys) => setLastAction(`Tree Selection: ${keys === 'all' ? 'all' : [...keys].join(', ') || 'none'}`)}
+          onValueChange={(keys) => setLastAction(`Tree Selection: ${keys.join(', ') || 'none'}`)}
         >
           <TreeItem id="tokens" textValue="tokens">
             <TreeItemContent>packages/tokens/src</TreeItemContent>
@@ -807,7 +807,7 @@ export function ComponentPlayground() {
             label="Audit Date"
             description="APCA contrast certification date"
             value={dateValue}
-            onChange={(val) => {
+            onValueChange={(val) => {
               if (val) {
                 setDateValue(val)
                 setLastAction(`DateField: ${val.toString()}`)
@@ -819,7 +819,7 @@ export function ComponentPlayground() {
             label="Release Date"
             description="Pick a target release date"
             value={dateValue}
-            onChange={(val) => {
+            onValueChange={(val) => {
               if (val) {
                 setDateValue(val)
                 setLastAction(`DatePicker: ${val.toString()}`)
@@ -1090,9 +1090,8 @@ export function ComponentPlayground() {
             setTableSort(descriptor)
             setLastAction(`Table Sort: ${String(descriptor.column)} (${descriptor.direction})`)
           }}
-          onSelectionChange={(keys) => {
-            const summary = keys === 'all' ? 'all' : `${keys.size} rows`
-            setLastAction(`Table Selection: ${summary}`)
+          onValueChange={(keys) => {
+            setLastAction(`Table Selection: ${keys.length} rows`)
           }}
           columns={tableColumns}
           items={displayedTableRows}

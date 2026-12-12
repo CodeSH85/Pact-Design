@@ -1,79 +1,250 @@
-import { type ReactNode } from 'react'
+import {
+  createContext,
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type HTMLAttributes,
+  type KeyboardEvent,
+  type ReactNode,
+  type TableHTMLAttributes,
+  type ThHTMLAttributes
+} from 'react'
 import { clsx } from 'clsx'
 import {
-  Calendar as AriaCalendar,
-  CalendarCell as AriaCalendarCell,
-  type CalendarCellProps as AriaCalendarCellProps,
-  CalendarGrid as AriaCalendarGrid,
-  CalendarGridBody as AriaCalendarGridBody,
-  type CalendarGridBodyProps as AriaCalendarGridBodyProps,
-  CalendarGridHeader as AriaCalendarGridHeader,
-  type CalendarGridHeaderProps as AriaCalendarGridHeaderProps,
-  type CalendarGridProps as AriaCalendarGridProps,
-  CalendarHeaderCell as AriaCalendarHeaderCell,
-  type CalendarHeaderCellProps as AriaCalendarHeaderCellProps,
-  CalendarHeading as AriaCalendarHeading,
-  type CalendarHeadingProps as AriaCalendarHeadingProps,
-  type CalendarProps as AriaCalendarProps,
+  CalendarDate,
+  formatCalendarCellLabel,
+  formatCalendarHeading,
+  getCalendarCellProps,
+  getCalendarGridProps,
+  getCalendarMonthMatrix,
+  getCalendarWeekdayNames,
+  getLocalTimeZone,
+  isDateOutOfBounds,
+  isSameDay,
+  isSameMonth,
+  isToday,
+  normalizeCalendarDate,
+  resolveCalendarKeyDate,
+  startOfMonth,
+  today,
+  type CalendarFirstDayOfWeek,
   type DateValue
-} from 'react-aria-components'
+} from '@pact-design/core/calendar'
+import { getDirection } from '@pact-design/core/kernel'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { pdClass, RacSlotButton } from '../../internal/index.ts'
-import { resolveDisableableProps, type DisableableProps } from '../../utils/index.ts'
+import { Button } from '../Button/index.ts'
 
 export interface CalendarIcons {
   previous?: IconSlot
   next?: IconSlot
 }
 
-export type CalendarCellProps = AriaCalendarCellProps
+interface CalendarContextValue {
+  headingId: string
+  locale: string
+  timeZone: string
+  firstDayOfWeek?: CalendarFirstDayOfWeek
+  visibleMonth: CalendarDate
+  selectedDate: CalendarDate | null
+  focusedDate: CalendarDate
+  minValue?: DateValue | null
+  maxValue?: DateValue | null
+  disabled: boolean
+  readOnly: boolean
+  invalid: boolean
+  isDateUnavailable?: (date: DateValue) => boolean
+  selectDate: (date: CalendarDate) => void
+  focusDate: (date: CalendarDate) => void
+  navigateMonth: (delta: number) => void
+  registerGridElement: (el: HTMLTableElement | null) => void
+}
 
-export function CalendarCell({ className, ...props }: CalendarCellProps) {
+const CalendarContext = createContext<CalendarContextValue | null>(null)
+
+function useCalendarContext(): CalendarContextValue {
+  const ctx = useContext(CalendarContext)
+  if (!ctx) {
+    throw new Error('Calendar subcomponents must be rendered inside <Calendar>.')
+  }
+  return ctx
+}
+
+export interface CalendarCellProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  date: CalendarDate
+  children?: ReactNode
+}
+
+export function CalendarCell({ date, className, onClick, onKeyDown, children, ...props }: CalendarCellProps) {
+  const ctx = useCalendarContext()
+  const calDate = normalizeCalendarDate(date) ?? date
+  const isSelected = ctx.selectedDate ? isSameDay(calDate, ctx.selectedDate) : false
+  const isFocused = isSameDay(calDate, ctx.focusedDate)
+  const outOfBounds = isDateOutOfBounds(calDate, ctx.minValue, ctx.maxValue)
+  const unavailable = Boolean(ctx.isDateUnavailable?.(calDate))
+  const isDisabled = ctx.disabled || outOfBounds
+  const outsideMonth = !isSameMonth(calDate, ctx.visibleMonth)
+  const ariaLabel = formatCalendarCellLabel(calDate, ctx.locale, ctx.timeZone)
+
+  const cellProps = getCalendarCellProps({
+    date: calDate,
+    visibleMonth: ctx.visibleMonth,
+    selected: isSelected,
+    focused: isFocused,
+    today: isToday(calDate, ctx.timeZone),
+    disabled: isDisabled,
+    unavailable,
+    invalid: ctx.invalid && isSelected,
+    ariaLabel
+  })
+
+  const handleActivate = () => {
+    if (isDisabled || unavailable || outsideMonth || ctx.readOnly) return
+    ctx.focusDate(calDate)
+    ctx.selectDate(calDate)
+  }
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(event)
+    if (event.defaultPrevented) return
+
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      handleActivate()
+      return
+    }
+
+    const nextDate = resolveCalendarKeyDate({
+      focusedDate: calDate,
+      key: event.key,
+      shiftKey: event.shiftKey,
+      locale: ctx.locale,
+      dir: getDirection(event.currentTarget),
+      firstDayOfWeek: ctx.firstDayOfWeek,
+      minValue: ctx.minValue,
+      maxValue: ctx.maxValue
+    })
+    if (nextDate) {
+      event.preventDefault()
+      ctx.focusDate(nextDate)
+    }
+  }
+
   return (
-    <AriaCalendarCell
-      className={pdClass(className, 'pd-calendar-cell')}
-      {...props}
-    />
+    <td role="gridcell" aria-selected={isSelected ? 'true' : undefined}>
+      <div
+        {...cellProps}
+        data-date={calDate.toString()}
+        className={clsx('pd-calendar-cell', className)}
+        onClick={(event) => {
+          onClick?.(event)
+          if (!event.defaultPrevented) handleActivate()
+        }}
+        onKeyDown={handleKeyDown}
+        {...props}
+      >
+        {children ?? calDate.day}
+      </div>
+    </td>
   )
 }
 
-export function CalendarHeading({ className, ...props }: AriaCalendarHeadingProps) {
+export interface CalendarHeadingProps extends HTMLAttributes<HTMLHeadingElement> {
+  children?: ReactNode
+}
+
+export function CalendarHeading({ className, children, ...props }: CalendarHeadingProps) {
+  const ctx = useCalendarContext()
+  const label = formatCalendarHeading(ctx.visibleMonth, ctx.locale, ctx.timeZone)
+
   return (
-    <AriaCalendarHeading
-      className={clsx('pd-calendar-heading', className)}
-      {...props}
-    />
+    <h2 id={ctx.headingId} aria-live="polite" className={clsx('pd-calendar-heading', className)} {...props}>
+      {children ?? label}
+    </h2>
   )
 }
 
-export function CalendarHeaderCell({ className, ...props }: AriaCalendarHeaderCellProps) {
-  return (
-    <AriaCalendarHeaderCell
-      className={clsx('pd-calendar-header-cell', className)}
-      {...props}
-    />
-  )
+export interface CalendarHeaderCellProps extends ThHTMLAttributes<HTMLTableCellElement> {
+  children?: ReactNode
 }
 
-export function CalendarGridHeader({ className, children, ...props }: AriaCalendarGridHeaderProps) {
+export function CalendarHeaderCell({ className, children, ...props }: CalendarHeaderCellProps) {
   return (
-    <AriaCalendarGridHeader className={clsx(className)} {...props}>
+    <th scope="col" className={clsx('pd-calendar-header-cell', className)} {...props}>
       {children}
-    </AriaCalendarGridHeader>
+    </th>
   )
 }
 
-export function CalendarGridBody({ className, children, ...props }: AriaCalendarGridBodyProps) {
+export interface CalendarGridHeaderProps extends Omit<HTMLAttributes<HTMLTableSectionElement>, 'children'> {
+  children: (day: string) => ReactNode
+}
+
+export function CalendarGridHeader({ className, children, ...props }: CalendarGridHeaderProps) {
+  const ctx = useCalendarContext()
+  const weekdays = useMemo(
+    () => getCalendarWeekdayNames(ctx.locale, ctx.timeZone, ctx.firstDayOfWeek),
+    [ctx.locale, ctx.timeZone, ctx.firstDayOfWeek]
+  )
+
   return (
-    <AriaCalendarGridBody className={clsx(className)} {...props}>
-      {children}
-    </AriaCalendarGridBody>
+    <thead className={clsx(className)} {...props}>
+      <tr>
+        {weekdays.map((day, index) => (
+          <span key={`${day}-${index}`} style={{ display: 'contents' }}>
+            {children(day)}
+          </span>
+        ))}
+      </tr>
+    </thead>
   )
 }
 
-export function CalendarGrid({ className, children, ...props }: AriaCalendarGridProps) {
+export interface CalendarGridBodyProps extends Omit<HTMLAttributes<HTMLTableSectionElement>, 'children'> {
+  children: (date: CalendarDate) => ReactNode
+}
+
+export function CalendarGridBody({ className, children, ...props }: CalendarGridBodyProps) {
+  const ctx = useCalendarContext()
+  const weeks = useMemo(
+    () => getCalendarMonthMatrix(ctx.visibleMonth, ctx.locale, ctx.firstDayOfWeek),
+    [ctx.visibleMonth, ctx.locale, ctx.firstDayOfWeek]
+  )
+
   return (
-    <AriaCalendarGrid className={clsx('pd-calendar-grid', className)} {...props}>
+    <tbody className={clsx(className)} {...props}>
+      {weeks.map((week, wIdx) => (
+        <tr key={`week-${wIdx}`}>
+          {week.map((date) => (
+            <span key={date.toString()} style={{ display: 'contents' }}>
+              {children(date)}
+            </span>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  )
+}
+
+export interface CalendarGridProps extends TableHTMLAttributes<HTMLTableElement> {
+  children?: ReactNode
+}
+
+export function CalendarGrid({ className, children, ...props }: CalendarGridProps) {
+  const ctx = useCalendarContext()
+  const gridProps = getCalendarGridProps({
+    ariaLabelledBy: ctx.headingId,
+    disabled: ctx.disabled
+  })
+
+  return (
+    <table
+      ref={ctx.registerGridElement}
+      {...gridProps}
+      className={clsx('pd-calendar-grid', className)}
+      {...props}
+    >
       {children ?? (
         <>
           <CalendarGridHeader>
@@ -84,63 +255,173 @@ export function CalendarGrid({ className, children, ...props }: AriaCalendarGrid
           </CalendarGridBody>
         </>
       )}
-    </AriaCalendarGrid>
+    </table>
   )
 }
 
-export interface CalendarProps<T extends DateValue>
-  extends Omit<AriaCalendarProps<T>, 'children'>,
-  DisableableProps {
+export interface CalendarProps<T extends DateValue = DateValue>
+  extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange' | 'children'> {
+  value?: T | null
+  defaultValue?: T | null
+  onValueChange?: (value: CalendarDate) => void
+  focusedValue?: DateValue
+  defaultFocusedValue?: DateValue
+  onFocusChange?: (value: CalendarDate) => void
+  minValue?: DateValue | null
+  maxValue?: DateValue | null
+  isDateUnavailable?: (date: DateValue) => boolean
+  disabled?: boolean
+  readOnly?: boolean
+  invalid?: boolean
+  locale?: string
+  firstDayOfWeek?: CalendarFirstDayOfWeek
   icons?: CalendarIcons
   children?: ReactNode
 }
 
-export function Calendar<T extends DateValue>({
+export function Calendar<T extends DateValue = DateValue>({
+  value,
+  defaultValue = null,
+  onValueChange,
+  focusedValue,
+  defaultFocusedValue,
+  onFocusChange,
+  minValue,
+  maxValue,
+  isDateUnavailable,
+  disabled = false,
+  readOnly = false,
+  invalid = false,
+  locale,
+  firstDayOfWeek,
   icons,
   className,
+  'aria-label': ariaLabel = 'Calendar',
   children,
   ...props
 }: CalendarProps<T>) {
-  const ariaProps = resolveDisableableProps(props)
+  const headingId = useId()
+  const timeZone = useMemo(() => getLocalTimeZone(), [])
+  const resolvedLocale = locale ?? (typeof navigator !== 'undefined' ? navigator.language : 'en-US')
+  const gridRef = useRef<HTMLTableElement | null>(null)
+
+  const [uncontrolledValue, setUncontrolledValue] = useState<CalendarDate | null>(
+    () => normalizeCalendarDate(defaultValue)
+  )
+  const isValueControlled = value !== undefined
+  const selectedDate = isValueControlled ? normalizeCalendarDate(value) : uncontrolledValue
+
+  const [uncontrolledFocused, setUncontrolledFocused] = useState<CalendarDate>(
+    () => normalizeCalendarDate(defaultFocusedValue) ?? selectedDate ?? today(timeZone)
+  )
+  const currentFocused = focusedValue
+    ? (normalizeCalendarDate(focusedValue) ?? uncontrolledFocused)
+    : uncontrolledFocused
+  const visibleMonth = useMemo(() => startOfMonth(currentFocused), [currentFocused])
+
+  const focusDate = (next: CalendarDate, moveDomFocus = true) => {
+    if (!focusedValue) {
+      setUncontrolledFocused(next)
+    }
+    onFocusChange?.(next)
+    if (moveDomFocus) {
+      requestAnimationFrame(() => {
+        const cell = gridRef.current?.querySelector<HTMLElement>(`[data-date="${next.toString()}"]`)
+        cell?.focus()
+      })
+    }
+  }
+
+  const selectDate = (next: CalendarDate) => {
+    if (disabled || readOnly) return
+    if (!isValueControlled) {
+      setUncontrolledValue(next)
+    }
+    onValueChange?.(next)
+  }
+
+  const navigateMonth = (delta: number) => {
+    if (disabled) return
+    const nextMonth = visibleMonth.add({ months: delta })
+    focusDate(nextMonth, false)
+  }
+
+  const prevMonthDisabled = Boolean(
+    disabled || (minValue && startOfMonth(visibleMonth).compare(startOfMonth(normalizeCalendarDate(minValue)!)) <= 0)
+  )
+  const nextMonthDisabled = Boolean(
+    disabled || (maxValue && startOfMonth(visibleMonth).compare(startOfMonth(normalizeCalendarDate(maxValue)!)) >= 0)
+  )
 
   return (
-    <AriaCalendar
-      className={pdClass(className, 'pd-calendar')}
-      {...ariaProps}
+    <CalendarContext.Provider
+      value={{
+        headingId,
+        locale: resolvedLocale,
+        timeZone,
+        firstDayOfWeek,
+        visibleMonth,
+        selectedDate,
+        focusedDate: currentFocused,
+        minValue,
+        maxValue,
+        disabled,
+        readOnly,
+        invalid,
+        isDateUnavailable,
+        selectDate,
+        focusDate,
+        navigateMonth,
+        registerGridElement: (el) => {
+          gridRef.current = el
+        }
+      }}
     >
-      {children ?? (
-        <>
-          <header className="pd-calendar-header">
-            <RacSlotButton
-              slot="previous"
-              variant="ghost"
-              color="neutral"
-              size="xs"
-              radius="xs"
-              icon
-              className="pd-calendar-nav-btn"
-            >
-              {renderIcon(icons?.previous, 'chevronLeft', 'pd-calendar-nav-icon')}
-            </RacSlotButton>
-            <CalendarHeading />
-            <RacSlotButton
-              slot="next"
-              variant="ghost"
-              color="neutral"
-              size="xs"
-              radius="xs"
-              icon
-              className="pd-calendar-nav-btn"
-            >
-              {renderIcon(icons?.next, 'chevronRight', 'pd-calendar-nav-icon')}
-            </RacSlotButton>
-          </header>
-          <CalendarGrid />
-        </>
-      )}
-    </AriaCalendar>
+      <div
+        role="application"
+        aria-label={ariaLabel}
+        aria-disabled={disabled ? 'true' : undefined}
+        className={clsx('pd-calendar', className)}
+        {...props}
+      >
+        {children ?? (
+          <>
+            <header className="pd-calendar-header">
+              <Button
+                variant="ghost"
+                color="neutral"
+                size="xs"
+                radius="xs"
+                icon
+                disabled={prevMonthDisabled}
+                aria-label="Previous month"
+                className="pd-calendar-nav-btn"
+                onClick={() => navigateMonth(-1)}
+              >
+                {renderIcon(icons?.previous, 'chevronLeft', 'pd-calendar-nav-icon')}
+              </Button>
+              <CalendarHeading />
+              <Button
+                variant="ghost"
+                color="neutral"
+                size="xs"
+                radius="xs"
+                icon
+                disabled={nextMonthDisabled}
+                aria-label="Next month"
+                className="pd-calendar-nav-btn"
+                onClick={() => navigateMonth(1)}
+              >
+                {renderIcon(icons?.next, 'chevronRight', 'pd-calendar-nav-icon')}
+              </Button>
+            </header>
+            <CalendarGrid />
+          </>
+        )}
+      </div>
+    </CalendarContext.Provider>
   )
 }
 
-export type { DateValue }
+export type { CalendarFirstDayOfWeek, DateValue }
 export default Calendar

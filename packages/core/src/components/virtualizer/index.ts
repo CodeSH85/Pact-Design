@@ -100,8 +100,25 @@ export function createVirtualizerCore(initialOptions: VirtualizerCoreOptions): V
 
   const store = createStore<VirtualizerSnapshot>(readSnapshot())
 
+  const isSameSnapshot = (a: VirtualizerSnapshot, b: VirtualizerSnapshot): boolean => {
+    if (a.totalSize !== b.totalSize || a.isScrolling !== b.isScrolling || a.items.length !== b.items.length) {
+      return false
+    }
+    for (let i = 0; i < a.items.length; i++) {
+      const ai = a.items[i]
+      const bi = b.items[i]
+      if (ai.key !== bi.key || ai.start !== bi.start || ai.size !== bi.size || ai.index !== bi.index) {
+        return false
+      }
+    }
+    return true
+  }
+
   const syncSnapshot = () => {
-    store.setState(readSnapshot())
+    const next = readSnapshot()
+    if (!isSameSnapshot(store.getState(), next)) {
+      store.setState(next)
+    }
   }
 
   instance.setOptions(buildTanStackOptions(initialOptions, () => syncSnapshot()))
