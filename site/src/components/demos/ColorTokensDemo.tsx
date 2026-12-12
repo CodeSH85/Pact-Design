@@ -633,9 +633,9 @@ export function ColorGlobalPaletteDemo() {
               aria-label="色票對比文字顯示"
               selectionMode="single"
               disallowEmptySelection
-              selectedKeys={new Set([contrastMode])}
-              onSelectionChange={(keys) => {
-                const next = [...keys][0]
+              value={[contrastMode]}
+              onValueChange={(keys) => {
+                const next = keys[0]
                 if (next === 'lc-white' || next === 'lc-black' || next === 'wcag-white' || next === 'none') {
                   setContrastMode(next)
                 }

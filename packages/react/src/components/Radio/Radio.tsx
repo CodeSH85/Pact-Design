@@ -1,87 +1,125 @@
-import { type ReactNode } from 'react'
 import {
-  Radio as AriaRadio,
-  type RadioProps as AriaRadioProps,
-  RadioGroup as AriaRadioGroup,
-  type RadioGroupProps as AriaRadioGroupProps
-} from 'react-aria-components'
+  createContext,
+  useContext,
+  useId,
+  useMemo,
+  useRef,
+  type HTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode
+} from 'react'
+import { clsx } from 'clsx'
 import {
-  dataAttrs,
-  pdClass,
-  RacFieldDescription as FieldDescription,
-  RacFieldError as FieldError,
-  RacLabel as Label
-} from '../../internal/index.ts'
-import {
-  resolveDisableableProps,
-  type DisableableProps,
-  type FieldSharedProps,
-  type SelectionControlProps
-} from '../../utils/index.ts'
+  createRadioGroupCore,
+  createRadioGroupIds,
+  getRadioGroupProps,
+  getRadioInputProps,
+  getRadioItemsProps,
+  type RadioGroupCore,
+  type RadioOrientation
+} from '@pact-design/core/radio'
+import { HIDDEN_CONTROL_INPUT_STYLE, useCoreStore } from '../../internal/index.ts'
+
+export type { RadioOrientation }
+
+interface RadioGroupContextValue {
+  name: string
+  value?: string
+  disabled: boolean
+  readOnly: boolean
+  required: boolean
+  selectValue: (nextValue: string) => void
+}
+
+const RadioGroupContext = createContext<RadioGroupContextValue>({
+  name: '',
+  disabled: false,
+  readOnly: false,
+  required: false,
+  selectValue: () => {}
+})
 
 export interface RadioProps
-  extends Omit<AriaRadioProps, 'children'>,
-  SelectionControlProps {
-  children?: ReactNode | AriaRadioProps['children']
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange' | 'children'> {
+  value: string
+  disabled?: boolean
+  label?: ReactNode
+  description?: ReactNode
+  className?: string
+  children?: ReactNode
 }
 
 export function Radio({
+  value,
+  disabled,
   label,
   description,
   className,
   children,
-  ...props
+  ...inputProps
 }: RadioProps) {
-  const ariaProps = resolveDisableableProps(props)
+  const group = useContext(RadioGroupContext)
+  const isSelected = group.value === value
+  const resolvedDisabled = Boolean(disabled ?? group.disabled)
+
+  const handleChange = () => {
+    if (resolvedDisabled || group.readOnly) return
+    group.selectValue(value)
+  }
+
+  const coreInputProps = getRadioInputProps({
+    name: group.name,
+    value,
+    checked: isSelected,
+    disabled: resolvedDisabled,
+    required: group.required
+  })
+
+  const resolvedLabel = label ?? children
 
   return (
-    <AriaRadio
-      className={pdClass(className, 'pd-selection-control', 'pd-radio')}
-      {...ariaProps}
-    >
-      {(renderProps) => {
-        if (typeof children === 'function') {
-          return children(renderProps)
-        }
+    <label className={clsx('pd-selection-control', 'pd-radio', className)}>
+      <input
+        {...coreInputProps}
+        style={HIDDEN_CONTROL_INPUT_STYLE}
+        onChange={handleChange}
+        {...inputProps}
+      />
+      <span className="pd-radio-circle" aria-hidden="true">
+        {isSelected && <span className="pd-radio-dot" />}
+      </span>
 
-        if (children) {
-          return children
-        }
-
-        const { isSelected } = renderProps
-
-        return (
-          <>
-            <span className="pd-radio-circle">
-              {isSelected && <span className="pd-radio-dot" />}
+      {(resolvedLabel || description) && (
+        <span className="pd-selection-control-content">
+          {resolvedLabel && (
+            <span className="pd-selection-control-label">
+              {resolvedLabel}
             </span>
-
-            {(label || description) && (
-              <span className="pd-selection-control-content">
-                {label && (
-                  <span className="pd-selection-control-label">
-                    {label}
-                  </span>
-                )}
-                {description && (
-                  <span className="pd-selection-control-description">
-                    {description}
-                  </span>
-                )}
-              </span>
-            )}
-          </>
-        )
-      }}
-    </AriaRadio>
+          )}
+          {description && (
+            <span className="pd-selection-control-description">
+              {description}
+            </span>
+          )}
+        </span>
+      )}
+    </label>
   )
 }
 
-export interface RadioGroupProps
-  extends Omit<AriaRadioGroupProps, 'children'>,
-  FieldSharedProps,
-  DisableableProps {
-  orientation?: 'vertical' | 'horizontal'
+export interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
+  label?: ReactNode
+  description?: ReactNode
+  errorMessage?: ReactNode
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  name?: string
+  orientation?: RadioOrientation
+  disabled?: boolean
+  readOnly?: boolean
+  required?: boolean
+  invalid?: boolean
   children?: ReactNode
 }
 
@@ -89,26 +127,87 @@ export function RadioGroup({
   label,
   description,
   errorMessage,
+  value,
+  defaultValue,
+  onValueChange,
+  name,
   orientation = 'vertical',
+  disabled = false,
+  readOnly = false,
+  required = false,
+  invalid = false,
   className,
   children,
   ...props
 }: RadioGroupProps) {
-  const ariaProps = resolveDisableableProps(props)
+  const baseId = useId()
+  const ids = useMemo(() => createRadioGroupIds(baseId), [baseId])
+  const groupName = name ?? `radio-group-${baseId}`
+
+  const coreRef = useRef<RadioGroupCore | null>(null)
+  if (!coreRef.current) {
+    coreRef.current = createRadioGroupCore(defaultValue)
+  }
+  const coreState = useCoreStore(coreRef.current.store)
+  const isControlled = value !== undefined
+  const currentValue = isControlled ? value : coreState.value
+
+  const selectValue = (nextValue: string) => {
+    if (disabled || readOnly) return
+    if (!isControlled) {
+      coreRef.current?.setValue(nextValue)
+    }
+    onValueChange?.(nextValue)
+  }
+
+  const hasError = Boolean(invalid && errorMessage)
+  const groupProps = getRadioGroupProps({
+    ids,
+    orientation,
+    hasLabel: Boolean(label),
+    hasDescription: Boolean(description),
+    hasError,
+    disabled,
+    required,
+    invalid
+  })
 
   return (
-    <AriaRadioGroup
-      orientation={orientation}
-      className={pdClass(className, 'pd-radio-group')}
-      {...ariaProps}
+    <RadioGroupContext.Provider
+      value={{
+        name: groupName,
+        value: currentValue,
+        disabled,
+        readOnly,
+        required,
+        selectValue
+      }}
     >
-      {label && <Label>{label}</Label>}
-      {description && <FieldDescription>{description}</FieldDescription>}
-      <div className="pd-radio-group-items" {...dataAttrs({ orientation })}>
-        {children}
+      <div
+        {...groupProps}
+        className={clsx('pd-radio-group', className)}
+        {...props}
+      >
+        {label && (
+          <span id={ids.labelId} className="pd-field-label">
+            {label}
+          </span>
+        )}
+        {description && (
+          <span id={ids.descriptionId} className="pd-field-description">
+            {description}
+          </span>
+        )}
+        <div className="pd-radio-group-items" {...getRadioItemsProps({ orientation })}>
+          {children}
+        </div>
+        {hasError && (
+          <span id={ids.errorId} role="alert" className="pd-field-error">
+            {errorMessage}
+          </span>
+        )}
       </div>
-      <FieldError>{errorMessage}</FieldError>
-    </AriaRadioGroup>
+    </RadioGroupContext.Provider>
   )
 }
 

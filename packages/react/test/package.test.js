@@ -68,7 +68,14 @@ const CORE_POWERED_COMPONENTS = new Set([
   'SearchField',
   'Form',
   'Disclosure',
-  'DisclosureGroup'
+  'DisclosureGroup',
+  'Checkbox',
+  'Radio',
+  'Switch',
+  'ToggleButton',
+  'Tab',
+  'Slider',
+  'Tooltip'
 ])
 
 const DISABLEABLE_COMPONENTS = [

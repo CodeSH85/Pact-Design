@@ -8,9 +8,8 @@ import {
   type TreeProps as AriaTreeProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { pdClass, RacSlotButton } from '../../internal/index.ts'
+import { pdClass, RacSelectionCheckbox, RacSlotButton } from '../../internal/index.ts'
 import { resolveDisableableProps, type DisableableProps } from '../../utils/index.ts'
-import { Checkbox } from '../Checkbox/index.ts'
 
 export interface TreeIcons {
   chevron?: IconSlot
@@ -69,7 +68,7 @@ export function TreeItemContent({ icons, children, ...props }: TreeItemContentPr
       {(renderProps) => (
         <div className="pd-tree-item-content">
           {renderProps.selectionMode === 'multiple' && (
-            <Checkbox slot="selection" />
+            <RacSelectionCheckbox slot="selection" />
           )}
 
           {renderProps.hasChildItems ? (

@@ -1032,9 +1032,9 @@ export function BomDashboard() {
                     aria-label="選擇投產批量"
                     selectionMode="single"
                     disallowEmptySelection
-                    selectedKeys={[batchTierKey]}
-                    onSelectionChange={(keys) => {
-                      const next = [...keys][0]
+                    value={[batchTierKey]}
+                    onValueChange={(keys) => {
+                      const next = keys[0]
                       if (next) setBatchQty(Number(next))
                     }}
                   >
@@ -1049,9 +1049,9 @@ export function BomDashboard() {
                   aria-label="表格密度"
                   selectionMode="single"
                   disallowEmptySelection
-                  selectedKeys={[tableDensity]}
-                  onSelectionChange={(keys) => {
-                    const next = [...keys][0] as 'sm' | 'md' | undefined
+                  value={[tableDensity]}
+                  onValueChange={(keys) => {
+                    const next = keys[0] as 'sm' | 'md' | undefined
                     if (next) setTableDensity(next)
                   }}
                 >
@@ -1136,8 +1136,8 @@ export function BomDashboard() {
             <div className="border-t border-default bg-subtle p-sm">
               <Tabs
                 variant="underline"
-                selectedKey={bottomTab}
-                onSelectionChange={(k) => setBottomTab(String(k) as 'analytics' | 'alternates' | 'compliance')}
+                value={bottomTab}
+                onValueChange={(k) => setBottomTab(k as 'analytics' | 'alternates' | 'compliance')}
               >
                 <TabList aria-label="BOM 深度分析分頁">
                   <Tab id="analytics">成本與趨勢分析</Tab>

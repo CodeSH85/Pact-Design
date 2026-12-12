@@ -110,7 +110,7 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.match(buttonDisabled, /<button[^>]*disabled=""/)
 
     const switchDisabled = renderToStaticMarkup(h(Switch, { disabled: true, label: 'Notify' }))
-    assert.match(switchDisabled, /data-disabled="true"/)
+    assert.match(switchDisabled, /<input[^>]*disabled=""/)
   })
 
   it('supports clearable defaults, opt-in/opt-out, and custom clear icons', () => {
@@ -619,11 +619,11 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.match(defaultToggleHtml, /data-color="neutral"/)
 
     const solidPrimaryToggleHtml = renderToStaticMarkup(
-      h(ToggleButton, { variant: 'solid', color: 'primary', isSelected: true }, 'Active')
+      h(ToggleButton, { variant: 'solid', color: 'primary', pressed: true }, 'Active')
     )
     assert.match(solidPrimaryToggleHtml, /data-variant="solid"/)
     assert.match(solidPrimaryToggleHtml, /data-color="primary"/)
-    assert.match(solidPrimaryToggleHtml, /data-selected="true"/)
+    assert.match(solidPrimaryToggleHtml, /aria-pressed="true"/)
 
     const sepHtml = renderToStaticMarkup(h(Separator, { emphasis: 'strong' }))
     assert.match(sepHtml, /data-emphasis="strong"/)

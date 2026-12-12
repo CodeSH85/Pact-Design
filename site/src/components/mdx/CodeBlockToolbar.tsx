@@ -48,8 +48,8 @@ export function CodeBlockToolbar({
             size="sm"
             icon
             aria-label={expandLabel}
-            isSelected={expanded}
-            onChange={onToggleExpand}
+            pressed={expanded}
+            onPressedChange={onToggleExpand}
           >
             <RiCodeSSlashLine />
           </ToggleButton>

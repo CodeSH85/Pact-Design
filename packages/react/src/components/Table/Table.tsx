@@ -28,9 +28,8 @@ import {
   type TableProps as AriaTableProps
 } from 'react-aria-components'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { dataAttrs, pdClass } from '../../internal/index.ts'
+import { dataAttrs, pdClass, RacSelectionCheckbox } from '../../internal/index.ts'
 import { resolveDisableableProps, type DisableableProps } from '../../utils/index.ts'
-import { Checkbox } from '../Checkbox/index.ts'
 import { Virtualizer } from '../Virtualizer/index.ts'
 
 export type TableSize = 'sm' | 'md' | 'lg'
@@ -187,7 +186,7 @@ export function TableHeader<T extends object = object>({
           maxWidth={SELECTION_COLUMN_WIDTH_PX}
         >
           {selectionMode === 'multiple'
-            ? <Checkbox slot="selection" />
+            ? <RacSelectionCheckbox slot="selection" />
             : <span className="pd-table-visually-hidden">{selectionColumnLabel}</span>}
         </AriaColumn>
       )}
@@ -298,7 +297,7 @@ export function TableRow<T extends object = object, V = unknown>({
     >
       {hasSelectionCell && (
         <AriaCell className="pd-table-cell pd-table-selection-cell">
-          <Checkbox slot="selection" />
+          <RacSelectionCheckbox slot="selection" />
         </AriaCell>
       )}
       {columns !== undefined

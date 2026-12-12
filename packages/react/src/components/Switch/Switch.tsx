@@ -1,71 +1,108 @@
-import { type ReactNode } from 'react'
 import {
-  Switch as AriaSwitch,
-  type SwitchProps as AriaSwitchProps
-} from 'react-aria-components'
-import { pdClass } from '../../internal/index.ts'
+  useRef,
+  type ChangeEvent,
+  type InputHTMLAttributes,
+  type ReactNode
+} from 'react'
+import { clsx } from 'clsx'
 import {
-  resolveToggleProps,
-  type ToggleControlProps
-} from '../../utils/index.ts'
+  createSwitchCore,
+  getSwitchInputProps,
+  getSwitchPartAttrs,
+  type SwitchCore,
+  type SwitchSize
+} from '@pact-design/core/switch'
+import { HIDDEN_CONTROL_INPUT_STYLE, useCoreStore } from '../../internal/index.ts'
 
-export type SwitchSize = 'sm' | 'md'
+export type { SwitchSize }
 
 export interface SwitchProps
-  extends Omit<AriaSwitchProps, 'children'>,
-  ToggleControlProps {
+  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'onChange' | 'children'> {
+  checked?: boolean
+  defaultChecked?: boolean
+  onCheckedChange?: (checked: boolean) => void
+  disabled?: boolean
+  readOnly?: boolean
+  required?: boolean
   size?: SwitchSize
-  children?: ReactNode | AriaSwitchProps['children']
+  label?: ReactNode
+  description?: ReactNode
+  className?: string
+  children?: ReactNode
 }
 
 export function Switch({
+  checked,
+  defaultChecked = false,
+  onCheckedChange,
+  disabled = false,
+  readOnly = false,
+  required = false,
+  name,
+  value,
   size = 'md',
   label,
   description,
   className,
   children,
-  ...props
+  ...inputProps
 }: SwitchProps) {
-  const ariaProps = resolveToggleProps(props)
+  const coreRef = useRef<SwitchCore | null>(null)
+  if (!coreRef.current) {
+    coreRef.current = createSwitchCore(defaultChecked)
+  }
+  const coreState = useCoreStore(coreRef.current.store)
+  const isControlled = checked !== undefined
+  const resolvedChecked = isControlled ? checked : coreState.checked
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (disabled || readOnly) return
+    const next = event.target.checked
+    if (!isControlled) {
+      coreRef.current?.setChecked(next)
+    }
+    onCheckedChange?.(next)
+  }
+
+  const coreInputProps = getSwitchInputProps({
+    checked: resolvedChecked,
+    disabled,
+    readOnly,
+    required,
+    name,
+    value: value !== undefined ? String(value) : undefined
+  })
+  const sizeAttrs = getSwitchPartAttrs(size)
+
+  const resolvedLabel = label ?? children
 
   return (
-    <AriaSwitch
-      {...ariaProps}
-      className={pdClass(className, 'pd-selection-control', 'pd-switch')}
-    >
-      {(renderProps) => {
-        if (typeof children === 'function') {
-          return children(renderProps)
-        }
+    <label className={clsx('pd-selection-control', 'pd-switch', className)}>
+      <input
+        {...coreInputProps}
+        style={HIDDEN_CONTROL_INPUT_STYLE}
+        onChange={handleChange}
+        {...inputProps}
+      />
+      <span className="pd-switch-track" {...sizeAttrs} aria-hidden="true">
+        <span className="pd-switch-thumb" {...sizeAttrs} />
+      </span>
 
-        if (children) {
-          return children
-        }
-
-        return (
-          <>
-            <span className="pd-switch-track" data-size={size}>
-              <span className="pd-switch-thumb" data-size={size} />
+      {(resolvedLabel || description) && (
+        <span className="pd-selection-control-content">
+          {resolvedLabel && (
+            <span className="pd-selection-control-label">
+              {resolvedLabel}
             </span>
-
-            {(label || description) && (
-              <span className="pd-selection-control-content">
-                {label && (
-                  <span className="pd-selection-control-label">
-                    {label}
-                  </span>
-                )}
-                {description && (
-                  <span className="pd-selection-control-description">
-                    {description}
-                  </span>
-                )}
-              </span>
-            )}
-          </>
-        )
-      }}
-    </AriaSwitch>
+          )}
+          {description && (
+            <span className="pd-selection-control-description">
+              {description}
+            </span>
+          )}
+        </span>
+      )}
+    </label>
   )
 }
 
