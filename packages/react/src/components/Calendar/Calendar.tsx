@@ -325,10 +325,15 @@ export function Calendar<T extends DateValue = DateValue>({
     }
     onFocusChange?.(next)
     if (moveDomFocus) {
-      requestAnimationFrame(() => {
-        const cell = gridRef.current?.querySelector<HTMLElement>(`[data-date="${next.toString()}"]`)
-        cell?.focus()
-      })
+      const existing = gridRef.current?.querySelector<HTMLElement>(`[data-date="${next.toString()}"]`)
+      if (existing && isSameMonth(next, visibleMonth)) {
+        existing.focus()
+      } else {
+        requestAnimationFrame(() => {
+          const cell = gridRef.current?.querySelector<HTMLElement>(`[data-date="${next.toString()}"]`)
+          cell?.focus()
+        })
+      }
     }
   }
 
