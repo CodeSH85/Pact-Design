@@ -51,7 +51,7 @@ import { DatePicker } from '@pact-design/react'
 
 ## 可選範圍與停用狀態
 
-透過 `minValue` 與 `maxValue` 限制可點選的日期區間，超出範圍的日期會自動呈現不可選取狀態；透過 `isDisabled` 可停用整個選擇器。
+透過 `minValue` 與 `maxValue` 限制可點選的日期區間，超出範圍的日期會自動呈現不可選取狀態；透過 `disabled` 可停用整個選擇器。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -63,7 +63,7 @@ import { DatePicker } from '@pact-design/react'
     />
     <DatePicker
       label="Disabled"
-      isDisabled
+      disabled
       defaultValue={parseDate('2026-11-18')}
     />
   </div>
@@ -79,7 +79,7 @@ import { DatePicker } from '@pact-design/react'
 
 <DatePicker
   label="Disabled"
-  isDisabled
+  disabled
   defaultValue={parseDate('2026-11-18')}
 />
 ```
@@ -92,15 +92,24 @@ import { DatePicker } from '@pact-design/react'
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `—` | 顯示於選擇器上方的欄位標籤。 |
 | `description` | `ReactNode` | `—` | 顯示於欄位下方的輔助說明。 |
-| `errorMessage` | `ReactNode \| ((validation) => ReactNode)` | `—` | 驗證失敗時顯示的錯誤提示。 |
+| `errorMessage` | `ReactNode` | `—` | 欄位處於錯誤狀態時顯示的錯誤提示。 |
+| `name` | `string` | `—` | 隱藏表單欄位的名稱，用於原生表單送出。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 欄位高度與內距大小。 |
-| `value` / `defaultValue` | `DateValue` | `—` | 受控或預設選取的日期。 |
-| `onChange` | `(value: DateValue \| null) => void` | `—` | 透過輸入或月曆變更日期時觸發的回呼函式。 |
-| `minValue` / `maxValue` | `DateValue` | `—` | 限制可選取的最早與最晚日期。 |
+| `value` / `defaultValue` | `DateValue \| null` | `null` | 受控或預設選取的日期。 |
+| `onValueChange` | `(value: CalendarDate \| null) => void` | `—` | 透過輸入或月曆變更日期時觸發的回呼函式。 |
+| `open` / `defaultOpen` | `boolean` | `false` | 受控或預設的月曆浮動視窗開啟狀態。 |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 月曆浮動視窗開啟或關閉時觸發的回呼函式。 |
+| `minValue` / `maxValue` | `DateValue \| null` | `—` | 限制可選取的最早與最晚日期。 |
+| `isDateUnavailable` | `(date: DateValue) => boolean` | `—` | 自訂不可選取日期的判斷函式。 |
+| `locale` | `string` | 瀏覽器語系 | 決定日期輸入格式與月曆顯示語系。 |
 | `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否在已選日期時顯示快速清除按鈕，可傳入物件自訂圖示。 |
 | `onClear` | `() => void` | `—` | 點擊清除按鈕清空日期時觸發。 |
 | `icons` | `{ calendar?: IconSlot; clear?: IconSlot }` | `—` | 自訂月曆與清除圖示。 |
-| `disabled` / `isDisabled` | `boolean` | `false` | 是否停用輸入與展開月曆。 |
+| `disabled` | `boolean` | `false` | 是否停用輸入與展開月曆。 |
+| `readOnly` | `boolean` | `false` | 是否設為唯讀，保留聚焦檢視但禁止修改與開啟月曆。 |
+| `required` | `boolean` | `false` | 是否標記為必填欄位。 |
+| `invalid` | `boolean` | `false` | 是否套用驗證錯誤的警示狀態。 |
 | `dateInputProps` | `DateInputProps` | `—` | 傳遞至內層日期輸入列的額外屬性。 |
 | `popoverProps` | `DatePickerPopoverProps` | `—` | 傳遞至浮動視窗的額外屬性，預設對齊於左下方。 |
 | `calendarProps` | `Partial<CalendarProps<T>>` | `—` | 傳遞至內嵌月曆的額外屬性。 |
+| `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |

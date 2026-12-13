@@ -9,7 +9,7 @@ description: "點擊後展開浮動清單的單選控制項，適合在精簡版
     <Select
       label="Role"
       description="Assign workspace access level"
-      defaultSelectedKey="admin"
+      defaultValue="admin"
     >
       <SelectItem id="viewer">Viewer</SelectItem>
       <SelectItem id="editor">Editor</SelectItem>
@@ -24,7 +24,7 @@ import { Select, SelectItem } from '@pact-design/react'
 <Select
   label="Role"
   description="Assign workspace access level"
-  defaultSelectedKey="admin"
+  defaultValue="admin"
 >
   <SelectItem id="viewer">Viewer</SelectItem>
   <SelectItem id="editor">Editor</SelectItem>
@@ -44,17 +44,17 @@ import { Select, SelectItem } from '@pact-design/react'
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
-    <Select label="Size SM" size="sm" defaultSelectedKey="all">
+    <Select label="Size SM" size="sm" defaultValue="all">
       <SelectItem id="all">All</SelectItem>
       <SelectItem id="active">Active</SelectItem>
       <SelectItem id="archived">Archived</SelectItem>
     </Select>
-    <Select label="Size MD" size="md" defaultSelectedKey="all">
+    <Select label="Size MD" size="md" defaultValue="all">
       <SelectItem id="all">All</SelectItem>
       <SelectItem id="active">Active</SelectItem>
       <SelectItem id="archived">Archived</SelectItem>
     </Select>
-    <Select label="Size LG" size="lg" defaultSelectedKey="all">
+    <Select label="Size LG" size="lg" defaultValue="all">
       <SelectItem id="all">All</SelectItem>
       <SelectItem id="active">Active</SelectItem>
       <SelectItem id="archived">Archived</SelectItem>
@@ -63,19 +63,19 @@ import { Select, SelectItem } from '@pact-design/react'
 </ComponentPreview>
 
 ```tsx
-<Select label="Size SM" size="sm" defaultSelectedKey="all">
+<Select label="Size SM" size="sm" defaultValue="all">
   <SelectItem id="all">All</SelectItem>
   <SelectItem id="active">Active</SelectItem>
   <SelectItem id="archived">Archived</SelectItem>
 </Select>
 
-<Select label="Size MD" size="md" defaultSelectedKey="all">
+<Select label="Size MD" size="md" defaultValue="all">
   <SelectItem id="all">All</SelectItem>
   <SelectItem id="active">Active</SelectItem>
   <SelectItem id="archived">Archived</SelectItem>
 </Select>
 
-<Select label="Size LG" size="lg" defaultSelectedKey="all">
+<Select label="Size LG" size="lg" defaultValue="all">
   <SelectItem id="all">All</SelectItem>
   <SelectItem id="active">Active</SelectItem>
   <SelectItem id="archived">Archived</SelectItem>
@@ -101,7 +101,7 @@ import { Select, SelectItem } from '@pact-design/react'
         <SelectItem id="q2">Q2</SelectItem>
       </SelectSection>
     </Select>
-    <Select label="Disabled" isDisabled defaultSelectedKey="locked">
+    <Select label="Disabled" disabled defaultValue="locked">
       <SelectItem id="locked">Locked Preset</SelectItem>
     </Select>
   </div>
@@ -130,7 +130,7 @@ import {
   </SelectSection>
 </Select>
 
-<Select label="Disabled" isDisabled defaultSelectedKey="locked">
+<Select label="Disabled" disabled defaultValue="locked">
   <SelectItem id="locked">Locked Preset</SelectItem>
 </Select>
 ```
@@ -144,7 +144,7 @@ import {
     <Select
       label="Clearable Role"
       clearable
-      defaultSelectedKey="editor"
+      defaultValue="editor"
       placeholder="Select role..."
     >
       <SelectItem id="viewer">Viewer</SelectItem>
@@ -169,7 +169,7 @@ import {
 <Select
   label="Clearable Role"
   clearable
-  defaultSelectedKey="editor"
+  defaultValue="editor"
   placeholder="Select role..."
 >
   <SelectItem id="viewer">Viewer</SelectItem>
@@ -198,25 +198,33 @@ import {
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `—` | 顯示於選單上方的欄位標籤。 |
 | `description` | `ReactNode` | `—` | 顯示於選單下方的輔助說明。 |
-| `errorMessage` | `ReactNode \| ((validation) => ReactNode)` | `—` | 驗證失敗時顯示的錯誤提示。 |
+| `errorMessage` | `ReactNode` | `—` | 當 `invalid` 為 `true` 時顯示的錯誤提示。 |
+| `name` | `string` | `—` | 原生表單送出時使用的隱藏欄位名稱。 |
 | `placeholder` | `string` | `'Select an option'` | 尚未選取任何項目時顯示的提示文字。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 觸發按鈕的高度與內距大小。 |
 | `selectionMode` | `'single' \| 'multiple'` | `'single'` | 單選或多選模式。 |
 | `items` | `Iterable<T>` | `—` | 動態選項資料集合，可搭配渲染函式使用。 |
-| `value` / `defaultValue` | `Key \| null \| Key[]` | `—` | 受控或預設選取值（多選模式為陣列）。 |
-| `onChange` | `(value: Key \| null \| Key[]) => void` | `—` | 選取值變更時觸發的回呼函式。 |
+| `value` | `string \| null \| string[]` | `—` | 受控模式下的選取值，多選模式為字串陣列。 |
+| `defaultValue` | `string \| null \| string[]` | `—` | 非受控模式下的預設選取值，多選模式為字串陣列。 |
+| `onValueChange` | `(value: string \| null \| string[]) => void` | `—` | 選取值變更時觸發的回呼函式。 |
+| `open` | `boolean` | `—` | 受控模式下的清單展開狀態。 |
+| `defaultOpen` | `boolean` | `false` | 非受控模式下的初始展開狀態。 |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 清單展開或收合時觸發的回呼函式。 |
 | `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否顯示快速清除按鈕，可傳入物件自訂圖示與標籤。 |
 | `onClear` | `() => void` | `—` | 點擊清除按鈕時觸發的回呼函式。 |
 | `icons` | `{ chevron?: IconSlot; clear?: IconSlot }` | `—` | 自訂展開箭頭與清除圖示。 |
-| `renderValue` | `SelectValueProps<T>['children']` | `—` | 自訂已選值的顯示內容。 |
+| `renderValue` | `(selectedItems: { id: string; textValue: string; label: ReactNode; disabled?: boolean }[]) => ReactNode` | `—` | 自訂已選值的顯示內容。 |
 | `triggerProps` | `SelectTriggerProps` | `—` | 傳遞至內層觸發按鈕的額外屬性。 |
-| `popoverProps` | `SelectPopoverProps` | `—` | 傳遞至展開浮動視窗的額外屬性。 |
-| `listBoxProps` | `ListBoxProps<T>` | `—` | 傳遞至展開選項清單的額外屬性。 |
-| `disabled` / `isDisabled` | `boolean` | `false` | 是否停用下拉選單。 |
+| `popoverProps` | `Omit<SelectPopoverProps, 'open' \| 'onOpenChange' \| 'triggerRef'>` | `—` | 傳遞至展開浮動視窗的額外屬性。 |
+| `listBoxProps` | `Omit<ListBoxProps<T>, 'items' \| 'children' \| 'value' \| 'onValueChange'>` | `—` | 傳遞至展開選項清單的額外屬性。 |
+| `disabled` | `boolean` | `false` | 是否停用下拉選單。 |
+| `required` | `boolean` | `false` | 標記為表單必填欄位。 |
+| `invalid` | `boolean` | `false` | 標記為驗證無效狀態並顯示錯誤提示。 |
+| `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |
 
 ### 子元件
 
-- **`SelectItem`**：下拉清單中的單一選項。
+- **`SelectItem`**：下拉清單中的單一選項，支援 `id`、`textValue`、`disabled` 與 `icons`。
 - **`SelectSection`**：將相關選項歸納為同一群組。
 - **`SelectHeader`**：群組頂部的分類標題。
 - **`SelectSeparator`**：分隔不同群組的細線。

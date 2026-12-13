@@ -5,7 +5,7 @@ description: "管理多個折疊面板的手風琴容器，支援單項或同時
 ---
 
 <ComponentPreview align="stretch">
-  <DisclosureGroup defaultExpandedKeys={['one']}>
+  <DisclosureGroup defaultValue={['one']}>
     <Disclosure id="one" title="Section 1">
       Content for the first collapsible section.
     </Disclosure>
@@ -21,7 +21,7 @@ description: "管理多個折疊面板的手風琴容器，支援單項或同時
 ```tsx
 import { Disclosure, DisclosureGroup } from '@pact-design/react'
 
-<DisclosureGroup defaultExpandedKeys={['one']}>
+<DisclosureGroup defaultValue={['one']}>
   <Disclosure id="one" title="Section 1">
     Content for the first collapsible section.
   </Disclosure>
@@ -37,19 +37,19 @@ import { Disclosure, DisclosureGroup } from '@pact-design/react'
 ## 何時使用
 
 - 適合常見問題清單、多段屬性檢視器、側邊篩選條件群組等由多個折疊項目構成的區塊。
-- 預設為手風琴模式，展開某一項時會自動收合其他項目；若使用者需要同時對照多個面板內容，可開啟 `allowsMultipleExpanded`。
+- 預設為手風琴模式，展開某一項時會自動收合其他項目；若使用者需要同時對照多個面板內容，亦可切換為允許同時展開多項的模式。
 
 ## 整合外觀與同時展開多項
 
-設定 `variant="grouped"` 將多個面板收整進單一外框內以細線區隔，搭配 `allowsMultipleExpanded` 讓多個面板能同時維持展開。亦可於群組層級統一設定 `iconPosition`、`panelIndent` 與 `size` 套用至所有子面板。
+設定 `variant="grouped"` 將多個面板收整進單一外框內以細線區隔，搭配 `multiple` 讓多個面板能同時維持展開。亦可於群組層級統一設定 `iconPosition`、`panelIndent` 與 `size` 套用至所有子面板。
 
 <ComponentPreview align="stretch">
   <DisclosureGroup
     variant="grouped"
     iconPosition="start"
     panelIndent
-    allowsMultipleExpanded
-    defaultExpandedKeys={['general', 'notifications']}
+    multiple
+    defaultValue={['general', 'notifications']}
   >
     <Disclosure id="general" title="General">
       Workspace name, identifier, and default owner settings.
@@ -68,8 +68,8 @@ import { Disclosure, DisclosureGroup } from '@pact-design/react'
   variant="grouped"
   iconPosition="start"
   panelIndent
-  allowsMultipleExpanded
-  defaultExpandedKeys={['general', 'notifications']}
+  multiple
+  defaultValue={['general', 'notifications']}
 >
   <Disclosure id="general" title="General">
     Workspace name, identifier, and default owner settings.
@@ -117,8 +117,9 @@ import { Disclosure, DisclosureGroup } from '@pact-design/react'
 | `panelIndent` | `boolean \| 'sm' \| 'md' \| 'lg'` | `false` | 統一設定群組內所有內容面板的起始端縮排。 |
 | `hideIcon` | `boolean` | `false` | 統一隱藏群組內所有展開箭頭圖示。 |
 | `icons` | `{ chevron?: IconSlot }` | `—` | 統一覆寫群組內所有折疊面板的展開箭頭圖示。 |
-| `items` | `DisclosureGroupItemData[]` | `—` | 資料驅動陣列，每筆包含 `id`、`title`、`content` 與 `isDisabled`。 |
-| `allowsMultipleExpanded` | `boolean` | `false` | 是否允許同時展開多個折疊面板。 |
-| `expandedKeys` / `defaultExpandedKeys` | `Iterable<Key>` | `—` | 受控或預設展開的面板識別鍵集合。 |
-| `onExpandedChange` | `(keys: Set<Key>) => void` | `—` | 展開項目集合變更時觸發的回呼函式。 |
-| `isDisabled` | `boolean` | `false` | 一次停用群組內所有折疊面板。 |
+| `items` | `DisclosureGroupItemData[]` | `—` | 資料驅動陣列，每筆包含 `id`、`title`、`content` 與 `disabled`。 |
+| `multiple` | `boolean` | `false` | 是否允許同時展開多個折疊面板。 |
+| `value` / `defaultValue` | `string[]` | `[]` | 受控或預設展開的面板識別碼陣列。 |
+| `onValueChange` | `(value: string[]) => void` | `—` | 展開項目陣列變更時觸發的回呼函式。 |
+| `disabled` | `boolean` | `false` | 一次停用群組內所有折疊面板。 |
+| `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |

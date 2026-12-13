@@ -49,20 +49,22 @@ import { DateField } from '@pact-design/react'
 <DateField label="Size LG" size="lg" defaultValue={parseDate('2026-11-18')} />
 ```
 
-## 時間精度與停用狀態
+## 狀態與快速清除
 
-可透過 `granularity` 擴充至小時、分鐘或秒數輸入，或透過 `isDisabled` 鎖定欄位內容。
+透過 `clearable` 在欄位有值時顯示快速清除按鈕；透過 `readOnly` 保留聚焦檢視但禁止修改，或以 `disabled` 停用欄位編輯。
 
 <ComponentPreview align="stretch">
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
-    <DateField label="Granularity Hour" granularity="hour" />
-    <DateField label="Disabled" isDisabled defaultValue={parseDate('2026-11-18')} />
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
+    <DateField label="Clearable" clearable defaultValue={parseDate('2026-11-18')} />
+    <DateField label="Read Only" readOnly defaultValue={parseDate('2026-11-18')} />
+    <DateField label="Disabled" disabled defaultValue={parseDate('2026-11-18')} />
   </div>
 </ComponentPreview>
 
 ```tsx
-<DateField label="Granularity Hour" granularity="hour" />
-<DateField label="Disabled" isDisabled defaultValue={parseDate('2026-11-18')} />
+<DateField label="Clearable" clearable defaultValue={parseDate('2026-11-18')} />
+<DateField label="Read Only" readOnly defaultValue={parseDate('2026-11-18')} />
+<DateField label="Disabled" disabled defaultValue={parseDate('2026-11-18')} />
 ```
 
 ## API 參考
@@ -73,18 +75,21 @@ import { DateField } from '@pact-design/react'
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `—` | 顯示於欄位上方的標籤文字。 |
 | `description` | `ReactNode` | `—` | 顯示於欄位下方的輔助說明。 |
-| `errorMessage` | `ReactNode \| ((validation) => ReactNode)` | `—` | 日期驗證失敗時顯示的錯誤提示。 |
+| `errorMessage` | `ReactNode` | `—` | 欄位處於錯誤狀態時顯示的錯誤提示。 |
+| `name` | `string` | `—` | 隱藏表單欄位的名稱，用於原生表單送出。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 欄位高度與內距大小。 |
-| `value` / `defaultValue` | `DateValue` | `—` | 受控或預設的日期值。 |
-| `onChange` | `(value: DateValue \| null) => void` | `—` | 日期值改變時觸發的回呼函式。 |
-| `minValue` / `maxValue` | `DateValue` | `—` | 允許輸入的最早與最晚日期邊界。 |
-| `granularity` | `'day' \| 'hour' \| 'minute' \| 'second'` | `'day'` | 可編輯的最小時間單位精度。 |
+| `value` / `defaultValue` | `DateValue \| null` | `null` | 受控或預設的日期值。 |
+| `onValueChange` | `(value: CalendarDate \| null) => void` | `—` | 日期值改變時觸發的回呼函式。 |
+| `locale` | `string` | 瀏覽器語系 | 決定日期區段順序與分隔符號的語系代碼。 |
 | `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否在已輸入日期時顯示快速清除按鈕，可傳入物件自訂圖示。 |
 | `onClear` | `() => void` | `—` | 點擊清除按鈕清空日期時觸發。 |
 | `icons` | `{ clear?: IconSlot }` | `—` | 自訂清除圖示。 |
-| `disabled` / `isDisabled` | `boolean` | `false` | 是否停用欄位編輯。 |
-| `isReadOnly` | `boolean` | `false` | 是否設為唯讀，保留聚焦能力但禁止修改。 |
+| `disabled` | `boolean` | `false` | 是否停用欄位編輯。 |
+| `readOnly` | `boolean` | `false` | 是否設為唯讀，保留聚焦能力但禁止修改。 |
+| `required` | `boolean` | `false` | 是否標記為必填欄位。 |
+| `invalid` | `boolean` | `false` | 是否套用驗證錯誤的警示狀態。 |
 | `dateInputProps` | `DateInputProps` | `—` | 傳遞至內層 `DateInput` 的額外屬性。 |
+| `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |
 
 ### 子元件
 

@@ -76,14 +76,26 @@ import { Button, Popover } from '@pact-design/react'
 | `trigger` | `ReactNode` | `—` | 點擊後開啟浮動視窗的觸發元件；省略時可自行傳入組合子元件。 |
 | `contentProps` | `Omit<PopoverContentProps, 'children'>` | `—` | 傳遞至浮動容器的定位、間距與箭頭顯示設定。 |
 | `dialogProps` | `PopoverDialogProps` | `—` | 傳遞至內層對話框容器的額外屬性。 |
-| `isOpen` / `defaultOpen` | `boolean` | `—` | 受控或預設的開啟狀態。 |
-| `onOpenChange` | `(isOpen: boolean) => void` | `—` | 開啟或關閉狀態變化時觸發的回呼函式。 |
+| `open` | `boolean` | `—` | 受控模式下的開啟狀態。 |
+| `defaultOpen` | `boolean` | `false` | 非受控模式下的初始開啟狀態。 |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 開啟或關閉狀態變化時觸發的回呼函式。 |
 
 ### PopoverContent
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `placement` | `PopoverProps['placement']` | `'bottom'` | 偏好的展開方向，例如 `'top'`、`'bottom start'`、`'right'`。 |
+| `open` | `boolean` | `—` | 受控模式下的開啟狀態，省略時自動讀取外層 `PopoverTrigger` 狀態。 |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 開啟或關閉狀態變化時觸發的回呼函式。 |
+| `placement` | `PopoverContentProps['placement']` | `'bottom'` | 偏好的展開方向，例如 `'top'`、`'bottom-start'`、`'right'`。 |
 | `offset` | `number` | `6` | 浮動視窗與觸發元件之間的像素距離。 |
+| `crossOffset` | `number` | `0` | 沿側軸方向的額外像素偏移量。 |
+| `sameWidth` | `boolean` | `false` | 是否將浮動容器寬度鎖定為與觸發元件一致。 |
 | `showArrow` | `boolean` | `false` | 是否顯示指向觸發元件的箭頭。 |
-| `className` | `string \| ((props) => string)` | `—` | 額外套用於浮動容器的自訂樣式類別。 |
+| `triggerRef` | `{ current: HTMLElement \| null }` | `—` | 獨立使用時指定作為定位錨點的觸發元素參考。 |
+| `className` | `string` | `—` | 額外套用於浮動容器的自訂樣式類別。 |
+
+### 子元件
+
+- **`PopoverTrigger`**：串聯觸發按鈕與浮動視窗的控制器。
+- **`PopoverContent`**：負責定位、邊界翻轉與外部點擊關閉的浮動容器。
+- **`PopoverDialog`**：提供對話框無障礙語意的內容區容器。

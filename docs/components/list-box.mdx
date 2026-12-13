@@ -10,7 +10,7 @@ description: "常駐展開的垂直選項清單元件，支援單選、複選、
       aria-label="Sort by"
       surface="bordered"
       selectionMode="single"
-      defaultSelectedKeys={['updated']}
+      defaultValue={['updated']}
     >
       <ListBoxItem id="updated">Updated</ListBoxItem>
       <ListBoxItem id="created">Created</ListBoxItem>
@@ -27,7 +27,7 @@ import { ListBox, ListBoxItem } from '@pact-design/react'
   aria-label="Sort by"
   surface="bordered"
   selectionMode="single"
-  defaultSelectedKeys={['updated']}
+  defaultValue={['updated']}
 >
   <ListBoxItem id="updated">Updated</ListBoxItem>
   <ListBoxItem id="created">Created</ListBoxItem>
@@ -52,7 +52,7 @@ import { ListBox, ListBoxItem } from '@pact-design/react'
       aria-label="Visible columns"
       surface="bordered"
       selectionMode="multiple"
-      defaultSelectedKeys={['status', 'owner']}
+      defaultValue={['status', 'owner']}
     >
       <ListBoxSection>
         <ListBoxHeader>Primary</ListBoxHeader>
@@ -63,7 +63,7 @@ import { ListBox, ListBoxItem } from '@pact-design/react'
       <ListBoxSection>
         <ListBoxHeader>Advanced</ListBoxHeader>
         <ListBoxItem id="tags">Tags</ListBoxItem>
-        <ListBoxItem id="audit" isDisabled>Disabled</ListBoxItem>
+        <ListBoxItem id="audit" disabled>Disabled</ListBoxItem>
       </ListBoxSection>
     </ListBox>
   </div>
@@ -82,7 +82,7 @@ import {
   aria-label="Visible columns"
   surface="bordered"
   selectionMode="multiple"
-  defaultSelectedKeys={['status', 'owner']}
+  defaultValue={['status', 'owner']}
 >
   <ListBoxSection>
     <ListBoxHeader>Primary</ListBoxHeader>
@@ -93,7 +93,7 @@ import {
   <ListBoxSection>
     <ListBoxHeader>Advanced</ListBoxHeader>
     <ListBoxItem id="tags">Tags</ListBoxItem>
-    <ListBoxItem id="audit" isDisabled>Disabled</ListBoxItem>
+    <ListBoxItem id="audit" disabled>Disabled</ListBoxItem>
   </ListBoxSection>
 </ListBox>
 ```
@@ -105,15 +105,31 @@ import {
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
 | `surface` | `'plain' \| 'bordered'` | `'plain'` | `plain` 適合嵌於浮動容器內，`bordered` 則呈現帶外框的獨立清單卡片。 |
-| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'none'` | 設定是否啟用單選或複選與勾選指示。 |
-| `selectedKeys` / `defaultSelectedKeys` | `'all' \| Iterable<Key>` | `—` | 受控或預設已選取的項目鍵值集合。 |
-| `onSelectionChange` | `(keys: Selection) => void` | `—` | 選取狀態改變時觸發的回呼函式。 |
-| `onAction` | `(key: Key) => void` | `—` | 點擊或按下 `Enter` 觸發單一項目時的回呼函式。 |
-| `disabledKeys` | `Iterable<Key>` | `—` | 指定停用的項目鍵值集合。 |
+| `items` | `Iterable<T>` | `—` | 搭配函式子元件使用的動態資料集合。 |
+| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'single'` | 設定是否啟用單選或複選與勾選指示。 |
+| `value` / `defaultValue` | `string[]` | `[]` | 受控或預設已選取的項目識別碼陣列。 |
+| `onValueChange` | `(value: string[]) => void` | `—` | 選取狀態改變時觸發的回呼函式。 |
+| `disallowEmptySelection` | `boolean` | `false` | 是否禁止取消最後一個已選項目。 |
+| `onAction` | `(id: string) => void` | `—` | 點擊或按下 `Enter` 觸發單一項目時的回呼函式。 |
+| `disabled` | `boolean` | `false` | 是否停用整個清單的互動操作。 |
+| `activeKey` | `string \| null` | `—` | 受控模式下目前聚焦的項目識別碼。 |
+| `onActiveKeyChange` | `(key: string \| null) => void` | `—` | 聚焦項目變更時觸發的回呼函式。 |
+| `virtualFocus` | `boolean` | `false` | 啟用虛擬焦點模式，供組合方塊或搜尋輸入框保留 DOM 焦點。 |
+| `filterMatch` | `(textValue: string) => boolean` | `—` | 篩選清單項目的文字比對函式。 |
+| `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |
+
+### ListBoxItem
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `id` | `string` | `—` | 必填的項目唯一識別碼。 |
+| `textValue` | `string` | `—` | 供鍵盤字首搜尋與篩選比對使用的純文字值。 |
+| `disabled` | `boolean` | `false` | 是否停用該清單項目。 |
+| `icons` | `{ check?: IconSlot }` | `—` | 自訂項目選取時右側顯示的勾選圖示。 |
+| `className` | `string` | `—` | 額外套用於項目容器的自訂樣式類別。 |
 
 ### 子元件
 
-- **`ListBoxItem`**：清單中的單一項目，選取時自動於右側顯示勾選圖示。
 - **`ListBoxSection`**：將關聯選項歸納為同一分組。
 - **`ListBoxHeader`**：分組頂部的分類標題。
 - **`ListBoxSeparator`**：分隔不同分組的水平細線。

@@ -37,29 +37,29 @@ import { Chip } from '@pact-design/react'
 ## 何時使用
 
 - 在表格儲存格、清單列、標題旁或檢視器面板中，以緊湊高對比的實色標籤呈現生命週期、運作狀態、風險等級或分類資訊。
-- 在篩選工具列中搭配 `onClose` 提供可移除的已套用條件標籤。
-- 若需將數字計數或圓點**疊掛於按鈕或圖示角落**，請改用 `Badge`。
+- 在篩選工具列中作為可逐項移除的已套用條件標籤。
+- 若需將數字計數或圓點**疊掛於按鈕或圖示角落**，請改用 **Badge 徽章**。
 
 ## 尺寸與圓角
 
-提供 `xs`、`sm`（預設）與 `md` 三種緊湊高度比例，並可透過 `radius` 調整邊角半徑（預設 `2xs`，亦可設為 `full` 呈現膠囊形狀）。
+提供 `xs`、預設的 `sm` 與 `md` 三種緊湊高度比例，並可透過 `radius` 調整邊角半徑；預設為 `2xs`，亦可設為 `full` 呈現膠囊形狀或 `none` 呈現直角外觀。
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-sm">
-    <Chip size="xs" color="neutral">XS 標籤</Chip>
-    <Chip size="sm" color="neutral">SM 標籤</Chip>
-    <Chip size="md" color="neutral">MD 標籤</Chip>
-    <Chip size="sm" radius="full" color="success">膠囊圓角</Chip>
-    <Chip size="sm" radius="none" color="neutral">直角標籤</Chip>
+    <Chip size="xs" color="neutral">XS</Chip>
+    <Chip size="sm" color="neutral">SM</Chip>
+    <Chip size="md" color="neutral">MD</Chip>
+    <Chip size="sm" radius="full" color="success">Full</Chip>
+    <Chip size="sm" radius="none" color="neutral">None</Chip>
   </div>
 </ComponentPreview>
 
 ```tsx
-<Chip size="xs" color="neutral">XS 標籤</Chip>
-<Chip size="sm" color="neutral">SM 標籤</Chip>
-<Chip size="md" color="neutral">MD 標籤</Chip>
-<Chip size="sm" radius="full" color="success">膠囊圓角</Chip>
-<Chip size="sm" radius="none" color="neutral">直角標籤</Chip>
+<Chip size="xs" color="neutral">XS</Chip>
+<Chip size="sm" color="neutral">SM</Chip>
+<Chip size="md" color="neutral">MD</Chip>
+<Chip size="sm" radius="full" color="success">Full</Chip>
+<Chip size="sm" radius="none" color="neutral">None</Chip>
 ```
 
 ## 圖示與狀態圓點
@@ -68,12 +68,12 @@ import { Chip } from '@pact-design/react'
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-xs">
-    <Chip color="success" icon={<RiCheckLine />}>已驗證</Chip>
-    <Chip color="warning" icon={<RiErrorWarningLine />}>交期警戒</Chip>
+    <Chip color="success" icon={<RiCheckLine />}>Verified</Chip>
+    <Chip color="warning" icon={<RiErrorWarningLine />}>Warning</Chip>
     <Chip color="info" icon={<RiShieldCheckLine />}>RoHS-3</Chip>
-    <Chip color="success" dot>量產中</Chip>
-    <Chip color="danger" dot>已停產</Chip>
-    <Chip color="neutral" disabled>停用狀態</Chip>
+    <Chip color="success" dot>Active</Chip>
+    <Chip color="danger" dot>Deprecated</Chip>
+    <Chip color="neutral" disabled>Disabled</Chip>
   </div>
 </ComponentPreview>
 
@@ -81,17 +81,17 @@ import { Chip } from '@pact-design/react'
 import { RiCheckLine, RiErrorWarningLine, RiShieldCheckLine } from '@remixicon/react'
 import { Chip } from '@pact-design/react'
 
-<Chip color="success" icon={<RiCheckLine />}>已驗證</Chip>
-<Chip color="warning" icon={<RiErrorWarningLine />}>交期警戒</Chip>
+<Chip color="success" icon={<RiCheckLine />}>Verified</Chip>
+<Chip color="warning" icon={<RiErrorWarningLine />}>Warning</Chip>
 <Chip color="info" icon={<RiShieldCheckLine />}>RoHS-3</Chip>
-<Chip color="success" dot>量產中</Chip>
-<Chip color="danger" dot>已停產</Chip>
-<Chip color="neutral" disabled>停用狀態</Chip>
+<Chip color="success" dot>Active</Chip>
+<Chip color="danger" dot>Deprecated</Chip>
+<Chip color="neutral" disabled>Disabled</Chip>
 ```
 
 ## 可移除標籤
 
-傳入 `onClose`（或啟用 `closable`）會自動顯示移除按鈕，適合呈現可逐項清除的篩選條件。
+傳入 `onClose` 或啟用 `closable` 會自動顯示移除按鈕，適合呈現可逐項清除的篩選條件。
 
 <ComponentPreview>
   <ChipClosableDemo />
@@ -108,7 +108,7 @@ const [tags, setTags] = useState(['Active', 'High Risk', 'Rev 2.4'])
     key={tag}
     color="neutral"
     onClose={() => setTags((prev) => prev.filter((item) => item !== tag))}
-    closeLabel={`移除 ${tag}`}
+    closeLabel={`Remove ${tag}`}
   >
     {tag}
   </Chip>
@@ -130,6 +130,6 @@ const [tags, setTags] = useState(['Active', 'High Risk', 'Rev 2.4'])
 | `onClose` | `() => void` | `—` | 點擊移除按鈕時觸發的回呼函式。 |
 | `closeLabel` | `string` | `'Remove'` | 移除按鈕的無障礙 `aria-label` 文字。 |
 | `icons` | `{ close?: IconSlot }` | `—` | 自訂移除按鈕圖示。 |
-| `disabled` / `isDisabled` | `boolean` | `false` | 停用標籤並同步停用內部移除按鈕。 |
+| `disabled` | `boolean` | `false` | 停用標籤並同步停用內部移除按鈕。 |
 | `className` | `string` | `—` | 額外套用於標籤容器的自訂樣式類別。 |
 | `children` | `ReactNode` | `—` | 標籤內容文字。 |

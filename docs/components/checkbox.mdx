@@ -24,9 +24,9 @@ import { Checkbox } from '@pact-design/react'
 
 ## 何時使用
 
-- **多選清單**：搭配 `CheckboxGroup` 讓使用者從多個並列選項中同時勾選零個、一個或多個項目。
+- **多選清單**：搭配核取方塊群組讓使用者從多個並列選項中同時勾選零個、一個或多個項目。
 - **單一確認條件**：用於勾選同意條款、記住偏好設定，或在表單送出前確認特定選項。
-- **部分選取狀態**：在資料表全選框或樹狀結構中，使用 `isIndeterminate` 表達子項目僅有部分被勾選的狀態。
+- **部分選取狀態**：在資料表全選框或樹狀結構中，以部分選取樣式表達子項目僅有部分被勾選。
 
 若變更後需要立即生效而不經由表單送出，建議改用 **Switch 開關**；若選項之間互斥且僅能擇一，請改用 **Radio 單選按鈕**。
 
@@ -66,14 +66,14 @@ import { Checkbox, CheckboxGroup } from '@pact-design/react'
 
 <ComponentPreview align="start">
   <div className="flex flex-col gap-sm">
-    <Checkbox isIndeterminate label="Indeterminate" />
+    <Checkbox indeterminate label="Indeterminate" />
     <Checkbox disabled defaultChecked label="Disabled Checked" />
     <Checkbox disabled label="Disabled" />
   </div>
 </ComponentPreview>
 
 ```tsx
-<Checkbox isIndeterminate label="Indeterminate" />
+<Checkbox indeterminate label="Indeterminate" />
 <Checkbox disabled defaultChecked label="Disabled Checked" />
 <Checkbox disabled label="Disabled" />
 ```
@@ -86,12 +86,17 @@ import { Checkbox, CheckboxGroup } from '@pact-design/react'
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `—` | 顯示於核取方塊旁的主要選項文字。 |
 | `description` | `ReactNode` | `—` | 顯示於選項文字下方的補充說明。 |
-| `isSelected` / `checked` | `boolean` | `—` | 受控模式下的勾選狀態。 |
-| `defaultSelected` / `defaultChecked` | `boolean` | `false` | 非受控模式下的預設勾選狀態。 |
-| `isIndeterminate` | `boolean` | `false` | 是否顯示部分選取的橫線標記。 |
-| `isDisabled` / `disabled` | `boolean` | `false` | 是否停用核取方塊互動。 |
-| `onChange` / `onCheckedChange` | `(isSelected: boolean) => void` | `—` | 勾選狀態改變時觸發的回呼函式。 |
+| `checked` | `boolean` | `—` | 受控模式下的勾選狀態。 |
+| `defaultChecked` | `boolean` | `false` | 非受控模式下的預設勾選狀態。 |
+| `indeterminate` | `boolean` | `false` | 是否顯示部分選取的橫線標記。 |
+| `onCheckedChange` | `(checked: boolean) => void` | `—` | 勾選狀態改變時觸發的回呼函式。 |
+| `disabled` | `boolean` | `false` | 是否停用核取方塊互動，未指定時繼承外層 `CheckboxGroup` 設定。 |
+| `readOnly` | `boolean` | `false` | 是否鎖定目前勾選狀態不允許變更。 |
+| `required` | `boolean` | `false` | 是否標記為必填欄位。 |
+| `invalid` | `boolean` | `false` | 是否以無效狀態樣式呈現。 |
 | `value` | `string` | `—` | 置於 `CheckboxGroup` 中時的選項值。 |
+| `name` | `string` | `—` | 表單送出時使用的欄位名稱。 |
+| `icons` | `{ check?: IconSlot; indeterminate?: IconSlot }` | `—` | 自訂勾選與部分選取圖示。 |
 | `className` | `string` | `—` | 額外套用的自訂樣式類別。 |
 
 ### CheckboxGroup
@@ -100,7 +105,12 @@ import { Checkbox, CheckboxGroup } from '@pact-design/react'
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `—` | 群組標題文字。 |
 | `description` | `ReactNode` | `—` | 群組層級的輔助說明文字。 |
-| `errorMessage` | `ReactNode \| ((validation) => ReactNode)` | `—` | 群組驗證失敗時顯示的錯誤訊息。 |
+| `errorMessage` | `ReactNode` | `—` | 群組驗證失敗且 `invalid` 為 `true` 時顯示的錯誤訊息。 |
 | `value` | `string[]` | `—` | 受控模式下的已勾選選項值陣列。 |
-| `defaultValue` | `string[]` | `—` | 非受控模式下的預設勾選值陣列。 |
-| `onChange` | `(value: string[]) => void` | `—` | 已勾選陣列變更時觸發的回呼函式。 |
+| `defaultValue` | `string[]` | `[]` | 非受控模式下的預設勾選值陣列。 |
+| `onValueChange` | `(value: string[]) => void` | `—` | 已勾選陣列變更時觸發的回呼函式。 |
+| `name` | `string` | `—` | 套用於所有子核取方塊的預設表單欄位名稱。 |
+| `disabled` | `boolean` | `false` | 一次停用群組內所有核取方塊。 |
+| `readOnly` | `boolean` | `false` | 一次鎖定群組內所有核取方塊為唯讀狀態。 |
+| `invalid` | `boolean` | `false` | 標記群組為無效狀態並顯示錯誤訊息。 |
+| `className` | `string` | `—` | 額外套用於群組容器的自訂樣式類別。 |

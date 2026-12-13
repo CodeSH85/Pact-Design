@@ -108,17 +108,25 @@ import { Autocomplete, AutocompleteItem } from '@pact-design/react'
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `—` | 顯示於搜尋欄位上方的標籤文字。 |
 | `description` | `ReactNode` | `—` | 顯示於搜尋欄位下方的輔助說明。 |
-| `errorMessage` | `ReactNode \| ((validation) => ReactNode)` | `—` | 欄位無效時顯示的錯誤提示。 |
+| `errorMessage` | `ReactNode` | `—` | 欄位無效時顯示的錯誤提示。 |
 | `placeholder` | `string` | `—` | 傳遞至內嵌搜尋欄位的提示文字。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 內嵌搜尋欄位的高度尺寸。 |
-| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'none'` | 內嵌選項清單的選取模式。 |
+| `inputValue` | `string` | `—` | 受控模式下的搜尋輸入字串。 |
+| `defaultInputValue` | `string` | `''` | 非受控模式下的預設搜尋輸入字串。 |
+| `onInputValueChange` | `(value: string) => void` | `—` | 搜尋輸入字串變更時觸發的回呼函式。 |
+| `filter` | `(textValue: string, inputValue: string) => boolean` | 不分大小寫包含比對 | 自訂清單項目的過濾條件函式。 |
+| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'single'` | 內嵌選項清單的選取模式。 |
+| `value` | `string[]` | `—` | 受控模式下的已選取項目 ID 陣列。 |
+| `defaultValue` | `string[]` | `[]` | 非受控模式下的預設選取項目 ID 陣列。 |
+| `onValueChange` | `(value: string[]) => void` | `—` | 選取項目陣列變更時觸發的回呼函式。 |
+| `disallowEmptySelection` | `boolean` | `false` | 是否禁止取消最後一個已選取項目。 |
+| `onAction` | `(id: string) => void` | `—` | 點擊或按下 Enter 觸發清單項目時的回呼函式。 |
 | `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `true` | 是否顯示搜尋欄清除按鈕，可傳入物件自訂圖示與標籤。 |
 | `onClear` | `() => void` | `—` | 清空搜尋字串時觸發的回呼函式。 |
 | `icons` | `{ search?: IconSlot; clear?: IconSlot }` | `—` | 自訂搜尋與清除圖示。 |
-| `disabled` / `isDisabled` | `boolean` | `false` | 是否停用搜尋欄位與清單互動。 |
-| `filter` | `(textValue: string, inputValue: string) => boolean` | 不分大小寫包含比對 | 自訂清單項目的過濾條件函式。 |
-| `searchFieldProps` | `Partial<SearchFieldProps>` | `—` | 傳遞至內嵌搜尋欄位的額外屬性。 |
-| `listBoxProps` | `Partial<AutocompleteListBoxProps<T>>` | `—` | 傳遞至選項清單的額外屬性，例如 `onAction` 與 `selectionMode`。 |
+| `disabled` | `boolean` | `false` | 是否停用搜尋欄位與清單互動。 |
+| `searchFieldProps` | `Partial<AutocompleteSearchFieldProps>` | `—` | 傳遞至內嵌搜尋欄位的額外屬性。 |
+| `listBoxProps` | `Partial<AutocompleteListBoxProps<T>>` | `—` | 傳遞至選項清單的額外屬性。 |
 | `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |
 
 ### 子元件

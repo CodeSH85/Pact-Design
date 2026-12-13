@@ -90,11 +90,17 @@ import { Radio, RadioGroup } from '@pact-design/react'
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `—` | 群組標題文字。 |
 | `description` | `ReactNode` | `—` | 顯示於選項上方的輔助說明。 |
-| `errorMessage` | `ReactNode \| ((validation) => ReactNode)` | `—` | 驗證失敗時顯示的錯誤提示。 |
+| `errorMessage` | `ReactNode` | `—` | 當 `invalid` 為 `true` 時顯示的錯誤提示。 |
+| `name` | `string` | 自動產生 | 原生表單送出時使用的單選群組名稱。 |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | 選項的排列方向。 |
-| `value` / `defaultValue` | `string` | `—` | 受控或預設選取的選項值。 |
-| `onChange` | `(value: string) => void` | `—` | 選取項目改變時觸發的回呼函式。 |
-| `isDisabled` | `boolean` | `false` | 一次停用群組內所有單選項目。 |
+| `value` | `string` | `—` | 受控模式下目前選取的選項值。 |
+| `defaultValue` | `string` | `—` | 非受控模式下預設選取的選項值。 |
+| `onValueChange` | `(value: string) => void` | `—` | 選取項目改變時觸發的回呼函式。 |
+| `disabled` | `boolean` | `false` | 一次停用群組內所有單選項目。 |
+| `readOnly` | `boolean` | `false` | 設為唯讀狀態，保留焦點但禁止更改選取值。 |
+| `required` | `boolean` | `false` | 標記此單選群組為表單必填欄位。 |
+| `invalid` | `boolean` | `false` | 標記驗證無效狀態並顯示錯誤提示。 |
+| `className` | `string` | `—` | 額外套用於群組容器的自訂樣式類別。 |
 
 ### Radio
 
@@ -103,5 +109,5 @@ import { Radio, RadioGroup } from '@pact-design/react'
 | `value` | `string` | 必填 | 此選項對應的值，由外層 `RadioGroup` 管理。 |
 | `label` | `ReactNode` | `—` | 顯示於圓點旁的主要選項文字。 |
 | `description` | `ReactNode` | `—` | 顯示於選項文字下方的補充說明。 |
-| `isDisabled` / `disabled` | `boolean` | `false` | 是否停用此單一選項。 |
+| `disabled` | `boolean` | `false` | 是否停用此單一選項。 |
 | `className` | `string` | `—` | 額外套用的自訂樣式類別。 |

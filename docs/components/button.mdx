@@ -20,13 +20,13 @@ import { Button } from '@pact-design/react'
 
 按鈕用來標記單一明確的操作命令，當使用者點擊或透過鍵盤觸發時執行對應動作。
 
-Pact Design 將按鈕的外觀拆分為 `variant` 視覺樣式與 `color` 語意色彩兩個正交維度：
+Pact Design 將按鈕的外觀拆分為視覺樣式與語意色彩兩個正交維度：
 
-- **`solid`**：實心高對比填色，適合區域內最核心的行動點，同一操作區域建議只保留一個主要實心按鈕。
-- **`subtle`**：帶細邊框的柔和底色，適合次要操作、工具列按鈕或與主要按鈕並列的輔助動作。
-- **`outline`**：透明底色搭配清晰邊框，於懸停時浮現柔和底色回饋。
-- **`ghost`**：平時無邊框與底色，僅於互動時浮現回饋，適合高密度表格列或卡片角落的輕量操作。
-- **`link`**：以文字連結樣式呈現，適合內嵌於段落或頁面角落的次要導覽操作。
+- **實心**：高對比填色，適合區域內最核心的行動點，同一操作區域建議只保留一個主要實心按鈕。
+- **柔和**：帶細邊框的柔和底色，適合次要操作、工具列按鈕或與主要按鈕並列的輔助動作。
+- **線框**：透明底色搭配清晰邊框，於懸停時浮現柔和底色回饋。
+- **幽靈**：平時無邊框與底色，僅於互動時浮現回饋，適合高密度表格列或卡片角落的輕量操作。
+- **連結**：以文字連結樣式呈現，適合內嵌於段落或頁面角落的次要導覽操作。
 
 ## 視覺樣式
 
@@ -131,11 +131,11 @@ Pact Design 將按鈕的外觀拆分為 `variant` 視覺樣式與 `color` 語意
 按鈕內嵌圖示時會依 `size` 自動縮放尺寸；設定 `icon` 布林屬性即可呈現等寬高的正方形純圖示按鈕。若同時傳入 `href`，元件底層會改為渲染無障礙原生連結。
 
 <ComponentPreview>
-  <Button color="primary"><RiAddLine />新增項目</Button>
-  <Button variant="subtle" size="xs" icon aria-label="設定">
+  <Button color="primary"><RiAddLine />New Item</Button>
+  <Button variant="subtle" size="xs" icon aria-label="Settings">
     <RiSettings3Line />
   </Button>
-  <Button variant="subtle" size="sm" icon aria-label="設定">
+  <Button variant="subtle" size="sm" icon aria-label="Settings">
     <RiSettings3Line />
   </Button>
   <Button variant="ghost" size="sm" icon href="https://github.com/CodeSH85/Pact-UI" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -148,13 +148,13 @@ Pact Design 將按鈕的外觀拆分為 `variant` 視覺樣式與 `color` 語意
 import { Button } from '@pact-design/react'
 import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@remixicon/react'
 
-<Button color="primary"><RiAddLine />新增項目</Button>
+<Button color="primary"><RiAddLine />New Item</Button>
 
-<Button variant="subtle" size="xs" icon aria-label="設定">
+<Button variant="subtle" size="xs" icon aria-label="Settings">
   <RiSettings3Line />
 </Button>
 
-<Button variant="subtle" size="sm" icon aria-label="設定">
+<Button variant="subtle" size="sm" icon aria-label="Settings">
   <RiSettings3Line />
 </Button>
 
@@ -184,17 +184,17 @@ import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@r
 
 ## 停用狀態
 
-當前置條件尚未滿足或權限不足時，設定 `disabled` 或 `isDisabled` 可讓按鈕進入停用狀態，阻止點擊與鍵盤觸發。
+當前置條件尚未滿足或權限不足時，設定 `disabled` 可讓按鈕進入停用狀態，阻止點擊與鍵盤觸發。
 
 <ComponentPreview>
   <Button color="primary" disabled>Solid Primary</Button>
-  <Button variant="subtle" isDisabled>Subtle Neutral</Button>
+  <Button variant="subtle" disabled>Subtle Neutral</Button>
   <Button color="danger" disabled>Solid Danger</Button>
 </ComponentPreview>
 
 ```tsx
 <Button color="primary" disabled>Solid Primary</Button>
-<Button variant="subtle" isDisabled>Subtle Neutral</Button>
+<Button variant="subtle" disabled>Subtle Neutral</Button>
 <Button color="danger" disabled>Solid Danger</Button>
 ```
 
@@ -210,8 +210,7 @@ import { RiAddLine, RiArrowRightUpLine, RiGithubFill, RiSettings3Line } from '@r
 | `radius` | `'none' \| '2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'sm'` | 按鈕邊框圓角大小。 |
 | `icon` | `boolean` | `false` | 設為 `true` 時將水平內距歸零並固定為等寬高正方形純圖示按鈕。 |
 | `href` | `string` | `—` | 傳入網址時底層改為渲染原生連結，並支援 `target`、`rel` 等連結屬性。 |
-| `isDisabled` | `boolean` | `false` | 是否停用互動與鍵盤聚焦。 |
-| `disabled` | `boolean` | `false` | 與 `isDisabled` 等效的停用屬性。 |
-| `onPress` | `(e: PressEvent) => void` | `—` | 滑鼠點擊、觸控或鍵盤觸發時的回呼函式。 |
-| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | 在表單中的原生按鈕行為類型。 |
-| `className` | `string \| ((props) => string)` | `—` | 額外套用於按鈕上的自訂樣式類別。 |
+| `disabled` | `boolean` | `false` | 是否停用互動與鍵盤聚焦。 |
+| `onClick` | `MouseEventHandler<HTMLButtonElement \| HTMLAnchorElement>` | `—` | 點擊或鍵盤觸發按鈕時的回呼函式。 |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | 在表單中的原生按鈕行為類型，僅於非連結模式適用。 |
+| `className` | `string` | `—` | 額外套用於按鈕上的自訂樣式類別。 |

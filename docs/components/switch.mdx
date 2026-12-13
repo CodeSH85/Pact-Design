@@ -68,8 +68,11 @@ import { Switch } from '@pact-design/react'
 | `size` | `'sm' \| 'md'` | `'md'` | 開關軌道與滑塊的尺寸大小。 |
 | `label` | `ReactNode` | `—` | 顯示於開關旁的主要文字標籤。 |
 | `description` | `ReactNode` | `—` | 顯示於標籤下方的補充說明。 |
-| `isSelected` / `checked` | `boolean` | `—` | 受控模式下的開啟狀態。 |
-| `defaultSelected` / `defaultChecked` | `boolean` | `false` | 非受控模式下的預設開啟狀態。 |
-| `onChange` / `onCheckedChange` | `(isSelected: boolean) => void` | `—` | 開關狀態切換時觸發的回呼函式。 |
-| `isDisabled` / `disabled` | `boolean` | `false` | 是否停用開關互動。 |
+| `checked` | `boolean` | `—` | 受控模式下的開啟狀態。 |
+| `defaultChecked` | `boolean` | `false` | 非受控模式下的預設開啟狀態。 |
+| `onCheckedChange` | `(checked: boolean) => void` | `—` | 開關狀態切換時觸發的回呼函式。 |
+| `disabled` | `boolean` | `false` | 是否停用開關互動。 |
+| `readOnly` | `boolean` | `false` | 是否設為唯讀，防止使用者切換狀態。 |
+| `required` | `boolean` | `false` | 是否標記為表單必填項目。 |
+| `children` | `ReactNode` | `—` | 未指定 `label` 時作為主要文字標籤顯示。 |
 | `className` | `string` | `—` | 額外套用的自訂樣式類別。 |

@@ -7,7 +7,7 @@ description: "於畫面角落短暫浮現的非侵入式通知訊息，用於即
 import { toast } from '@pact-design/react'
 
 <ComponentPreview>
-  <Button color="primary" onPress={() => toast.info('Synced', 'Latest workspace changes have been applied.')}>
+  <Button color="primary" onClick={() => toast.info('Synced', 'Latest workspace changes have been applied.')}>
     Show Toast
   </Button>
 </ComponentPreview>
@@ -21,7 +21,7 @@ import { Button, ToastRegion, toast } from '@pact-design/react'
 // 於任意事件中呼叫 toast 觸發通知
 <Button
   color="primary"
-  onPress={() => toast.info('Synced', 'Latest workspace changes have been applied.')}
+  onClick={() => toast.info('Synced', 'Latest workspace changes have been applied.')}
 >
   Show Toast
 </Button>
@@ -30,7 +30,7 @@ import { Button, ToastRegion, toast } from '@pact-design/react'
 ## 何時使用
 
 - 適合提供輕量、不中斷目前操作流程的即時回饋，例如「已儲存變更」、「已複製到剪貼簿」、「匯出失敗請重試」。
-- 提供中性、資訊、成功、警告與危險五種語意色彩與 `subtle`、`solid`、`outline` 三種外觀樣式，並自動搭配對應狀態圖示與關閉按鈕。
+- 提供中性、資訊、成功、警告與危險五種語意色彩與柔和、實心、框線三種外觀樣式，並自動搭配對應狀態圖示與關閉按鈕。
 - 由於通知會在短時間後自動消失，請勿將需要使用者反覆查閱的重要資訊或必須立刻決策的警示僅放於通知中；重要決策應改用 **Modal 互動視窗**。
 
 ## 語意色彩與外觀變體
@@ -38,22 +38,22 @@ import { Button, ToastRegion, toast } from '@pact-design/react'
 可透過 `toast.info`、`toast.success`、`toast.warning`、`toast.danger` 或預設的 `toast` 函式送出不同語意與視覺層級的通知。
 
 <ComponentPreview>
-  <Button variant="subtle" color="neutral" size="sm" onPress={() => toast({ title: 'Neutral', description: 'Copied item to clipboard.' }, { timeout: 2500 })}>
+  <Button variant="subtle" color="neutral" size="sm" onClick={() => toast({ title: 'Neutral', description: 'Copied item to clipboard.' }, { timeout: 2500 })}>
     Neutral
   </Button>
-  <Button variant="subtle" color="neutral" size="sm" onPress={() => toast.info('Info', 'A new workspace update is available.')}>
+  <Button variant="subtle" color="neutral" size="sm" onClick={() => toast.info('Info', 'A new workspace update is available.')}>
     Info
   </Button>
-  <Button variant="subtle" color="neutral" size="sm" onPress={() => toast.success('Success', 'All changes have been saved.')}>
+  <Button variant="subtle" color="neutral" size="sm" onClick={() => toast.success('Success', 'All changes have been saved.')}>
     Success
   </Button>
-  <Button variant="subtle" color="neutral" size="sm" onPress={() => toast.warning('Warning', 'High latency detected. Retrying automatically.')}>
+  <Button variant="subtle" color="neutral" size="sm" onClick={() => toast.warning('Warning', 'High latency detected. Retrying automatically.')}>
     Warning
   </Button>
-  <Button color="danger" size="sm" onPress={() => toast.danger('Danger', 'Export failed. Please try again.')}>
+  <Button color="danger" size="sm" onClick={() => toast.danger('Danger', 'Export failed. Please try again.')}>
     Danger
   </Button>
-  <Button variant="outline" color="info" size="sm" onPress={() => toast({ title: 'Solid Info', description: 'High-contrast solid toast.', color: 'info', variant: 'solid' })}>
+  <Button variant="outline" color="info" size="sm" onClick={() => toast({ title: 'Solid Info', description: 'High-contrast solid toast.', color: 'info', variant: 'solid' })}>
     Solid Variant
   </Button>
 </ComponentPreview>
@@ -83,9 +83,12 @@ toast({ title: 'Solid Info', description: 'High-contrast solid toast.', color: '
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
+| `toast` | `QueuedToast<T>` | 必填 | 由 `ToastRegion` 佇列傳入的通知資料物件。 |
 | `color` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 通知的語意色彩與對應狀態圖示。 |
 | `variant` | `'subtle' \| 'solid' \| 'outline'` | `'subtle'` | 通知的填充與邊框視覺樣式。 |
-| `toast` | `QueuedToast<T>` | 必填 | 由 `ToastRegion` 佇列傳入的通知資料物件。 |
+| `icon` | `IconSlot` | `—` | 覆寫單則通知左側顯示的狀態圖示。 |
+| `icons` | `ToastIcons` | `—` | 自訂各語意色彩與關閉按鈕的預設圖示。 |
+| `onClose` | `() => void` | `—` | 點擊關閉按鈕時觸發的回呼函式。 |
 | `className` | `string` | `—` | 額外套用於通知卡片的自訂樣式類別。 |
 
 ### ToastRegion
@@ -94,5 +97,6 @@ toast({ title: 'Solid Info', description: 'High-contrast solid toast.', color: '
 | :--- | :--- | :--- | :--- |
 | `queue` | `ToastQueue<T>` | 全域 `toastQueue` | 需建立獨立通知佇列時傳入的自訂佇列實例。 |
 | `placement` | `'top' \| 'top-start' \| 'top-end' \| 'bottom' \| 'bottom-start' \| 'bottom-end'` | `'bottom-end'` | 設定通知區域於視窗的顯示位置。 |
+| `icons` | `ToastIcons` | `—` | 統一自訂區域內所有通知卡片的狀態與關閉圖示。 |
 | `children` | `(renderProps: { toast: QueuedToast<T> }) => ReactElement` | 預設 `Toast` 卡片 | 自訂每則通知的渲染結構。 |
 | `className` | `string` | `—` | 覆寫通知區域的位置或外層樣式。 |

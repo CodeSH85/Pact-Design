@@ -59,7 +59,7 @@ import { Badge, Button } from '@pact-design/react'
 ## 何時使用
 
 - 掛載於按鈕、圖示按鈕或導覽項目角落，用來呈現未讀數量、待處理件數、新功能標記或即時狀態點。
-- 需要僅以極小視覺面積提醒有更新事件，而不必顯示具體數字時，可切換為 `dot` 圓點模式。
+- 需要僅以極小視覺面積提醒有更新事件，而不必顯示具體數字時，可切換為圓點模式。
 
 ## 數值上限與零值顯示
 
@@ -217,7 +217,7 @@ const [visible, setVisible] = useState(true)
     <RiNotification3Line />
   </Button>
 </Badge>
-<Switch isSelected={visible} onChange={setVisible}>Show badges</Switch>
+<Switch checked={visible} onCheckedChange={setVisible}>Show badges</Switch>
 ```
 
 ## 外觀變體與尺寸

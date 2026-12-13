@@ -11,7 +11,7 @@ description: "組織表單欄位、分區標題與底部操作列容器，提供
       description="Configure display name and package namespace."
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
-        <TextField label="Workspace Name" defaultValue="Pact Core" isRequired />
+        <TextField label="Workspace Name" defaultValue="Pact Core" required />
         <TextField label="Package Scope" defaultValue="@pact-design" />
       </div>
     </FormSection>
@@ -30,7 +30,7 @@ import { Button, Form, FormActions, FormSection, TextField } from '@pact-design/
     title="Workspace Profile"
     description="Configure display name and package namespace."
   >
-    <TextField label="Workspace Name" defaultValue="Pact Core" isRequired />
+    <TextField label="Workspace Name" defaultValue="Pact Core" required />
     <TextField label="Package Scope" defaultValue="@pact-design" />
   </FormSection>
   <FormActions>
@@ -80,8 +80,8 @@ import { Button, Form, FormActions, FormSection, TextField } from '@pact-design/
 | :--- | :--- | :--- | :--- |
 | `gap` | `'sm' \| 'md' \| 'lg'` | `'md'` | 表單分區與欄位之間的垂直間距大小。 |
 | `validationErrors` | `Record<string, string \| string[]>` | `—` | 依欄位 `name` 對應的外部或伺服器端驗證錯誤訊息。 |
-| `validationBehavior` | `'native' \| 'aria'` | `'native'` | 選擇原生瀏覽器表單驗證或僅透過無障礙屬性回報。 |
-| `onSubmit` | `(e: FormEvent<HTMLFormElement>) => void` | `—` | 表單送出時觸發的回呼函式。 |
+| `onSubmit` | `(event: FormEvent<HTMLFormElement>) => void` | `—` | 表單送出時觸發的回呼函式。 |
+| `onReset` | `(event: FormEvent<HTMLFormElement>) => void` | `—` | 表單重設時觸發並同步清除已重設欄位的外部錯誤狀態。 |
 | `className` | `string` | `—` | 額外套用的自訂樣式類別。 |
 
 ### FormSection
