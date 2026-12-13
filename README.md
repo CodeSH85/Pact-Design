@@ -16,6 +16,8 @@
   &nbsp;·&nbsp;
   <a href="./packages/styles/README.md">@pact-design/styles</a>
   &nbsp;·&nbsp;
+  <a href="./packages/core/README.md">@pact-design/core</a>
+  &nbsp;·&nbsp;
   <a href="./packages/react/README.md">@pact-design/react</a>
 </p>
 
@@ -23,14 +25,15 @@
 
 ## Project Status
 
-Pact Design is actively developed as a `pnpm` monorepo with three core packages and an interactive documentation site. All packages build cleanly and are covered by automated DTCG contract, APCA/WCAG contrast, CSS build-contract, SSR, and package-integrity tests.
+Pact Design is actively developed as a `pnpm` monorepo with four publishable packages and an interactive documentation site. All packages build cleanly and are covered by automated DTCG contract, APCA/WCAG contrast, CSS build-contract, core state-machine, SSR, package-integrity, and Playwright + `axe-core` E2E tests.
 
 | Package | Version | Status | Summary |
 | :--- | :---: | :---: | :--- |
 | [`@pact-design/tokens`](./packages/tokens/README.md) | `1.0.0` | Stable | Pure W3C DTCG 2025.10 JSON across 3 tiers (`global`, `system`, `component`) + isomorphic OKLCH & APCA/WCAG contrast utilities |
 | [`@pact-design/styles`](./packages/styles/README.md) | `0.1.0` | Active | Style Dictionary v5 + Lightning CSS compiler emitting Primer-style CSS token/theme files, 28 component stylesheets, layered/unlayered bundles, and a UnoCSS preset |
-| [`@pact-design/react`](./packages/react/README.md) | `0.1.0` | Active | 35 accessible React Aria UI components, responsive breakpoint hooks, and zero-config static CSS |
-| [`pact-site`](./site) | `0.1.0` | Private | Interactive landing page, 10 foundation specs, 35 component MDX guides with live demos, and Token & Component Playgrounds |
+| [`@pact-design/core`](./packages/core/README.md) | `0.1.0` | Active | Framework-agnostic state machines, DOM/focus/overlay/collection kernels, WAI-ARIA prop-getters, and facades over `@zag-js/popper`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core` |
+| [`@pact-design/react`](./packages/react/README.md) | `0.1.0` | Active | 36 accessible React UI components powered by `@pact-design/core`, responsive breakpoint hooks, and zero-config static CSS |
+| [`pact-site`](./site) | `0.1.0` | Private | Interactive landing page, 10 foundation specs, 36 component MDX guides with live demos, and Token & Component Playgrounds |
 
 ---
 
@@ -39,7 +42,7 @@ Pact Design is actively developed as a `pnpm` monorepo with three core packages 
 - **Dense & Compact**: Engineered around compact sizing and tight spatial rhythm (`24px`–`40px` control heights, `0px`–`4px` crisp radii) to maximize information visibility in data-heavy workspaces, tables, and multi-pane layouts.
 - **Straightforward & Functional**: Every token and component serves a clear structural or interactive purpose. Motion is strictly functional (`0ms`–`200ms` with linear and crisp easing curves—no bouncy spring overshoot or decorative flourishes).
 - **Domain-Neutral**: Built as a general-purpose foundation that adapts cleanly to any professional web application without domain-specific coupling.
-- **Accessible by Default**: Combines **APCA** perceptual contrast verification across Light and Dark themes with **React Aria** keyboard navigation, focus management, and WAI-ARIA compliance.
+- **Accessible by Default**: Combines **APCA** perceptual contrast verification across Light and Dark themes with **`@pact-design/core`** keyboard navigation, focus management, and WAI-ARIA compliance verified by Playwright and `axe-core`.
 
 ---
 
@@ -63,15 +66,19 @@ Pact Design is actively developed as a `pnpm` monorepo with three core packages 
   - Self-contained default bundle (`./css`) and Tailwind v4–compatible fully layered bundle (`./css/layered`)
 - **Optional UnoCSS Preset (`./uno`)**: Exposes `pactPreset`, `pactTheme`, and `pactThemeCss` generated directly from the token dictionary without locking components into utility CSS.
 
+### Framework-Agnostic Behavior Core (`@pact-design/core`)
+- **Zero-Framework State & Accessibility Layer**: Provides shared state stores (`createStore`), DOM/focus/roving-tabindex/overlay/collection kernels, inlined breakpoint utilities, and WAI-ARIA prop-getters usable across React, Vue, and vanilla TypeScript adapters.
+- **Focused Specialized Engines**: Wraps `@zag-js/popper` for floating positioning, `@internationalized/date` for locale-aware calendar math, `@tanstack/table-core` for table sorting/selection/sizing, and `@tanstack/virtual-core` for windowed list and table virtualization behind Pact facades.
+
 ### Accessible React Components & Hooks (`@pact-design/react`)
-- **35 React Aria–Backed Components** with unified `variant`, `color`, and `emphasis` props (`neutral` default for `Button` and `Badge`), subpath exports, and zero utility-CSS lock-in:
+- **36 Core-Powered Components** with unified `variant`, `color`, and `emphasis` props (`neutral` default for `Button` and `Badge`), canonical DOM-aligned prop names (`disabled`, `onClick`, `value`/`onValueChange`, `open`/`onOpenChange`, `checked`/`onCheckedChange`, `pressed`/`onPressedChange`), subpath exports, and zero utility-CSS lock-in:
   - **Actions & Selection**: `Button`, `ToggleButton`, `Checkbox`, `Radio`, `Switch`, `Slider`
-  - **Feedback & Status**: `Alert`, `Badge`, `Toast`, `Tooltip`
+  - **Feedback & Status**: `Alert`, `Badge`, `Chip`, `Toast`, `Tooltip`
   - **Navigation & Layout**: `Breadcrumbs`, `Disclosure`, `DisclosureGroup`, `Pagination`, `Separator`, `Tab` (`Tabs`), `Tree`
   - **Overlays & Menus**: `Menu`, `Modal`, `Popover`, `Sheet`
   - **Data Entry & Forms**: `Autocomplete`, `Calendar`, `ComboBox`, `DateField`, `DatePicker`, `Field`, `FileTrigger`, `Form`, `ListBox`, `SearchField`, `Select`, `TextField`
   - **Data Display & Performance**: `Table`, `Virtualizer`
-- **Responsive Breakpoint Hooks (`./hooks`)**: `useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`, and `breakpoints` / `containers` helpers derived from `@pact-design/tokens` layout JSON and inlined at build time (zero runtime token dependency).
+- **Responsive Breakpoint Hooks (`./hooks`)**: `useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`, and `breakpoints` / `containers` helpers re-exported from `@pact-design/core` (zero runtime token dependency).
 
 ---
 
@@ -91,16 +98,21 @@ Pact-Design/
 │   │   ├── scripts/         # Style Dictionary v5 formats/transforms & Lightning CSS build runner
 │   │   ├── test/            # CSS token/theme/component & UnoCSS build-contract tests
 │   │   └── build/           # Compiled CSS layers (css/tokens/*, css/{index,layered}.css) & UnoCSS (uno/)
-│   └── react/               # @pact-design/react — 35 React Aria components & responsive hooks
+│   ├── core/                # @pact-design/core — framework-agnostic kernel, utils & component cores
+│   │   ├── src/             # kernel/, utils/ (breakpoints, pagination, badge), components/*
+│   │   ├── scripts/         # TypeScript + Rolldown build (inlines breakpoints)
+│   │   └── test/            # Kernel, utility & component-core unit tests
+│   └── react/               # @pact-design/react — 36 core-powered React components & responsive hooks
 │       ├── src/             # Accessible components, hooks, icons & prop utilities
-│       ├── scripts/         # TypeScript + Rolldown build script (inlines breakpoints)
+│       ├── e2e/             # Playwright + axe-core real-browser accessibility tests
+│       ├── scripts/         # TypeScript + Rolldown build (bundles default SVG icons & styles.css)
 │       └── test/            # SSR, hook & package-integrity tests
 ├── site/                    # pact-site — Interactive Docs, Landing Page & Playgrounds
 │   ├── src/                 # React 19 + Vite 8 + TanStack Router + UnoCSS + MDX
 │   └── public/              # Static assets & Pact Design logos
 └── docs/                    # Design specifications & architecture docs
     ├── spec/                # 10 foundation specification MDX documents
-    ├── components/          # 35 component reference MDX documents
+    ├── components/          # 36 component reference MDX documents
     ├── token.md             # Token specification & architecture reference
     ├── roadmap.md           # Implementation milestones & roadmap
     └── repo-structure.md    # Monorepo architecture decision record
@@ -114,16 +126,18 @@ Pact-Design/
 # 1. Install workspace dependencies
 pnpm install
 
-# 2. Build all packages (tokens -> styles -> react)
+# 2. Build all packages (tokens -> styles -> core -> react)
 pnpm build:packages
 
 # Or build individual packages
 pnpm build:tokens            # Validate W3C DTCG 2025.10 schema, contracts & APCA/WCAG contrast tests
 pnpm build:styles            # Compile CSS layers & UnoCSS preset & run contract tests
+pnpm build:core              # Build framework-agnostic core kernel, utils & component cores
 pnpm build:react             # Build React components, hooks & TypeScript declarations
 
 # 3. Run automated test suites across all packages (builds packages first)
 pnpm test
+pnpm test:e2e                # Run Playwright + axe-core browser E2E suite in Chromium
 
 # 4. Run TypeScript type checks and ESLint across the monorepo
 pnpm typecheck
@@ -143,7 +157,7 @@ pnpm build
 ### React Components (`@pact-design/react`)
 
 ```bash
-pnpm add @pact-design/react @pact-design/styles react-aria-components
+pnpm add @pact-design/react @pact-design/styles
 ```
 
 ```tsx
@@ -222,7 +236,7 @@ import { calculateAPCA } from '@pact-design/tokens/utils/contrast.js'
 
 ## Documentation
 
-- [**Documentation & Playground Site**](https://codesh85.github.io/Pact-UI/) — Interactive landing page, foundation specifications (Color, APCA contrast, Typography, Sizing, Spacing, Layout, Elevation, Motion, Design Token), 35 live component demos, and Token & Component Playgrounds.
+- [**Documentation & Playground Site**](https://codesh85.github.io/Pact-UI/) — Interactive landing page, foundation specifications (Color, APCA contrast, Typography, Sizing, Spacing, Layout, Elevation, Motion, Design Token), 36 live component demos, and Token & Component Playgrounds.
 - [**Design Token Architecture (`docs/token.md`)**](./docs/token.md) — Detailed specification of token tiers, naming conventions, OKLCH scales, and CSS variable output.
 - [**Monorepo Architecture Decision (`docs/repo-structure.md`)**](./docs/repo-structure.md) — Multi-package workspace layout, dependency graph, and migration rationale.
 - [**Improvement Roadmap (`docs/roadmap.md`)**](./docs/roadmap.md) — Completed phases and upcoming milestones.

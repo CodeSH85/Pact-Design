@@ -106,7 +106,7 @@ import {
 
 <ComponentPreview>
   <div className="w-full max-w-80">
-    <TextField isInvalid defaultValue="invalid-code">
+    <TextField invalid defaultValue="invalid-code">
       <Label>Project Code</Label>
       <FieldGroup size="md">
         <Input />
@@ -117,7 +117,7 @@ import {
 </ComponentPreview>
 
 ```tsx
-<TextField isInvalid defaultValue="invalid-code">
+<TextField invalid defaultValue="invalid-code">
   <Label>Project Code</Label>
   <FieldGroup size="md">
     <Input />
@@ -142,14 +142,19 @@ import {
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 控制項高度、內距與圓角大小。 |
-| `isDisabled` | `boolean` | `false` | 是否套用停用狀態樣式。 |
-| `isInvalid` | `boolean` | `false` | 是否套用驗證錯誤的警示外框。 |
-| `className` | `string \| ((props) => string)` | `—` | 額外套用的自訂樣式類別。 |
+| `disabled` | `boolean` | `false` | 是否套用停用狀態樣式，未指定時自動繼承外層欄位狀態。 |
+| `invalid` | `boolean` | `false` | 是否套用驗證錯誤的警示外框，未指定時自動繼承外層欄位狀態。 |
+| `className` | `string` | `—` | 額外套用的自訂樣式類別。 |
 
 ### FieldButton
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `isDisabled` / `disabled` | `boolean` | `false` | 是否停用按鈕互動。 |
-| `onPress` | `(e: PressEvent) => void` | `—` | 點擊或透過鍵盤觸發時的回呼函式。 |
-| `className` | `string \| ((props) => string)` | `—` | 額外套用的自訂樣式類別。 |
+| `variant` | `'solid' \| 'subtle' \| 'outline' \| 'ghost' \| 'link'` | `'ghost'` | 按鈕視覺樣式。 |
+| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 按鈕語意色彩角色。 |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'xs'` | 按鈕尺寸規格。 |
+| `radius` | `'none' \| '2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'2xs'` | 按鈕圓角半徑。 |
+| `icon` | `boolean` | `true` | 是否採用正方形純圖示按鈕比例。 |
+| `disabled` | `boolean` | `false` | 是否停用按鈕互動。 |
+| `onClick` | `(event: MouseEvent<HTMLButtonElement>) => void` | `—` | 點擊或透過鍵盤觸發時的回呼函式。 |
+| `className` | `string` | `—` | 額外套用的自訂樣式類別。 |

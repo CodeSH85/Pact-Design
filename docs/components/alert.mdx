@@ -129,7 +129,7 @@ const [open, setOpen] = useState(true)
   isOpen={open}
   onClose={() => setOpen(false)}
   action={
-    <Button size="xs" variant="subtle" color="neutral" onPress={() => setOpen(false)}>
+    <Button size="xs" variant="subtle" color="neutral" onClick={() => setOpen(false)}>
       Acknowledge
     </Button>
   }

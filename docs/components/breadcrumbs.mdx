@@ -104,7 +104,7 @@ import { Breadcrumbs } from '@pact-design/react'
       <BreadcrumbLink href="#root">Workspace</BreadcrumbLink>
     </Breadcrumb>
     <Breadcrumb separator={<span className="text-fg-disabled px-3xs">/</span>}>
-      <BreadcrumbLink href="#archive" isDisabled>Disabled</BreadcrumbLink>
+      <BreadcrumbLink href="#archive" disabled>Disabled</BreadcrumbLink>
     </Breadcrumb>
     <Breadcrumb>
       <BreadcrumbLink>Current</BreadcrumbLink>
@@ -120,7 +120,7 @@ import { Breadcrumb, BreadcrumbLink, Breadcrumbs } from '@pact-design/react'
     <BreadcrumbLink href="#root">Workspace</BreadcrumbLink>
   </Breadcrumb>
   <Breadcrumb separator={<span>/</span>}>
-    <BreadcrumbLink href="#archive" isDisabled>Disabled</BreadcrumbLink>
+    <BreadcrumbLink href="#archive" disabled>Disabled</BreadcrumbLink>
   </Breadcrumb>
   <Breadcrumb>
     <BreadcrumbLink>Current</BreadcrumbLink>
@@ -134,15 +134,29 @@ import { Breadcrumb, BreadcrumbLink, Breadcrumbs } from '@pact-design/react'
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `items` | `BreadcrumbItemData[]` | `—` | 聲明式路徑資料陣列，每筆包含 `id`、`label`、`href` 與 `isDisabled`。 |
+| `items` | `BreadcrumbItemData[]` | `—` | 聲明式路徑資料陣列，每筆包含 `id`、`label`、`href` 與 `disabled`。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 路徑文字與項目間距大小。 |
-| `isDisabled` | `boolean` | `false` | 一次停用所有路徑連結。 |
-| `onAction` | `(key: Key) => void` | `—` | 點擊或觸發任意路徑連結時的回呼函式。 |
+| `separator` | `IconSlot \| boolean` | `true` | 套用於各路徑項目的分隔符號設定，設為 `false` 可隱藏分隔符號。 |
+| `icons` | `{ separator?: IconSlot }` | `—` | 自訂預設分隔符號圖示。 |
+| `disabled` | `boolean` | `false` | 一次停用所有非當前頁面的路徑連結。 |
+| `onItemClick` | `(id: string) => void` | `—` | 點擊具備 `id` 的路徑連結時觸發的回呼函式。 |
 | `className` | `string` | `—` | 額外套用於外層清單的自訂樣式類別。 |
 
 ### Breadcrumb
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `separator` | `ReactNode \| boolean` | `true` | 設為 `true` 顯示預設箭頭，傳入節點可自訂分隔符號，設為 `false` 則隱藏；最後一項會自動省略分隔符號。 |
+| `id` | `string` | `—` | 路徑項目識別碼，點擊連結時會傳回給 `onItemClick`。 |
+| `current` | `boolean` | `false` | 標記是否為目前所在頁面，最後一項預設自動標記為目前頁面。 |
+| `separator` | `IconSlot \| boolean` | `true` | 設為 `true` 顯示預設箭頭，傳入節點或圖示元件可自訂分隔符號，設為 `false` 則隱藏；最後一項會自動省略分隔符號。 |
+| `icons` | `{ separator?: IconSlot }` | `—` | 覆寫單一項目的分隔符號圖示。 |
 | `className` | `string` | `—` | 額外套用於單一項目的自訂樣式類別。 |
+
+### BreadcrumbLink
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `href` | `string` | `—` | 導覽目標網址。 |
+| `current` | `boolean` | 繼承外層項目 | 標記此連結是否為目前頁面，啟用時停用點擊並加上無障礙當前頁標記。 |
+| `disabled` | `boolean` | 繼承外層列表 | 是否停用此路徑連結的點擊與鍵盤聚焦。 |
+| `className` | `string` | `—` | 額外套用於連結元素的自訂樣式類別。 |

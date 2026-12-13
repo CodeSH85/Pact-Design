@@ -53,17 +53,28 @@ import { Calendar } from '@pact-design/react'
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `value` | `DateValue` | `—` | 受控模式下目前選取的日期。 |
-| `defaultValue` | `DateValue` | `—` | 非受控模式下的預設選取日期。 |
-| `onChange` | `(value: DateValue) => void` | `—` | 使用者點選日期格時觸發的回呼函式。 |
-| `minValue` | `DateValue` | `—` | 允許選取的最早日期。 |
-| `maxValue` | `DateValue` | `—` | 允許選取的最晚日期。 |
-| `isDisabled` | `boolean` | `false` | 是否停用月份切換與日期點選。 |
-| `isReadOnly` | `boolean` | `false` | 是否鎖定目前選取結果不允許變更。 |
+| `value` | `DateValue \| null` | `—` | 受控模式下目前選取的日期。 |
+| `defaultValue` | `DateValue \| null` | `null` | 非受控模式下的預設選取日期。 |
+| `onValueChange` | `(value: CalendarDate) => void` | `—` | 使用者選取日期格時觸發的回呼函式。 |
+| `focusedValue` | `DateValue` | `—` | 受控模式下目前聚焦並決定顯示月份的日期。 |
+| `defaultFocusedValue` | `DateValue` | `—` | 非受控模式下的初始聚焦日期。 |
+| `onFocusChange` | `(value: CalendarDate) => void` | `—` | 聚焦日期或切換月份變更時觸發的回呼函式。 |
+| `minValue` | `DateValue \| null` | `—` | 允許選取的最早日期。 |
+| `maxValue` | `DateValue \| null` | `—` | 允許選取的最晚日期。 |
+| `isDateUnavailable` | `(date: DateValue) => boolean` | `—` | 標記特定日期為不可選取狀態的判斷函式。 |
+| `disabled` | `boolean` | `false` | 是否停用月份切換與日期點選。 |
+| `readOnly` | `boolean` | `false` | 是否鎖定目前選取結果不允許變更。 |
+| `invalid` | `boolean` | `false` | 是否以無效狀態樣式標示已選取的日期。 |
+| `locale` | `string` | 瀏覽器語系 | 決定月份標題、星期名稱與週起始日的語系代碼。 |
+| `firstDayOfWeek` | `'sun' \| 'mon' \| 'tue' \| 'wed' \| 'thu' \| 'fri' \| 'sat'` | 依語系決定 | 覆寫每週的第一天。 |
+| `icons` | `{ previous?: IconSlot; next?: IconSlot }` | `—` | 自訂上一個月與下一個月導覽按鈕的圖示。 |
 | `className` | `string` | `—` | 額外套用於最外層容器的自訂樣式類別。 |
 
 ### 子元件
 
 - **`CalendarHeading`**：顯示目前瀏覽的年份與月份標題。
 - **`CalendarGrid`**：月曆表格容器，預設包含星期表頭與日期格主體。
+- **`CalendarGridHeader`**：月曆星期表頭容器，提供星期名稱給子渲染函式。
+- **`CalendarHeaderCell`**：單一星期欄標題儲存格。
+- **`CalendarGridBody`**：月曆日期主體容器，提供各日期格的 `CalendarDate` 給子渲染函式。
 - **`CalendarCell`**：單一日期按鈕，自動呈現今日、已選取、非當月與停用狀態。

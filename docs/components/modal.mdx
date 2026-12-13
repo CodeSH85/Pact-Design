@@ -11,8 +11,8 @@ description: "置中浮現於工作區之上的遮罩式對話視窗，讓使用
     description="Notify all workspace subscribers about this update."
     footer={(
       <>
-        <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
-        <Button variant="solid" color="primary" size="sm" slot="close">Confirm</Button>
+        <ModalCloseButton variant="ghost" color="neutral" size="sm" icon={false} aria-label="Cancel">Cancel</ModalCloseButton>
+        <Button variant="solid" color="primary" size="sm">Confirm</Button>
       </>
     )}
   >
@@ -23,7 +23,7 @@ description: "置中浮現於工作區之上的遮罩式對話視窗，讓使用
 </ComponentPreview>
 
 ```tsx
-import { Button, Modal } from '@pact-design/react'
+import { Button, Modal, ModalCloseButton } from '@pact-design/react'
 
 <Modal
   trigger={<Button variant="solid" color="primary">Open Modal</Button>}
@@ -31,8 +31,8 @@ import { Button, Modal } from '@pact-design/react'
   description="Notify all workspace subscribers about this update."
   footer={(
     <>
-      <Button variant="ghost" color="neutral" size="sm" slot="close">Cancel</Button>
-      <Button variant="solid" color="primary" size="sm" slot="close">Confirm</Button>
+      <ModalCloseButton variant="ghost" color="neutral" size="sm" icon={false} aria-label="Cancel">Cancel</ModalCloseButton>
+      <Button variant="solid" color="primary" size="sm">Confirm</Button>
     </>
   )}
 >
@@ -56,7 +56,7 @@ import { Button, Modal } from '@pact-design/react'
     trigger={<Button variant="subtle" color="neutral" size="sm">Size SM</Button>}
     title="Delete Snapshot?"
     description="This action cannot be undone."
-    footer={<Button color="danger" size="sm" slot="close">Delete</Button>}
+    footer={<Button color="danger" size="sm">Delete</Button>}
   >
     <p className="text-body-sm text-fg m-0">Compact modal width for quick confirmations.</p>
   </Modal>
@@ -64,7 +64,7 @@ import { Button, Modal } from '@pact-design/react'
     size="lg"
     trigger={<Button variant="subtle" color="neutral" size="sm">Size LG</Button>}
     title="Change Summary"
-    footer={<Button variant="solid" color="primary" size="sm" slot="close">Done</Button>}
+    footer={<Button variant="solid" color="primary" size="sm">Done</Button>}
   >
     <p className="text-body-sm text-fg m-0">
       Wider modal container suited for multi-column forms and detailed review checklists.
@@ -78,7 +78,7 @@ import { Button, Modal } from '@pact-design/react'
   trigger={<Button variant="subtle" color="neutral" size="sm">Size SM</Button>}
   title="Delete Snapshot?"
   description="This action cannot be undone."
-  footer={<Button color="danger" size="sm" slot="close">Delete</Button>}
+  footer={<Button color="danger" size="sm">Delete</Button>}
 >
   <p>Compact modal width for quick confirmations.</p>
 </Modal>
@@ -87,7 +87,7 @@ import { Button, Modal } from '@pact-design/react'
   size="lg"
   trigger={<Button variant="subtle" color="neutral" size="sm">Size LG</Button>}
   title="Change Summary"
-  footer={<Button variant="solid" color="primary" size="sm" slot="close">Done</Button>}
+  footer={<Button variant="solid" color="primary" size="sm">Done</Button>}
 >
   <p>Wider modal container suited for multi-column forms and detailed review checklists.</p>
 </Modal>
@@ -95,12 +95,12 @@ import { Button, Modal } from '@pact-design/react'
 
 ## 禁止點擊背景關閉
 
-面對必須明確表態的操作流程，可透過 `ModalTrigger` 與 `ModalContent` 搭配 `isDismissable={false}`，防止使用者誤觸遮罩而關閉視窗。
+面對必須明確表態的操作流程，可透過 `ModalTrigger` 與 `ModalContent` 搭配 `dismissable={false}`，防止使用者誤觸遮罩或按下 Escape 鍵關閉視窗。
 
 <ComponentPreview>
   <ModalTrigger>
     <Button variant="subtle">Non-Dismissable</Button>
-    <ModalContent size="sm" isDismissable={false}>
+    <ModalContent size="sm" dismissable={false}>
       <ModalDialog>
         <ModalHeader
           title="Save Changes?"
@@ -108,8 +108,8 @@ import { Button, Modal } from '@pact-design/react'
           showCloseButton={false}
         />
         <ModalFooter>
-          <Button variant="ghost" color="neutral" size="sm" slot="close">Discard</Button>
-          <Button variant="solid" color="primary" size="sm" slot="close">Save</Button>
+          <ModalCloseButton variant="ghost" color="neutral" size="sm" icon={false} aria-label="Discard">Discard</ModalCloseButton>
+          <ModalCloseButton variant="subtle" color="neutral" size="sm" icon={false} aria-label="Save">Save</ModalCloseButton>
         </ModalFooter>
       </ModalDialog>
     </ModalContent>
@@ -119,6 +119,7 @@ import { Button, Modal } from '@pact-design/react'
 ```tsx
 import {
   Button,
+  ModalCloseButton,
   ModalContent,
   ModalDialog,
   ModalFooter,
@@ -128,7 +129,7 @@ import {
 
 <ModalTrigger>
   <Button variant="subtle">Non-Dismissable</Button>
-  <ModalContent size="sm" isDismissable={false}>
+  <ModalContent size="sm" dismissable={false}>
     <ModalDialog>
       <ModalHeader
         title="Save Changes?"
@@ -136,8 +137,8 @@ import {
         showCloseButton={false}
       />
       <ModalFooter>
-        <Button variant="ghost" color="neutral" size="sm" slot="close">Discard</Button>
-        <Button variant="solid" color="primary" size="sm" slot="close">Save</Button>
+        <ModalCloseButton variant="ghost" color="neutral" size="sm" icon={false} aria-label="Discard">Discard</ModalCloseButton>
+        <ModalCloseButton variant="subtle" color="neutral" size="sm" icon={false} aria-label="Save">Save</ModalCloseButton>
       </ModalFooter>
     </ModalDialog>
   </ModalContent>
@@ -157,17 +158,20 @@ import {
 | `description` | `ReactNode` | `—` | 顯示於標題下方的輔助說明。 |
 | `footer` | `ReactNode` | `—` | 顯示於底部的操作按鈕區域。 |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | 視窗面板的最大寬度等級。 |
-| `isDismissable` | `boolean` | `true` | 是否允許點擊外部遮罩關閉視窗。 |
-| `icons` | `{ close?: IconSlot }` | `—` | 自訂右上角關閉按鈕圖示（接受 JSX 元素或圖示元件）。 |
-| `isOpen` / `defaultOpen` | `boolean` | `—` | 受控或預設的開啟狀態。 |
-| `onOpenChange` | `(isOpen: boolean) => void` | `—` | 視窗開啟或關閉時觸發的回呼函式。 |
+| `dismissable` | `boolean` | `true` | 是否允許點擊外部遮罩或按下 Escape 鍵關閉視窗。 |
+| `icons` | `{ close?: IconSlot }` | `—` | 自訂右上角關閉按鈕圖示，支援傳入 JSX 元素或圖示元件。 |
+| `open` | `boolean` | `—` | 受控模式下的開啟狀態。 |
+| `defaultOpen` | `boolean` | `false` | 非受控模式下的初始開啟狀態。 |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 視窗開啟或關閉時觸發的回呼函式。 |
 
 ### ModalContent
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
+| `open` | `boolean` | `—` | 受控模式下的開啟狀態，省略時自動讀取外層 `ModalTrigger` 狀態。 |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 視窗開啟或關閉時觸發的回呼函式。 |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | 視窗面板的最大寬度等級。 |
-| `isDismissable` | `boolean` | `true` | 是否允許點擊外部遮罩關閉視窗。 |
+| `dismissable` | `boolean` | `true` | 是否允許點擊外部遮罩或按下 Escape 鍵關閉視窗。 |
 | `overlayClassName` | `string` | `—` | 額外套用於全螢幕遮罩層的自訂樣式類別。 |
 | `className` | `string` | `—` | 額外套用於視窗面板的自訂樣式類別。 |
 
@@ -179,4 +183,4 @@ import {
 - **`ModalHeader`**：呈現標題、副標與關閉按鈕的標頭區。
 - **`ModalBody`**：可獨立垂直捲動的主體內容區。
 - **`ModalFooter`**：靠右對齊的底部操作按鈕區。
-- **`ModalCloseButton`**：觸發關閉互動視窗的圖示按鈕（支援 `icons` 與 `disabled` / `isDisabled`）。
+- **`ModalCloseButton`**：觸發關閉互動視窗的按鈕，支援 `icons`、`icon` 與 `disabled` 屬性。

@@ -7,19 +7,19 @@ description: "具備開啟與關閉雙狀態的按鈕元件，可單獨切換功
 import { RiBookmarkLine, RiCodeSSlashLine, RiLayoutGridLine, RiListCheck } from '@remixicon/react'
 
 <ComponentPreview>
-  <ToggleButton defaultSelected>Pin Panel</ToggleButton>
+  <ToggleButton defaultPressed>Pin Panel</ToggleButton>
 </ComponentPreview>
 
 ```tsx
 import { ToggleButton } from '@pact-design/react'
 
-<ToggleButton defaultSelected>Pin Panel</ToggleButton>
+<ToggleButton defaultPressed>Pin Panel</ToggleButton>
 ```
 
 ## 何時使用
 
 - **單一狀態切換**：適合工具列中的釘選、靜音、收藏、顯示網格等可反覆開關的功能。
-- **分段檢視切換**：搭配 `ToggleButtonGroup` 使用，適合在清單、網格、表格等檢視模式之間切換，或作為文字粗體、斜體等複選格式工具列。
+- **分段檢視切換**：搭配切換按鈕群組使用，適合在清單、網格、表格等檢視模式之間切換，或作為文字粗體、斜體等複選格式工具列。
 
 若操作對象屬於表單設定項目且需要搭配說明文字，建議改用 **Switch 開關**。
 
@@ -28,20 +28,20 @@ import { ToggleButton } from '@pact-design/react'
 透過 `variant` 切換 `outline`、`subtle`、`ghost` 與 `solid` 四種外觀，並透過 `color` 設定選取狀態啟用的語意色彩。
 
 <ComponentPreview>
-  <ToggleButton variant="outline" defaultSelected>Outline</ToggleButton>
-  <ToggleButton variant="subtle" defaultSelected>Subtle</ToggleButton>
-  <ToggleButton variant="ghost" defaultSelected>Ghost</ToggleButton>
-  <ToggleButton variant="solid" color="primary" defaultSelected>Solid Primary</ToggleButton>
-  <ToggleButton variant="outline" color="primary" defaultSelected>Outline Primary</ToggleButton>
+  <ToggleButton variant="outline" defaultPressed>Outline</ToggleButton>
+  <ToggleButton variant="subtle" defaultPressed>Subtle</ToggleButton>
+  <ToggleButton variant="ghost" defaultPressed>Ghost</ToggleButton>
+  <ToggleButton variant="solid" color="primary" defaultPressed>Solid Primary</ToggleButton>
+  <ToggleButton variant="outline" color="primary" defaultPressed>Outline Primary</ToggleButton>
   <ToggleButton variant="outline" disabled>Disabled</ToggleButton>
 </ComponentPreview>
 
 ```tsx
-<ToggleButton variant="outline" defaultSelected>Outline</ToggleButton>
-<ToggleButton variant="subtle" defaultSelected>Subtle</ToggleButton>
-<ToggleButton variant="ghost" defaultSelected>Ghost</ToggleButton>
-<ToggleButton variant="solid" color="primary" defaultSelected>Solid Primary</ToggleButton>
-<ToggleButton variant="outline" color="primary" defaultSelected>Outline Primary</ToggleButton>
+<ToggleButton variant="outline" defaultPressed>Outline</ToggleButton>
+<ToggleButton variant="subtle" defaultPressed>Subtle</ToggleButton>
+<ToggleButton variant="ghost" defaultPressed>Ghost</ToggleButton>
+<ToggleButton variant="solid" color="primary" defaultPressed>Solid Primary</ToggleButton>
+<ToggleButton variant="outline" color="primary" defaultPressed>Outline Primary</ToggleButton>
 <ToggleButton variant="outline" disabled>Disabled</ToggleButton>
 ```
 
@@ -55,7 +55,7 @@ import { ToggleButton } from '@pact-design/react'
       aria-label="View mode"
       selectionMode="single"
       disallowEmptySelection
-      defaultSelectedKeys={['grid']}
+      defaultValue={['grid']}
     >
       <ToggleButton id="list" size="sm" variant="solid" color="primary">List</ToggleButton>
       <ToggleButton id="grid" size="sm" variant="solid" color="primary">Grid</ToggleButton>
@@ -65,7 +65,7 @@ import { ToggleButton } from '@pact-design/react'
     <ToggleButtonGroup
       aria-label="Text formatting"
       selectionMode="multiple"
-      defaultSelectedKeys={['bold']}
+      defaultValue={['bold']}
     >
       <ToggleButton id="bold" size="sm">Bold</ToggleButton>
       <ToggleButton id="italic" size="sm">Italic</ToggleButton>
@@ -81,7 +81,7 @@ import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
   aria-label="View mode"
   selectionMode="single"
   disallowEmptySelection
-  defaultSelectedKeys={['grid']}
+  defaultValue={['grid']}
 >
   <ToggleButton id="list" size="sm" variant="solid" color="primary">List</ToggleButton>
   <ToggleButton id="grid" size="sm" variant="solid" color="primary">Grid</ToggleButton>
@@ -91,7 +91,7 @@ import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
 <ToggleButtonGroup
   aria-label="Text formatting"
   selectionMode="multiple"
-  defaultSelectedKeys={['bold']}
+  defaultValue={['bold']}
 >
   <ToggleButton id="bold" size="sm">Bold</ToggleButton>
   <ToggleButton id="italic" size="sm">Italic</ToggleButton>
@@ -104,17 +104,17 @@ import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
 設定 `icon` 屬性可建立等寬高的工具列圖示切換按鈕，內嵌圖示會依 `size` 自動縮放；搭配 `TooltipTrigger` 使用即可提供明確的功能提示。
 
 <ComponentPreview>
-  <ToggleButton variant="ghost" size="sm" icon defaultSelected aria-label="書籤">
+  <ToggleButton variant="ghost" size="sm" icon defaultPressed aria-label="Bookmark">
     <RiBookmarkLine />
   </ToggleButton>
-  <ToggleButton variant="subtle" size="sm" icon aria-label="檢視原始碼">
+  <ToggleButton variant="subtle" size="sm" icon aria-label="View Source">
     <RiCodeSSlashLine />
   </ToggleButton>
-  <ToggleButtonGroup aria-label="Layout" selectionMode="single" defaultSelectedKeys={['grid']}>
-    <ToggleButton id="list" size="sm" icon aria-label="清單檢視">
+  <ToggleButtonGroup aria-label="Layout" selectionMode="single" defaultValue={['grid']}>
+    <ToggleButton id="list" size="sm" icon aria-label="List View">
       <RiListCheck />
     </ToggleButton>
-    <ToggleButton id="grid" size="sm" icon aria-label="格狀檢視">
+    <ToggleButton id="grid" size="sm" icon aria-label="Grid View">
       <RiLayoutGridLine />
     </ToggleButton>
   </ToggleButtonGroup>
@@ -124,19 +124,19 @@ import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
 import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
 import { RiBookmarkLine, RiCodeSSlashLine, RiLayoutGridLine, RiListCheck } from '@remixicon/react'
 
-<ToggleButton variant="ghost" size="sm" icon defaultSelected aria-label="書籤">
+<ToggleButton variant="ghost" size="sm" icon defaultPressed aria-label="Bookmark">
   <RiBookmarkLine />
 </ToggleButton>
 
-<ToggleButton variant="subtle" size="sm" icon aria-label="檢視原始碼">
+<ToggleButton variant="subtle" size="sm" icon aria-label="View Source">
   <RiCodeSSlashLine />
 </ToggleButton>
 
-<ToggleButtonGroup aria-label="Layout" selectionMode="single" defaultSelectedKeys={['grid']}>
-  <ToggleButton id="list" size="sm" icon aria-label="清單檢視">
+<ToggleButtonGroup aria-label="Layout" selectionMode="single" defaultValue={['grid']}>
+  <ToggleButton id="list" size="sm" icon aria-label="List View">
     <RiListCheck />
   </ToggleButton>
-  <ToggleButton id="grid" size="sm" icon aria-label="格狀檢視">
+  <ToggleButton id="grid" size="sm" icon aria-label="Grid View">
     <RiLayoutGridLine />
   </ToggleButton>
 </ToggleButtonGroup>
@@ -148,16 +148,16 @@ import { RiBookmarkLine, RiCodeSSlashLine, RiLayoutGridLine, RiListCheck } from 
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `variant` | `'outline' \| 'subtle' \| 'ghost' \| 'solid'` | `'outline'` | 切換按鈕在未選取與選取狀態下的視覺樣式。 |
-| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 選取狀態時啟用的語意色彩角色。 |
+| `variant` | `'outline' \| 'subtle' \| 'ghost' \| 'solid'` | `'outline'` | 切換按鈕在未按下與按下狀態下的視覺樣式。 |
+| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 按下狀態時啟用的語意色彩角色。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 控制項高度與內距大小。 |
 | `radius` | `'none' \| '2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `—` | 自訂邊框圓角，置於群組內時由群組自動銜接。 |
 | `icon` | `boolean` | `false` | 設為 `true` 時將水平內距歸零並固定為等寬高正方形純圖示切換按鈕。 |
-| `isSelected` | `boolean` | `—` | 受控模式下的選取狀態。 |
-| `defaultSelected` | `boolean` | `false` | 非受控模式下的預設選取狀態。 |
-| `onChange` | `(isSelected: boolean) => void` | `—` | 選取狀態改變時觸發的回呼函式。 |
-| `isDisabled` / `disabled` | `boolean` | `false` | 是否停用按鈕互動。 |
-| `id` | `Key` | `—` | 位於 `ToggleButtonGroup` 中時的項目識別鍵。 |
+| `pressed` | `boolean` | `—` | 受控模式下的按下切換狀態。 |
+| `defaultPressed` | `boolean` | `false` | 非受控模式下的預設按下狀態。 |
+| `onPressedChange` | `(pressed: boolean) => void` | `—` | 切換狀態改變時觸發的回呼函式。 |
+| `disabled` | `boolean` | `false` | 是否停用按鈕互動。 |
+| `id` | `string` | `—` | 位於 `ToggleButtonGroup` 中時的項目識別鍵。 |
 
 ### ToggleButtonGroup
 
@@ -165,7 +165,7 @@ import { RiBookmarkLine, RiCodeSSlashLine, RiLayoutGridLine, RiListCheck } from 
 | :--- | :--- | :--- | :--- |
 | `selectionMode` | `'single' \| 'multiple'` | `'single'` | 設定群組為單選或複選模式。 |
 | `disallowEmptySelection` | `boolean` | `false` | 防止取消最後一個選取項目，確保恆有一項處於啟用狀態。 |
-| `selectedKeys` / `defaultSelectedKeys` | `Iterable<Key>` | `—` | 受控或預設的已選取項目鍵值集合。 |
-| `onSelectionChange` | `(keys: Set<Key>) => void` | `—` | 選取項目變更時觸發的回呼函式。 |
+| `value` / `defaultValue` | `string[]` | `[]` | 受控或預設的已選取項目識別鍵陣列。 |
+| `onValueChange` | `(value: string[]) => void` | `—` | 選取項目變更時觸發的回呼函式。 |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 群組內按鈕的排列方向。 |
-| `isDisabled` | `boolean` | `false` | 一次停用群組內所有切換按鈕。 |
+| `disabled` | `boolean` | `false` | 一次停用群組內所有切換按鈕。 |

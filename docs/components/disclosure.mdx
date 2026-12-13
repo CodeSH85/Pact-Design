@@ -7,7 +7,7 @@ description: "可展開與收合的內容區塊，協助隱藏次要細節或進
 import { RiAddLine, RiFolderLine, RiSubtractLine } from '@remixicon/react'
 
 <ComponentPreview align="stretch">
-  <Disclosure id="advanced" title="Advanced Options" defaultExpanded>
+  <Disclosure id="advanced" title="Advanced Options" defaultOpen>
     Expandable panel content hidden when collapsed to keep layouts clean.
   </Disclosure>
 </ComponentPreview>
@@ -15,7 +15,7 @@ import { RiAddLine, RiFolderLine, RiSubtractLine } from '@remixicon/react'
 ```tsx
 import { Disclosure } from '@pact-design/react'
 
-<Disclosure id="advanced" title="Advanced Options" defaultExpanded>
+<Disclosure id="advanced" title="Advanced Options" defaultOpen>
   Expandable panel content hidden when collapsed to keep layouts clean.
 </Disclosure>
 ```
@@ -23,7 +23,7 @@ import { Disclosure } from '@pact-design/react'
 ## 何時使用
 
 - 適合收納補充說明、常見問題解答、進階表單設定或側邊導覽分組，讓使用者在需要時再展開檢視。
-- 提供兩種外觀樣式：`bordered` 適合獨立呈現於內容區的卡片區塊；`ghost` 則去除外框改以底線區隔，非常適合側邊欄或高密度屬性面板。
+- 提供外框卡片與輕量底線兩種外觀樣式，前者適合獨立呈現於內容區，後者適合側邊欄或高密度屬性面板。
 - 若有多組折疊面板需要成群排列並協調展開行為，建議搭配 **DisclosureGroup 折疊面板群組**。
 
 ## 視覺樣式
@@ -32,7 +32,7 @@ import { Disclosure } from '@pact-design/react'
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
-    <Disclosure variant="bordered" title="Bordered" defaultExpanded>
+    <Disclosure variant="bordered" title="Bordered" defaultOpen>
       Standalone card container with full border and subtle corner radius.
     </Disclosure>
     <Disclosure variant="ghost" title="Ghost">
@@ -42,7 +42,7 @@ import { Disclosure } from '@pact-design/react'
 </ComponentPreview>
 
 ```tsx
-<Disclosure variant="bordered" title="Bordered" defaultExpanded>
+<Disclosure variant="bordered" title="Bordered" defaultOpen>
   Standalone card container with full border and subtle corner radius.
 </Disclosure>
 <Disclosure variant="ghost" title="Ghost">
@@ -61,16 +61,16 @@ import { Disclosure } from '@pact-design/react'
       title="Start Icon with Aligned Indent"
       iconPosition="start"
       panelIndent
-      defaultExpanded
+      defaultOpen
     >
       Panel content aligns directly beneath the header title text for clean hierarchy.
     </Disclosure>
     <Disclosure
       variant="bordered"
-      title="Explicit Indent Scale (lg)"
+      title="Indent LG"
       iconPosition="start"
       panelIndent="lg"
-      defaultExpanded
+      defaultOpen
     >
       Use sm, md, or lg when nested sections need deeper visual indentation.
     </Disclosure>
@@ -90,16 +90,16 @@ import { Disclosure } from '@pact-design/react'
   title="Start Icon with Aligned Indent"
   iconPosition="start"
   panelIndent
-  defaultExpanded
+  defaultOpen
 >
   Panel content aligns directly beneath the header title text for clean hierarchy.
 </Disclosure>
 <Disclosure
   variant="bordered"
-  title="Explicit Indent Scale (lg)"
+  title="Indent LG"
   iconPosition="start"
   panelIndent="lg"
-  defaultExpanded
+  defaultOpen
 >
   Use sm, md, or lg when nested sections need deeper visual indentation.
 </Disclosure>
@@ -114,26 +114,26 @@ import { Disclosure } from '@pact-design/react'
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
-    <Disclosure size="sm" title="Compact Density (sm)">
+    <Disclosure size="sm" title="Size SM">
       Compact trigger height suited for inspector sidebars and dense panels.
     </Disclosure>
-    <Disclosure size="md" title="Default Density (md)">
+    <Disclosure size="md" title="Size MD">
       Standard trigger height matching form controls and toolbars.
     </Disclosure>
-    <Disclosure size="lg" title="Spacious Density (lg)">
+    <Disclosure size="lg" title="Size LG">
       Roomier trigger height for prominent documentation or settings sections.
     </Disclosure>
   </div>
 </ComponentPreview>
 
 ```tsx
-<Disclosure size="sm" title="Compact Density (sm)">
+<Disclosure size="sm" title="Size SM">
   Compact trigger height suited for inspector sidebars and dense panels.
 </Disclosure>
-<Disclosure size="md" title="Default Density (md)">
+<Disclosure size="md" title="Size MD">
   Standard trigger height matching form controls and toolbars.
 </Disclosure>
-<Disclosure size="lg" title="Spacious Density (lg)">
+<Disclosure size="lg" title="Size LG">
   Roomier trigger height for prominent documentation or settings sections.
 </Disclosure>
 ```
@@ -144,7 +144,7 @@ import { Disclosure } from '@pact-design/react'
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
-    <Disclosure panelIndent defaultExpanded>
+    <Disclosure panelIndent defaultOpen>
       <DisclosureHeader>
         <DisclosureIcon rotate={false}>
           <RiFolderLine />
@@ -160,7 +160,7 @@ import { Disclosure } from '@pact-design/react'
     <Disclosure panelIndent>
       <DisclosureHeader>
         <DisclosureIcon>
-          {({ isExpanded }) => (isExpanded ? <RiSubtractLine /> : <RiAddLine />)}
+          {({ open }) => (open ? <RiSubtractLine /> : <RiAddLine />)}
         </DisclosureIcon>
         State-Aware Icon Slot
       </DisclosureHeader>
@@ -180,7 +180,7 @@ import {
   DisclosurePanel
 } from '@pact-design/react'
 
-<Disclosure panelIndent defaultExpanded>
+<Disclosure panelIndent defaultOpen>
   <DisclosureHeader>
     <DisclosureIcon rotate={false}>
       <RiFolderLine />
@@ -196,7 +196,7 @@ import {
 <Disclosure panelIndent>
   <DisclosureHeader>
     <DisclosureIcon>
-      {({ isExpanded }) => (isExpanded ? <RiSubtractLine /> : <RiAddLine />)}
+      {({ open }) => (open ? <RiSubtractLine /> : <RiAddLine />)}
     </DisclosureIcon>
     State-Aware Icon Slot
   </DisclosureHeader>
@@ -212,6 +212,7 @@ import {
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
+| `id` | `string` | `—` | 折疊面板的識別碼，置於 `DisclosureGroup` 內時用於對應展開項目。 |
 | `title` | `ReactNode` | `—` | 傳入標題時會自動渲染標頭並將子內容包入 `DisclosurePanel`。 |
 | `variant` | `'bordered' \| 'ghost'` | `'bordered'` | 外觀樣式，位於 `DisclosureGroup` 內時會自動繼承群組風格。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 標頭高度、字級與圖示的密度比例。 |
@@ -219,15 +220,15 @@ import {
 | `panelIndent` | `boolean \| 'sm' \| 'md' \| 'lg'` | `false` | 控制內容面板起始端縮排；設為 `true` 時會自動對齊起始圖示後的標題文字。 |
 | `hideIcon` | `boolean` | `false` | 隱藏預設展開箭頭圖示。 |
 | `icons` | `{ chevron?: IconSlot }` | `—` | 使用 `title` 簡寫模式時自訂展開箭頭圖示元件或元素。 |
-| `isExpanded` / `defaultExpanded` | `boolean` | `false` | 受控或預設的展開狀態。 |
-| `onExpandedChange` | `(isExpanded: boolean) => void` | `—` | 展開或收合狀態改變時觸發的回呼函式。 |
-| `isDisabled` | `boolean` | `false` | 是否停用展開與收合操作。 |
+| `open` / `defaultOpen` | `boolean` | `false` | 受控或預設的展開狀態。 |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 展開或收合狀態改變時觸發的回呼函式。 |
+| `disabled` | `boolean` | `false` | 是否停用展開與收合操作。 |
 | `headerProps` | `Omit<DisclosureHeaderProps, 'title' \| 'children'>` | `—` | 使用 `title` 簡寫時傳遞至內層 `DisclosureHeader` 的額外屬性。 |
 | `panelProps` | `DisclosurePanelProps` | `—` | 使用 `title` 簡寫時傳遞至內層 `DisclosurePanel` 的額外屬性。 |
 | `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |
 
 ### 子元件
 
-- **`DisclosureHeader`**：觸發折疊面板的標頭按鈕容器，支援直接放入 `DisclosureIcon` 插槽自訂圖示區域，亦支援 `iconPosition`、`hideIcon`、`size` 與 `icons` 覆寫。
-- **`DisclosureIcon`**：用於 `DisclosureHeader` 內的圖示插槽元件；省略子元素時渲染預設旋轉箭頭，支援 `rotate` 控制展開旋轉，並可傳入 `({ isExpanded }) => ReactNode` 依展開狀態切換圖示。
+- **`DisclosureHeader`**：觸發折疊面板的標頭按鈕容器，支援 `level` 設定標題層級，可直接放入 `DisclosureIcon` 插槽自訂圖示區域，亦支援 `iconPosition`、`hideIcon`、`size` 與 `icons` 覆寫。
+- **`DisclosureIcon`**：用於 `DisclosureHeader` 內的圖示插槽元件；省略子元素時渲染預設旋轉箭頭，支援 `rotate` 控制展開旋轉，並可傳入 `({ open }) => ReactNode` 依展開狀態切換圖示。
 - **`DisclosurePanel`**：可收合的內容面板區域，支援透過 `indent` 單獨覆寫縮排設定。

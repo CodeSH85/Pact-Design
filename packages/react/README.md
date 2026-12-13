@@ -9,7 +9,7 @@
 <h1 align="center">@pact-design/react</h1>
 
 <p align="center">
-  <strong>35 dense, compact, and accessible React UI components and responsive breakpoint hooks built on React Aria and Pact Design tokens.</strong>
+  <strong>36 dense, compact, and accessible React UI components and responsive breakpoint hooks powered by @pact-design/core and Pact Design tokens.</strong>
 </p>
 
 <p align="center">
@@ -20,22 +20,24 @@
   <a href="../tokens/README.md">@pact-design/tokens</a>
   &nbsp;·&nbsp;
   <a href="../styles/README.md">@pact-design/styles</a>
+  &nbsp;·&nbsp;
+  <a href="../core/README.md">@pact-design/core</a>
 </p>
 
 ---
 
 ## Overview
 
-`@pact-design/react` provides foundational, high-density React components styled with [Pact Design](https://github.com/CodeSH85/Pact-UI) tokens and [`@pact-design/styles`](../styles/README.md). Interactive components are backed by [React Aria Components](https://react-spectrum.adobe.com/react-aria/index.html) for WAI-ARIA compliance, keyboard navigation, and screen reader ergonomics—paired with compact, domain-neutral visual styling and unified `variant`, `color`, and `emphasis` props.
+`@pact-design/react` provides foundational, high-density React components styled with [Pact Design](https://github.com/CodeSH85/Pact-UI) tokens and [`@pact-design/styles`](../styles/README.md). Interactive behavior, keyboard navigation, focus management, and WAI-ARIA prop-getters are powered by [`@pact-design/core`](../core/README.md)—paired with compact, domain-neutral visual styling and unified `variant`, `color`, and `emphasis` props.
 
-All **35 components** are styled with pre-compiled static CSS and require **no** UnoCSS or Tailwind CSS setup, with zero runtime dependency on `@pact-design/tokens` or third-party icon libraries.
+All **36 components** are styled with pre-compiled static CSS and require **no** UnoCSS or Tailwind CSS setup, with zero runtime dependency on `react-aria-components`, `@pact-design/tokens`, or third-party icon libraries.
 
 ---
 
 ## Installation
 
 ```bash
-pnpm add @pact-design/react @pact-design/styles react-aria-components
+pnpm add @pact-design/react @pact-design/styles
 ```
 
 Import the compiled Pact Design stylesheet once in your application entrypoint:
@@ -55,7 +57,7 @@ import '@pact-design/react/styles.css'
 | :--- | :--- | :--- |
 | `@pact-design/react` | `./dist/index.js` | Barrel export of all components, hooks, icon utilities, and prop helpers |
 | `@pact-design/react/styles.css` | `./dist/styles.css` | Compiled Pact Design CSS bundle |
-| `@pact-design/react/components` | `./dist/components/index.js` | All 35 UI component modules |
+| `@pact-design/react/components` | `./dist/components/index.js` | All 36 UI component modules |
 | `@pact-design/react/hooks` | `./dist/hooks/index.js` | Responsive hooks (`useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`) and breakpoint helpers |
 | `@pact-design/react/utils` | `./dist/utils/index.js` | Shared prop types (`PactColor`, `PactVariant`, `ControlSize`) and normalization helpers |
 | `@pact-design/react/<Component>` | `./dist/components/<Component>/index.js` | Direct per-component subpath imports (e.g., `@pact-design/react/Button`, `@pact-design/react/Table`) |
@@ -74,7 +76,7 @@ import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 
 ---
 
-## Components (35)
+## Components (36)
 
 ### Actions & Selection
 - **`Button`**: Push button and link button supporting `variant` (`solid`, `subtle`, `outline`, `ghost`, `link`), `color` (`neutral` default, `primary`, `secondary`, `info`, `success`, `warning`, `danger`), control heights (`xs`–`xl`), radii, and `icon` mode.
@@ -87,8 +89,9 @@ import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 ### Feedback & Status
 - **`Alert`**: Contextual inline banner (`Alert`, `AlertHeader`, `AlertTitle`, `AlertDescription`, `AlertActions`) supporting `color` (`info`, `success`, `warning`, `danger`), `variant` (`subtle`, `solid`, `outline`), custom icon slots, action slot, and dismissible state.
 - **`Badge`**: Anchored counter/status badge overlaid on a target element with `color` (`neutral` default + semantic colors), `variant` (`solid`, `subtle`, `outline`), `size` (`xs`–`md`), logical/physical placement, `overlap`, and `offset`.
-- **`Toast` & `ToastRegion`**: Floating notification queue (`toast`, `Toast`, `ToastRegion`) backed by React Aria toast primitives with `color` (`neutral`, `info`, `success`, `warning`, `danger`), `variant` (`subtle`, `solid`, `outline`), and 6 viewport placements.
-- **`Tooltip` & `TooltipTrigger`**: Accessible hover/focus hint overlay with configurable delay, offset, and optional arrow.
+- **`Chip`**: Compact solid-fill inline status and removable filter chip (`color`, `size`, `radius`, leading `dot`/`icon`, `closable`, `onClose`, `disabled`).
+- **`Toast` & `ToastRegion`**: Floating notification queue (`toast`, `toastQueue`, `ToastQueue`, `Toast`, `ToastRegion`) powered by `@pact-design/core/toast` with `color` (`neutral`, `info`, `success`, `warning`, `danger`), `variant` (`subtle`, `solid`, `outline`), hover/focus pause, and 6 viewport placements.
+- **`Tooltip` & `TooltipTrigger`**: Accessible hover/focus hint overlay positioned via `@zag-js/popper` with warm-up delay group, offset, and optional arrow.
 
 ### Navigation & Layout
 - **`Breadcrumbs`**: Hierarchical navigation trail with automatic separator chevron and active item styling.
@@ -105,22 +108,22 @@ import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 - **`Sheet`**: Edge drawer/sheet overlay (`left`, `right`, `top`, `bottom`, `center`) with backdrop, header, scrollable body, and footer.
 
 ### Data Entry & Forms
-- **`Autocomplete`**: Searchable collection input powered by React Aria `useFilter` and `SearchField`.
-- **`Calendar`**: Standalone interactive calendar grid (`Calendar`, `CalendarGrid`, `CalendarCell`, `CalendarHeading`) powered by `@internationalized/date`.
-- **`ComboBox`**: Filterable combobox dropdown with listbox, keyboard navigation, and selection indicators.
-- **`DateField`**: Segmented date input with tabular numerals (`tabular-nums`) powered by `@internationalized/date`.
+- **`Autocomplete`**: Searchable collection input powered by `@pact-design/core` `createStringFilter` (`useFilter`) and virtual-focus `SearchField` + `ListBox`.
+- **`Calendar`**: Standalone interactive calendar grid (`Calendar`, `CalendarGrid`, `CalendarCell`, `CalendarHeading`) powered by `@pact-design/core/calendar` and `@internationalized/date`.
+- **`ComboBox`**: Filterable single- and multi-select combobox dropdown with virtual-focus listbox, keyboard navigation, tags, and clearable support.
+- **`DateField`**: Segmented date input with locale-ordered spinbutton segments and tabular numerals (`tabular-nums`) powered by `@pact-design/core/date-field`.
 - **`DatePicker`**: Combines `DateField` with an interactive `Calendar` popover for date selection.
 - **`Field` Primitives**: Shared form primitives (`Label`, `FieldDescription`, `FieldError`, `FieldGroup`, `Input`, `FieldButton`).
-- **`FileTrigger`**: Native file upload activator wrapping any pressable trigger element.
-- **`Form`**: Form container with `FormSection` and `FormActions` layout helpers.
-- **`ListBox`**: Standalone selectable list primitive (`ListBox`, `ListBoxItem`, `ListBoxSection`, `ListBoxHeader`, `ListBoxSeparator`) with `plain` and `bordered` surfaces.
-- **`SearchField`**: Standalone search input with leading search icon and clear button.
-- **`Select`**: Collapsible select picker (`Select`, `SelectItem`, `SelectSection`) with check indicators and trigger variants.
+- **`FileTrigger`**: Native file upload activator wrapping any clickable trigger element (`accept`, `multiple`, `onFilesChange`).
+- **`Form`**: Form container with `FormSection`, `FormActions`, and server `validationErrors` propagation.
+- **`ListBox`**: Standalone selectable list primitive (`ListBox`, `ListBoxItem`, `ListBoxSection`, `ListBoxHeader`, `ListBoxSeparator`) with `plain` and `bordered` surfaces and optional `<Virtualizer>` windowing.
+- **`SearchField`**: Standalone search input with leading search icon, `Escape` clear, and `Enter` submit.
+- **`Select`**: Collapsible single- and multi-select picker (`Select`, `SelectItem`, `SelectSection`) positioned via `@zag-js/popper` with check indicators and clearable support.
 - **`TextField`**: Single-line text input with prefix/suffix slots, clearable support, label, description, and validation error messaging.
 
 ### Data Display & Virtualization
-- **`Table`**: Dense data table (`Table`, `ResizableTableContainer`, `TableHeader`, `Column`, `ColumnResizer`, `TableBody`, `Row`, `Cell`, `TableFooter`, `TableLoadMoreItem`) with sorting, row selection, column resizing, `sm`/`md`/`lg` densities, and built-in virtualization support.
-- **`Virtualizer`**: Windowed collection renderer wrapping React Aria `Virtualizer` with `list`, `table`, `grid`, and `waterfall` layout presets.
+- **`Table`**: Dense data table (`Table`, `ResizableTableContainer`, `TableHeader`, `TableColumn`, `TableColumnResizer`, `TableBody`, `TableRow`, `TableCell`, `TableFooter`, `TableLoadMoreItem`) backed by `@tanstack/table-core` and `@tanstack/virtual-core` with sorting, row selection, column resizing, `sm`/`md`/`lg` densities, and built-in virtualization support.
+- **`Virtualizer`**: Windowed collection renderer backed by `@tanstack/virtual-core` with `list`, `table`, `grid`, and `waterfall` layout presets.
 
 ---
 
@@ -140,14 +143,15 @@ Breakpoint and container dimensions are derived from `@pact-design/tokens` (`glo
 ```txt
 packages/react/
 ├── src/
-│   ├── components/          # 35 React Aria component directories + barrel index.ts
+│   ├── components/          # 36 core-powered React component directories + barrel index.ts
 │   ├── hooks/               # useMediaQuery, useBreakpoint, useCurrentBreakpoint & breakpoints
 │   ├── icons/               # Built-in SVG icon defaults & renderIcon slot helper
 │   ├── utils/               # Shared PactColor, PactVariant, ControlSize & prop resolvers
-│   ├── internal/            # Internal className & data-* attribute helpers
+│   ├── internal/            # Internal Dialog, FieldChrome, store adapter & collection helpers
 │   └── index.ts             # Package root entrypoint
+├── e2e/                     # Playwright + axe-core real-browser accessibility tests
 ├── scripts/
-│   └── build.ts             # TypeScript + Rolldown build (inlines breakpoints & icons)
+│   └── build.ts             # TypeScript + Rolldown build (bundles default SVG icons & styles.css)
 ├── test/
 │   ├── components.test.js   # SSR & component rendering tests
 │   ├── hooks.test.js        # Breakpoint & media-query hook tests
@@ -165,6 +169,9 @@ pnpm --filter @pact-design/react build
 
 # Run SSR, hook & package-integrity tests
 pnpm --filter @pact-design/react test
+
+# Run Playwright + axe-core E2E browser tests
+pnpm --filter @pact-design/react test:e2e
 
 # Typecheck
 pnpm --filter @pact-design/react typecheck

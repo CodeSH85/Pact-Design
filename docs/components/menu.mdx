@@ -60,7 +60,7 @@ import { Menu } from '@pact-design/react'
 
 <ComponentPreview>
   <Menu trigger={<Button color="primary">Custom Trigger</Button>}>
-    <MenuPopover placement="bottom end">
+    <MenuPopover placement="bottom-end">
       <MenuList>
         <MenuSection>
           <MenuHeader>Density</MenuHeader>
@@ -87,7 +87,7 @@ import {
 } from '@pact-design/react'
 
 <Menu trigger={<Button color="primary">Custom Trigger</Button>}>
-  <MenuPopover placement="bottom end">
+  <MenuPopover placement="bottom-end">
     <MenuList>
       <MenuSection>
         <MenuHeader>Density</MenuHeader>
@@ -103,21 +103,21 @@ import {
 
 ## 圖示與單選勾選狀態
 
-透過 `MenuItem` 的 `icon` 屬性加入前置圖示，並在 `MenuList` 設定 `selectionMode="single"` 與 `selectedKeys`，即可自動於已選取項目右側顯示勾選圖示。
+透過 `MenuItem` 的 `icon` 屬性加入前置圖示，並在 `MenuList` 設定 `selectionMode="single"` 與 `defaultValue` 或 `value`，即可自動於已選取項目右側顯示勾選圖示。
 
 <ComponentPreview>
   <Menu
     trigger={(
-      <Button variant="subtle" color="neutral" size="sm" icon aria-label="切換主題">
+      <Button variant="subtle" color="neutral" size="sm" icon aria-label="Theme">
         <RiSunLine />
       </Button>
     )}
   >
-    <MenuPopover placement="bottom end">
-      <MenuList aria-label="主題模式" selectionMode="single" defaultSelectedKeys={['system']}>
-        <MenuItem id="light" icon={<RiSunLine />}>淺色 Light</MenuItem>
-        <MenuItem id="dark" icon={<RiMoonLine />}>深色 Dark</MenuItem>
-        <MenuItem id="system" icon={<RiComputerLine />}>跟隨系統 System</MenuItem>
+    <MenuPopover placement="bottom-end">
+      <MenuList aria-label="Theme mode" selectionMode="single" defaultValue={['system']}>
+        <MenuItem id="light" icon={<RiSunLine />}>Light</MenuItem>
+        <MenuItem id="dark" icon={<RiMoonLine />}>Dark</MenuItem>
+        <MenuItem id="system" icon={<RiComputerLine />}>System</MenuItem>
       </MenuList>
     </MenuPopover>
   </Menu>
@@ -129,16 +129,16 @@ import { RiComputerLine, RiMoonLine, RiSunLine } from '@remixicon/react'
 
 <Menu
   trigger={(
-    <Button variant="subtle" color="neutral" size="sm" icon aria-label="切換主題">
+    <Button variant="subtle" color="neutral" size="sm" icon aria-label="Theme">
       <RiSunLine />
     </Button>
   )}
 >
-  <MenuPopover placement="bottom end">
-    <MenuList aria-label="主題模式" selectionMode="single" defaultSelectedKeys={['system']}>
-      <MenuItem id="light" icon={<RiSunLine />}>淺色 Light</MenuItem>
-      <MenuItem id="dark" icon={<RiMoonLine />}>深色 Dark</MenuItem>
-      <MenuItem id="system" icon={<RiComputerLine />}>跟隨系統 System</MenuItem>
+  <MenuPopover placement="bottom-end">
+    <MenuList aria-label="Theme mode" selectionMode="single" defaultValue={['system']}>
+      <MenuItem id="light" icon={<RiSunLine />}>Light</MenuItem>
+      <MenuItem id="dark" icon={<RiMoonLine />}>Dark</MenuItem>
+      <MenuItem id="system" icon={<RiComputerLine />}>System</MenuItem>
     </MenuList>
   </MenuPopover>
 </Menu>
@@ -153,17 +153,39 @@ import { RiComputerLine, RiMoonLine, RiSunLine } from '@remixicon/react'
 | `items` | `MenuItemData[]` | `—` | 聲明式選單資料陣列，支援一般項目、分組與分隔線。 |
 | `trigger` | `ReactNode` | 內建次要按鈕 | 取代預設按鈕的自訂觸發元件。 |
 | `triggerLabel` | `string` | `'Actions'` | 未傳入 `trigger` 與子元件時，內建按鈕顯示的文字。 |
-| `placement` | `PopoverProps['placement']` | `'bottom start'` | 選單相對於觸發按鈕的展開對齊方向。 |
+| `icons` | `{ chevron?: IconSlot; check?: IconSlot }` | `—` | 自訂內建觸發按鈕箭頭與項目勾選圖示。 |
+| `placement` | `PopoverContentProps['placement']` | `'bottom-start'` | 選單相對於觸發按鈕的展開對齊方向。 |
 | `offset` | `number` | `6` | 選單與觸發按鈕之間的像素間距。 |
-| `triggerType` | `'press' \| 'longPress'` | `'press'` | 開啟選單的互動觸發方式。 |
+| `open` / `defaultOpen` | `boolean` | `false` | 受控或預設的選單展開狀態。 |
+| `onOpenChange` | `(open: boolean) => void` | `—` | 選單展開或關閉時觸發的回呼函式。 |
+| `disabled` | `boolean` | `false` | 是否停用內建觸發按鈕。 |
+| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'none'` | 使用 `items` 模式時設定是否啟用單選或複選。 |
+| `value` / `defaultValue` | `string[]` | `[]` | 使用 `items` 模式時受控或預設已選取的項目識別碼陣列。 |
+| `onValueChange` | `(value: string[]) => void` | `—` | 使用 `items` 模式時選取狀態改變觸發的回呼函式。 |
+| `disallowEmptySelection` | `boolean` | `false` | 使用 `items` 模式時是否禁止取消最後一個已選項目。 |
+| `onAction` | `(id: string) => void` | `—` | 使用 `items` 模式時點選任一項目觸發的回呼函式。 |
+
+### MenuList
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `selectionMode` | `'none' \| 'single' \| 'multiple'` | `'none'` | 設定選單項目是否支援單選或複選勾選狀態。 |
+| `value` / `defaultValue` | `string[]` | `[]` | 受控或預設已選取的項目識別碼陣列。 |
+| `onValueChange` | `(value: string[]) => void` | `—` | 選取狀態改變時觸發的回呼函式。 |
+| `disallowEmptySelection` | `boolean` | `false` | 是否禁止取消最後一個已選項目。 |
+| `onAction` | `(id: string) => void` | `—` | 點選任一項目時觸發的回呼函式。 |
+| `className` | `string` | `—` | 額外套用於選單容器的自訂樣式類別。 |
 
 ### MenuItem
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `id` | `Key` | `—` | 項目識別鍵，搭配 `MenuList` 的 `selectionMode` 與 `selectedKeys` 使用。 |
-| `icon` | `ReactNode` | `—` | 顯示於項目文字左側的前置圖示（自動縮放至 `16px`）。 |
+| `id` | `string` | `—` | 項目識別碼，搭配 `MenuList` 的 `selectionMode` 與 `value` 使用。 |
+| `textValue` | `string` | `—` | 供鍵盤字首搜尋比對使用的純文字值。 |
+| `icon` | `IconSlot` | `—` | 顯示於項目文字左側的前置圖示。 |
+| `icons` | `{ chevron?: IconSlot; check?: IconSlot }` | `—` | 自訂項目勾選圖示。 |
 | `color` | `'neutral' \| 'danger'` | `'neutral'` | 設為 `danger` 時以危險語意色提示高風險操作。 |
 | `shortcut` | `string` | `—` | 顯示於項目右側的鍵盤快捷鍵提示。 |
-| `isDisabled` | `boolean` | `false` | 是否停用該選單項目。 |
+| `disabled` | `boolean` | `false` | 是否停用該選單項目。 |
 | `onAction` | `() => void` | `—` | 使用者點選該項目時觸發的回呼函式。 |
+| `className` | `string` | `—` | 額外套用於項目容器的自訂樣式類別。 |

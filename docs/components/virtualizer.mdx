@@ -35,8 +35,8 @@ const items = Array.from({ length: 1000 }, (_, index) => ({
 
 - 當清單、選項選單或資料表需要同時瀏覽數百筆至數萬筆項目，且希望維持穩定捲動幀率與低記憶體佔用時使用。
 - 虛擬捲動僅將可視視窗與緩衝區域內的項目掛載至畫面，同時保留完整的鍵盤方向鍵導覽、字首定位與選取狀態。
-- `ListBox` 與 `Table` 置於 `Virtualizer` 內時會自動切換為可捲動的虛擬化版面並套用預設視窗高度；若有自訂視窗高度需求，直接覆寫高度即可。
-- 若僅需為資料表開啟虛擬捲動，可直接使用 **Table 資料表** 內建的 `virtual` 屬性；若希望將大量資料切分頁次呈現，請改用 **Pagination 分頁**。
+- 選項清單與資料表置於虛擬捲動容器內時，會自動切換為可捲動的虛擬化版面並套用預設視窗高度，亦可依版面需求覆寫高度。
+- 若僅需為資料表開啟虛擬捲動，可直接使用 **Table 資料表** 內建的虛擬捲動功能；若希望將大量資料切分頁次呈現，請改用 **Pagination 分頁**。
 
 ## 搭配資料表使用
 
@@ -84,7 +84,7 @@ import {
 
 ## 版面預設與動態高度
 
-`layout` 支援 `'list'`、`'table'`、`'grid'` 與 `'waterfall'` 四種字串預設，也能直接傳入自訂排版類別。若每筆項目高度不固定，可改傳 `estimatedRowHeight` 並開啟 `shouldObserveItemSize` 讓容器自動量測並調整高度。
+`layout` 支援 `'list'`、`'table'`、`'grid'` 與 `'waterfall'` 四種字串預設。若每筆項目高度不固定，可改傳 `estimatedRowHeight` 並開啟 `shouldObserveItemSize` 讓容器自動量測並調整高度。
 
 ```tsx
 import { ListBox, ListBoxItem, Virtualizer } from '@pact-design/react'
@@ -111,22 +111,35 @@ import { ListBox, ListBoxItem, Virtualizer } from '@pact-design/react'
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `layout` | `'list' \| 'table' \| 'grid' \| 'waterfall' \| LayoutConstructor \| Layout` | `'list'` | 指定內建字串排版預設或自訂排版實例與建構子。 |
-| `layoutOptions` | `ListLayoutOptions \| TableLayoutProps \| GridLayoutOptions \| WaterfallLayoutOptions` | `—` | 對應所選版面的尺寸參數，例如 `rowHeight`、`headingHeight`、`estimatedRowHeight`、`gap` 與 `padding`。 |
+| `layout` | `VirtualLayoutPreset` | `'list'` | 指定內建虛擬化版面預設，可選 `'list'`、`'table'`、`'grid'` 或 `'waterfall'`。 |
+| `layoutOptions` | `VirtualLayoutOptions` | `—` | 對應所選版面的尺寸與緩衝參數，例如 `rowHeight`、`headingHeight`、`estimatedRowHeight`、`gap` 與 `padding`。 |
 | `shouldObserveItemSize` | `boolean` | `false` | 是否持續偵測項目尺寸變化並自動重新計算版面。 |
 | `children` | `ReactNode` | 必填 | 受虛擬化控制的集合元件，例如 `ListBox` 或 `Table`。 |
 
+### VirtualLayoutOptions
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `rowHeight` | `number` | `—` | 固定項目或資料列高度像素值。 |
+| `estimatedRowHeight` | `number` | `—` | 不定高度項目的預估高度像素值。 |
+| `headingHeight` | `number` | `—` | 資料表表頭的固定高度像素值。 |
+| `estimatedHeadingHeight` | `number` | `—` | 資料表不定高度表頭的預估高度像素值。 |
+| `gap` | `number` | `0` | 相鄰虛擬項目之間的間距像素值。 |
+| `padding` | `number` | `0` | 捲動容器首尾兩端的內距像素值。 |
+| `overscan` | `number` | `5` | 可視區域前後額外預渲染的項目數量。 |
+| `lanes` | `number` | `1` | 多欄排布時的軌道數量。 |
+| `horizontal` | `boolean` | `false` | 是否改為水平方向虛擬捲動。 |
+| `initialRect` | `{ width: number; height: number }` | `—` | 初次量測前的預設捲動視窗尺寸。 |
+
 ### 內建版面預設
 
-| 預設值 | 對應排版類別 | 適用情境 |
-| :--- | :--- | :--- |
-| `'list'` | `ListLayout` | 單欄垂直清單，例如 `ListBox`。 |
-| `'table'` | `TableLayout` | 具固定表頭與多欄結構的 `Table` 資料表。 |
-| `'grid'` | `GridLayout` | 等寬或自適應多欄卡片格線。 |
-| `'waterfall'` | `WaterfallLayout` | 不等高項目的多欄瀑布流排布。 |
+| 預設值 | 適用情境 |
+| :--- | :--- |
+| `'list'` | 單欄垂直清單，例如 `ListBox`。 |
+| `'table'` | 具固定表頭與多欄結構的 `Table` 資料表。 |
+| `'grid'` | 等寬或自適應多欄卡片格線。 |
+| `'waterfall'` | 不等高項目的多欄瀑布流排布。 |
 
-### 匯出排版工具
+### 輔助函式
 
-- **`ListLayout`、`TableLayout`、`GridLayout`、`WaterfallLayout`**：可直接實例化或繼承以客製化排版邏輯的版面類別。
-- **`Layout`、`LayoutInfo`、`Size`、`Rect`、`Point`**：建立進階自訂虛擬版面所需的幾何與排版基礎型別。
-- **`resolveVirtualLayout(layout)`**：將字串預設名稱轉換為對應排版建構子的輔助函式。
+- **`resolveVirtualLayout(layout)`**：將傳入的版面預設名稱解析為標準 `VirtualLayoutPreset` 值，未傳入時預設回傳 `'list'`。

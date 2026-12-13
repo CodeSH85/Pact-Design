@@ -52,9 +52,16 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 ### Phase 5 — Accessible React Components & Documentation Site ✅ Completed
 
-- [x] **35 React Aria UI Components (`@pact-design/react`)**: Shipped full accessible component suite (`Alert`, `Autocomplete`, `Badge`, `Breadcrumbs`, `Button`, `Calendar`, `Checkbox`, `ComboBox`, `DateField`, `DatePicker`, `Disclosure`, `DisclosureGroup`, `Field`, `FileTrigger`, `Form`, `ListBox`, `Menu`, `Modal`, `Pagination`, `Popover`, `Radio`, `SearchField`, `Select`, `Separator`, `Sheet`, `Slider`, `Switch`, `Tab`/`Tabs`, `Table`, `TextField`, `Toast`, `ToggleButton`, `Tooltip`, `Tree`, `Virtualizer`) with unified `variant`, `color`, and `emphasis` props and zero utility-CSS lock-in.
+- [x] **36 Accessible UI Components (`@pact-design/react`)**: Shipped full accessible component suite (`Alert`, `Autocomplete`, `Badge`, `Breadcrumbs`, `Button`, `Calendar`, `Checkbox`, `Chip`, `ComboBox`, `DateField`, `DatePicker`, `Disclosure`, `DisclosureGroup`, `Field`, `FileTrigger`, `Form`, `ListBox`, `Menu`, `Modal`, `Pagination`, `Popover`, `Radio`, `SearchField`, `Select`, `Separator`, `Sheet`, `Slider`, `Switch`, `Tab`/`Tabs`, `Table`, `TextField`, `Toast`, `ToggleButton`, `Tooltip`, `Tree`, `Virtualizer`) with unified `variant`, `color`, and `emphasis` props and zero utility-CSS lock-in.
 - [x] **Responsive Breakpoint Hooks (`@pact-design/react/hooks`)**: Implemented `useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`, and `breakpoints`/`containers` helpers derived from `@pact-design/tokens` and inlined at build time via Rolldown.
-- [x] **Interactive Documentation & Playgrounds (`pact-site`)**: Built the landing page with interactive component showcase, 10 foundation specification pages, 35 component MDX guides with live demos, and Token & Component Playgrounds.
+- [x] **Interactive Documentation & Playgrounds (`pact-site`)**: Built the landing page with interactive component showcase, 10 foundation specification pages, 36 component MDX guides with live demos, and Token & Component Playgrounds.
+
+---
+
+### Phase 6 — Framework-Agnostic Behavior Core (`@pact-design/core`) & Complete React Aria Replacement ✅ Completed
+
+- [x] **Framework-Agnostic Core (`@pact-design/core`)**: Extracted state stores, DOM/focus/roving/overlay/collection kernels, build-time inlined breakpoint utilities, and WAI-ARIA prop-getters across all 32 interactive/headless components, encapsulating `@zag-js/popper`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
+- [x] **Canonical React Prop API & Zero RAC Dependency**: Migrated all 36 components in `@pact-design/react` onto `@pact-design/core`, removed `react-aria-components` completely, and verified every wave with Playwright + `axe-core` real-browser accessibility tests.
 
 ---
 
@@ -88,7 +95,7 @@ Expand system-level tokens to cover specialized high-density UI patterns while s
   - [ ] **`Meter` & `ProgressBar`**: Compact linear/radial gauges for risk indices, inventory thresholds, and completion ratios.
   - [ ] **`DescriptionList` (`KeyValueList`) & `CopyButton`**: Dense key-value metadata grids and one-click monospace copy controls for inspector panels.
 - [ ] **Additional Enterprise React Primitives**: Expand `@pact-design/react` with `CommandPalette`, `DateRangePicker`, `NumberField`, and `Spinner`.
-- [ ] **Vue Component Library (`@pact-design/vue`)**: Scaffold `packages/vue/` consuming `@pact-design/styles` to bring Pact Design's dense UI primitives to Vue applications.
+- [ ] **Vue Component Library (`@pact-design/vue`)**: Scaffold `packages/vue/` consuming `@pact-design/core` and `@pact-design/styles` to bring Pact Design's dense UI primitives to Vue applications.
 
 ---
 

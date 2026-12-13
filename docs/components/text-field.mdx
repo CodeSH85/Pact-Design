@@ -29,7 +29,7 @@ import { TextField } from '@pact-design/react'
 ## 何時使用
 
 - 需要使用者填寫姓名、電子郵件、網址、名稱或簡短數值等單行資料時使用。
-- 若輸入內容帶有固定前綴或單位，例如網域名稱、貨幣符號或百分比，可直接使用 `prefix` 與 `suffix` 提示格式，減少使用者重複輸入。
+- 若輸入內容帶有固定前綴或單位，例如網域名稱、貨幣符號或百分比，可直接搭配前後綴附加元素提示格式，減少使用者重複輸入。
 - 若情境專用於搜尋與篩選清單，建議改用內建放大鏡與快速清除按鈕的 **SearchField 搜尋欄位**。
 
 ## 前後綴與尺寸
@@ -70,19 +70,19 @@ import { TextField } from '@pact-design/react'
 
 ## 驗證錯誤與停用狀態
 
-當輸入內容不符合規範時，搭配 `isInvalid` 與 `errorMessage` 提供明確修正指引；若欄位目前不可修改，可使用 `isDisabled` 或 `isReadOnly`。
+當輸入內容不符合規範時，搭配 `invalid` 與 `errorMessage` 提供明確修正指引；若欄位目前不可修改，可使用 `disabled` 或 `readOnly`。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
     <TextField
       label="Invalid"
-      isInvalid
+      invalid
       defaultValue="123 invalid"
       errorMessage="Prefix must start with a lowercase letter."
     />
     <TextField
       label="Disabled"
-      isDisabled
+      disabled
       defaultValue="registry.example.com"
     />
   </div>
@@ -91,11 +91,11 @@ import { TextField } from '@pact-design/react'
 ```tsx
 <TextField
   label="Invalid"
-  isInvalid
+  invalid
   defaultValue="123 invalid"
   errorMessage="Prefix must start with a lowercase letter."
 />
-<TextField label="Disabled" isDisabled defaultValue="registry.example.com" />
+<TextField label="Disabled" disabled defaultValue="registry.example.com" />
 ```
 
 ## API 參考
@@ -106,17 +106,21 @@ import { TextField } from '@pact-design/react'
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `—` | 顯示於輸入框上方的欄位標籤。 |
 | `description` | `ReactNode` | `—` | 顯示於輸入框下方的輔助說明文字。 |
-| `errorMessage` | `ReactNode \| ((validation) => ReactNode)` | `—` | 欄位無效時顯示的錯誤提示內容。 |
+| `errorMessage` | `ReactNode` | `—` | 欄位無效時顯示的錯誤提示內容。 |
 | `prefix` | `ReactNode` | `—` | 位於輸入框內左側的固定圖示或文字。 |
 | `suffix` | `ReactNode` | `—` | 位於輸入框內右側的單位、網域或狀態指示。 |
 | `placeholder` | `string` | `—` | 輸入框空白時的提示文字。 |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | 輸入框高度與文字比例。 |
-| `value` / `defaultValue` | `string` | `—` | 受控或預設的文字內容。 |
-| `onChange` | `(value: string) => void` | `—` | 輸入內容變更時觸發的回呼函式。 |
+| `name` | `string` | `—` | 表單提交與驗證對應的欄位名稱。 |
+| `type` | `InputProps['type']` | `'text'` | 內層輸入框的原生類型，例如 `'email'` 或 `'password'`。 |
+| `autoComplete` | `string` | `—` | 瀏覽器自動填入提示屬性。 |
+| `value` / `defaultValue` | `string` | `''` | 受控或預設的文字內容。 |
+| `onValueChange` | `(value: string) => void` | `—` | 輸入內容變更時觸發的回呼函式。 |
 | `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否在有值時顯示清除按鈕，可傳入物件自訂圖示與標籤。 |
 | `onClear` | `() => void` | `—` | 點擊清除按鈕清空內容時觸發。 |
-| `icons` | `{ clear?: IconSlot }` | `—` | 自訂清除按鈕圖示。 |
-| `inputProps` | `InputProps` | `—` | 傳遞至內層原生輸入元素的屬性，例如 `type` 或 `autoComplete`。 |
-| `disabled` / `isDisabled` | `boolean` | `false` | 是否停用輸入互動。 |
-| `isInvalid` | `boolean` | `false` | 是否標示為驗證錯誤狀態。 |
-| `isReadOnly` | `boolean` | `false` | 是否設為唯讀，保留聚焦與選取文字能力但禁止編輯。 |
+| `icons` | `TextFieldIcons` | `—` | 自訂清除按鈕圖示。 |
+| `inputProps` | `InputProps` | `—` | 傳遞至內層原生輸入元素的屬性。 |
+| `disabled` | `boolean` | `false` | 是否停用輸入互動。 |
+| `readOnly` | `boolean` | `false` | 是否設為唯讀，保留聚焦與選取文字能力但禁止編輯。 |
+| `required` | `boolean` | `false` | 是否標記為表單必填欄位。 |
+| `invalid` | `boolean` | `false` | 是否標示為驗證錯誤狀態。 |

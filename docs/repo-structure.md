@@ -1,6 +1,6 @@
 # Pact Design — Monorepo Structure & Architecture Decision
 
-This document records the repository structure decision for **Pact Design** as a multi-package design system (`tokens`, `styles`, `react`, future `vue`, and `site`).
+This document records the repository structure decision for **Pact Design** as a multi-package design system (`tokens`, `styles`, `core`, `react`, future `vue`, and `site`).
 
 ---
 
@@ -9,7 +9,7 @@ This document records the repository structure decision for **Pact Design** as a
 We adopt the **Standard `packages/*` Monorepo Layout** managed by **`pnpm` workspaces** inside a **single Git repository**:
 
 - **Root directory (`Pact-Design/`)**: Strictly a private workspace orchestrator (`"private": true`) managing repo-wide scripts, linting, commit hooks, and the unified lockfile—never published to npm.
-- **`packages/*`**: Contains all **publishable** npm packages (`@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react`, and future `@pact-design/vue`).
+- **`packages/*`**: Contains all **publishable** npm packages (`@pact-design/tokens`, `@pact-design/styles`, `@pact-design/core`, `@pact-design/react`, and future `@pact-design/vue`).
 - **`site/` & `docs/`**: Contains **internal/non-published** documentation specifications (`docs/`) and the interactive documentation & playground application (`site/`).
 
 ---
@@ -25,7 +25,7 @@ Pact-Design/
 ├── eslint.config.js             # Unified flat ESLint configuration
 ├── docs/                        # Shared design system specifications & MDX documentation
 │   ├── spec/                    # 10 foundation specification MDX pages
-│   ├── components/              # 35 component reference MDX pages
+│   ├── components/              # 36 component reference MDX pages
 │   ├── token.md                 # Token specification & architecture reference
 │   ├── roadmap.md               # Completed phases & future roadmap
 │   └── repo-structure.md        # Monorepo architecture decision record (this file)
@@ -49,10 +49,17 @@ Pact-Design/
     │   ├── scripts/             # Style Dictionary v5 + Lightning CSS build pipeline
     │   ├── test/                # CSS token/theme/component & UnoCSS contract tests
     │   └── build/               # Compiled CSS (`css/tokens/*`, `css/{theme,reset,components,index,layered}.css`) & UnoCSS (`uno/`)
+    ├── core/                    # @pact-design/core (v0.1.0) — Framework-agnostic behavior core
+    │   ├── package.json         # exports: ".", "./kernel", "./utils", "./components", "./*"
+    │   ├── src/                 # kernel/, utils/ (inlined breakpoints), components/*
+    │   ├── scripts/             # TypeScript + Rolldown build (inlines breakpoints)
+    │   ├── test/                # Kernel, utility & component-core tests
+    │   └── dist/                # Compiled ESM JS & .d.ts declarations
     ├── react/                   # @pact-design/react (v0.1.0) — React component library
     │   ├── package.json         # exports: ".", "./styles.css", "./components", "./hooks", "./utils", "./*"
-    │   ├── src/                 # 35 React Aria components, responsive hooks, icons & prop utils
-    │   ├── scripts/             # TypeScript + Rolldown build (inlines breakpoints & icons)
+    │   ├── src/                 # 36 core-powered React components, responsive hooks, icons & utils
+    │   ├── e2e/                 # Playwright + axe-core browser accessibility tests
+    │   ├── scripts/             # TypeScript + Rolldown build (bundles default SVG icons & styles.css)
     │   ├── test/                # SSR, hook & package-integrity tests
     │   └── dist/                # Compiled ESM JS, .d.ts declarations & styles.css
     └── vue/                     # @pact-design/vue (planned) — Vue component library
@@ -113,12 +120,15 @@ All publishable packages share the `@pact-design/*` scope:
 flowchart TD
     Tokens["@pact-design/tokens<br/>(Pure W3C DTCG JSON & Utils)"]
     Styles["@pact-design/styles<br/>(Style Dictionary v5 + Lightning CSS,<br/>CSS Layers & UnoCSS Preset)"]
-    React["@pact-design/react<br/>(35 React Aria Components & Hooks)"]
+    Core["@pact-design/core<br/>(Framework-Agnostic Kernel, Utils & Cores)"]
+    React["@pact-design/react<br/>(36 Core-Powered React Components & Hooks)"]
     Vue["@pact-design/vue<br/>(Planned Vue Components)"]
     Site["pact-site<br/>(Docs, Landing Page & Playgrounds)"]
 
     Tokens --> Styles
-    Tokens -. "devDependency<br/>(inlined breakpoints)" .-> React
+    Tokens -. "devDependency<br/>(inlined breakpoints)" .-> Core
+    Core --> React
+    Core --> Vue
     Styles --> React
     Styles --> Vue
     Styles --> Site
@@ -130,8 +140,9 @@ flowchart TD
 | :--- | :--- | :---: | :--- |
 | `@pact-design/tokens` | `packages/tokens` | Yes | None |
 | `@pact-design/styles` | `packages/styles` | Yes | `@pact-design/tokens` (`workspace:*`) |
-| `@pact-design/react` | `packages/react` | Yes | `@pact-design/styles` (`workspace:*`); `@pact-design/tokens` in `devDependencies` (breakpoints inlined at build time via Rolldown) |
-| `@pact-design/vue` *(planned)* | `packages/vue` | Yes | `@pact-design/styles` (`workspace:*`) |
+| `@pact-design/core` | `packages/core` | Yes | `@pact-design/tokens` in `devDependencies` (breakpoints inlined at build time via Rolldown) |
+| `@pact-design/react` | `packages/react` | Yes | `@pact-design/core`, `@pact-design/styles` (`workspace:*`) |
+| `@pact-design/vue` *(planned)* | `packages/vue` | Yes | `@pact-design/core`, `@pact-design/styles` (`workspace:*`) |
 | `pact-site` | `site` | No (`private: true`) | `@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react` (`workspace:*`) |
 
 ---
@@ -158,12 +169,14 @@ The root `package.json` is strictly an orchestrator:
   "scripts": {
     "prepare": "husky",
     "build": "pnpm build:packages && pnpm --filter pact-site build",
-    "build:packages": "pnpm build:tokens && pnpm build:styles && pnpm build:react",
+    "build:packages": "pnpm build:tokens && pnpm build:styles && pnpm build:core && pnpm build:react",
     "build:tokens": "pnpm --filter @pact-design/tokens build",
     "build:styles": "pnpm --filter @pact-design/styles build",
+    "build:core": "pnpm --filter @pact-design/core build",
     "build:react": "pnpm --filter @pact-design/react build",
     "pretest": "pnpm build:packages",
     "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @pact-design/react test:e2e",
     "lint": "eslint .",
     "typecheck": "pnpm -r typecheck",
     "site:dev": "pnpm build:packages && pnpm --filter pact-site dev",
@@ -207,6 +220,7 @@ We intentionally avoid heavy monorepo orchestrators like **Nx** at this stage:
 - [x] Convert root `package.json` to `"private": true`, keeping only root orchestration scripts and shared lint/tooling `devDependencies`.
 - [x] Update `pnpm-workspace.yaml` to include `site` and `packages/*`, and enforce strict pnpm linking in `.npmrc`.
 - [x] Create `packages/styles/` (`@pact-design/styles`) compiling `@pact-design/tokens` DTCG JSON via Style Dictionary v5 + Lightning CSS into Primer-style CSS token/theme files, 28 component stylesheets, `./css` & `./css/layered` bundles, and the `./uno` preset.
-- [x] Build `packages/react/` (`@pact-design/react`) with 35 React Aria components, build-time inlined responsive breakpoint hooks, and SSR/hook/package-integrity tests.
-- [x] Build `site/` (`pact-site`) with landing page, 10 foundation specs, 35 component MDX docs with live demos, and Token & Component Playgrounds.
-- [ ] Scaffold `packages/vue/` (`@pact-design/vue`) when Vue component library implementation begins.
+- [x] Create `packages/core/` (`@pact-design/core`) with framework-agnostic kernel, build-time inlined breakpoint utilities, 32 component cores, and facades over `@zag-js/popper`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
+- [x] Build `packages/react/` (`@pact-design/react`) with 36 core-powered React components, responsive breakpoint hooks, SSR/hook/package-integrity tests, and Playwright + `axe-core` E2E tests (zero `react-aria-components` dependency).
+- [x] Build `site/` (`pact-site`) with landing page, 10 foundation specs, 36 component MDX docs with live demos, and Token & Component Playgrounds.
+- [ ] Scaffold `packages/vue/` (`@pact-design/vue`) consuming `@pact-design/core` and `@pact-design/styles` when Vue component library implementation begins.

@@ -5,7 +5,7 @@ description: "在同一空間內切換多組關聯內容面板的導覽元件，
 ---
 
 <ComponentPreview align="stretch">
-  <Tabs defaultSelectedKey="overview">
+  <Tabs defaultValue="overview">
     <TabList aria-label="Project tabs">
       <Tab id="overview">Overview</Tab>
       <Tab id="members">Members</Tab>
@@ -26,7 +26,7 @@ description: "在同一空間內切換多組關聯內容面板的導覽元件，
 ```tsx
 import { Tab, TabList, TabPanel, Tabs } from '@pact-design/react'
 
-<Tabs defaultSelectedKey="overview">
+<Tabs defaultValue="overview">
   <TabList aria-label="Project tabs">
     <Tab id="overview">Overview</Tab>
     <Tab id="members">Members</Tab>
@@ -41,9 +41,9 @@ import { Tab, TabList, TabPanel, Tabs } from '@pact-design/react'
 ## 何時使用
 
 - 當同一頁面包含多組同層級、相關聯的內容檢視，讓使用者在不離開目前畫面的情況下快速切換瀏覽。
-- **底線樣式 `underline`**：適合頁面主分頁或卡片上方分區，視覺輕盈且具明確層次。
-- **分段樣式 `segmented`**：適合在緊湊工具區或檢視器中切換模式，例如「Preview / Code / API」。
-- **膠囊樣式 `pill`**：適合用於分類篩選或局部內容切換。
+- **底線樣式**：適合頁面主分頁或卡片上方分區，視覺輕盈且具明確層次。
+- **分段樣式**：適合在緊湊工具區或檢視器中切換模式，例如預覽、程式碼與 API 檢視切換。
+- **膠囊樣式**：適合用於分類篩選或局部內容切換。
 
 若各分頁內容之間毫無關聯，或需要獨立網址與完整頁面架構，建議改用主導覽列切換頁面。
 
@@ -53,7 +53,7 @@ import { Tab, TabList, TabPanel, Tabs } from '@pact-design/react'
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-lg">
-    <Tabs variant="segmented" defaultSelectedKey="preview">
+    <Tabs variant="segmented" defaultValue="preview">
       <TabList aria-label="Segmented tabs">
         <Tab id="preview">Preview</Tab>
         <Tab id="code">Code</Tab>
@@ -64,7 +64,7 @@ import { Tab, TabList, TabPanel, Tabs } from '@pact-design/react'
       <TabPanel id="api">API reference panel.</TabPanel>
     </Tabs>
 
-    <Tabs variant="pill" defaultSelectedKey="all">
+    <Tabs variant="pill" defaultValue="all">
       <TabList aria-label="Pill tabs">
         <Tab id="all">All</Tab>
         <Tab id="open">Open</Tab>
@@ -78,7 +78,7 @@ import { Tab, TabList, TabPanel, Tabs } from '@pact-design/react'
 </ComponentPreview>
 
 ```tsx
-<Tabs variant="segmented" defaultSelectedKey="preview">
+<Tabs variant="segmented" defaultValue="preview">
   <TabList aria-label="Segmented tabs">
     <Tab id="preview">Preview</Tab>
     <Tab id="code">Code</Tab>
@@ -89,7 +89,7 @@ import { Tab, TabList, TabPanel, Tabs } from '@pact-design/react'
   <TabPanel id="api">API reference panel.</TabPanel>
 </Tabs>
 
-<Tabs variant="pill" defaultSelectedKey="all">
+<Tabs variant="pill" defaultValue="all">
   <TabList aria-label="Pill tabs">
     <Tab id="all">All</Tab>
     <Tab id="open">Open</Tab>
@@ -109,11 +109,11 @@ import { Tab, TabList, TabPanel, Tabs } from '@pact-design/react'
   <Tabs
     orientation="vertical"
     variant="underline"
-    defaultSelectedKey="general"
+    defaultValue="general"
     items={[
       { id: 'general', label: 'General', content: 'General workspace preferences.' },
       { id: 'security', label: 'Security', content: 'Authentication and access policies.' },
-      { id: 'disabled', label: 'Disabled', content: 'Unavailable section.', isDisabled: true }
+      { id: 'disabled', label: 'Disabled', content: 'Unavailable section.', disabled: true }
     ]}
   />
 </ComponentPreview>
@@ -122,11 +122,11 @@ import { Tab, TabList, TabPanel, Tabs } from '@pact-design/react'
 <Tabs
   orientation="vertical"
   variant="underline"
-  defaultSelectedKey="general"
+  defaultValue="general"
   items={[
     { id: 'general', label: 'General', content: 'General workspace preferences.' },
     { id: 'security', label: 'Security', content: 'Authentication and access policies.' },
-    { id: 'disabled', label: 'Disabled', content: 'Unavailable section.', isDisabled: true }
+    { id: 'disabled', label: 'Disabled', content: 'Unavailable section.', disabled: true }
   ]}
 />
 ```
@@ -140,13 +140,14 @@ import { Tab, TabList, TabPanel, Tabs } from '@pact-design/react'
 | `variant` | `'underline' \| 'segmented' \| 'pill'` | `'underline'` | 頁籤視覺樣式，會自動傳遞至內層 `TabList` 與 `Tab`。 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 頁籤觸發區高度、內距與文字大小。 |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 頁籤列與內容面板的排列方向。 |
-| `items` | `TabItemData[]` | `—` | 資料驅動陣列，每筆包含 `id`、`label`、`content` 與 `isDisabled`。 |
-| `selectedKey` / `defaultSelectedKey` | `Key` | `—` | 受控或預設啟用的頁籤鍵值。 |
-| `onSelectionChange` | `(key: Key) => void` | `—` | 切換頁籤時觸發的回呼函式。 |
-| `isDisabled` | `boolean` | `false` | 一次停用所有頁籤。 |
+| `activationMode` | `'automatic' \| 'manual'` | `'automatic'` | 鍵盤方向鍵移動焦點時自動切換頁籤，或待按下 Enter 與空白鍵才切換。 |
+| `items` | `TabItemData[]` | `—` | 資料驅動陣列，每筆包含 `id`、`label`、`content` 與 `disabled`。 |
+| `value` / `defaultValue` | `string` | `—` | 受控或預設啟用的頁籤識別鍵。 |
+| `onValueChange` | `(value: string) => void` | `—` | 切換頁籤時觸發的回呼函式。 |
+| `disabled` | `boolean` | `false` | 一次停用所有頁籤。 |
 
 ### 子元件
 
-- **`TabList`**：包裹多個 `Tab` 觸發按鈕的頁籤列容器。
-- **`Tab`**：單一可互動的頁籤按鈕，支援個別設定 `isDisabled`。
-- **`TabPanels`** 與 **`TabPanel`**：對應目前選取頁籤的內容面板區域。
+- **`TabList`**：包裹多個 `Tab` 觸發按鈕的頁籤列容器，支援覆寫 `variant` 與 `size`。
+- **`Tab`**：單一可互動的頁籤按鈕，需設定 `id`，支援個別設定 `disabled`、`variant` 與 `size`。
+- **`TabPanels`** 與 **`TabPanel`**：對應目前選取頁籤的內容面板區域，`TabPanel` 需透過 `id` 對應所屬頁籤。

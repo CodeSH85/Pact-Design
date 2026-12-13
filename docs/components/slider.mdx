@@ -10,8 +10,8 @@ description: "讓使用者透過拖曳或鍵盤微調，在連續或分段的數
       label="Opacity"
       showValue
       defaultValue={65}
-      minValue={0}
-      maxValue={100}
+      min={0}
+      max={100}
     />
   </div>
 </ComponentPreview>
@@ -23,8 +23,8 @@ import { Slider } from '@pact-design/react'
   label="Opacity"
   showValue
   defaultValue={65}
-  minValue={0}
-  maxValue={100}
+  min={0}
+  max={100}
 />
 ```
 
@@ -44,16 +44,16 @@ import { Slider } from '@pact-design/react'
       label="Contrast Range"
       showValue
       defaultValue={[30, 80]}
-      minValue={0}
-      maxValue={100}
+      min={0}
+      max={100}
     />
     <Slider
       label="Hue Shift"
       showValue
       fillOffset={0}
       defaultValue={12}
-      minValue={-60}
-      maxValue={60}
+      min={-60}
+      max={60}
     />
   </div>
 </ComponentPreview>
@@ -63,8 +63,8 @@ import { Slider } from '@pact-design/react'
   label="Contrast Range"
   showValue
   defaultValue={[30, 80]}
-  minValue={0}
-  maxValue={100}
+  min={0}
+  max={100}
 />
 
 <Slider
@@ -72,8 +72,8 @@ import { Slider } from '@pact-design/react'
   showValue
   fillOffset={0}
   defaultValue={12}
-  minValue={-60}
-  maxValue={60}
+  min={-60}
+  max={60}
 />
 ```
 
@@ -85,7 +85,7 @@ import { Slider } from '@pact-design/react'
   <div className="flex flex-col gap-md w-full max-w-sm mx-auto">
     <Slider
       size="sm"
-      label="Compact Slider (sm)"
+      label="Size SM"
       showValue
       defaultValue={40}
     />
@@ -95,8 +95,8 @@ import { Slider } from '@pact-design/react'
       showValue
       showFill={false}
       defaultValue={220}
-      minValue={0}
-      maxValue={360}
+      min={0}
+      max={360}
       trackStyle={{
         background: 'linear-gradient(to right, oklch(0.65 0.22 0), oklch(0.65 0.22 120), oklch(0.65 0.22 240), oklch(0.65 0.22 360))'
       }}
@@ -111,7 +111,7 @@ import { Slider } from '@pact-design/react'
 </ComponentPreview>
 
 ```tsx
-<Slider size="sm" label="Compact Slider (sm)" showValue defaultValue={40} />
+<Slider size="sm" label="Size SM" showValue defaultValue={40} />
 
 <Slider
   size="sm"
@@ -119,8 +119,8 @@ import { Slider } from '@pact-design/react'
   showValue
   showFill={false}
   defaultValue={220}
-  minValue={0}
-  maxValue={360}
+  min={0}
+  max={360}
   trackStyle={{
     background: 'linear-gradient(to right, oklch(0.65 0.22 0), oklch(0.65 0.22 120), oklch(0.65 0.22 240), oklch(0.65 0.22 360))'
   }}
@@ -137,13 +137,28 @@ import { Slider } from '@pact-design/react'
 | :--- | :--- | :--- | :--- |
 | `label` | `ReactNode` | `—` | 顯示於軌道上方的標籤文字。 |
 | `description` | `ReactNode` | `—` | 顯示於軌道下方的輔助說明。 |
+| `name` | `string` | `—` | 原生表單送出時使用的輸入欄位名稱。 |
 | `size` | `'sm' \| 'md'` | `'md'` | 滑塊與軌道的精簡或標準尺寸。 |
-| `value` / `defaultValue` | `number \| number[]` | `0` | 受控或預設數值；傳入兩項陣列即渲染雙滑塊區間。 |
-| `minValue` / `maxValue` | `number` | `0` / `100` | 滑桿允許的最小值與最大值。 |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 滑桿軌道的排列方向。 |
+| `value` | `number \| number[]` | `—` | 受控模式下的目前數值，傳入兩項陣列即渲染雙滑塊區間。 |
+| `defaultValue` | `number \| number[]` | `min` | 非受控模式下的初始數值，傳入兩項陣列即渲染雙滑塊區間。 |
+| `min` | `number` | `0` | 滑桿允許的最小值。 |
+| `max` | `number` | `100` | 滑桿允許的最大值。 |
 | `step` | `number` | `1` | 拖曳與鍵盤調整的遞增步距。 |
 | `showValue` | `boolean` | `false` | 是否於標題列右側顯示格式化後的目前數值。 |
+| `formatOptions` | `Intl.NumberFormatOptions` | `—` | 搭配 `showValue` 或 `SliderOutput` 使用的數值格式化設定。 |
 | `showFill` | `boolean` | `true` | 是否渲染主色進度填充條。 |
-| `fillOffset` | `number` | `minValue` | 進度填充條的起算基準值（例如正負偏移滑桿可設為 `0`）。 |
-| `trackStyle` / `trackClassName` | `CSSProperties` / `string` | `—` | 自訂軌道內聯樣式或額外類別（常用於色相漸層軌道）。 |
-| `onChange` / `onChangeEnd` | `(value: T) => void` | `—` | 數值變動時與放開滑塊結束調整時的回呼函式。 |
-| `isDisabled` / `disabled` | `boolean` | `false` | 是否停用滑桿互動。 |
+| `fillOffset` | `number` | `min` | 進度填充條的起算基準值，例如正負偏移滑桿可設為 `0`。 |
+| `trackStyle` | `CSSProperties` | `—` | 自訂軌道的行內樣式，常用於色相漸層軌道。 |
+| `trackClassName` | `string` | `—` | 額外套用於軌道的自訂樣式類別。 |
+| `onValueChange` | `(value: T) => void` | `—` | 拖曳或鍵盤調整導致數值變動時即時觸發的回呼函式。 |
+| `onValueCommit` | `(value: T) => void` | `—` | 放開滑塊或完成鍵盤微調時觸發的回呼函式。 |
+| `disabled` | `boolean` | `false` | 是否停用滑桿互動。 |
+| `className` | `string` | `—` | 額外套用於外層容器的自訂樣式類別。 |
+
+### 子元件
+
+- **`SliderTrack`**：處理指標拖曳與點擊定位的滑桿軌道容器。
+- **`SliderFill`**：呈現目前進度或選取區間的填充條，支援 `offset`。
+- **`SliderThumb`**：可聚焦與鍵盤操作的滑塊控制點，支援 `index` 與 `name`。
+- **`SliderOutput`**：顯示格式化數值的輸出元素，支援傳入函式自訂呈現內容。
