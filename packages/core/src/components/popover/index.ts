@@ -5,9 +5,10 @@ export type PopoverPlacement = FloatingPlacement
 
 export function getPopoverContentProps(options: {
   side: FloatingSide
+  entering?: boolean
 }) {
   return dataAttrs({
     placement: options.side,
-    entering: true
+    entering: options.entering ?? true ? true : undefined
   })
 }

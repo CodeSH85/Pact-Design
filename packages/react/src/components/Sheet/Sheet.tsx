@@ -51,6 +51,7 @@ export function SheetBackdrop({ className, style, ...props }: SheetBackdropProps
   return (
     <div
       data-stack-index="0"
+      data-entering=""
       className={clsx('pd-sheet-backdrop', className)}
       style={{ ...getSheetBackdropStyle(), ...style }}
       aria-hidden="true"

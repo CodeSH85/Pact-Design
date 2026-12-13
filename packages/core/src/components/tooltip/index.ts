@@ -139,13 +139,14 @@ export function getTooltipTriggerAriaProps(options: {
 export function getTooltipContentProps(options: {
   tooltipId: string
   side: FloatingSide
+  entering?: boolean
 }) {
   return {
     id: options.tooltipId,
     role: 'tooltip' as const,
     ...dataAttrs({
       placement: options.side,
-      entering: true
+      entering: options.entering ?? true ? true : undefined
     })
   }
 }

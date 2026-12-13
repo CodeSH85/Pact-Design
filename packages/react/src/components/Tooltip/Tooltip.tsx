@@ -220,9 +220,14 @@ export function Tooltip({
   const [resolvedSide, setResolvedSide] = useState<FloatingSide>(
     () => getPlacementSide(normalizedPlacement)
   )
+  const [positioned, setPositioned] = useState(false)
 
   useLayoutEffect(() => {
-    if (!ctx?.open || !ctx.triggerEl || !floatingRef.current) return
+    if (!ctx?.open || !ctx.triggerEl || !floatingRef.current) {
+      setPositioned(false)
+      return
+    }
+    setPositioned(false)
     return trackFloatingPosition(ctx.triggerEl, floatingRef.current, {
       placement: normalizedPlacement,
       offset,
@@ -230,6 +235,7 @@ export function Tooltip({
       strategy: 'fixed',
       onPlacementChange: (_placement, side) => {
         setResolvedSide(side)
+        setPositioned(true)
       }
     })
   }, [ctx?.open, ctx?.triggerEl, normalizedPlacement, offset, crossOffset])
@@ -240,7 +246,8 @@ export function Tooltip({
 
   const contentProps = getTooltipContentProps({
     tooltipId: ctx.tooltipId,
-    side: resolvedSide
+    side: resolvedSide,
+    entering: positioned
   })
   const floatingStyle = getFloatingContainerStyle({
     placement: normalizedPlacement,
@@ -252,7 +259,11 @@ export function Tooltip({
       ref={floatingRef}
       {...contentProps}
       className={clsx('pd-reset', 'pd-tooltip', className)}
-      style={{ ...floatingStyle, ...style }}
+      style={{
+        ...floatingStyle,
+        ...(!positioned ? { opacity: 0 } : {}),
+        ...style
+      }}
       {...props}
     >
       {showArrow && (

@@ -8,19 +8,35 @@
   border: var(--pd-system-border-width-sm) solid var(--pd-component-popover-surface-border);
   box-shadow: var(--pd-component-popover-surface-shadow);
   outline: none;
-  transform-origin: top center;
+  --floating-slide-x: 0px;
+  --floating-slide-y: -6px;
+
+  &:where([data-placement="top"]) {
+    --floating-slide-x: 0px;
+    --floating-slide-y: 6px;
+  }
+
+  &:where([data-placement="right"]) {
+    --floating-slide-x: -6px;
+    --floating-slide-y: 0px;
+  }
+
+  &:where([data-placement="left"]) {
+    --floating-slide-x: 6px;
+    --floating-slide-y: 0px;
+  }
 
   &:where([data-entering]) {
-    animation: pd-zoom-in var(--pd-system-motion-duration-fast) var(--pd-system-motion-easing-enter);
+    animation: pd-floating-in var(--pd-system-motion-duration-fast) var(--pd-system-motion-easing-enter);
   }
 
   &:where([data-exiting]) {
-    animation: pd-zoom-out var(--pd-system-motion-duration-fast) var(--pd-system-motion-easing-exit);
+    animation: pd-floating-out var(--pd-system-motion-duration-fast) var(--pd-system-motion-easing-exit);
   }
 }
 
 .pd-popover-trigger-width {
-  min-width: var(--trigger-width);
+  min-width: var(--reference-width);
 }
 
 .pd-popover-arrow {
