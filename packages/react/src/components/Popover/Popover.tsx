@@ -67,6 +67,7 @@ export function PopoverContent({
   const [resolvedSide, setResolvedSide] = useState<FloatingSide>(
     () => getPlacementSide(normalizedPlacement)
   )
+  const [positioned, setPositioned] = useState(false)
 
   const isOpen = open ?? overlayCtx?.open ?? false
   const anchorEl = triggerRef?.current ?? overlayCtx?.triggerEl ?? null
@@ -76,14 +77,21 @@ export function PopoverContent({
   }
 
   useLayoutEffect(() => {
-    if (!isOpen || !anchorEl || !floatingRef.current) return
+    if (!isOpen || !anchorEl || !floatingRef.current) {
+      setPositioned(false)
+      return
+    }
+    setPositioned(false)
     return trackFloatingPosition(anchorEl, floatingRef.current, {
       placement: normalizedPlacement,
       offset,
       crossOffset,
       sameWidth,
       strategy: 'fixed',
-      onPlacementChange: (_p, side) => setResolvedSide(side)
+      onPlacementChange: (_p, side) => {
+        setResolvedSide(side)
+        setPositioned(true)
+      }
     })
   }, [isOpen, anchorEl, normalizedPlacement, offset, crossOffset, sameWidth])
 
@@ -124,7 +132,7 @@ export function PopoverContent({
     return null
   }
 
-  const contentProps = getPopoverContentProps({ side: resolvedSide })
+  const contentProps = getPopoverContentProps({ side: resolvedSide, entering: positioned })
   const floatingStyle = getFloatingContainerStyle({
     placement: normalizedPlacement,
     strategy: 'fixed',
@@ -148,7 +156,11 @@ export function PopoverContent({
         ref={floatingRef}
         {...contentProps}
         className={clsx('pd-popover', className)}
-        style={{ ...floatingStyle, ...style }}
+        style={{
+          ...floatingStyle,
+          ...(!positioned ? { opacity: 0, pointerEvents: 'none' } : {}),
+          ...style
+        }}
         {...props}
       >
         {showArrow && (

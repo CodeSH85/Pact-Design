@@ -67,4 +67,24 @@ test.describe('Wave 3 core-powered React overlays and Toast', () => {
     await region.getByRole('alert').getByRole('button', { name: 'Close' }).click()
     await expect(region).toHaveCount(0)
   })
+
+  test('Popover opens anchored near its trigger without flashing at top-left during enter animation', async({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto('/?fixture=overlays-toast')
+
+    await page.getByTestId('nested-modal-trigger').click()
+    const popoverTrigger = page.getByTestId('nested-popover-trigger')
+    const triggerBox = await popoverTrigger.boundingBox()
+    expect(triggerBox).not.toBeNull()
+
+    await popoverTrigger.click()
+    const popover = page.locator('.pd-popover')
+    await expect(popover).toBeVisible()
+
+    const popoverBox = await popover.boundingBox()
+    expect(popoverBox).not.toBeNull()
+    expect(popoverBox!.x).toBeGreaterThan(50)
+    expect(popoverBox!.y).toBeGreaterThan(50)
+    expect(Math.abs(popoverBox!.x - triggerBox!.x)).toBeLessThan(260)
+  })
 })

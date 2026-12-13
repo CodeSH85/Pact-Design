@@ -1,3 +1,21 @@
+@keyframes pd-sheet-in {
+  from {
+    translate: var(--sheet-slide-x, 100%) var(--sheet-slide-y, 0px);
+  }
+  to {
+    translate: 0px 0px;
+  }
+}
+
+@keyframes pd-sheet-out {
+  from {
+    translate: 0px 0px;
+  }
+  to {
+    translate: var(--sheet-slide-x, 100%) var(--sheet-slide-y, 0px);
+  }
+}
+
 .pd-sheet-overlay {
   z-index: var(--pd-system-elevation-z-drawer);
 }
@@ -5,6 +23,14 @@
 .pd-sheet-backdrop {
   &:where([data-stack-index="0"], :not([data-stack-index])) {
     background-color: var(--pd-component-modal-overlay-bg);
+  }
+
+  &:where([data-entering]) {
+    animation: pd-fade-in var(--pd-system-motion-duration-normal) var(--pd-system-motion-easing-enter);
+  }
+
+  &:where([data-exiting]) {
+    animation: pd-fade-out var(--pd-system-motion-duration-normal) var(--pd-system-motion-easing-exit);
   }
 }
 
@@ -19,7 +45,17 @@
   overflow: clip;
   z-index: 1;
   transform: perspective(1000px);
-  will-change: transform;
+  will-change: transform, translate;
+  --sheet-slide-x: 100%;
+  --sheet-slide-y: 0px;
+
+  &:where([data-entering]) {
+    animation: pd-sheet-in var(--pd-system-motion-duration-normal) var(--pd-system-motion-easing-enter);
+  }
+
+  &:where([data-exiting]) {
+    animation: pd-sheet-out var(--pd-system-motion-duration-normal) var(--pd-system-motion-easing-exit);
+  }
 
   /* Positions */
   &:where([data-position="right"], :not([data-position])) {
@@ -28,6 +64,8 @@
     border-left: var(--pd-system-border-width-sm) solid var(--pd-component-modal-content-border);
     border-top-left-radius: var(--pd-system-radius-md);
     border-bottom-left-radius: var(--pd-system-radius-md);
+    --sheet-slide-x: 100%;
+    --sheet-slide-y: 0px;
   }
 
   &:where([data-position="left"]) {
@@ -36,6 +74,8 @@
     border-right: var(--pd-system-border-width-sm) solid var(--pd-component-modal-content-border);
     border-top-right-radius: var(--pd-system-radius-md);
     border-bottom-right-radius: var(--pd-system-radius-md);
+    --sheet-slide-x: -100%;
+    --sheet-slide-y: 0px;
   }
 
   &:where([data-position="end"]) {
@@ -44,6 +84,8 @@
     border-inline-start: var(--pd-system-border-width-sm) solid var(--pd-component-modal-content-border);
     border-start-start-radius: var(--pd-system-radius-md);
     border-end-start-radius: var(--pd-system-radius-md);
+    --sheet-slide-x: calc(100% * var(--pd-dir, 1));
+    --sheet-slide-y: 0px;
   }
 
   &:where([data-position="start"]) {
@@ -52,6 +94,8 @@
     border-inline-end: var(--pd-system-border-width-sm) solid var(--pd-component-modal-content-border);
     border-start-end-radius: var(--pd-system-radius-md);
     border-end-end-radius: var(--pd-system-radius-md);
+    --sheet-slide-x: calc(-100% * var(--pd-dir, 1));
+    --sheet-slide-y: 0px;
   }
 
   &:where([data-position="bottom"]) {
@@ -60,6 +104,8 @@
     border-block-start: var(--pd-system-border-width-sm) solid var(--pd-component-modal-content-border);
     border-start-start-radius: var(--pd-system-radius-md);
     border-start-end-radius: var(--pd-system-radius-md);
+    --sheet-slide-x: 0px;
+    --sheet-slide-y: 100%;
   }
 
   &:where([data-position="top"]) {
@@ -68,6 +114,8 @@
     border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-modal-content-border);
     border-end-start-radius: var(--pd-system-radius-md);
     border-end-end-radius: var(--pd-system-radius-md);
+    --sheet-slide-x: 0px;
+    --sheet-slide-y: -100%;
   }
 
   &:where([data-position="center"]) {
@@ -75,6 +123,16 @@
     max-height: 90dvh;
     border: var(--pd-system-border-width-sm) solid var(--pd-component-modal-content-border);
     border-radius: var(--pd-system-radius-md);
+    --floating-slide-x: 0px;
+    --floating-slide-y: 12px;
+
+    &:where([data-entering]) {
+      animation: pd-floating-in var(--pd-system-motion-duration-normal) var(--pd-system-motion-easing-enter);
+    }
+
+    &:where([data-exiting]) {
+      animation: pd-floating-out var(--pd-system-motion-duration-normal) var(--pd-system-motion-easing-exit);
+    }
   }
 
   /* Horizontal / centered sheet sizes */

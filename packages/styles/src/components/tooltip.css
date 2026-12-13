@@ -1,25 +1,3 @@
-@keyframes pd-tooltip-in {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes pd-tooltip-out {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-}
-
 .pd-tooltip {
   z-index: var(--pd-system-elevation-z-popover);
   max-width: 20rem;
@@ -34,13 +12,30 @@
   letter-spacing: var(--pd-system-font-label-xs-letter-spacing);
   outline: none;
   pointer-events: none;
+  --floating-slide-x: 0px;
+  --floating-slide-y: 4px;
+
+  &:where([data-placement="bottom"]) {
+    --floating-slide-x: 0px;
+    --floating-slide-y: -4px;
+  }
+
+  &:where([data-placement="right"]) {
+    --floating-slide-x: -4px;
+    --floating-slide-y: 0px;
+  }
+
+  &:where([data-placement="left"]) {
+    --floating-slide-x: 4px;
+    --floating-slide-y: 0px;
+  }
 
   &:where([data-entering]) {
-    animation: pd-tooltip-in var(--pd-system-motion-duration-fast) var(--pd-system-motion-easing-enter);
+    animation: pd-floating-in var(--pd-system-motion-duration-fast) var(--pd-system-motion-easing-enter);
   }
 
   &:where([data-exiting]) {
-    animation: pd-tooltip-out var(--pd-system-motion-duration-fast) var(--pd-system-motion-easing-exit);
+    animation: pd-floating-out var(--pd-system-motion-duration-fast) var(--pd-system-motion-easing-exit);
   }
 }
 
