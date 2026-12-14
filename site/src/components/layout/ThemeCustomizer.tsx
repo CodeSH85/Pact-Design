@@ -29,6 +29,7 @@ interface SwatchOption {
   id: string
   label: string
   swatchColor: string
+  contrastColor?: string
 }
 
 interface SwatchGroupProps {
@@ -36,6 +37,7 @@ interface SwatchGroupProps {
   activeLabel: string
   options: ReadonlyArray<SwatchOption>
   selectedId: string
+  columns?: 5 | 6
   onSelect: (id: string) => void
 }
 
@@ -44,6 +46,7 @@ function SwatchGroup({
   activeLabel,
   options,
   selectedId,
+  columns = 5,
   onSelect
 }: SwatchGroupProps) {
   return (
@@ -52,7 +55,11 @@ function SwatchGroup({
         <span className="text-label-xs font-medium text-fg">{title}</span>
         <span className="text-caption-sm text-fg-subtle">{activeLabel}</span>
       </div>
-      <div className="grid grid-cols-5 gap-xs" role="radiogroup" aria-label={title}>
+      <div
+        className={`grid ${columns === 6 ? 'grid-cols-6' : 'grid-cols-5'} gap-xs`}
+        role="radiogroup"
+        aria-label={title}
+      >
         {options.map((opt) => {
           const isSelected = opt.id === selectedId
           return (
@@ -73,7 +80,11 @@ function SwatchGroup({
                 style={{ backgroundColor: opt.swatchColor }}
               >
                 {isSelected && (
-                  <RiCheckLine className="w-3.5 h-3.5 text-fg-on-solid drop-shadow-xs" aria-hidden="true" />
+                  <RiCheckLine
+                    className="w-3.5 h-3.5 drop-shadow-xs"
+                    style={{ color: opt.contrastColor ?? 'var(--pd-system-color-fg-on-solid)' }}
+                    aria-hidden="true"
+                  />
                 )}
               </button>
               <Tooltip>{opt.label}</Tooltip>
@@ -172,6 +183,7 @@ export function ThemeCustomizer() {
         activeLabel={primaryLabel}
         options={ROLE_PRESETS}
         selectedId={selection.primary}
+        columns={6}
         onSelect={(id) => setSelection((prev) => ({ ...prev, primary: id as SiteThemeSelection['primary'] }))}
       />
 
@@ -180,6 +192,7 @@ export function ThemeCustomizer() {
         activeLabel={secondaryLabel}
         options={ROLE_PRESETS}
         selectedId={selection.secondary}
+        columns={6}
         onSelect={(id) => setSelection((prev) => ({ ...prev, secondary: id as SiteThemeSelection['secondary'] }))}
       />
 

@@ -6,6 +6,8 @@ export type RolePaletteId =
   | 'cyan'
   | 'mint'
   | 'green'
+  | 'lime'
+  | 'amber'
   | 'orange'
   | 'red'
   | 'magenta'
@@ -34,11 +36,20 @@ export const DEFAULT_SITE_THEME: SiteThemeSelection = {
   surface: 'gray'
 }
 
+export interface SolidOverride {
+  root: string
+  hover: string
+  active: string
+  contrast: string
+}
+
 export interface RolePresetOption {
   id: RolePaletteId
   label: string
   cssSlug: string
   swatchColor: string
+  contrastColor?: string
+  solidOverride?: SolidOverride
 }
 
 export interface SurfacePresetOption {
@@ -118,12 +129,46 @@ function buildTintedSurfaceStops(hue: number): Record<SurfaceStopKey, string> {
   return stops
 }
 
-const ROLE_META: ReadonlyArray<{ id: RolePaletteId, label: string }> = [
+interface RolePresetSpec {
+  id: RolePaletteId
+  label: string
+  globalScale?: string
+  swatchColor?: string
+  solidOverride?: SolidOverride
+}
+
+const BRIGHT_CONTRAST_INK = 'var(--pd-global-color-gray-1200)'
+
+const ROLE_META: ReadonlyArray<RolePresetSpec> = [
   { id: 'indigo', label: 'Indigo' },
   { id: 'blue', label: 'Blue' },
   { id: 'cyan', label: 'Cyan' },
   { id: 'mint', label: 'Mint' },
   { id: 'green', label: 'Green' },
+  {
+    id: 'lime',
+    label: 'Lime',
+    globalScale: 'green',
+    swatchColor: 'oklch(0.86 0.19 128)',
+    solidOverride: {
+      root: 'oklch(0.86 0.19 128)',
+      hover: 'oklch(0.82 0.19 128)',
+      active: 'oklch(0.77 0.18 128)',
+      contrast: BRIGHT_CONTRAST_INK
+    }
+  },
+  {
+    id: 'amber',
+    label: 'Amber',
+    globalScale: 'yellow',
+    swatchColor: 'oklch(0.86 0.17 88)',
+    solidOverride: {
+      root: 'oklch(0.86 0.17 88)',
+      hover: 'oklch(0.82 0.17 86)',
+      active: 'oklch(0.78 0.165 84)',
+      contrast: BRIGHT_CONTRAST_INK
+    }
+  },
   { id: 'orange', label: 'Orange' },
   { id: 'red', label: 'Red' },
   { id: 'magenta', label: 'Magenta' },
@@ -131,15 +176,19 @@ const ROLE_META: ReadonlyArray<{ id: RolePaletteId, label: string }> = [
   { id: 'coolGray', label: 'Slate' }
 ]
 
-export const ROLE_PRESETS: ReadonlyArray<RolePresetOption> = ROLE_META.map(({ id, label }) => {
-  const cssSlug = toKebabCase(id)
-  return {
-    id,
-    label,
-    cssSlug,
-    swatchColor: `var(--pd-global-color-${cssSlug}-500)`
+export const ROLE_PRESETS: ReadonlyArray<RolePresetOption> = ROLE_META.map(
+  ({ id, label, globalScale, swatchColor, solidOverride }) => {
+    const cssSlug = toKebabCase(globalScale ?? id)
+    return {
+      id,
+      label,
+      cssSlug,
+      swatchColor: swatchColor ?? `var(--pd-global-color-${cssSlug}-500)`,
+      contrastColor: solidOverride?.contrast,
+      solidOverride
+    }
   }
-})
+)
 
 export const SURFACE_PRESETS: ReadonlyArray<SurfacePresetOption> = [
   {
@@ -197,6 +246,7 @@ export const EXPOSED_THEME_VARS: ReadonlyArray<{
   label: string
 }> = [
   { cssVar: '--pd-system-color-bg-primary-solid', label: 'bg.primary.solid' },
+  { cssVar: '--pd-system-color-fg-primary-on-solid', label: 'fg.primary.on-solid' },
   { cssVar: '--pd-system-color-bg-secondary-solid', label: 'bg.secondary.solid' },
   { cssVar: '--pd-system-color-bg', label: 'bg' },
   { cssVar: '--pd-system-color-bg-subtle', label: 'bg.subtle' },
@@ -213,11 +263,28 @@ export function isDefaultSiteTheme(theme: SiteThemeSelection): boolean {
   )
 }
 
-function buildRoleAliasLines(role: 'primary' | 'secondary', paletteId: RolePaletteId): string[] {
-  const slug = toKebabCase(paletteId)
-  return ROLE_STOP_KEYS.map(
+function buildRoleOverrideLines(
+  role: 'primary' | 'secondary',
+  paletteId: RolePaletteId
+): { rootLines: string[], themeLines: string[] } {
+  const preset = ROLE_PRESETS.find((p) => p.id === paletteId)
+  const slug = preset?.cssSlug ?? toKebabCase(paletteId)
+  const rootLines = ROLE_STOP_KEYS.map(
     (stop) => `  --pd-system-color-palette-${role}-${stop}: var(--pd-global-color-${slug}-${stop});`
   )
+  const themeLines: string[] = []
+
+  if (preset?.solidOverride) {
+    const { root, hover, active, contrast } = preset.solidOverride
+    rootLines.push(`  --pd-system-color-palette-${role}-contrast: ${contrast};`)
+    themeLines.push(
+      `  --pd-system-color-bg-${role}-solid: ${root};`,
+      `  --pd-system-color-bg-${role}-solid-hover: ${hover};`,
+      `  --pd-system-color-bg-${role}-solid-active: ${active};`
+    )
+  }
+
+  return { rootLines, themeLines }
 }
 
 /**
@@ -228,13 +295,18 @@ export function buildSiteThemeCss(theme: SiteThemeSelection): string {
   if (isDefaultSiteTheme(theme)) return ''
 
   const rootLines: string[] = []
+  const themeLines: string[] = []
 
   if (theme.primary !== DEFAULT_SITE_THEME.primary) {
-    rootLines.push(...buildRoleAliasLines('primary', theme.primary))
+    const primary = buildRoleOverrideLines('primary', theme.primary)
+    rootLines.push(...primary.rootLines)
+    themeLines.push(...primary.themeLines)
   }
 
   if (theme.secondary !== DEFAULT_SITE_THEME.secondary) {
-    rootLines.push(...buildRoleAliasLines('secondary', theme.secondary))
+    const secondary = buildRoleOverrideLines('secondary', theme.secondary)
+    rootLines.push(...secondary.rootLines)
+    themeLines.push(...secondary.themeLines)
   }
 
   if (theme.surface !== DEFAULT_SITE_THEME.surface) {
@@ -246,8 +318,17 @@ export function buildSiteThemeCss(theme: SiteThemeSelection): string {
     }
   }
 
-  if (rootLines.length === 0) return ''
-  return `:root {\n${rootLines.join('\n')}\n}`
+  const blocks: string[] = []
+  if (rootLines.length > 0) {
+    blocks.push(`:root {\n${rootLines.join('\n')}\n}`)
+  }
+  if (themeLines.length > 0) {
+    blocks.push(
+      `:root, [data-theme="light"], [data-theme="dark"], [data-theme="system"] {\n${themeLines.join('\n')}\n}`
+    )
+  }
+
+  return blocks.join('\n\n')
 }
 
 export function applySiteTheme(theme: SiteThemeSelection): void {

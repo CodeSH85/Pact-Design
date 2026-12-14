@@ -10,7 +10,7 @@
   border-radius: var(--pd-component-chip-radius);
   border: var(--pd-system-border-width-sm) solid transparent;
   background-color: var(--pd-system-color-bg-neutral-solid);
-  color: var(--pd-system-color-fg-on-solid);
+  color: var(--pd-system-color-fg-neutral-on-solid);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   transition-property: color, background-color, border-color;
@@ -21,9 +21,10 @@
     flex-shrink: 0;
   }
 
-  /* Semantic Colors — Solid background with light on-solid foreground */
+  /* Semantic Colors — Solid background with per-role on-solid foreground */
   &:where([data-color="neutral"], :not([data-color])) {
     background-color: var(--pd-system-color-bg-neutral-solid);
+    color: var(--pd-system-color-fg-neutral-on-solid);
 
     & .pd-chip-close:hover {
       background-color: var(--pd-system-color-bg-neutral-solid-hover);
@@ -36,6 +37,7 @@
 
   &:where([data-color="primary"]) {
     background-color: var(--pd-system-color-bg-primary-solid);
+    color: var(--pd-system-color-fg-primary-on-solid);
 
     & .pd-chip-close:hover {
       background-color: var(--pd-system-color-bg-primary-solid-hover);
@@ -48,6 +50,7 @@
 
   &:where([data-color="secondary"]) {
     background-color: var(--pd-system-color-bg-secondary-solid);
+    color: var(--pd-system-color-fg-secondary-on-solid);
 
     & .pd-chip-close:hover {
       background-color: var(--pd-system-color-bg-secondary-solid-hover);
@@ -60,6 +63,7 @@
 
   &:where([data-color="info"]) {
     background-color: var(--pd-system-color-bg-info-solid);
+    color: var(--pd-system-color-fg-info-on-solid);
 
     & .pd-chip-close:hover {
       background-color: var(--pd-system-color-bg-info-solid-hover);
@@ -72,6 +76,7 @@
 
   &:where([data-color="success"]) {
     background-color: var(--pd-system-color-bg-success-solid);
+    color: var(--pd-system-color-fg-success-on-solid);
 
     & .pd-chip-close:hover {
       background-color: var(--pd-system-color-bg-success-solid-hover);
@@ -84,6 +89,7 @@
 
   &:where([data-color="warning"]) {
     background-color: var(--pd-system-color-bg-warning-solid);
+    color: var(--pd-system-color-fg-warning-on-solid);
 
     & .pd-chip-close:hover {
       background-color: var(--pd-system-color-bg-warning-solid-hover);
@@ -96,6 +102,7 @@
 
   &:where([data-color="danger"]) {
     background-color: var(--pd-system-color-bg-danger-solid);
+    color: var(--pd-system-color-fg-danger-on-solid);
 
     & .pd-chip-close:hover {
       background-color: var(--pd-system-color-bg-danger-solid-hover);

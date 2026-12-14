@@ -88,7 +88,7 @@
   &:where([aria-selected="true"]),
   :where(td[aria-selected="true"]) > & {
     background-color: var(--pd-system-color-bg-primary-solid);
-    color: var(--pd-system-color-fg-on-solid);
+    color: var(--pd-system-color-fg-primary-on-solid);
 
     &:hover {
       background-color: var(--pd-system-color-bg-primary-solid-hover);
@@ -96,7 +96,7 @@
 
     &:where([aria-invalid="true"], [data-invalid]) {
       background-color: var(--pd-system-color-bg-danger-solid);
-      color: var(--pd-system-color-fg-on-solid);
+      color: var(--pd-system-color-fg-danger-on-solid);
     }
   }
 
@@ -141,11 +141,11 @@
 
   &:where(:focus, [data-focused]) {
     background-color: var(--pd-system-color-bg-primary-solid);
-    color: var(--pd-system-color-fg-on-solid);
+    color: var(--pd-system-color-fg-primary-on-solid);
 
     &:where([aria-invalid="true"], [data-invalid]) {
       background-color: var(--pd-system-color-bg-danger-solid);
-      color: var(--pd-system-color-fg-on-solid);
+      color: var(--pd-system-color-fg-danger-on-solid);
     }
   }
 }

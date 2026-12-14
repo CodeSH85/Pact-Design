@@ -45,7 +45,7 @@
   border-radius: var(--pd-component-switch-thumb-radius);
   background-color: var(--pd-component-switch-thumb-bg);
   box-shadow: var(--pd-component-switch-thumb-shadow);
-  transition-property: transform;
+  transition-property: transform, background-color;
   transition-duration: var(--pd-system-motion-duration-normal);
   transition-timing-function: var(--pd-system-motion-easing);
 
@@ -58,6 +58,10 @@
     width: var(--pd-component-switch-thumb-size-md);
     height: var(--pd-component-switch-thumb-size-md);
   }
+}
+
+:where(.pd-switch:has(input:checked)) .pd-switch-thumb {
+  background-color: var(--pd-component-switch-thumb-bg-checked);
 }
 
 :where(.pd-switch:has(input:checked)) .pd-switch-thumb:where([data-size="sm"]) {

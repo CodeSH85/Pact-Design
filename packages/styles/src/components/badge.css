@@ -42,7 +42,6 @@
 
   /* Shared variant defaults */
   &:where([data-variant="solid"], :not([data-variant])) {
-    color: var(--pd-system-color-fg-on-solid);
     border-color: transparent;
   }
 
@@ -54,6 +53,7 @@
   &:where([data-color="neutral"], :not([data-color])) {
     &:where([data-variant="solid"], :not([data-variant])) {
       background-color: var(--pd-system-color-bg-neutral-solid);
+      color: var(--pd-system-color-fg-neutral-on-solid);
     }
 
     &:where([data-variant="subtle"]) {
@@ -71,6 +71,7 @@
   &:where([data-color="primary"]) {
     &:where([data-variant="solid"], :not([data-variant])) {
       background-color: var(--pd-system-color-bg-primary-solid);
+      color: var(--pd-system-color-fg-primary-on-solid);
     }
 
     &:where([data-variant="subtle"]) {
@@ -88,6 +89,7 @@
   &:where([data-color="secondary"]) {
     &:where([data-variant="solid"], :not([data-variant])) {
       background-color: var(--pd-system-color-bg-secondary-solid);
+      color: var(--pd-system-color-fg-secondary-on-solid);
     }
 
     &:where([data-variant="subtle"]) {
@@ -105,6 +107,7 @@
   &:where([data-color="info"]) {
     &:where([data-variant="solid"], :not([data-variant])) {
       background-color: var(--pd-system-color-bg-info-solid);
+      color: var(--pd-system-color-fg-info-on-solid);
     }
 
     &:where([data-variant="subtle"]) {
@@ -122,6 +125,7 @@
   &:where([data-color="success"]) {
     &:where([data-variant="solid"], :not([data-variant])) {
       background-color: var(--pd-system-color-bg-success-solid);
+      color: var(--pd-system-color-fg-success-on-solid);
     }
 
     &:where([data-variant="subtle"]) {
@@ -139,6 +143,7 @@
   &:where([data-color="warning"]) {
     &:where([data-variant="solid"], :not([data-variant])) {
       background-color: var(--pd-system-color-bg-warning-solid);
+      color: var(--pd-system-color-fg-warning-on-solid);
     }
 
     &:where([data-variant="subtle"]) {
@@ -156,6 +161,7 @@
   &:where([data-color="danger"]) {
     &:where([data-variant="solid"], :not([data-variant])) {
       background-color: var(--pd-system-color-bg-danger-solid);
+      color: var(--pd-system-color-fg-danger-on-solid);
     }
 
     &:where([data-variant="subtle"]) {

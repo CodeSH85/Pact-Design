@@ -61,11 +61,12 @@ function useSemanticColorPairs() {
     )
     .map((t): SemanticColorPair | null => {
       const role = t.path[4]
-      if (!role || !onSolid) return null
+      const on = role ? tokens.get(`pd.system.color.fg.${role}.on-solid`) ?? onSolid : undefined
+      if (!role || !on) return null
       return {
         role,
         bg: t,
-        on: onSolid,
+        on,
         hover: tokens.get(`pd.system.color.bg.${role}.solid.hover`),
         active: tokens.get(`pd.system.color.bg.${role}.solid.active`),
         subtle: tokens.get(`pd.system.color.bg.${role}.subtle.$root`),
@@ -149,7 +150,7 @@ export function ColorSurfaceDemo() {
             className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm px-sm py-xs bg-subtle border-b border-default cursor-pointer"
           >
             <div className="flex items-center gap-xs">
-              <span className="inline-flex items-center justify-center w-5 h-5 rounded-2xs bg-primary-solid text-fg-on-solid text-label-xs font-bold shrink-0">
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-2xs bg-primary-solid text-fg-primary-on-solid text-label-xs font-bold shrink-0">
                 P
               </span>
               <strong className="text-label-sm text-fg">TopNav</strong>
@@ -455,7 +456,7 @@ export function ColorSemanticDemo() {
                 title={`點擊複製 ${cssVarExpr(on.id)}`}
                 className="text-mono-xs opacity-90 underline decoration-dotted w-fit"
               >
-                fg.on-solid → {parseTokenRef(on.node.$value) ?? formatTokenValue('color', val(on.id))}
+                fg.{role}.on-solid → {parseTokenRef(on.node.$value) ?? formatTokenValue('color', val(on.id))}
               </span>
               {(hover || active) && (
                 <div className="flex flex-wrap gap-2xs pt-3xs">

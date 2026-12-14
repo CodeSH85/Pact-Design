@@ -112,11 +112,10 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
         }
       })
 
-      it('maintains high contrast for fg.on-solid on all solid semantic states ($root, hover, active)', () => {
-        const onSolidId = 'pd.system.color.fg.on-solid'
-        const onSolidColor = resolveColorCss(onSolidId, tokenMap)
-
+      it('maintains high contrast for fg.<role>.on-solid on all solid semantic states ($root, hover, active)', () => {
         for (const role of SEMANTIC_ROLES) {
+          const onSolidId = `pd.system.color.fg.${role}.on-solid`
+          const onSolidColor = resolveColorCss(onSolidId, tokenMap)
           const bgIds = [
             `pd.system.color.bg.${role}.solid.$root`,
             `pd.system.color.bg.${role}.solid.hover`,
