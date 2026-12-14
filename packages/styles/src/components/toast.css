@@ -204,13 +204,13 @@
   }
 
   &:where([data-variant="outline"]) {
-    background-color: var(--pd-system-color-bg);
+    background-color: var(--pd-system-color-bg-floating);
   }
 
   /* Neutral (default) */
   &:where([data-color="neutral"], :not([data-color])) {
     &:where([data-variant="subtle"], :not([data-variant])) {
-      background-color: var(--pd-system-color-bg);
+      background-color: var(--pd-system-color-bg-floating);
       border-color: var(--pd-system-color-border-neutral-subtle);
       color: var(--pd-system-color-fg-neutral-strong);
 
@@ -219,7 +219,7 @@
       }
 
       & .pd-toast-close:hover {
-        background-color: var(--pd-system-color-bg-subtle-hover);
+        background-color: var(--pd-system-color-bg-layer-2-hover);
       }
     }
 
@@ -241,7 +241,7 @@
       }
 
       & .pd-toast-close:hover {
-        background-color: var(--pd-system-color-bg-subtle-hover);
+        background-color: var(--pd-system-color-bg-layer-2-hover);
       }
     }
   }

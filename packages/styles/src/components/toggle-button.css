@@ -33,25 +33,25 @@
     border-color: var(--pd-system-color-border);
 
     &:where(:hover) {
-      background-color: var(--pd-system-color-bg-muted-hover);
+      background-color: var(--pd-system-color-bg-base-hover);
     }
 
     &:where(:active) {
-      background-color: var(--pd-system-color-bg-muted-active);
+      background-color: var(--pd-system-color-bg-base-active);
     }
   }
 
   &:where([data-variant="subtle"], [data-variant="solid"]) {
-    background-color: var(--pd-system-color-bg-subtle);
+    background-color: var(--pd-system-color-bg-layer-1);
     color: var(--pd-system-color-fg);
     border-color: var(--pd-system-color-border);
 
     &:where(:hover) {
-      background-color: var(--pd-system-color-bg-subtle-hover);
+      background-color: var(--pd-system-color-bg-layer-1-hover);
     }
 
     &:where(:active) {
-      background-color: var(--pd-system-color-bg-subtle-active);
+      background-color: var(--pd-system-color-bg-layer-1-active);
     }
   }
 
@@ -61,11 +61,11 @@
     border-color: transparent;
 
     &:where(:hover) {
-      background-color: var(--pd-system-color-bg-muted-hover);
+      background-color: var(--pd-system-color-bg-base-hover);
     }
 
     &:where(:active) {
-      background-color: var(--pd-system-color-bg-muted-active);
+      background-color: var(--pd-system-color-bg-base-active);
     }
   }
 
@@ -281,7 +281,7 @@
 
   /* Disabled states */
   &:where(:disabled, [aria-disabled="true"]) {
-    background-color: var(--pd-system-color-bg-disabled);
+    background-color: var(--pd-system-color-bg-layer-1-disabled);
     color: var(--pd-system-color-fg-disabled);
     border-color: var(--pd-system-color-border-disabled);
     cursor: not-allowed;

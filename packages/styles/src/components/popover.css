@@ -40,7 +40,7 @@
 }
 
 .pd-popover-arrow {
-  fill: var(--pd-system-color-bg);
+  fill: var(--pd-component-popover-surface-bg);
   stroke: var(--pd-system-color-border);
   stroke-width: 1;
 }

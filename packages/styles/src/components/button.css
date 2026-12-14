@@ -466,7 +466,7 @@
 
   /* Disabled states */
   &:where(:disabled, [aria-disabled="true"]) {
-    background-color: var(--pd-system-color-bg-disabled);
+    background-color: var(--pd-system-color-bg-layer-1-disabled);
     color: var(--pd-system-color-fg-disabled);
     border-color: var(--pd-system-color-border-disabled);
     cursor: not-allowed;
