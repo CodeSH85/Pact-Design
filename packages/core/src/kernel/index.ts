@@ -35,6 +35,7 @@ export {
   getPlacementSide,
   normalizeFloatingPlacement,
   trackFloatingPosition,
+  type FloatingContainerStyle,
   type FloatingPlacement,
   type FloatingSide,
   type TrackFloatingOptions

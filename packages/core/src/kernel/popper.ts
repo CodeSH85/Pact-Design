@@ -1,24 +1,39 @@
 import {
-  getPlacement,
-  getPlacementSide,
-  getPlacementStyles,
+  autoUpdate,
+  computePosition,
+  flip,
+  limitShift,
+  offset,
+  shift,
+  size,
+  type Middleware,
   type Placement,
-  type PlacementSide,
-  type PositioningOptions
-} from '@zag-js/popper'
+  type Side,
+  type Strategy
+} from '@floating-ui/dom'
 
 export type FloatingPlacement = Placement
-export type FloatingSide = PlacementSide
+export type FloatingSide = Side
 
 export interface TrackFloatingOptions {
   placement?: FloatingPlacement
   offset?: number
   crossOffset?: number
-  strategy?: 'absolute' | 'fixed'
+  strategy?: Strategy
   sameWidth?: boolean
   flip?: boolean
   slide?: boolean
   onPlacementChange?: (placement: FloatingPlacement, side: FloatingSide) => void
+}
+
+export interface FloatingContainerStyle {
+  position: Strategy
+  isolation: 'isolate'
+  minWidth?: string
+  width?: string
+  top: string
+  left: string
+  transform: string
 }
 
 const SPACE_PLACEMENT_MAP: Record<string, FloatingPlacement> = {
@@ -34,9 +49,18 @@ const SPACE_PLACEMENT_MAP: Record<string, FloatingPlacement> = {
   end: 'right'
 }
 
+export function getPlacementSide(placement: FloatingPlacement): FloatingSide {
+  return placement.split('-')[0] as FloatingSide
+}
+
 export function normalizeFloatingPlacement(input?: string): FloatingPlacement {
   if (!input) return 'top'
   return SPACE_PLACEMENT_MAP[input] ?? (input as FloatingPlacement)
+}
+
+function roundByDpr(floating: HTMLElement, value: number): number {
+  const dpr = floating.ownerDocument?.defaultView?.devicePixelRatio || 1
+  return Math.round(value * dpr) / dpr
 }
 
 export function trackFloatingPosition(
@@ -47,34 +71,71 @@ export function trackFloatingPosition(
   if (!reference || !floating) return () => {}
 
   const placement = normalizeFloatingPlacement(options.placement)
-  const popperOpts: PositioningOptions = {
-    placement,
-    gutter: options.offset ?? 6,
-    shift: options.crossOffset ?? 0,
-    strategy: options.strategy ?? 'fixed',
-    sameWidth: options.sameWidth ?? false,
-    flip: options.flip ?? true,
-    slide: options.slide ?? true,
-    sizeMiddleware: Boolean(options.sameWidth),
-    onComplete(data) {
-      const resolved = data.placement
-      options.onPlacementChange?.(resolved, getPlacementSide(resolved))
-    }
+  const strategy = options.strategy ?? 'fixed'
+  const middleware: Middleware[] = [
+    offset({
+      mainAxis: options.offset ?? 6,
+      crossAxis: options.crossOffset ?? 0
+    })
+  ]
+
+  if (options.flip ?? true) {
+    middleware.push(flip({ padding: 8 }))
   }
 
-  return getPlacement(reference, floating, popperOpts)
+  if (options.slide ?? true) {
+    middleware.push(shift({ padding: 8, limiter: limitShift() }))
+  }
+
+  if (options.sameWidth) {
+    middleware.push(
+      size({
+        padding: 8,
+        apply({ elements, rects }) {
+          elements.floating.style.setProperty('--reference-width', `${Math.round(rects.reference.width)}px`)
+        }
+      })
+    )
+  }
+
+  let disposed = false
+
+  const update = () => {
+    void computePosition(reference, floating, {
+      placement,
+      strategy,
+      middleware
+    }).then((pos) => {
+      if (disposed) return
+      floating.style.setProperty('--x', `${roundByDpr(floating, pos.x)}px`)
+      floating.style.setProperty('--y', `${roundByDpr(floating, pos.y)}px`)
+      options.onPlacementChange?.(pos.placement, getPlacementSide(pos.placement))
+    })
+  }
+
+  const stopAutoUpdate = autoUpdate(reference, floating, update)
+
+  return () => {
+    disposed = true
+    stopAutoUpdate()
+  }
 }
 
 export function getFloatingContainerStyle(options: {
   placement?: FloatingPlacement
-  strategy?: 'absolute' | 'fixed'
+  strategy?: Strategy
   sameWidth?: boolean
-} = {}) {
-  return getPlacementStyles({
-    placement: options.placement ?? 'top',
-    strategy: options.strategy ?? 'fixed',
-    sameWidth: options.sameWidth ?? false
-  }).floating
-}
+} = {}): FloatingContainerStyle {
+  const strategy = options.strategy ?? 'fixed'
+  const sameWidth = options.sameWidth ?? false
 
-export { getPlacementSide }
+  return {
+    position: strategy,
+    isolation: 'isolate',
+    minWidth: sameWidth ? undefined : 'max-content',
+    width: sameWidth ? 'var(--reference-width)' : undefined,
+    top: '0px',
+    left: '0px',
+    transform: 'translate3d(var(--x, 0), var(--y, -100vh), 0)'
+  }
+}

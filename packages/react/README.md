@@ -91,7 +91,7 @@ import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 - **`Badge`**: Anchored counter/status badge overlaid on a target element with `color` (`neutral` default + semantic colors), `variant` (`solid`, `subtle`, `outline`), `size` (`xs`–`md`), logical/physical placement, `overlap`, and `offset`.
 - **`Chip`**: Compact solid-fill inline status and removable filter chip (`color`, `size`, `radius`, leading `dot`/`icon`, `closable`, `onClose`, `disabled`).
 - **`Toast` & `ToastRegion`**: Floating notification queue (`toast`, `toastQueue`, `ToastQueue`, `Toast`, `ToastRegion`) powered by `@pact-design/core/toast` with `color` (`neutral`, `info`, `success`, `warning`, `danger`), `variant` (`subtle`, `solid`, `outline`), hover/focus pause, and 6 viewport placements.
-- **`Tooltip` & `TooltipTrigger`**: Accessible hover/focus hint overlay positioned via `@zag-js/popper` with warm-up delay group, offset, and optional arrow.
+- **`Tooltip` & `TooltipTrigger`**: Accessible hover/focus hint overlay positioned via `@floating-ui/dom` with warm-up delay group, offset, and optional arrow.
 
 ### Navigation & Layout
 - **`Breadcrumbs`**: Hierarchical navigation trail with automatic separator chevron and active item styling.
@@ -118,7 +118,7 @@ import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 - **`Form`**: Form container with `FormSection`, `FormActions`, and server `validationErrors` propagation.
 - **`ListBox`**: Standalone selectable list primitive (`ListBox`, `ListBoxItem`, `ListBoxSection`, `ListBoxHeader`, `ListBoxSeparator`) with `plain` and `bordered` surfaces and optional `<Virtualizer>` windowing.
 - **`SearchField`**: Standalone search input with leading search icon, `Escape` clear, and `Enter` submit.
-- **`Select`**: Collapsible single- and multi-select picker (`Select`, `SelectItem`, `SelectSection`) positioned via `@zag-js/popper` with check indicators and clearable support.
+- **`Select`**: Collapsible single- and multi-select picker (`Select`, `SelectItem`, `SelectSection`) positioned via `@floating-ui/dom` with check indicators and clearable support.
 - **`TextField`**: Single-line text input with prefix/suffix slots, clearable support, label, description, and validation error messaging.
 
 ### Data Display & Virtualization

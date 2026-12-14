@@ -74,6 +74,8 @@ import {
   createStringFilter,
   createTypeaheadController,
   findNextEnabledIndex,
+  getFloatingContainerStyle,
+  getPlacementSide,
   normalizeFloatingPlacement,
   toggleCollectionSelection
 } from '../dist/kernel/index.js'
@@ -283,6 +285,9 @@ describe('@pact-design/core Wave 1 component cores', () => {
     assert.equal(getTooltipTriggerAriaProps({ tooltipId: 'tip-1', open: true })['aria-describedby'], 'tip-1')
     assert.equal(getTooltipContentProps({ tooltipId: 'tip-1', side: 'bottom' })['data-placement'], 'bottom')
     assert.equal(normalizeFloatingPlacement('top start'), 'top-start')
+    assert.equal(getPlacementSide('bottom-end'), 'bottom')
+    assert.equal(getFloatingContainerStyle({ strategy: 'fixed', sameWidth: true }).width, 'var(--reference-width)')
+    assert.equal(getFloatingContainerStyle({ strategy: 'fixed', sameWidth: false }).minWidth, 'max-content')
     tip.cleanup()
   })
 
@@ -479,10 +484,10 @@ describe('@pact-design/core Wave 1 component cores', () => {
   it('enforces framework-agnostic runtime dependencies and zero token/framework imports in dist/', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf-8'))
     assert.deepEqual(Object.keys(pkg.dependencies).sort(), [
+      '@floating-ui/dom',
       '@internationalized/date',
       '@tanstack/table-core',
-      '@tanstack/virtual-core',
-      '@zag-js/popper'
+      '@tanstack/virtual-core'
     ])
     const distDir = path.join(PACKAGE_ROOT, 'dist')
     for (const filePath of walkFiles(distDir)) {

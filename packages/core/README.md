@@ -32,7 +32,7 @@
 
 Specialized headless engines are encapsulated behind Pact facades:
 
-- `@zag-js/popper`: Floating positioning, collision flipping, arrow offsets, and trigger-width matching (`kernel/popper`).
+- `@floating-ui/dom`: Floating positioning, collision flipping, viewport shifting, and trigger-width matching (`kernel/popper`).
 - `@internationalized/date`: Locale-aware calendar math and date segment manipulation (`components/calendar`, `components/date-field`).
 - `@tanstack/table-core`: Tree-shaken table sorting, row selection, and column sizing/resizing (`components/table`).
 - `@tanstack/virtual-core`: Windowed list and table virtualization with SSR fallback (`components/virtualizer`).

@@ -31,7 +31,7 @@ Pact Design is actively developed as a `pnpm` monorepo with four publishable pac
 | :--- | :---: | :---: | :--- |
 | [`@pact-design/tokens`](./packages/tokens/README.md) | `1.0.0` | Stable | Pure W3C DTCG 2025.10 JSON across 3 tiers (`global`, `system`, `component`) + isomorphic OKLCH & APCA/WCAG contrast utilities |
 | [`@pact-design/styles`](./packages/styles/README.md) | `0.1.0` | Active | Style Dictionary v5 + Lightning CSS compiler emitting Primer-style CSS token/theme files, 28 component stylesheets, layered/unlayered bundles, and a UnoCSS preset |
-| [`@pact-design/core`](./packages/core/README.md) | `0.1.0` | Active | Framework-agnostic state machines, DOM/focus/overlay/collection kernels, WAI-ARIA prop-getters, and facades over `@zag-js/popper`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core` |
+| [`@pact-design/core`](./packages/core/README.md) | `0.1.0` | Active | Framework-agnostic state machines, DOM/focus/overlay/collection kernels, WAI-ARIA prop-getters, and facades over `@floating-ui/dom`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core` |
 | [`@pact-design/react`](./packages/react/README.md) | `0.1.0` | Active | 36 accessible React UI components powered by `@pact-design/core`, responsive breakpoint hooks, and zero-config static CSS |
 | [`pact-site`](./site) | `0.1.0` | Private | Interactive landing page, 10 foundation specs, 36 component MDX guides with live demos, and Token & Component Playgrounds |
 
@@ -68,7 +68,7 @@ Pact Design is actively developed as a `pnpm` monorepo with four publishable pac
 
 ### Framework-Agnostic Behavior Core (`@pact-design/core`)
 - **Zero-Framework State & Accessibility Layer**: Provides shared state stores (`createStore`), DOM/focus/roving-tabindex/overlay/collection kernels, inlined breakpoint utilities, and WAI-ARIA prop-getters usable across React, Vue, and vanilla TypeScript adapters.
-- **Focused Specialized Engines**: Wraps `@zag-js/popper` for floating positioning, `@internationalized/date` for locale-aware calendar math, `@tanstack/table-core` for table sorting/selection/sizing, and `@tanstack/virtual-core` for windowed list and table virtualization behind Pact facades.
+- **Focused Specialized Engines**: Wraps `@floating-ui/dom` for floating positioning, `@internationalized/date` for locale-aware calendar math, `@tanstack/table-core` for table sorting/selection/sizing, and `@tanstack/virtual-core` for windowed list and table virtualization behind Pact facades.
 
 ### Accessible React Components & Hooks (`@pact-design/react`)
 - **36 Core-Powered Components** with unified `variant`, `color`, and `emphasis` props (`neutral` default for `Button` and `Badge`), canonical DOM-aligned prop names (`disabled`, `onClick`, `value`/`onValueChange`, `open`/`onOpenChange`, `checked`/`onCheckedChange`, `pressed`/`onPressedChange`), subpath exports, and zero utility-CSS lock-in:

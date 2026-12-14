@@ -60,7 +60,7 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 ### Phase 6 — Framework-Agnostic Behavior Core (`@pact-design/core`) & Complete React Aria Replacement ✅ Completed
 
-- [x] **Framework-Agnostic Core (`@pact-design/core`)**: Extracted state stores, DOM/focus/roving/overlay/collection kernels, build-time inlined breakpoint utilities, and WAI-ARIA prop-getters across all 32 interactive/headless components, encapsulating `@zag-js/popper`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
+- [x] **Framework-Agnostic Core (`@pact-design/core`)**: Extracted state stores, DOM/focus/roving/overlay/collection kernels, build-time inlined breakpoint utilities, and WAI-ARIA prop-getters across all 32 interactive/headless components, encapsulating `@floating-ui/dom`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
 - [x] **Canonical React Prop API & Zero RAC Dependency**: Migrated all 36 components in `@pact-design/react` onto `@pact-design/core`, removed `react-aria-components` completely, and verified every wave with Playwright + `axe-core` real-browser accessibility tests.
 
 ---

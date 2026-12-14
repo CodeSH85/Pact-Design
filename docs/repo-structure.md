@@ -220,7 +220,7 @@ We intentionally avoid heavy monorepo orchestrators like **Nx** at this stage:
 - [x] Convert root `package.json` to `"private": true`, keeping only root orchestration scripts and shared lint/tooling `devDependencies`.
 - [x] Update `pnpm-workspace.yaml` to include `site` and `packages/*`, and enforce strict pnpm linking in `.npmrc`.
 - [x] Create `packages/styles/` (`@pact-design/styles`) compiling `@pact-design/tokens` DTCG JSON via Style Dictionary v5 + Lightning CSS into Primer-style CSS token/theme files, 28 component stylesheets, `./css` & `./css/layered` bundles, and the `./uno` preset.
-- [x] Create `packages/core/` (`@pact-design/core`) with framework-agnostic kernel, build-time inlined breakpoint utilities, 32 component cores, and facades over `@zag-js/popper`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
+- [x] Create `packages/core/` (`@pact-design/core`) with framework-agnostic kernel, build-time inlined breakpoint utilities, 32 component cores, and facades over `@floating-ui/dom`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
 - [x] Build `packages/react/` (`@pact-design/react`) with 36 core-powered React components, responsive breakpoint hooks, SSR/hook/package-integrity tests, and Playwright + `axe-core` E2E tests (zero `react-aria-components` dependency).
 - [x] Build `site/` (`pact-site`) with landing page, 10 foundation specs, 36 component MDX docs with live demos, and Token & Component Playgrounds.
 - [ ] Scaffold `packages/vue/` (`@pact-design/vue`) consuming `@pact-design/core` and `@pact-design/styles` when Vue component library implementation begins.
