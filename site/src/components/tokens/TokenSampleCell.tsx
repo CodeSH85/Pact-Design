@@ -6,10 +6,10 @@ import type { ThemeMode, TokenValue } from '../../types/tokens'
 
 const CHECKER_BG_STYLE: CSSProperties = {
   backgroundImage:
-    'linear-gradient(45deg, var(--pd-system-color-bg-muted) 25%, transparent 25%), ' +
-    'linear-gradient(-45deg, var(--pd-system-color-bg-muted) 25%, transparent 25%), ' +
-    'linear-gradient(45deg, transparent 75%, var(--pd-system-color-bg-muted) 75%), ' +
-    'linear-gradient(-45deg, transparent 75%, var(--pd-system-color-bg-muted) 75%)',
+    'linear-gradient(45deg, var(--pd-system-color-bg-layer-2) 25%, transparent 25%), ' +
+    'linear-gradient(-45deg, var(--pd-system-color-bg-layer-2) 25%, transparent 25%), ' +
+    'linear-gradient(45deg, transparent 75%, var(--pd-system-color-bg-layer-2) 75%), ' +
+    'linear-gradient(-45deg, transparent 75%, var(--pd-system-color-bg-layer-2) 75%)',
   backgroundSize: '8px 8px',
   backgroundPosition: '0 0, 0 4px, 4px -4px, -4px 0'
 }
@@ -25,7 +25,7 @@ function MotionSample({ css, isDuration }: { css: string; isDuration: boolean })
       onClick={() => setActive((prev) => !prev)}
       aria-label="預覽動態效果"
       title="Hover 或點擊預覽動態"
-      className="relative w-12 h-5 rounded-full bg-muted border border-default p-2px flex items-center cursor-pointer overflow-hidden"
+      className="relative w-12 h-5 rounded-full bg-layer-2 border border-default p-2px flex items-center cursor-pointer overflow-hidden"
     >
       <span
         className="w-3.5 h-3.5 rounded-full bg-primary-solid block"
@@ -78,7 +78,7 @@ export function TokenSampleCell({ row, theme }: TokenSampleCellProps) {
   if (sampleKind === 'color-border') {
     return (
       <span
-        className="inline-block w-6 h-6 rounded-xs bg-default"
+        className="inline-block w-6 h-6 rounded-xs bg-base"
         style={{ border: `2px solid ${resolvedCss}` }}
         title={resolvedHex ?? resolvedCss}
       />
@@ -147,7 +147,7 @@ export function TokenSampleCell({ row, theme }: TokenSampleCellProps) {
     return (
       <span
         style={{ borderRadius: resolvedCss }}
-        className="inline-block w-7 h-6 bg-muted border-md border-primary-strong"
+        className="inline-block w-7 h-6 bg-layer-2 border-md border-primary-strong"
       />
     )
   }
@@ -168,7 +168,7 @@ export function TokenSampleCell({ row, theme }: TokenSampleCellProps) {
     return (
       <span
         style={{ borderStyle: resolvedCss, borderWidth: '2px' }}
-        className="inline-block w-8 h-5 rounded-2xs bg-muted border-primary-strong"
+        className="inline-block w-8 h-5 rounded-2xs bg-layer-2 border-primary-strong"
       />
     )
   }
@@ -181,7 +181,7 @@ export function TokenSampleCell({ row, theme }: TokenSampleCellProps) {
             outline: '2px solid var(--pd-system-color-border-focus)',
             outlineOffset: resolvedCss
           }}
-          className="inline-block w-6 h-4 rounded-2xs bg-muted border border-default"
+          className="inline-block w-6 h-4 rounded-2xs bg-layer-2 border border-default"
         />
       </span>
     )
@@ -214,7 +214,7 @@ export function TokenSampleCell({ row, theme }: TokenSampleCellProps) {
     }
     const barW = Math.max(12, Math.min(48, Math.round((px / 672) * 48)))
     return (
-      <span className="inline-flex items-center w-12 h-2 rounded-full bg-muted overflow-hidden">
+      <span className="inline-flex items-center w-12 h-2 rounded-full bg-layer-2 overflow-hidden">
         <span style={{ width: `${barW}px` }} className="h-full rounded-full bg-primary-solid" />
       </span>
     )
@@ -224,7 +224,7 @@ export function TokenSampleCell({ row, theme }: TokenSampleCellProps) {
     const px = Math.abs(resolvedPx ?? 0)
     const pct = Math.max(14, Math.min(100, Math.round((px / 1536) * 100)))
     return (
-      <span className="inline-flex items-center w-12 h-2 rounded-full bg-muted overflow-hidden">
+      <span className="inline-flex items-center w-12 h-2 rounded-full bg-layer-2 overflow-hidden">
         <span style={{ width: `${pct}%` }} className="h-full rounded-full bg-primary-solid" />
       </span>
     )

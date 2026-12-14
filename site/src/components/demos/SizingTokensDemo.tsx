@@ -57,7 +57,7 @@ export function SizingControlDemo() {
             <TokenSpecCell>
               <div
                 style={{ height: v(t.id) }}
-                className="px-sm rounded-xs border-sm border-default bg-muted inline-flex items-center gap-xs text-label-sm text-fg whitespace-nowrap"
+                className="px-sm rounded-xs border-sm border-default bg-layer-2 inline-flex items-center gap-xs text-label-sm text-fg whitespace-nowrap"
               >
                 <span className="text-mono-xs text-fg-primary">{key}</span>
                 <span>Control Button</span>
@@ -100,7 +100,7 @@ export function SizingIconDemo() {
               {ICON_ROLE_LABELS[key] ?? key}
             </TokenSpecCell>
             <TokenSpecCell>
-              <div className="p-2xs rounded-xs border-sm border-default bg-muted inline-flex items-center justify-center text-fg">
+              <div className="p-2xs rounded-xs border-sm border-default bg-layer-2 inline-flex items-center justify-center text-fg">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"

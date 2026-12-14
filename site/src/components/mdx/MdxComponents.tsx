@@ -214,13 +214,13 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   ),
   blockquote: (props: ComponentPropsWithoutRef<'blockquote'>) => (
     <blockquote
-      className="m-0 py-sm px-md border-l-lg border-primary-strong bg-subtle rounded-r-xs text-fg-muted"
+      className="m-0 py-sm px-md border-l-lg border-primary-strong bg-layer-1 rounded-r-xs text-fg-muted"
       {...props}
     />
   ),
   code: (props: ComponentPropsWithoutRef<'code'>) => (
     <code
-      className="text-mono-sm px-xs py-1px rounded-2xs bg-muted border border-subtle text-fg break-words"
+      className="text-mono-sm px-xs py-1px rounded-2xs bg-layer-2 border border-subtle text-fg break-words"
       {...props}
     />
   ),
@@ -234,7 +234,7 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
       const { backgroundColor: _bg, ...restStyle } = style ?? {}
       return (
         <pre
-          className={`m-0 p-sm sm:p-md bg-subtle max-w-full overflow-x-auto text-mono-sm [&_code]:p-0 [&_code]:bg-transparent [&_code]:border-0 [&_code]:break-normal ${className}`.trim()}
+          className={`m-0 p-sm sm:p-md bg-layer-1 max-w-full overflow-x-auto text-mono-sm [&_code]:p-0 [&_code]:bg-transparent [&_code]:border-0 [&_code]:break-normal ${className}`.trim()}
           style={restStyle}
           {...props}
         />
@@ -243,19 +243,19 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
     return <CodeBlock className={className} style={style} {...props} />
   },
   table: (props: ComponentPropsWithoutRef<'table'>) => (
-    <div className="max-w-full overflow-x-auto border border-default rounded-xs bg-muted">
+    <div className="max-w-full overflow-x-auto border border-default rounded-xs bg-layer-2">
       <table className="w-full border-collapse text-left text-body-sm" {...props} />
     </div>
   ),
   th: (props: ComponentPropsWithoutRef<'th'>) => (
     <th
-      className="h-control-sm py-2xs px-xs sm:px-sm bg-muted text-fg-muted text-label-sm border-b border-default whitespace-nowrap"
+      className="h-control-sm py-2xs px-xs sm:px-sm bg-layer-2 text-fg-muted text-label-sm border-b border-default whitespace-nowrap"
       {...props}
     />
   ),
   td: (props: ComponentPropsWithoutRef<'td'>) => (
     <td
-      className="h-control-md py-xs px-xs sm:px-sm bg-subtle border-b border-subtle text-fg align-middle"
+      className="h-control-md py-xs px-xs sm:px-sm bg-layer-1 border-b border-subtle text-fg align-middle"
       {...props}
     />
   ),
