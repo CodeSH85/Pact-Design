@@ -289,7 +289,7 @@
   padding-inline: var(--pd-system-spacing-xs) var(--pd-system-spacing-2xs);
   padding-block: 1px;
   border-radius: var(--pd-system-radius-2xs);
-  background-color: var(--pd-system-color-bg-subtle);
+  background-color: var(--pd-system-color-bg-layer-1);
   border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
   color: var(--pd-system-color-fg);
   font: var(--pd-system-font-caption-md);
@@ -315,7 +315,7 @@
 
   &:hover {
     color: var(--pd-component-field-text);
-    background-color: var(--pd-system-color-bg-muted-hover);
+    background-color: var(--pd-system-color-bg-layer-1-hover);
   }
 }
 

@@ -25,7 +25,7 @@
 
   &:hover {
     color: var(--pd-system-color-fg);
-    background-color: var(--pd-system-color-bg-subtle-hover);
+    background-color: var(--pd-system-color-bg-base-hover);
   }
 
   &:where(:disabled, [aria-disabled="true"]) {
@@ -72,7 +72,7 @@
   transition-duration: var(--pd-system-motion-duration-fast);
 
   &:hover {
-    background-color: var(--pd-system-color-bg-subtle-hover);
+    background-color: var(--pd-system-color-bg-base-hover);
   }
 
   &:focus-visible {

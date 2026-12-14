@@ -147,9 +147,7 @@ export function resolveUnoRule(token: TokenMetaEntry): UnoRuleResolution {
     if (category === 'color') {
       if (sub in SYSTEM_COLOR_RULES) return SYSTEM_COLOR_RULES[sub]
       if (sub === 'bg') {
-        return tail.length === 0
-          ? { slots: ['colors'], keyFrom: 'category-sub', extraKeys: ['default', 'bg'] }
-          : { slots: ['colors'], keyFrom: 'category-sub' }
+        return { slots: ['colors'], keyFrom: 'category-sub' }
       }
       if (sub === 'fg') {
         return tail.length === 0

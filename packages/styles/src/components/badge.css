@@ -46,7 +46,7 @@
   }
 
   &:where([data-variant="outline"]) {
-    background-color: var(--pd-system-color-bg);
+    background-color: var(--pd-system-color-bg-floating);
   }
 
   /* Semantic Colors */

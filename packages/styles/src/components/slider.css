@@ -30,7 +30,7 @@
 .pd-slider-track {
   position: relative;
   border-radius: var(--pd-system-radius-full);
-  background-color: var(--pd-system-color-bg-strong);
+  background-color: var(--pd-system-color-bg-track);
   border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
   cursor: pointer;
   flex-shrink: 0;
@@ -61,7 +61,7 @@
   }
 
   &:where([aria-disabled="true"], :has(input:disabled)) {
-    background-color: var(--pd-system-color-bg-disabled);
+    background-color: var(--pd-system-color-bg-layer-1-disabled);
     border-color: var(--pd-system-color-border-disabled);
     cursor: not-allowed;
   }
@@ -100,7 +100,7 @@
   width: 16px;
   height: 16px;
   border-radius: var(--pd-system-radius-full);
-  background-color: var(--pd-system-color-bg-subtle);
+  background-color: var(--pd-system-color-bg-floating);
   border: var(--pd-system-border-width-md) solid var(--pd-system-color-border-primary-strong);
   box-shadow: var(--pd-system-elevation-xs);
   outline: none;
@@ -134,7 +134,7 @@
   }
 
   &:where([aria-disabled="true"], :has(input:disabled)) {
-    background-color: var(--pd-system-color-bg-disabled);
+    background-color: var(--pd-system-color-bg-layer-1-disabled);
     border-color: var(--pd-system-color-fg-disabled);
     cursor: not-allowed;
     scale: 1;
