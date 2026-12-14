@@ -43,6 +43,10 @@
             "1000": {
               "$value": "{pd.global.color.indigo.1000}",
               "$type": "color"
+            },
+            "contrast": {
+              "$value": "{pd.global.color.white}",
+              "$type": "color"
             }
           },
           "secondary": {
@@ -84,6 +88,10 @@
             },
             "1000": {
               "$value": "{pd.global.color.blue.1000}",
+              "$type": "color"
+            },
+            "contrast": {
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             }
           },
@@ -142,6 +150,10 @@
             },
             "1200": {
               "$value": "{pd.global.color.gray.1200}",
+              "$type": "color"
+            },
+            "contrast": {
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             }
           }
@@ -208,6 +220,48 @@
           "on-solid": {
             "$value": "{pd.global.color.white}",
             "$type": "color"
+          },
+          "neutral": {
+            "on-solid": {
+              "$value": "{pd.system.color.palette.neutral.contrast}",
+              "$type": "color"
+            }
+          },
+          "primary": {
+            "on-solid": {
+              "$value": "{pd.system.color.palette.primary.contrast}",
+              "$type": "color"
+            }
+          },
+          "secondary": {
+            "on-solid": {
+              "$value": "{pd.system.color.palette.secondary.contrast}",
+              "$type": "color"
+            }
+          },
+          "info": {
+            "on-solid": {
+              "$value": "{pd.system.color.fg.on-solid}",
+              "$type": "color"
+            }
+          },
+          "success": {
+            "on-solid": {
+              "$value": "{pd.system.color.fg.on-solid}",
+              "$type": "color"
+            }
+          },
+          "warning": {
+            "on-solid": {
+              "$value": "{pd.system.color.fg.on-solid}",
+              "$type": "color"
+            }
+          },
+          "danger": {
+            "on-solid": {
+              "$value": "{pd.system.color.fg.on-solid}",
+              "$type": "color"
+            }
           }
         },
         "border": {

@@ -197,10 +197,9 @@
   /* Shared variant defaults */
   &:where([data-variant="solid"]) {
     border-color: transparent;
-    color: var(--pd-system-color-fg-on-solid);
 
     & .pd-toast-icon {
-      color: var(--pd-system-color-fg-on-solid);
+      color: inherit;
     }
   }
 
@@ -226,6 +225,7 @@
 
     &:where([data-variant="solid"]) {
       background-color: var(--pd-system-color-bg-neutral-solid);
+      color: var(--pd-system-color-fg-neutral-on-solid);
 
       & .pd-toast-close:hover {
         background-color: var(--pd-system-color-bg-neutral-solid-hover);
@@ -264,6 +264,7 @@
 
     &:where([data-variant="solid"]) {
       background-color: var(--pd-system-color-bg-info-solid);
+      color: var(--pd-system-color-fg-info-on-solid);
 
       & .pd-toast-close:hover {
         background-color: var(--pd-system-color-bg-info-solid-hover);
@@ -302,6 +303,7 @@
 
     &:where([data-variant="solid"]) {
       background-color: var(--pd-system-color-bg-success-solid);
+      color: var(--pd-system-color-fg-success-on-solid);
 
       & .pd-toast-close:hover {
         background-color: var(--pd-system-color-bg-success-solid-hover);
@@ -340,6 +342,7 @@
 
     &:where([data-variant="solid"]) {
       background-color: var(--pd-system-color-bg-warning-solid);
+      color: var(--pd-system-color-fg-warning-on-solid);
 
       & .pd-toast-close:hover {
         background-color: var(--pd-system-color-bg-warning-solid-hover);
@@ -378,6 +381,7 @@
 
     &:where([data-variant="solid"]) {
       background-color: var(--pd-system-color-bg-danger-solid);
+      color: var(--pd-system-color-fg-danger-on-solid);
 
       & .pd-toast-close:hover {
         background-color: var(--pd-system-color-bg-danger-solid-hover);

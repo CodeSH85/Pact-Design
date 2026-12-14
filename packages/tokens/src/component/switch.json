@@ -90,8 +90,14 @@
             "$type": "dimension"
           },
           "bg": {
-            "$value": "{pd.system.color.fg.on-solid}",
-            "$type": "color"
+            "$root": {
+              "$value": "{pd.system.color.fg.on-solid}",
+              "$type": "color"
+            },
+            "checked": {
+              "$value": "{pd.system.color.fg.primary.on-solid}",
+              "$type": "color"
+            }
           },
           "shadow": {
             "$value": "{pd.system.elevation.xs}",

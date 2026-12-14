@@ -53,7 +53,7 @@
           },
           "bg": {
             "$root": {
-              "$value": "{pd.system.color.fg.on-solid}",
+              "$value": "{pd.system.color.fg.primary.on-solid}",
               "$type": "color"
             },
             "disabled": {
