@@ -5,7 +5,7 @@ export function TokenPreviewerLink() {
   return (
     <Link
       to="/tokens"
-      className="group flex flex-wrap items-center justify-between gap-md p-md my-xs rounded-sm bg-subtle border border-default hover:border-strong hover:bg-subtle-hover transition-colors no-underline"
+      className="group flex flex-wrap items-center justify-between gap-md p-md my-xs rounded-sm bg-layer-1 border border-default hover:border-strong hover:bg-layer-1-hover transition-colors no-underline"
     >
       <div className="flex items-center gap-sm min-w-0 flex-1">
         <span

@@ -89,7 +89,7 @@ export function BomInspectorPanel({
         <div className="flex items-start justify-between gap-xs">
           <div className="flex flex-col gap-3xs min-w-0">
             <div className="flex items-center gap-2xs">
-              <span className="text-mono-xs text-fg bg-muted px-2xs py-3xs rounded-2xs border border-default font-medium">
+              <span className="text-mono-xs text-fg bg-layer-2 px-2xs py-3xs rounded-2xs border border-default font-medium">
                 {part.refDes}
               </span>
               <span className="text-caption-sm text-fg-subtle truncate">
@@ -187,7 +187,7 @@ export function BomInspectorPanel({
       )}
 
       {/* Risk Score + Key Telemetry */}
-      <div className="flex flex-col gap-xs p-xs rounded-xs bg-default border border-subtle">
+      <div className="flex flex-col gap-xs p-xs rounded-xs bg-base border border-subtle">
         <RiskMeterBar score={part.riskScore} />
         <div className="grid grid-cols-3 gap-xs pt-2xs border-t border-subtle">
           <div className="flex flex-col gap-3xs">
@@ -212,7 +212,7 @@ export function BomInspectorPanel({
       </div>
 
       {/* Market Trend Mini Chart */}
-      <div className="flex flex-col gap-xs p-xs rounded-xs bg-default border border-subtle">
+      <div className="flex flex-col gap-xs p-xs rounded-xs bg-base border border-subtle">
         <div className="flex items-center justify-between gap-xs">
           <span className="text-label-xs text-fg font-medium">市場走勢追蹤</span>
           <div className="flex items-center gap-2xs">
@@ -253,7 +253,7 @@ export function BomInspectorPanel({
       </div>
 
       {/* Specs Metadata Section */}
-      <div className="flex flex-col gap-xs p-xs rounded-xs bg-default border border-subtle">
+      <div className="flex flex-col gap-xs p-xs rounded-xs bg-base border border-subtle">
         <span className="text-label-xs text-fg font-medium">基本規格與封裝</span>
         <dl className="grid grid-cols-2 gap-x-sm gap-y-2xs m-none text-caption-sm">
           <div className="flex flex-col gap-3xs">
@@ -282,7 +282,7 @@ export function BomInspectorPanel({
       </div>
 
       {/* Distributor Quotes Section */}
-      <div className="flex flex-col gap-xs p-xs rounded-xs bg-default border border-subtle">
+      <div className="flex flex-col gap-xs p-xs rounded-xs bg-base border border-subtle">
         <div className="flex items-center justify-between">
           <span className="text-label-xs text-fg font-medium">授權通路報價</span>
           <span className="text-mono-xs text-fg-subtle tabular-nums">{part.quotes.length} 家通路</span>
@@ -320,7 +320,7 @@ export function BomInspectorPanel({
       </div>
 
       {/* Volume Simulation & Engineering Note */}
-      <div className="flex flex-col gap-sm p-xs rounded-xs bg-default border border-subtle">
+      <div className="flex flex-col gap-sm p-xs rounded-xs bg-base border border-subtle">
         <span className="text-label-xs text-fg font-medium">批量成本試算與備註</span>
         <Slider
           label={`目標投產規模（${batchQty.toLocaleString()} 板）`}
@@ -331,7 +331,7 @@ export function BomInspectorPanel({
           value={batchQty}
           onValueChange={onBatchQtyChange}
         />
-        <div className="grid grid-cols-2 gap-xs p-xs rounded-2xs bg-subtle border border-subtle text-caption-sm">
+        <div className="grid grid-cols-2 gap-xs p-xs rounded-2xs bg-layer-1 border border-subtle text-caption-sm">
           <div className="flex flex-col gap-3xs">
             <span className="text-fg-subtle">階梯折扣</span>
             <span className="text-mono-xs text-fg tabular-nums font-medium">

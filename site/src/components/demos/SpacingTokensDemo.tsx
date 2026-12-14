@@ -25,7 +25,7 @@ export function SpacingPaddingDemo() {
         </h3>
         <span className="text-caption-md text-fg-subtle">點擊複製對應 CSS 變數</span>
       </div>
-      <div className="flex flex-wrap items-end gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-muted border border-default">
+      <div className="flex flex-wrap items-end gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-layer-2 border border-default">
         {sizes.map((s) => {
           const id = `pd.system.spacing.${s}`
           return (

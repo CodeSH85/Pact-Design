@@ -51,7 +51,7 @@ function CssVarCopyCell({ row }: { row: PreviewTokenRow }) {
       title={`點擊複製 ${row.cssVar}（${row.id}）`}
       className="group inline-flex items-center gap-xs max-w-full text-left bg-transparent border-0 p-0 cursor-pointer"
     >
-      <code className="px-xs py-3xs rounded-2xs bg-muted border border-subtle group-hover:border-strong text-mono-xs text-fg break-all">
+      <code className="px-xs py-3xs rounded-2xs bg-layer-2 border border-subtle group-hover:border-strong text-mono-xs text-fg break-all">
         {row.cssVar}
       </code>
       <span
@@ -98,10 +98,10 @@ function TokenGroupSection({
         )}
       </div>
 
-      <div className="max-w-full overflow-x-auto rounded-sm border border-default bg-default">
+      <div className="max-w-full overflow-x-auto rounded-sm border border-default bg-base">
         <table className="w-full border-collapse text-left text-body-sm">
           <thead>
-            <tr className="bg-muted border-b border-default">
+            <tr className="bg-layer-2 border-b border-default">
               {group.hasSamples && (
                 <th className="h-control-sm py-2xs px-xs sm:px-sm text-label-xs font-medium text-fg-muted whitespace-nowrap w-20">
                   Sample
@@ -122,7 +122,7 @@ function TokenGroupSection({
             {group.rows.map((row) => (
               <tr
                 key={row.id}
-                className="border-b border-subtle last:border-b-0 hover:bg-subtle transition-colors"
+                className="border-b border-subtle last:border-b-0 hover:bg-layer-1 transition-colors"
               >
                 {group.hasSamples && (
                   <td className="py-xs px-xs sm:px-sm align-middle">
@@ -223,9 +223,9 @@ export function TokenPreviewer() {
     : (snapshot.groups[0]?.id ?? '')
 
   return (
-    <div className="flex flex-col flex-1 min-h-0 overflow-hidden bg-default text-fg">
+    <div className="flex flex-col flex-1 min-h-0 overflow-hidden bg-base text-fg">
       {/* Previewer Sub-Header (inherits site theme) */}
-      <div className="flex flex-wrap items-center justify-between gap-sm px-sm sm:px-md lg:px-xl py-sm bg-subtle border-b border-default shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-sm px-sm sm:px-md lg:px-xl py-sm bg-layer-1 border-b border-default shrink-0">
         <div className="flex items-center gap-xs sm:gap-sm min-w-0">
           <Button
             variant="ghost"
@@ -275,7 +275,7 @@ export function TokenPreviewer() {
       </div>
 
       {/* Tier Tabs, Type Select & Search Toolbar (inherits site theme) */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-sm px-sm sm:px-md lg:px-xl py-sm bg-default border-b border-default shrink-0">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-sm px-sm sm:px-md lg:px-xl py-sm bg-base border-b border-default shrink-0">
         <Tabs
           variant="segmented"
           size="sm"
@@ -342,7 +342,7 @@ export function TokenPreviewer() {
         ref={scrollRef}
         data-theme={previewTheme}
         style={{ colorScheme: previewTheme }}
-        className="flex-1 min-h-0 overflow-y-auto bg-default text-fg px-sm sm:px-md lg:px-xl py-lg"
+        className="flex-1 min-h-0 overflow-y-auto bg-base text-fg px-sm sm:px-md lg:px-xl py-lg"
       >
         <div className="max-w-7xl mx-auto flex gap-2xl items-start">
           <div className="flex-1 min-w-0 flex flex-col gap-2xl pb-2xl">
@@ -369,7 +369,7 @@ export function TokenPreviewer() {
                 />
               ))
             ) : (
-              <div className="p-2xl text-center rounded-sm border border-default bg-subtle text-body-sm text-fg-subtle">
+              <div className="p-2xl text-center rounded-sm border border-default bg-layer-1 text-body-sm text-fg-subtle">
                 找不到符合「<strong className="text-fg font-medium">{query}</strong>」的 Design Token
               </div>
             )}

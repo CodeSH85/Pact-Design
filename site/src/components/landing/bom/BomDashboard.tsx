@@ -659,9 +659,9 @@ export function BomDashboard() {
       </div>
 
       {/* Main Dashboard Workbench Shell */}
-      <div className="rounded-sm border border-default bg-default shadow-elevation-sm overflow-hidden flex flex-col">
+      <div className="rounded-sm border border-default bg-base shadow-elevation-sm overflow-hidden flex flex-col">
         {/* 1. Workspace Command Header */}
-        <div className="flex flex-wrap items-center justify-between gap-xs px-sm sm:px-md py-xs bg-subtle border-b border-default">
+        <div className="flex flex-wrap items-center justify-between gap-xs px-sm sm:px-md py-xs bg-layer-1 border-b border-default">
           <div className="flex flex-wrap items-center gap-xs min-w-0">
             <TooltipTrigger>
               <Button
@@ -777,7 +777,7 @@ export function BomDashboard() {
         <div
           role="group"
           aria-label="BOM 健康度摘要指標"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-default bg-subtle"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-b border-default bg-layer-1"
         >
           {kpiCards.map((card) => {
             const isActive = kpiFilter === card.id
@@ -790,7 +790,7 @@ export function BomDashboard() {
                   setKpiFilter((prev) => (prev === card.id && card.id !== 'all' ? 'all' : card.id))
                   setPage(1)
                 }}
-                className={`flex flex-col items-start gap-3xs px-sm py-xs text-left border-r border-b lg:border-b-0 border-subtle cursor-pointer transition-colors duration-fast hover:bg-subtle-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:-outline-offset-2 ${isActive ? 'bg-subtle-selected ring-sm ring-inset ring-strong' : 'bg-transparent'}`}
+                className={`flex flex-col items-start gap-3xs px-sm py-xs text-left border-r border-b lg:border-b-0 border-subtle cursor-pointer transition-colors duration-fast hover:bg-layer-1-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:-outline-offset-2 ${isActive ? 'bg-layer-1-selected ring-sm ring-inset ring-strong' : 'bg-transparent'}`}
               >
                 <div className="flex items-center justify-between gap-2xs w-full">
                   <span className="text-caption-sm text-fg-subtle truncate">{card.label}</span>
@@ -809,7 +809,7 @@ export function BomDashboard() {
           })}
 
           {/* 6th Tile: Live Unit & Batch Cost Readout (Neutral) */}
-          <div className="flex flex-col items-start justify-between gap-3xs px-sm py-xs bg-default">
+          <div className="flex flex-col items-start justify-between gap-3xs px-sm py-xs bg-base">
             <span className="text-caption-sm text-fg-subtle">預估單板 BOM 成本</span>
             <span className="text-heading-md text-fg font-mono tabular-nums leading-none">
               {formatUsd(metrics.boardUnitCost, 2)}
@@ -826,7 +826,7 @@ export function BomDashboard() {
           {showTree && (
             <aside
               aria-label="BOM 結構樹"
-              className="hidden lg:flex w-[16rem] shrink-0 flex-col justify-between gap-sm border-r border-default bg-subtle p-xs"
+              className="hidden lg:flex w-[16rem] shrink-0 flex-col justify-between gap-sm border-r border-default bg-layer-1 p-xs"
             >
               <div className="flex flex-col gap-2xs min-h-0 flex-1">
                 <div className="flex items-center justify-between px-xs pt-2xs">
@@ -846,7 +846,7 @@ export function BomDashboard() {
                       handleTreeSelection(next)
                     }
                   }}
-                  className="max-h-[28rem] bg-default"
+                  className="max-h-[28rem] bg-base"
                 >
                   <TreeItem id="all" textValue="NX-480 主板總成">
                     <TreeItemContent>
@@ -931,9 +931,9 @@ export function BomDashboard() {
           )}
 
           {/* Center Stage: Filter Toolbar + BOM Table + Bottom Analytics/Alternates/Compliance Tabs */}
-          <div className="flex-1 min-w-0 flex flex-col bg-default">
+          <div className="flex-1 min-w-0 flex flex-col bg-base">
             {/* Dense Filter & Density Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-xs px-sm py-xs border-b border-subtle bg-subtle">
+            <div className="flex flex-wrap items-center justify-between gap-xs px-sm py-xs border-b border-subtle bg-layer-1">
               <div className="flex flex-wrap items-center gap-xs flex-1 min-w-0">
                 <div className="w-full sm:w-[13.5rem]">
                   <SearchField
@@ -1114,7 +1114,7 @@ export function BomDashboard() {
             </div>
 
             {/* Table Footer Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-xs px-sm py-xs border-t border-subtle bg-subtle">
+            <div className="flex flex-wrap items-center justify-between gap-xs px-sm py-xs border-t border-subtle bg-layer-1">
               <div className="flex items-center gap-sm text-caption-sm text-fg-subtle tabular-nums">
                 <span>
                   顯示 {sortedParts.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, sortedParts.length)} / 共 {sortedParts.length} 筆
@@ -1135,7 +1135,7 @@ export function BomDashboard() {
             </div>
 
             {/* Bottom Tabbed Dock: Analytics / Alternate Parts / Compliance */}
-            <div className="border-t border-default bg-subtle p-sm">
+            <div className="border-t border-default bg-layer-1 p-sm">
               <Tabs
                 variant="underline"
                 value={bottomTab}
@@ -1165,7 +1165,7 @@ export function BomDashboard() {
 
                 <TabPanel id="analytics">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-sm pt-sm">
-                    <div className="flex flex-col gap-xs p-sm rounded-xs bg-default border border-subtle">
+                    <div className="flex flex-col gap-xs p-sm rounded-xs bg-base border border-subtle">
                       <div className="flex items-center justify-between gap-xs">
                         <div className="flex flex-col gap-3xs">
                           <span className="text-label-xs text-fg font-medium">子系統單板成本與風險分佈</span>
@@ -1180,7 +1180,7 @@ export function BomDashboard() {
                       <SubsystemCostChart parts={parts} priceFactor={effectivePriceFactor} />
                     </div>
 
-                    <div className="flex flex-col gap-xs p-sm rounded-xs bg-default border border-subtle">
+                    <div className="flex flex-col gap-xs p-sm rounded-xs bg-base border border-subtle">
                       <div className="flex items-center justify-between gap-xs">
                         <div className="flex flex-col gap-3xs min-w-0">
                           <span className="text-label-xs text-fg font-medium truncate">
@@ -1266,7 +1266,7 @@ export function BomDashboard() {
                         : '現行 BOM 版本的環境法規與料件生命週期皆符合量產標準，可進行發包作業。'}
                     </Alert>
 
-                    <div className="flex flex-col divide-y divide-subtle rounded-xs border border-subtle bg-default">
+                    <div className="flex flex-col divide-y divide-subtle rounded-xs border border-subtle bg-base">
                       {complianceRules.map((rule) => (
                         <div key={rule.id} className="flex flex-wrap items-start justify-between gap-sm p-xs">
                           <div className="flex items-start gap-xs min-w-0 flex-1">
@@ -1333,7 +1333,7 @@ export function BomDashboard() {
           {/* Right Rail: Dense Part Inspector (Desktop xl+) */}
           <aside
             aria-label="料件詳細檢視面板"
-            className="hidden xl:flex w-[22rem] shrink-0 flex-col border-l border-default bg-subtle p-sm overflow-y-auto max-h-[54rem]"
+            className="hidden xl:flex w-[22rem] shrink-0 flex-col border-l border-default bg-layer-1 p-sm overflow-y-auto max-h-[54rem]"
           >
             <BomInspectorPanel
               part={selectedPart}

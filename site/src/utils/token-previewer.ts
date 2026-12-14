@@ -374,7 +374,7 @@ function resolveGroupMeta(token: Token, tier: PreviewTier, category: string): Gr
     if (sub === 'bg') {
       const isLayering =
         clean.length === 4 ||
-        ['subtle', 'muted', 'strong', 'disabled', 'elevated', 'backdrop', 'control'].includes(sub2)
+        ['base', 'layer-1', 'layer-2', 'floating', 'field', 'track', 'overlay'].includes(sub2)
       const meta = isLayering ? SYSTEM_COLOR_GROUP_ORDER['bg-layering'] : SYSTEM_COLOR_GROUP_ORDER['bg-semantic']
       return {
         key: isLayering ? 'system-color-bg-layering' : 'system-color-bg-semantic',

@@ -46,7 +46,7 @@ function PactChartTooltip({ active, label, payload, formatValue }: ChartTooltipP
   if (!active || !payload || payload.length === 0) return null
 
   return (
-    <div className="bg-default border border-default rounded-xs shadow-elevation-md px-xs py-2xs flex flex-col gap-3xs">
+    <div className="bg-base border border-default rounded-xs shadow-elevation-md px-xs py-2xs flex flex-col gap-3xs">
       {label !== undefined && (
         <span className="text-label-xs text-fg font-medium">{label}</span>
       )}
@@ -97,7 +97,7 @@ export function LifecycleDonutChart({ parts }: { parts: BomPart[] }) {
 
   const safeData = data.length > 0
     ? data
-    : [{ key: 'empty', name: '無資料', value: 1, fill: 'var(--pd-system-color-bg-muted)' }]
+    : [{ key: 'empty', name: '無資料', value: 1, fill: 'var(--pd-system-color-bg-layer-2)' }]
 
   return (
     <div className="flex flex-col gap-xs">
@@ -204,7 +204,7 @@ export function SubsystemCostChart({
             hide
           />
           <RechartsTooltip
-            cursor={{ fill: 'var(--pd-system-color-bg-subtle-hover)' }}
+            cursor={{ fill: 'var(--pd-system-color-bg-base-hover)' }}
             content={(
               <PactChartTooltip
                 formatValue={(val, key) => (key === 'cost' ? `$${Number(val).toFixed(2)}` : `${val} / 100`)}
@@ -320,7 +320,7 @@ export function PartTrendChart({
             strokeWidth={2}
             fill={`url(#grad-${gradientId})`}
             dot={{ r: 2, fill: strokeColor, strokeWidth: 0 }}
-            activeDot={{ r: 4, fill: strokeColor, stroke: 'var(--pd-system-color-bg)', strokeWidth: 2 }}
+            activeDot={{ r: 4, fill: strokeColor, stroke: 'var(--pd-system-color-bg-base)', strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </AreaChart>
@@ -349,7 +349,7 @@ export function RiskMeterBar({ score }: { score: number }) {
         aria-valuenow={clamped}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="h-2 w-full rounded-full bg-muted overflow-hidden border border-subtle"
+        className="h-2 w-full rounded-full bg-layer-2 overflow-hidden border border-subtle"
       >
         <div
           className="h-full rounded-full transition-all duration-normal"

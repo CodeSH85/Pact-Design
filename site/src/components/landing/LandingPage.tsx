@@ -76,7 +76,7 @@ const STATUS_COLOR: Record<ServiceItem['status'], 'success' | 'warning' | 'neutr
   Paused: 'neutral'
 }
 
-const CARD_CLASS = 'flex flex-col gap-md p-md rounded-sm bg-subtle border border-default'
+const CARD_CLASS = 'flex flex-col gap-md p-md rounded-sm bg-layer-1 border border-default'
 
 function TeamMembersCard() {
   const [members, setMembers] = useState<TeamMember[]>(INITIAL_MEMBERS)

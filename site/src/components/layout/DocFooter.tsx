@@ -9,7 +9,7 @@ export interface DocFooterProps {
 type Direction = 'prev' | 'next'
 
 const LINK_BASE_CLASS =
-  'flex flex-col gap-2xs p-sm sm:p-md border border-default rounded-xs hover:border-strong hover:bg-subtle-hover transition-colors group cursor-pointer text-left'
+  'flex flex-col gap-2xs p-sm sm:p-md border border-default rounded-xs hover:border-strong hover:bg-layer-1-hover transition-colors group cursor-pointer text-left'
 
 const EYEBROW_BASE_CLASS =
   'flex items-center gap-xs text-caption-sm text-fg-subtle group-hover:text-fg-primary transition-colors'

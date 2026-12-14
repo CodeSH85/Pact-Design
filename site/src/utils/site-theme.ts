@@ -248,9 +248,9 @@ export const EXPOSED_THEME_VARS: ReadonlyArray<{
   { cssVar: '--pd-system-color-bg-primary-solid', label: 'bg.primary.solid' },
   { cssVar: '--pd-system-color-fg-primary-on-solid', label: 'fg.primary.on-solid' },
   { cssVar: '--pd-system-color-bg-secondary-solid', label: 'bg.secondary.solid' },
-  { cssVar: '--pd-system-color-bg', label: 'bg' },
-  { cssVar: '--pd-system-color-bg-subtle', label: 'bg.subtle' },
-  { cssVar: '--pd-system-color-bg-muted', label: 'bg.muted' }
+  { cssVar: '--pd-system-color-bg-base', label: 'bg.base' },
+  { cssVar: '--pd-system-color-bg-layer-1', label: 'bg.layer-1' },
+  { cssVar: '--pd-system-color-bg-layer-2', label: 'bg.layer-2' }
 ]
 
 const STYLE_ELEMENT_ID = 'pact-site-theme'
