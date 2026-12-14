@@ -17,7 +17,7 @@ Pact Design 將所有 Design Token 統一宣告於 `pd.<tier>.<domain>.*` 命名
 | 層級 | CSS 變數前綴 | 職責說明 | 範例 |
 | :--- | :--- | :--- | :--- |
 | **Global 原始層** | `--pd-global-*` | 儲存不含情境語意的基礎原始值，涵蓋 13 組 OKLCH 色盤、尺寸與間距階梯、字重、透明度與動效刻度。 | `--pd-global-color-indigo-600`、`--pd-global-spacing-05` |
-| **System 語意層** | `--pd-system-*` | 賦予設計意圖與主題感知能力，採用屬性優先的 `bg` / `fg` / `border` 色彩架構、焦點環、陰影與複合排版字階。 | `--pd-system-color-bg-subtle`、`--pd-system-color-fg` |
+| **System 語意層** | `--pd-system-*` | 賦予設計意圖與主題感知能力，採用屬性優先的 `bg` / `fg` / `border` 色彩架構、分層背景矩陣、焦點環、陰影與複合排版字階。 | `--pd-system-color-bg-layer-1`、`--pd-system-color-fg` |
 | **Component 元件層** | `--pd-component-*` | 針對特定互動元件的屬性插槽（`bg`、`text`、`border`、`icon`）封裝專屬變數，嚴格只參照 System 層。 | `--pd-component-field-border-focus`、`--pd-component-modal-overlay-bg` |
 
 ---
