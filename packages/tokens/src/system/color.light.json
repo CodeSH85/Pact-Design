@@ -3,11 +3,7 @@
     "system": {
       "color": {
         "bg": {
-          "$root": {
-            "$value": "{pd.system.color.palette.neutral.0}",
-            "$type": "color"
-          },
-          "subtle": {
+          "base": {
             "$root": {
               "$value": "{pd.system.color.palette.neutral.50}",
               "$type": "color"
@@ -27,9 +23,13 @@
             "selected-hover": {
               "$value": "{pd.system.color.palette.neutral.300}",
               "$type": "color"
+            },
+            "disabled": {
+              "$value": "{pd.system.color.palette.neutral.100}",
+              "$type": "color"
             }
           },
-          "muted": {
+          "layer-1": {
             "$root": {
               "$value": "{pd.system.color.palette.neutral.100}",
               "$type": "color"
@@ -49,14 +49,54 @@
             "selected-hover": {
               "$value": "{pd.system.color.palette.neutral.300}",
               "$type": "color"
+            },
+            "disabled": {
+              "$value": "{pd.system.color.palette.neutral.200}",
+              "$type": "color"
             }
           },
-          "strong": {
-            "$value": "{pd.system.color.palette.neutral.300}",
+          "layer-2": {
+            "$root": {
+              "$value": "{pd.system.color.palette.neutral.200}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.palette.neutral.100}",
+              "$type": "color"
+            },
+            "active": {
+              "$value": "{pd.system.color.palette.neutral.50}",
+              "$type": "color"
+            },
+            "selected": {
+              "$value": "{pd.system.color.palette.neutral.100}",
+              "$type": "color"
+            },
+            "selected-hover": {
+              "$value": "{pd.system.color.palette.neutral.50}",
+              "$type": "color"
+            },
+            "disabled": {
+              "$value": "{pd.system.color.palette.neutral.100}",
+              "$type": "color"
+            }
+          },
+          "floating": {
+            "$value": "{pd.system.color.palette.neutral.0}",
             "$type": "color"
           },
-          "disabled": {
-            "$value": "{pd.system.color.palette.neutral.200}",
+          "field": {
+            "$root": {
+              "$value": "{pd.system.color.palette.neutral.0}",
+              "$type": "color"
+            },
+            "disabled": {
+              "$value": "{pd.system.color.palette.neutral.100}",
+              "$type": "color"
+            }
+          },
+          "track": {
+            "$value": "{pd.system.color.palette.neutral.300}",
             "$type": "color"
           },
           "overlay": {
@@ -369,6 +409,10 @@
           },
           "subtle": {
             "$value": "{pd.system.color.palette.neutral.200}",
+            "$type": "color"
+          },
+          "field": {
+            "$value": "{pd.system.color.palette.neutral.400}",
             "$type": "color"
           },
           "strong": {

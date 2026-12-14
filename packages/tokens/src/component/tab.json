@@ -27,7 +27,7 @@
               "$type": "dimension"
             },
             "bg": {
-              "$value": "{pd.system.color.bg.muted.$root}",
+              "$value": "{pd.system.color.bg.layer-1.$root}",
               "$type": "color"
             },
             "border": {
@@ -116,7 +116,7 @@
           "segmented": {
             "bg": {
               "selected": {
-                "$value": "{pd.system.color.bg.subtle.$root}",
+                "$value": "{pd.system.color.bg.floating}",
                 "$type": "color"
               }
             },
@@ -130,7 +130,7 @@
           "pill": {
             "bg": {
               "hover": {
-                "$value": "{pd.system.color.bg.subtle.hover}",
+                "$value": "{pd.system.color.bg.base.hover}",
                 "$type": "color"
               },
               "selected": {

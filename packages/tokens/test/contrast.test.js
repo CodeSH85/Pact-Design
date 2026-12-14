@@ -48,17 +48,23 @@ const SEMANTIC_ROLES = [
 ]
 
 const BG_TOKENS = [
-  'pd.system.color.bg.$root',
-  'pd.system.color.bg.subtle.$root',
-  'pd.system.color.bg.subtle.hover',
-  'pd.system.color.bg.subtle.active',
-  'pd.system.color.bg.subtle.selected',
-  'pd.system.color.bg.subtle.selected-hover',
-  'pd.system.color.bg.muted.$root',
-  'pd.system.color.bg.muted.hover',
-  'pd.system.color.bg.muted.active',
-  'pd.system.color.bg.muted.selected',
-  'pd.system.color.bg.muted.selected-hover'
+  'pd.system.color.bg.base.$root',
+  'pd.system.color.bg.base.hover',
+  'pd.system.color.bg.base.active',
+  'pd.system.color.bg.base.selected',
+  'pd.system.color.bg.base.selected-hover',
+  'pd.system.color.bg.layer-1.$root',
+  'pd.system.color.bg.layer-1.hover',
+  'pd.system.color.bg.layer-1.active',
+  'pd.system.color.bg.layer-1.selected',
+  'pd.system.color.bg.layer-1.selected-hover',
+  'pd.system.color.bg.layer-2.$root',
+  'pd.system.color.bg.layer-2.hover',
+  'pd.system.color.bg.layer-2.active',
+  'pd.system.color.bg.layer-2.selected',
+  'pd.system.color.bg.layer-2.selected-hover',
+  'pd.system.color.bg.floating',
+  'pd.system.color.bg.field.$root'
 ]
 
 const files = loadTokenJsonFiles()
@@ -133,18 +139,18 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
         }
       })
 
-      it('maintains non-text contrast for Switch checked track (bg.primary.solid.hover) on bg.subtle', () => {
-        const subtleBg = resolveColorCss('pd.system.color.bg.subtle.$root', tokenMap)
+      it('maintains non-text contrast for Switch checked track (bg.primary.solid.hover) on bg.base', () => {
+        const baseBg = resolveColorCss('pd.system.color.bg.base.$root', tokenMap)
         const switchChecked = resolveColorCss('pd.system.color.bg.primary.solid.hover', tokenMap)
-        const res = evaluateContrast(switchChecked, subtleBg, 3.0, 0)
+        const res = evaluateContrast(switchChecked, baseBg, 3.0, 0)
         assert.ok(
           res.passesWcag,
-          `[${themeName}] pd.system.color.bg.primary.solid.hover (${switchChecked}) on pd.system.color.bg.subtle.$root (${subtleBg}) failed: WCAG=${res.ratio}:1 (min 3.0:1)`
+          `[${themeName}] pd.system.color.bg.primary.solid.hover (${switchChecked}) on pd.system.color.bg.base.$root (${baseBg}) failed: WCAG=${res.ratio}:1 (min 3.0:1)`
         )
       })
 
-      it('maintains high contrast on subtle semantic containers (fg.<role>.strong on bg.<role>.subtle.* & bg.muted)', () => {
-        const mutedBg = resolveColorCss('pd.system.color.bg.muted.$root', tokenMap)
+      it('maintains high contrast on subtle semantic containers (fg.<role>.strong on bg.<role>.subtle.* & bg.layer-2)', () => {
+        const layer2Bg = resolveColorCss('pd.system.color.bg.layer-2.$root', tokenMap)
 
         for (const role of SEMANTIC_ROLES) {
           const fgStrongId = `pd.system.color.fg.${role}.strong`
@@ -164,17 +170,17 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
             )
           }
 
-          const onMutedRes = evaluateContrast(fgStrongColor, mutedBg, 4.5, 60)
+          const onLayer2Res = evaluateContrast(fgStrongColor, layer2Bg, 4.5, 60)
           assert.ok(
-            onMutedRes.passesTarget && onMutedRes.passesWcag,
-            `[${themeName}] ${fgStrongId} (${fgStrongColor}) on pd.system.color.bg.muted.$root (${mutedBg}) failed: APCA |Lc|=${onMutedRes.absLc} (min 60), WCAG=${onMutedRes.ratio}:1 (min 4.5:1)`
+            onLayer2Res.passesTarget && onLayer2Res.passesWcag,
+            `[${themeName}] ${fgStrongId} (${fgStrongColor}) on pd.system.color.bg.layer-2.$root (${layer2Bg}) failed: APCA |Lc|=${onLayer2Res.absLc} (min 60), WCAG=${onLayer2Res.ratio}:1 (min 4.5:1)`
           )
         }
       })
 
-      it('maintains readable contrast for semantic foregrounds on neutral backgrounds', () => {
-        const subtleBg = resolveColorCss('pd.system.color.bg.subtle.$root', tokenMap)
-        const mutedHoverBg = resolveColorCss('pd.system.color.bg.muted.hover', tokenMap)
+      it('maintains readable contrast for semantic foregrounds on neutral layers', () => {
+        const baseBg = resolveColorCss('pd.system.color.bg.base.$root', tokenMap)
+        const layer2Bg = resolveColorCss('pd.system.color.bg.layer-2.$root', tokenMap)
 
         for (const role of SEMANTIC_ROLES) {
           const fgIds = [
@@ -186,28 +192,28 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
           for (const fgId of fgIds) {
             const fgColor = resolveColorCss(fgId, tokenMap)
 
-            const onSubtle = evaluateContrast(fgColor, subtleBg, 4.5, 60)
+            const onBase = evaluateContrast(fgColor, baseBg, 4.5, 60)
             assert.ok(
-              onSubtle.passesTarget && onSubtle.passesWcag,
-              `[${themeName}] ${fgId} (${fgColor}) on pd.system.color.bg.subtle.$root (${subtleBg}) failed: APCA |Lc|=${onSubtle.absLc} (min 60), WCAG=${onSubtle.ratio}:1 (min 4.5:1)`
+              onBase.passesTarget && onBase.passesWcag,
+              `[${themeName}] ${fgId} (${fgColor}) on pd.system.color.bg.base.$root (${baseBg}) failed: APCA |Lc|=${onBase.absLc} (min 60), WCAG=${onBase.ratio}:1 (min 4.5:1)`
             )
 
-            const onMutedHover = evaluateContrast(fgColor, mutedHoverBg, 4.5, 45)
+            const onLayer2 = evaluateContrast(fgColor, layer2Bg, 4.5, 45)
             assert.ok(
-              onMutedHover.passesTarget && onMutedHover.passesWcag,
-              `[${themeName}] ${fgId} (${fgColor}) on pd.system.color.bg.muted.hover (${mutedHoverBg}) failed: APCA |Lc|=${onMutedHover.absLc} (min 45), WCAG=${onMutedHover.ratio}:1 (min 4.5:1)`
+              onLayer2.passesTarget && onLayer2.passesWcag,
+              `[${themeName}] ${fgId} (${fgColor}) on pd.system.color.bg.layer-2.$root (${layer2Bg}) failed: APCA |Lc|=${onLayer2.absLc} (min 45), WCAG=${onLayer2.ratio}:1 (min 4.5:1)`
             )
           }
         }
       })
 
-      it('maintains non-text contrast for strong borders, semantic strong borders, and focus rings on bg.muted', () => {
-        const mutedBg = resolveColorCss('pd.system.color.bg.muted.$root', tokenMap)
+      it('maintains non-text contrast for strong borders, semantic strong borders, and focus rings on bg.layer-2', () => {
+        const layer2Bg = resolveColorCss('pd.system.color.bg.layer-2.$root', tokenMap)
         const neutralStrong = resolveColorCss('pd.system.color.border.strong', tokenMap)
-        const neutralRes = evaluateContrast(neutralStrong, mutedBg, 3.0, 45)
+        const neutralRes = evaluateContrast(neutralStrong, layer2Bg, 3.0, 45)
         assert.ok(
           neutralRes.passesTarget && neutralRes.passesWcag,
-          `[${themeName}] pd.system.color.border.strong (${neutralStrong}) on pd.system.color.bg.muted.$root (${mutedBg}) failed: APCA |Lc|=${neutralRes.absLc} (min 45), WCAG=${neutralRes.ratio}:1 (min 3.0:1)`
+          `[${themeName}] pd.system.color.border.strong (${neutralStrong}) on pd.system.color.bg.layer-2.$root (${layer2Bg}) failed: APCA |Lc|=${neutralRes.absLc} (min 45), WCAG=${neutralRes.ratio}:1 (min 3.0:1)`
         )
 
         const semanticBorderIds = [
@@ -218,10 +224,10 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
 
         for (const borderId of semanticBorderIds) {
           const borderColor = resolveColorCss(borderId, tokenMap)
-          const res = evaluateContrast(borderColor, mutedBg, 3.0, 45)
+          const res = evaluateContrast(borderColor, layer2Bg, 3.0, 45)
           assert.ok(
             res.passesTarget && res.passesWcag,
-            `[${themeName}] ${borderId} (${borderColor}) on pd.system.color.bg.muted.$root (${mutedBg}) failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`
+            `[${themeName}] ${borderId} (${borderColor}) on pd.system.color.bg.layer-2.$root (${layer2Bg}) failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`
           )
         }
       })
