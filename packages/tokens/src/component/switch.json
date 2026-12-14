@@ -33,7 +33,7 @@
           },
           "bg": {
             "unchecked": {
-              "$value": "{pd.system.color.bg.strong}",
+              "$value": "{pd.system.color.bg.track}",
               "$type": "color"
             },
             "checked": {
@@ -41,7 +41,7 @@
               "$type": "color"
             },
             "disabled": {
-              "$value": "{pd.system.color.bg.disabled}",
+              "$value": "{pd.system.color.bg.layer-1.disabled}",
               "$type": "color"
             }
           },

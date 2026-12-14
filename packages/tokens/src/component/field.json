@@ -92,17 +92,17 @@
         },
         "bg": {
           "$root": {
-            "$value": "{pd.system.color.bg.subtle.$root}",
+            "$value": "{pd.system.color.bg.field.$root}",
             "$type": "color"
           },
           "disabled": {
-            "$value": "{pd.system.color.bg.disabled}",
+            "$value": "{pd.system.color.bg.field.disabled}",
             "$type": "color"
           }
         },
         "border": {
           "$root": {
-            "$value": "{pd.system.color.border.$root}",
+            "$value": "{pd.system.color.border.field}",
             "$type": "color"
           },
           "hover": {

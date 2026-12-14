@@ -8,7 +8,7 @@
             "$type": "dimension"
           },
           "bg": {
-            "$value": "{pd.system.color.bg.subtle.$root}",
+            "$value": "{pd.system.color.bg.base.$root}",
             "$type": "color"
           },
           "border": {
@@ -51,11 +51,11 @@
           },
           "bg": {
             "$root": {
-              "$value": "{pd.system.color.bg.muted.$root}",
+              "$value": "{pd.system.color.bg.layer-1.$root}",
               "$type": "color"
             },
             "hover": {
-              "$value": "{pd.system.color.bg.muted.hover}",
+              "$value": "{pd.system.color.bg.layer-1.hover}",
               "$type": "color"
             }
           },
@@ -113,38 +113,38 @@
           },
           "bg": {
             "$root": {
-              "$value": "{pd.system.color.bg.subtle.$root}",
+              "$value": "{pd.system.color.bg.base.$root}",
               "$type": "color"
             },
             "hover": {
-              "$value": "{pd.system.color.bg.subtle.hover}",
+              "$value": "{pd.system.color.bg.base.hover}",
               "$type": "color"
             },
             "selected": {
-              "$value": "{pd.system.color.bg.subtle.selected}",
+              "$value": "{pd.system.color.bg.base.selected}",
               "$type": "color"
             },
             "selected-hover": {
-              "$value": "{pd.system.color.bg.subtle.selected-hover}",
+              "$value": "{pd.system.color.bg.base.selected-hover}",
               "$type": "color"
             }
           },
           "striped": {
             "bg": {
               "$root": {
-                "$value": "{pd.system.color.bg.muted.$root}",
+                "$value": "{pd.system.color.bg.layer-1.$root}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.bg.muted.hover}",
+                "$value": "{pd.system.color.bg.layer-1.hover}",
                 "$type": "color"
               },
               "selected": {
-                "$value": "{pd.system.color.bg.muted.selected}",
+                "$value": "{pd.system.color.bg.layer-1.selected}",
                 "$type": "color"
               },
               "selected-hover": {
-                "$value": "{pd.system.color.bg.muted.selected-hover}",
+                "$value": "{pd.system.color.bg.layer-1.selected-hover}",
                 "$type": "color"
               }
             }
@@ -230,7 +230,7 @@
         },
         "footer": {
           "bg": {
-            "$value": "{pd.system.color.bg.muted.$root}",
+            "$value": "{pd.system.color.bg.layer-1.$root}",
             "$type": "color"
           },
           "border": {
