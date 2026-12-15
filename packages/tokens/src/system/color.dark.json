@@ -228,25 +228,25 @@
           "success": {
             "subtle": {
               "$root": {
-                "$value": "{pd.global.color.green.900}",
+                "$value": "{pd.system.color.palette.success.900}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.global.color.green.800}",
+                "$value": "{pd.system.color.palette.success.800}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.global.color.green.700}",
+                "$value": "{pd.system.color.palette.success.700}",
                 "$type": "color"
               }
             },
             "solid": {
               "$root": {
-                "$value": "{pd.global.color.green.700}",
+                "$value": "{pd.system.color.palette.success.700}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.global.color.green.600}",
+                "$value": "{pd.system.color.palette.success.600}",
                 "$type": "color"
               }
             }
@@ -254,25 +254,25 @@
           "warning": {
             "subtle": {
               "$root": {
-                "$value": "{pd.global.color.orange.900}",
+                "$value": "{pd.system.color.palette.warning.900}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.global.color.orange.800}",
+                "$value": "{pd.system.color.palette.warning.800}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.global.color.orange.700}",
+                "$value": "{pd.system.color.palette.warning.700}",
                 "$type": "color"
               }
             },
             "solid": {
               "$root": {
-                "$value": "{pd.global.color.orange.600}",
+                "$value": "{pd.system.color.palette.warning.400}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.global.color.orange.700}",
+                "$value": "{pd.system.color.palette.warning.450}",
                 "$type": "color"
               }
             }
@@ -280,25 +280,25 @@
           "danger": {
             "subtle": {
               "$root": {
-                "$value": "{pd.global.color.red.900}",
+                "$value": "{pd.system.color.palette.danger.900}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.global.color.red.800}",
+                "$value": "{pd.system.color.palette.danger.800}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.global.color.red.700}",
+                "$value": "{pd.system.color.palette.danger.700}",
                 "$type": "color"
               }
             },
             "solid": {
               "$root": {
-                "$value": "{pd.global.color.red.700}",
+                "$value": "{pd.system.color.palette.danger.700}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.global.color.red.600}",
+                "$value": "{pd.system.color.palette.danger.600}",
                 "$type": "color"
               }
             }
@@ -379,43 +379,43 @@
           },
           "success": {
             "$root": {
-              "$value": "{pd.global.color.green.400}",
+              "$value": "{pd.system.color.palette.success.400}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.global.color.green.300}",
+              "$value": "{pd.system.color.palette.success.300}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.global.color.green.200}",
+              "$value": "{pd.system.color.palette.success.200}",
               "$type": "color"
             }
           },
           "warning": {
             "$root": {
-              "$value": "{pd.global.color.orange.400}",
+              "$value": "{pd.system.color.palette.warning.400}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.global.color.orange.300}",
+              "$value": "{pd.system.color.palette.warning.300}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.global.color.orange.200}",
+              "$value": "{pd.system.color.palette.warning.200}",
               "$type": "color"
             }
           },
           "danger": {
             "$root": {
-              "$value": "{pd.global.color.red.400}",
+              "$value": "{pd.system.color.palette.danger.400}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.global.color.red.300}",
+              "$value": "{pd.system.color.palette.danger.300}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.global.color.red.200}",
+              "$value": "{pd.system.color.palette.danger.200}",
               "$type": "color"
             }
           }
@@ -489,31 +489,31 @@
           },
           "success": {
             "subtle": {
-              "$value": "{pd.global.color.green.800}",
+              "$value": "{pd.system.color.palette.success.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.global.color.green.400}",
+              "$value": "{pd.system.color.palette.success.400}",
               "$type": "color"
             }
           },
           "warning": {
             "subtle": {
-              "$value": "{pd.global.color.orange.800}",
+              "$value": "{pd.system.color.palette.warning.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.global.color.orange.400}",
+              "$value": "{pd.system.color.palette.warning.400}",
               "$type": "color"
             }
           },
           "danger": {
             "subtle": {
-              "$value": "{pd.global.color.red.800}",
+              "$value": "{pd.system.color.palette.danger.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.global.color.red.400}",
+              "$value": "{pd.system.color.palette.danger.400}",
               "$type": "color"
             }
           }

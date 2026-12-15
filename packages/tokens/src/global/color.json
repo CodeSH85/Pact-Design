@@ -1704,12 +1704,25 @@
             "$value": {
               "colorSpace": "oklch",
               "components": [
-                0.825,
-                0.1566,
-                86.8889
+                0.86,
+                0.165,
+                88
               ],
               "alpha": 1,
-              "hex": "#f1be30"
+              "hex": "#fec92f"
+            },
+            "$type": "color"
+          },
+          "450": {
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [
+                0.82,
+                0.16,
+                86
+              ],
+              "alpha": 1,
+              "hex": "#f2bb25"
             },
             "$type": "color"
           },
@@ -1717,12 +1730,12 @@
             "$value": {
               "colorSpace": "oklch",
               "components": [
-                0.725,
-                0.1474,
-                82
+                0.78,
+                0.155,
+                84
               ],
               "alpha": 1,
-              "hex": "#d49b0c"
+              "hex": "#e6ad1b"
             },
             "$type": "color"
           },
