@@ -50,7 +50,7 @@
     &:where(:hover) {
       background-color: transparent;
       text-decoration: underline;
-      text-underline-offset: 2px;
+      text-underline-offset: var(--pd-system-spacing-2xs);
     }
 
     &:where(:active) {

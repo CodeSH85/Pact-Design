@@ -7,6 +7,10 @@
             "$value": "{pd.system.layout.container.sm}",
             "$type": "dimension"
           },
+          "min-width": {
+            "$value": "{pd.system.size.surface.sm}",
+            "$type": "dimension"
+          },
           "padding": {
             "$value": "{pd.system.spacing.md}",
             "$type": "dimension"

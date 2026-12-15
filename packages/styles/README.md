@@ -171,6 +171,16 @@ Components whose `data-color` roles share the same structure write that structur
 
 The body is repeated once per listed color, and every `__color__` is replaced with that color's name. A role that needs a different selector, such as the default role that also matches `:not([data-color])`, is written by hand outside the loop. The contract test checks that each colored component covers its full role list.
 
+### No literal values
+
+Every length, duration and color in `src/components/*.css` comes from a token. A value derived from other tokens is written as `calc()` over them, as with the slider track that centers itself on the thumb. Zero is always allowed. Any other literal needs a reason on the same line, and the contract test fails otherwise:
+
+```css
+width: 1px; /* literal: visually-hidden */
+```
+
+Unitless values such as `line-height: 1`, `scale: 1.08` and `z-index: 1` are not checked: they are ratios or local stacking, not design decisions a token would name.
+
 ### Commands
 
 ```bash

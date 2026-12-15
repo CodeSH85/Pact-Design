@@ -9,20 +9,20 @@
   box-shadow: var(--pd-component-popover-surface-shadow);
   outline: none;
   --floating-slide-x: 0px;
-  --floating-slide-y: -6px;
+  --floating-slide-y: calc(var(--pd-system-motion-distance-md) * -1);
 
   &:where([data-placement="top"]) {
     --floating-slide-x: 0px;
-    --floating-slide-y: 6px;
+    --floating-slide-y: var(--pd-system-motion-distance-md);
   }
 
   &:where([data-placement="right"]) {
-    --floating-slide-x: -6px;
+    --floating-slide-x: calc(var(--pd-system-motion-distance-md) * -1);
     --floating-slide-y: 0px;
   }
 
   &:where([data-placement="left"]) {
-    --floating-slide-x: 6px;
+    --floating-slide-x: var(--pd-system-motion-distance-md);
     --floating-slide-y: 0px;
   }
 

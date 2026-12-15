@@ -100,6 +100,8 @@ const SYSTEM_SUB_RULES: Record<string, UnoRuleConfig | false> = {
   'layout.breakpoint': { slots: ['breakpoints'], keyFrom: 'category-sub', rawValue: true },
   'layout.container': { slots: ['containers'], keyFrom: 'category-sub', rawValue: true },
   'motion.duration': { slots: ['duration'], keyFrom: 'category-sub' },
+  // Slide distance of entering floating surfaces: used by component animations only.
+  'motion.distance': false,
   'font.family': { slots: ['fontFamily'], keyFrom: 'category-sub' },
   'font.weight': { slots: ['fontWeight'], keyFrom: 'category-sub' }
 }

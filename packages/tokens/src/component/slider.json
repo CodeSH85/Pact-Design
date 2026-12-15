@@ -1,0 +1,30 @@
+{
+  "pd": {
+    "component": {
+      "slider": {
+        "track": {
+          "thickness": {
+            "$value": "{pd.system.spacing.sm}",
+            "$type": "dimension"
+          },
+          "min-length": {
+            "$value": "{pd.system.size.6xl}",
+            "$type": "dimension"
+          }
+        },
+        "thumb": {
+          "size": {
+            "sm": {
+              "$value": "{pd.system.size.icon.xs}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.size.xs}",
+              "$type": "dimension"
+            }
+          }
+        }
+      }
+    }
+  }
+}

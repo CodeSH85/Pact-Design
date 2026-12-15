@@ -126,10 +126,12 @@ describe('@pact-design/tokens W3C DTCG JSON Contract', () => {
       'component/panel.json',
       'component/popover.json',
       'component/radio.json',
+      'component/slider.json',
       'component/switch.json',
       'component/tab.json',
       'component/table.json',
-      'component/toast.json'
+      'component/toast.json',
+      'component/tooltip.json'
     ].sort()
 
     assert.deepEqual(Object.keys(files).sort(), expectedFiles)

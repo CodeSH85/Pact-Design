@@ -93,6 +93,13 @@
           },
           "$type": "dimension"
         },
+        "128": {
+          "$value": {
+            "unit": "rem",
+            "value": 8
+          },
+          "$type": "dimension"
+        },
         "192": {
           "$value": {
             "unit": "rem",
