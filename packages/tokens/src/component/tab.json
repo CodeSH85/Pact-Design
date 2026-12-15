@@ -116,7 +116,7 @@
           "segmented": {
             "bg": {
               "selected": {
-                "$value": "{pd.system.color.bg.floating}",
+                "$value": "{pd.system.color.bg.floating.$root}",
                 "$type": "color"
               }
             },

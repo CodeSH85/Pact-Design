@@ -63,7 +63,11 @@ const BG_TOKENS = [
   'pd.system.color.bg.layer-2.active',
   'pd.system.color.bg.layer-2.selected',
   'pd.system.color.bg.layer-2.selected-hover',
-  'pd.system.color.bg.floating',
+  'pd.system.color.bg.floating.$root',
+  'pd.system.color.bg.floating.hover',
+  'pd.system.color.bg.floating.active',
+  'pd.system.color.bg.floating.selected',
+  'pd.system.color.bg.floating.selected-hover',
   'pd.system.color.bg.field.$root'
 ]
 

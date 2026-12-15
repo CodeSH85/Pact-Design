@@ -16,7 +16,7 @@
             "$type": "dimension"
           },
           "bg": {
-            "$value": "{pd.system.color.bg.floating}",
+            "$value": "{pd.system.color.bg.floating.$root}",
             "$type": "color"
           },
           "text": {
@@ -83,15 +83,19 @@
           },
           "bg": {
             "hover": {
-              "$value": "{pd.system.color.bg.layer-2.hover}",
+              "$value": "{pd.system.color.bg.floating.hover}",
               "$type": "color"
             },
             "focus": {
-              "$value": "{pd.system.color.bg.layer-2.hover}",
+              "$value": "{pd.system.color.bg.floating.hover}",
               "$type": "color"
             },
             "selected": {
-              "$value": "{pd.system.color.bg.primary.subtle.$root}",
+              "$value": "{pd.system.color.bg.floating.selected}",
+              "$type": "color"
+            },
+            "selected-hover": {
+              "$value": "{pd.system.color.bg.floating.selected-hover}",
               "$type": "color"
             },
             "danger-hover": {
@@ -101,7 +105,7 @@
           },
           "icon": {
             "selected": {
-              "$value": "{pd.system.color.fg.primary.$root}",
+              "$value": "{pd.system.color.fg.$root}",
               "$type": "color"
             }
           }

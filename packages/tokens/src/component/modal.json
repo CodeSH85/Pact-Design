@@ -48,7 +48,7 @@
             "$type": "dimension"
           },
           "bg": {
-            "$value": "{pd.system.color.bg.floating}",
+            "$value": "{pd.system.color.bg.floating.$root}",
             "$type": "color"
           },
           "text": {

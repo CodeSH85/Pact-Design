@@ -82,8 +82,26 @@
             }
           },
           "floating": {
-            "$value": "{pd.system.color.palette.neutral.1000}",
-            "$type": "color"
+            "$root": {
+              "$value": "{pd.system.color.palette.neutral.1000}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.palette.neutral.900}",
+              "$type": "color"
+            },
+            "active": {
+              "$value": "{pd.system.color.palette.neutral.800}",
+              "$type": "color"
+            },
+            "selected": {
+              "$value": "{pd.system.color.palette.neutral.900}",
+              "$type": "color"
+            },
+            "selected-hover": {
+              "$value": "{pd.system.color.palette.neutral.800}",
+              "$type": "color"
+            }
           },
           "field": {
             "$root": {
@@ -106,15 +124,15 @@
           "neutral": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.neutral.1000}",
-                "$type": "color"
-              },
-              "hover": {
                 "$value": "{pd.system.color.palette.neutral.900}",
                 "$type": "color"
               },
-              "active": {
+              "hover": {
                 "$value": "{pd.system.color.palette.neutral.800}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.system.color.palette.neutral.700}",
                 "$type": "color"
               }
             },
@@ -132,15 +150,15 @@
           "primary": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.primary.1000}",
-                "$type": "color"
-              },
-              "hover": {
                 "$value": "{pd.system.color.palette.primary.900}",
                 "$type": "color"
               },
-              "active": {
+              "hover": {
                 "$value": "{pd.system.color.palette.primary.800}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.system.color.palette.primary.700}",
                 "$type": "color"
               }
             },
@@ -158,15 +176,15 @@
           "secondary": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.secondary.1000}",
-                "$type": "color"
-              },
-              "hover": {
                 "$value": "{pd.system.color.palette.secondary.900}",
                 "$type": "color"
               },
-              "active": {
+              "hover": {
                 "$value": "{pd.system.color.palette.secondary.800}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.system.color.palette.secondary.700}",
                 "$type": "color"
               }
             },
@@ -184,15 +202,15 @@
           "info": {
             "subtle": {
               "$root": {
-                "$value": "{pd.global.color.blue.1000}",
-                "$type": "color"
-              },
-              "hover": {
                 "$value": "{pd.global.color.blue.900}",
                 "$type": "color"
               },
-              "active": {
+              "hover": {
                 "$value": "{pd.global.color.blue.800}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.global.color.blue.700}",
                 "$type": "color"
               }
             },
@@ -210,15 +228,15 @@
           "success": {
             "subtle": {
               "$root": {
-                "$value": "{pd.global.color.green.1000}",
-                "$type": "color"
-              },
-              "hover": {
                 "$value": "{pd.global.color.green.900}",
                 "$type": "color"
               },
-              "active": {
+              "hover": {
                 "$value": "{pd.global.color.green.800}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.global.color.green.700}",
                 "$type": "color"
               }
             },
@@ -236,15 +254,15 @@
           "warning": {
             "subtle": {
               "$root": {
-                "$value": "{pd.global.color.orange.1000}",
-                "$type": "color"
-              },
-              "hover": {
                 "$value": "{pd.global.color.orange.900}",
                 "$type": "color"
               },
-              "active": {
+              "hover": {
                 "$value": "{pd.global.color.orange.800}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.global.color.orange.700}",
                 "$type": "color"
               }
             },
@@ -262,15 +280,15 @@
           "danger": {
             "subtle": {
               "$root": {
-                "$value": "{pd.global.color.red.1000}",
-                "$type": "color"
-              },
-              "hover": {
                 "$value": "{pd.global.color.red.900}",
                 "$type": "color"
               },
-              "active": {
+              "hover": {
                 "$value": "{pd.global.color.red.800}",
+                "$type": "color"
+              },
+              "active": {
+                "$value": "{pd.global.color.red.700}",
                 "$type": "color"
               }
             },
