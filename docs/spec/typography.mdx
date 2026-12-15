@@ -48,6 +48,12 @@ Pact Design 的字體選擇以「跨平台穩定清晰」為首要原則，分�
 
 <TypographySizesDemo />
 
+### 字距
+
+字距在 Token 中以 rem 儲存：W3C DTCG 的 `dimension` 只接受 `px` 與 `rem`，設計工具讀到的也是這個值。輸出到 Web 時，`@pact-design/styles` 會依每個排版樣式自己的字級換算成 em，例如 `heading.md` 為 20px、字距 −0.01rem（−0.16px），輸出 `--pd-system-font-heading-md-letter-spacing: -0.008em`。兩者在該字級下渲染結果相同，差別在於元件另外調整 `font-size` 時，em 字距會跟著等比縮放。
+
+這個轉換由 `pd.system.font` 群組上的 `org.pact.web` 擴充 `{ "letterSpacingUnit": "em" }` 控制，底下所有排版樣式都會繼承。因此 `--pd-system-font-*-letter-spacing` 是換算後的固定值，不再參照 `--pd-global-font-letter-spacing-*`；調整字距請修改 Token 來源，不要直接覆寫 global 層的 CSS 變數。
+
 ---
 
 ## 表格與數值對齊

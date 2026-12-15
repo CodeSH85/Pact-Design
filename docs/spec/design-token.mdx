@@ -86,6 +86,7 @@ Global 層的間距、尺寸與圓角階梯以 px 數值命名（`spacing.8` = 8
 
 - **屬性優先與 7 角色一致結構**：參考 GitHub Primer 的設計模式，所有功能色皆採不透明色階以確保編譯期靜態 APCA/WCAG 對比度稽核，並依 CSS 屬性劃分為 `bg`、`fg`、`border` 三大命名空間。7 組語意角色（`neutral`、`primary`、`secondary`、`info`、`success`、`warning`、`danger`）具備完全一致的結構：`bg.<role>.{subtle, solid}.{ $root, hover, active }`、`fg.<role>.{ $root, strong, stronger, on-solid }` 以及 `border.<role>.{ subtle, strong }`。所有角色的 `fg.<role>.on-solid` 都連動至 `palette.<role>.contrast`，搭配高明度品牌色時只需覆寫對比前景色即可維持實心按鈕與標籤的可讀性。
 - **透明度領域與動態 `color-mix()` 焦點光暈**：透過 `pd.global.opacity.*` 與 `pd.system.opacity.{disabled, muted, subtle, halo}` 提供標準化透明度；焦點光暈於 `system/color.json` 標註 `org.pact.alpha` 擴充，由 `@pact-design/styles` 編譯為執行期動態 `color-mix(in oklch, var(--pd-system-color-border-focus[-danger]) calc(var(--pd-system-opacity-halo) * 100%), transparent)`，覆寫品牌色盤（`--pd-system-color-palette-primary-*`）或光暈透明度時會自動連動更新。
+- **Web 專屬輸出提示 `org.pact.web`**：DTCG 無法表達的 Web 單位改以擴充標註，`$value` 保持標準格式。目前用於 `pd.system.font` 群組的 `{ "letterSpacingUnit": "em" }`：Token 存 rem，`@pact-design/styles` 與文件站的 Token 預覽會依各排版樣式的字級換算成 em 輸出。擴充可寫在群組上由子節點繼承，個別 Token 也能覆寫。
 - **混合式焦點規範**：鍵盤 `:focus-visible` 在按鈕、分頁、清單與核取元件上維持高對比 `outline`（並提供 `border.focus.danger` 危險焦點色）；表單輸入框與 `SelectTrigger` 則採用 `--pd-system-elevation-focus` / `focus-danger` 柔和焦點光暈，並搭配 `@media (forced-colors: active)` 高對比模式備援外框。
 
 ---

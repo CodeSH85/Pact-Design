@@ -20,6 +20,13 @@ export interface FlatToken {
   file: string
   node: TokenNodeLike
   type?: string
+  /** Inherited `org.pact.web` output hints. */
+  web?: WebExtension
+}
+
+export interface WebExtension {
+  letterSpacingUnit?: 'em'
+  [key: string]: unknown
 }
 
 export interface TokenIssue {
@@ -37,6 +44,13 @@ export const REF_RE: RegExp
 export const CSS_VAR_PREFIX: string
 export const TYPOGRAPHY_PROPS: Record<string, CompositePropMeta>
 export const SHADOW_PROPS: Record<string, CompositePropMeta>
+
+export const WEB_EXTENSION: 'org.pact.web'
+export function mergeWebExtension(
+  inherited: WebExtension | undefined,
+  node: unknown
+): WebExtension | undefined
+export function letterSpacingToEm(letterSpacing: unknown, fontSize: unknown): string
 
 export class TokenError extends Error {}
 
