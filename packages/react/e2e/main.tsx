@@ -723,6 +723,7 @@ function PanelFixture() {
   const [hLayout, setHLayout] = useState<number[]>([25, 55, 20])
   const [vLayout, setVLayout] = useState<number[]>([65, 35])
   const [collapsed, setCollapsed] = useState(false)
+  const [showUnmountPane, setShowUnmountPane] = useState(true)
 
   return (
     <main style={{ padding: 16, display: 'grid', gap: 16 }}>
@@ -801,6 +802,33 @@ function PanelFixture() {
       <output data-testid="panel-h-layout">{hLayout.map((n) => Math.round(n)).join(',')}</output>
       <output data-testid="panel-v-layout">{vLayout.map((n) => Math.round(n)).join(',')}</output>
       <output data-testid="panel-collapsed">{collapsed ? 'collapsed' : 'expanded'}</output>
+
+      <div style={{ width: 600, height: 120 }}>
+        <PanelGroup data-testid="unmount-on-collapse-group" orientation="horizontal" gap="xs">
+          {showUnmountPane && (
+            <Panel
+              id="e2e-unmount-left"
+              data-testid="unmount-pane-left"
+              defaultSize={30}
+              minSize={15}
+              collapsible
+              onCollapseChange={(c) => {
+                if (c) setShowUnmountPane(false)
+              }}
+              header="Auto-Unmount"
+              padding="sm"
+            >
+              Left
+            </Panel>
+          )}
+          {showUnmountPane && (
+            <PanelResizeHandle data-testid="unmount-handle" aria-label="Resize auto-unmount panel" />
+          )}
+          <Panel id="e2e-unmount-main" data-testid="unmount-pane-main" defaultSize={70} minSize={30} padding="sm">
+            Main
+          </Panel>
+        </PanelGroup>
+      </div>
     </main>
   )
 }

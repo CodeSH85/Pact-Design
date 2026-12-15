@@ -94,4 +94,25 @@ test.describe('Panel, PanelGroup, and PanelResizeHandle', () => {
     await page.keyboard.press('ArrowRight')
     await expect(page.getByTestId('panel-h-layout')).toHaveText('25,55,20')
   })
+
+  test('does not throw when a collapsible panel unmounts mid-drag inside onCollapseChange', async({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', (err) => errors.push(err.message))
+
+    await page.goto('/?fixture=panel')
+
+    const handle = page.getByTestId('unmount-handle')
+    const box = (await handle.boundingBox())!
+
+    // Drag well past collapse threshold and continue moving after unmount
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(box.x - 240, box.y + box.height / 2, { steps: 12 })
+    await page.mouse.move(box.x - 280, box.y + box.height / 2, { steps: 4 })
+    await page.mouse.up()
+
+    await expect(page.getByTestId('unmount-pane-left')).toHaveCount(0)
+    await expect(page.getByTestId('unmount-pane-main')).toBeVisible()
+    expect(errors).toEqual([])
+  })
 })

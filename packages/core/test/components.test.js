@@ -537,6 +537,11 @@ describe('@pact-design/core Wave 1 component cores', () => {
     const toggledOpen = togglePanelCollapse(toggledClosed.sizes, 0, constraints, toggledClosed.lastExpandedSizes)
     assert.deepEqual(toggledOpen.sizes, [25, 55, 20])
 
+    // Mismatched constraints length (e.g. pane unmounted mid-drag) safely returns currentSizes
+    assert.deepEqual(resizePanelLayout([20, 60, 20], 0, -15, constraints.slice(0, 2)), [20, 60, 20])
+    assert.deepEqual(resetPanelPairLayout([20, 60, 20], 0, constraints.slice(0, 2), normalized), [20, 60, 20])
+    assert.deepEqual(togglePanelCollapse([20, 60, 20], 0, constraints.slice(0, 2), {}).sizes, [20, 60, 20])
+
     // RTL-aware keyboard actions
     assert.deepEqual(
       resolvePanelHandleKeyAction({ key: 'ArrowRight', orientation: 'horizontal', dir: 'ltr', step: 5 }),

@@ -231,6 +231,7 @@ export const PanelGroup = forwardRef<HTMLDivElement, PanelGroupProps>(function P
   const applyResize = useCallback(
     (handleIndex: number, deltaPercent: number, baseSizes?: readonly number[]) => {
       const source = baseSizes ?? activeSizesRef.current
+      if (source.length !== constraintsRef.current.length) return
       const nextSizes = resizePanelLayout(source, handleIndex, deltaPercent, constraintsRef.current)
       applySizes(nextSizes)
     },

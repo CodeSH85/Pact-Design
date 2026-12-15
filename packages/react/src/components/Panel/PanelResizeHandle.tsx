@@ -30,6 +30,7 @@ interface ActiveDragState {
   totalPanePixels: number
   dirSign: 1 | -1
   startSizes: number[]
+  paneIdsSignature: string
 }
 
 export const PanelResizeHandle = forwardRef<HTMLDivElement, PanelResizeHandleProps>(
@@ -55,12 +56,22 @@ export const PanelResizeHandle = forwardRef<HTMLDivElement, PanelResizeHandlePro
     const dragRef = useRef<ActiveDragState | null>(null)
     const rafRef = useRef<number | null>(null)
     const pendingDeltaRef = useRef<number | null>(null)
+    const paneIdsSignature = groupCtx?.paneIds.join('|') ?? ''
+    const paneIdsSignatureRef = useRef(paneIdsSignature)
+    paneIdsSignatureRef.current = paneIdsSignature
+    const groupCtxRef = useRef(groupCtx)
+    groupCtxRef.current = groupCtx
 
     useEffect(() => {
       return () => {
         if (rafRef.current !== null) {
           cancelAnimationFrame(rafRef.current)
           rafRef.current = null
+        }
+        pendingDeltaRef.current = null
+        if (dragRef.current) {
+          dragRef.current = null
+          groupCtxRef.current?.setDraggingHandleIndex(null)
         }
       }
     }, [])
@@ -80,10 +91,14 @@ export const PanelResizeHandle = forwardRef<HTMLDivElement, PanelResizeHandlePro
         cancelAnimationFrame(rafRef.current)
         rafRef.current = null
       }
-      if (pendingDeltaRef.current !== null && groupCtx) {
+      if (
+        pendingDeltaRef.current !== null &&
+        groupCtx &&
+        paneIdsSignatureRef.current === active.paneIdsSignature
+      ) {
         groupCtx.applyResize(handleIndex, pendingDeltaRef.current, active.startSizes)
-        pendingDeltaRef.current = null
       }
+      pendingDeltaRef.current = null
       if (element && element.hasPointerCapture?.(active.pointerId)) {
         element.releasePointerCapture(active.pointerId)
       }
@@ -115,7 +130,8 @@ export const PanelResizeHandle = forwardRef<HTMLDivElement, PanelResizeHandlePro
         startCoord: orientation === 'horizontal' ? event.clientX : event.clientY,
         totalPanePixels,
         dirSign: isRtl ? -1 : 1,
-        startSizes: [...groupCtx.sizes]
+        startSizes: [...groupCtx.sizes],
+        paneIdsSignature: groupCtx.paneIds.join('|')
       }
       pendingDeltaRef.current = null
       groupCtx.setDraggingHandleIndex(handleIndex)
@@ -127,6 +143,11 @@ export const PanelResizeHandle = forwardRef<HTMLDivElement, PanelResizeHandlePro
       const active = dragRef.current
       if (!active || !groupCtx || active.pointerId !== event.pointerId) return
 
+      if (paneIdsSignatureRef.current !== active.paneIdsSignature) {
+        endDrag(event.currentTarget)
+        return
+      }
+
       const currentCoord = orientation === 'horizontal' ? event.clientX : event.clientY
       const deltaPercent = ((currentCoord - active.startCoord) * active.dirSign / active.totalPanePixels) * 100
       pendingDeltaRef.current = deltaPercent
@@ -136,9 +157,13 @@ export const PanelResizeHandle = forwardRef<HTMLDivElement, PanelResizeHandlePro
           rafRef.current = null
           const latestDelta = pendingDeltaRef.current
           const latestActive = dragRef.current
-          if (latestDelta !== null && latestActive) {
+          if (
+            latestDelta !== null &&
+            latestActive &&
+            paneIdsSignatureRef.current === latestActive.paneIdsSignature
+          ) {
             pendingDeltaRef.current = null
-            groupCtx.applyResize(handleIndex, latestDelta, latestActive.startSizes)
+            groupCtxRef.current?.applyResize(handleIndex, latestDelta, latestActive.startSizes)
           }
         })
       }

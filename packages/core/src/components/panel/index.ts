@@ -70,8 +70,8 @@ export function normalizePanelConstraints(input: PanelConstraintsInput): PanelCo
   }
 }
 
-export function isPanelCollapsed(size: number, constraints: PanelConstraints): boolean {
-  if (!constraints.collapsible) return false
+export function isPanelCollapsed(size: number, constraints?: PanelConstraints): boolean {
+  if (!constraints || !constraints.collapsible) return false
   return size <= constraints.collapsedSize + EPS
 }
 
@@ -228,7 +228,9 @@ export function resizePanelLayout(
   constraints: readonly PanelConstraints[]
 ): number[] {
   const count = currentSizes.length
-  if (count < 2 || handleIndex < 0 || handleIndex >= count - 1) return [...currentSizes]
+  if (count < 2 || constraints.length !== count || handleIndex < 0 || handleIndex >= count - 1) {
+    return [...currentSizes]
+  }
   if (!Number.isFinite(deltaPercent) || Math.abs(deltaPercent) <= EPS) return [...currentSizes]
 
   const sizes = [...currentSizes]
@@ -315,7 +317,9 @@ export function resetPanelPairLayout(
   defaultSizes: readonly number[]
 ): number[] {
   const count = currentSizes.length
-  if (count < 2 || handleIndex < 0 || handleIndex >= count - 1) return [...currentSizes]
+  if (count < 2 || constraints.length !== count || handleIndex < 0 || handleIndex >= count - 1) {
+    return [...currentSizes]
+  }
 
   const a = handleIndex
   const b = handleIndex + 1
@@ -346,7 +350,7 @@ export function togglePanelCollapse(
   lastExpandedSizes: Readonly<Record<string, number>>
 ): { sizes: number[]; lastExpandedSizes: Record<string, number> } {
   const count = currentSizes.length
-  if (panelIndex < 0 || panelIndex >= count || count < 2) {
+  if (panelIndex < 0 || panelIndex >= count || count < 2 || constraints.length !== count) {
     return { sizes: [...currentSizes], lastExpandedSizes: { ...lastExpandedSizes } }
   }
 
