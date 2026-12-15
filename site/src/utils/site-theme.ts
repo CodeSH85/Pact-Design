@@ -65,7 +65,7 @@ const ROLE_STOP_KEYS = [
 ] as const
 
 const SURFACE_STOP_KEYS = [
-  '0', '50', '100', '200', '300', '400', '500', '600',
+  '0', '50', '100', '200', '300', '400', '500', '550', '600',
   '700', '800', '900', '1000', '1100', '1200'
 ] as const
 
@@ -79,6 +79,7 @@ const SURFACE_LIGHTNESS: Record<Exclude<SurfaceStopKey, '0'>, number> = {
   300: 0.87,
   400: 0.79,
   500: 0.698,
+  550: 0.6,
   600: 0.55,
   700: 0.468,
   800: 0.396,
@@ -95,6 +96,7 @@ const SURFACE_CHROMA: Record<Exclude<SurfaceStopKey, '0'>, number> = {
   300: 0.013,
   400: 0.015,
   500: 0.017,
+  550: 0.018,
   600: 0.018,
   700: 0.018,
   800: 0.017,

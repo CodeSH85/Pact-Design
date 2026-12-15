@@ -124,6 +124,10 @@
               "$value": "{pd.global.color.gray.500}",
               "$type": "color"
             },
+            "550": {
+              "$value": "{pd.global.color.gray.550}",
+              "$type": "color"
+            },
             "600": {
               "$value": "{pd.global.color.gray.600}",
               "$type": "color"
