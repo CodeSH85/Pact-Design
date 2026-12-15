@@ -8,6 +8,10 @@ import {
   MenuItem,
   MenuList,
   MenuPopover,
+  Panel,
+  PanelBody,
+  PanelGroup,
+  PanelResizeHandle,
   Sheet,
   ToastRegion,
   Tooltip,
@@ -304,16 +308,36 @@ export function RootLayout() {
       </Sheet>
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
-        {!isFullWidthPage && (
-          <aside
-            className="hidden lg:flex flex-col m-md rounded-sm min-w-16rem shrink-0 px-sm py-xs bg-layer-1 border border-default overflow-y-auto [scrollbar-gutter:stable]"
-            aria-label="文件導覽"
-          >
-            <SideNavContent />
-          </aside>
-        )}
+        {!isFullWidthPage && isDesktopSidebar ? (
+          <div className="flex-1 min-h-0 p-xs bg-layer-2">
+            <PanelGroup orientation="horizontal" gap="xs">
+              <Panel
+                id="site-nav-panel"
+                layer="layer-1"
+                defaultSize={20}
+                minSize={15}
+                maxSize={32}
+                collapsible
+              >
+                <PanelBody padding="sm" className="[scrollbar-gutter:stable]">
+                  <nav aria-label="文件導覽" className="flex flex-col">
+                    <SideNavContent />
+                  </nav>
+                </PanelBody>
+              </Panel>
 
-        {isTokenPreviewer ? (
+              <PanelResizeHandle aria-label="調整側邊導覽面板寬度" />
+
+              <Panel id="site-main-panel" layer="base" defaultSize={80} minSize={50}>
+                <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-y-auto">
+                  <div className="flex flex-col py-md px-md sm:px-lg lg:px-xl min-h-full">
+                    <Outlet />
+                  </div>
+                </main>
+              </Panel>
+            </PanelGroup>
+          </div>
+        ) : isTokenPreviewer ? (
           <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden flex flex-col">
             <Outlet />
           </main>
@@ -322,8 +346,8 @@ export function RootLayout() {
             <Outlet />
           </main>
         ) : (
-          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto m-0 md:m-md">
-            <div className="flex flex-col py-md px-md sm:px-lg lg:px-xl min-h-full">
+          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto">
+            <div className="flex flex-col py-md px-md sm:px-lg min-h-full">
               <Outlet />
             </div>
           </main>

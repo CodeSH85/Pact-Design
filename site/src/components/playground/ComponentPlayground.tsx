@@ -25,6 +25,12 @@ import {
   Menu,
   Modal,
   Pagination,
+  Panel,
+  PanelBody,
+  PanelFooter,
+  PanelGroup,
+  PanelHeader,
+  PanelResizeHandle,
   Popover,
   Radio,
   RadioGroup,
@@ -1195,6 +1201,51 @@ export function ComponentPlayground() {
               {(item) => <ListBoxItem id={item.id}>{item.label}</ListBoxItem>}
             </ListBox>
           </Virtualizer>
+        </div>
+      </section>
+
+      {/* 12. Panel & PanelGroup */}
+      <section className="flex flex-col gap-md p-md sm:p-lg rounded-md bg-layer-2 border border-default">
+        <div className="flex flex-col gap-2xs">
+          <h2 className="text-heading-sm text-fg">Panel &amp; PanelGroup</h2>
+          <p className="text-body-sm text-fg-subtle m-0">
+            Auto-layered workbench panels with nested horizontal and vertical resizable splits.
+          </p>
+        </div>
+
+        <div className="h-[260px] w-full">
+          <PanelGroup
+            orientation="horizontal"
+            gap="xs"
+            onLayoutChange={(sizes) => {
+              setLastAction(`PanelGroup: ${sizes.map((s) => `${Math.round(s)}%`).join(' / ')}`)
+            }}
+          >
+            <Panel defaultSize={28} minSize={18} collapsible header="Outliner" padding="sm">
+              <span className="text-body-sm text-fg-muted">Collapsible tree rail</span>
+            </Panel>
+            <PanelResizeHandle aria-label="Resize playground outliner" />
+            <PanelGroup orientation="vertical" gap="xs" defaultSize={72} minSize={40}>
+              <Panel defaultSize={64} minSize={30}>
+                <PanelHeader>
+                  <span>Viewport</span>
+                  <span className="text-caption-sm text-fg-subtle">Live</span>
+                </PanelHeader>
+                <PanelBody padding="sm">
+                  <Panel header="Nested Surface" padding="sm">
+                    <span className="text-body-sm text-fg-muted">Auto-stepped nested panel</span>
+                  </Panel>
+                </PanelBody>
+                <PanelFooter>
+                  <span>Ready</span>
+                </PanelFooter>
+              </Panel>
+              <PanelResizeHandle aria-label="Resize playground viewport" />
+              <Panel defaultSize={36} minSize={24} header="Inspector" padding="sm">
+                <span className="text-body-sm text-fg-muted">Double-click handles to reset</span>
+              </Panel>
+            </PanelGroup>
+          </PanelGroup>
         </div>
       </section>
     </div>

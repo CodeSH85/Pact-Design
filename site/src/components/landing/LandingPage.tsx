@@ -9,6 +9,10 @@ import {
   MenuList,
   MenuPopover,
   Pagination,
+  Panel,
+  PanelBody,
+  PanelFooter,
+  PanelHeader,
   Radio,
   RadioGroup,
   Select,
@@ -76,8 +80,6 @@ const STATUS_COLOR: Record<ServiceItem['status'], 'success' | 'warning' | 'neutr
   Paused: 'neutral'
 }
 
-const CARD_CLASS = 'flex flex-col gap-md p-md rounded-sm bg-layer-1 border border-default'
-
 function TeamMembersCard() {
   const [members, setMembers] = useState<TeamMember[]>(INITIAL_MEMBERS)
   const [inviteEmail, setInviteEmail] = useState('')
@@ -117,74 +119,76 @@ function TeamMembersCard() {
   }
 
   return (
-    <section aria-label="Workspace members demo" className={CARD_CLASS}>
-      <div className="flex flex-col gap-3xs">
-        <div className="flex items-center justify-between gap-xs">
+    <Panel layer="layer-1" aria-label="Workspace members demo">
+      <PanelHeader>
+        <div className="flex flex-col gap-3xs min-w-0">
           <h2 className="text-heading-xs text-fg m-none">Workspace Members</h2>
-          <span className="text-mono-xs text-fg-subtle tabular-nums">{members.length}</span>
+          <p className="text-caption-md text-fg-subtle m-none">
+            Invite collaborators and manage workspace roles.
+          </p>
         </div>
-        <p className="text-caption-md text-fg-subtle m-none">
-          Invite collaborators and manage workspace roles.
-        </p>
-      </div>
+        <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">{members.length}</span>
+      </PanelHeader>
 
-      <div className="flex items-start gap-xs">
-        <div className="flex-1 min-w-0">
-          <TextField
-            aria-label="Invite email address"
-            size="sm"
-            placeholder="name@workspace.dev"
-            value={inviteEmail}
-            onValueChange={setInviteEmail}
-          />
+      <PanelBody padding="md" className="flex flex-col gap-md">
+        <div className="flex items-start gap-xs">
+          <div className="flex-1 min-w-0">
+            <TextField
+              aria-label="Invite email address"
+              size="sm"
+              placeholder="name@workspace.dev"
+              value={inviteEmail}
+              onValueChange={setInviteEmail}
+            />
+          </div>
+          <Button variant="solid" color="primary" size="sm" onClick={handleInvite}>
+            Invite
+          </Button>
         </div>
-        <Button variant="solid" color="primary" size="sm" onClick={handleInvite}>
-          Invite
-        </Button>
-      </div>
 
-      <ul className="flex flex-col list-none m-none p-none divide-y divide-subtle">
-        {members.slice(0, 4).map((member) => (
-          <li key={member.id} className="flex items-center justify-between gap-sm py-xs first:pt-none last:pb-none">
-            <div className="flex flex-col min-w-0">
-              <span className="text-label-sm font-medium text-fg truncate">{member.name}</span>
-              <span className="text-mono-xs text-fg-subtle truncate">{member.email}</span>
-            </div>
+        <ul className="flex flex-col list-none m-none p-none divide-y divide-subtle">
+          {members.slice(0, 4).map((member) => (
+            <li key={member.id} className="flex items-center justify-between gap-sm py-xs first:pt-none last:pb-none">
+              <div className="flex flex-col min-w-0">
+                <span className="text-label-sm font-medium text-fg truncate">{member.name}</span>
+                <span className="text-mono-xs text-fg-subtle truncate">{member.email}</span>
+              </div>
 
-            <div className="flex items-center gap-xs shrink-0">
-              <Chip size="xs" color="neutral">
-                {member.role}
-              </Chip>
-              <Menu
-                trigger={(
-                  <Button variant="ghost" color="neutral" size="xs" icon aria-label={`Actions for ${member.name}`}>
-                    <RiMoreLine />
-                  </Button>
-                )}
-              >
-                <MenuPopover placement="bottom end">
-                  <MenuList
-                    aria-label={`Manage ${member.name}`}
-                    onAction={(key) => {
-                      if (key === 'remove') {
-                        removeMember(member.id)
-                      } else if (key === 'Admin' || key === 'Editor' || key === 'Viewer') {
-                        updateRole(member.id, key)
-                      }
-                    }}
-                  >
-                    <MenuItem id="Admin">Set as Admin</MenuItem>
-                    <MenuItem id="Editor">Set as Editor</MenuItem>
-                    <MenuItem id="Viewer">Set as Viewer</MenuItem>
-                    <MenuItem id="remove" color="danger">Remove</MenuItem>
-                  </MenuList>
-                </MenuPopover>
-              </Menu>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
+              <div className="flex items-center gap-xs shrink-0">
+                <Chip size="xs" color="neutral">
+                  {member.role}
+                </Chip>
+                <Menu
+                  trigger={(
+                    <Button variant="ghost" color="neutral" size="xs" icon aria-label={`Actions for ${member.name}`}>
+                      <RiMoreLine />
+                    </Button>
+                  )}
+                >
+                  <MenuPopover placement="bottom end">
+                    <MenuList
+                      aria-label={`Manage ${member.name}`}
+                      onAction={(key) => {
+                        if (key === 'remove') {
+                          removeMember(member.id)
+                        } else if (key === 'Admin' || key === 'Editor' || key === 'Viewer') {
+                          updateRole(member.id, key)
+                        }
+                      }}
+                    >
+                      <MenuItem id="Admin">Set as Admin</MenuItem>
+                      <MenuItem id="Editor">Set as Editor</MenuItem>
+                      <MenuItem id="Viewer">Set as Viewer</MenuItem>
+                      <MenuItem id="remove" color="danger">Remove</MenuItem>
+                    </MenuList>
+                  </MenuPopover>
+                </Menu>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </PanelBody>
+    </Panel>
   )
 }
 
@@ -225,15 +229,17 @@ function NotificationsCard() {
   ]
 
   return (
-    <section aria-label="Notifications demo" className={CARD_CLASS}>
-      <div className="flex flex-col gap-3xs">
-        <h2 className="text-heading-xs text-fg m-none">Notifications</h2>
-        <p className="text-caption-md text-fg-subtle m-none">
-          Configure alert delivery per event category.
-        </p>
-      </div>
+    <Panel layer="layer-1" aria-label="Notifications demo">
+      <PanelHeader>
+        <div className="flex flex-col gap-3xs">
+          <h2 className="text-heading-xs text-fg m-none">Notifications</h2>
+          <p className="text-caption-md text-fg-subtle m-none">
+            Configure alert delivery per event category.
+          </p>
+        </div>
+      </PanelHeader>
 
-      <div className="flex flex-col gap-sm">
+      <PanelBody padding="md" className="flex flex-col gap-sm">
         {rows.map((row, idx) => (
           <div key={row.title} className="flex flex-col gap-sm">
             {idx > 0 && <Separator />}
@@ -259,8 +265,8 @@ function NotificationsCard() {
             </div>
           </div>
         ))}
-      </div>
-    </section>
+      </PanelBody>
+    </Panel>
   )
 }
 
@@ -311,32 +317,34 @@ function ServicesTableCard() {
   ], [])
 
   return (
-    <section aria-label="Services table demo" className={CARD_CLASS}>
-      <div className="flex items-center justify-between gap-xs">
+    <Panel layer="layer-1" aria-label="Services table demo">
+      <PanelHeader>
         <div className="flex flex-col gap-3xs">
           <h2 className="text-heading-xs text-fg m-none">Active Services</h2>
           <p className="text-caption-sm text-fg-subtle m-none">
             Sortable density table paired with compact pagination.
           </p>
         </div>
-        <span className="text-mono-xs text-fg-subtle tabular-nums">{SERVICES_DATA.length} nodes</span>
-      </div>
+        <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">{SERVICES_DATA.length} nodes</span>
+      </PanelHeader>
 
-      <Table
-        aria-label="Active services"
-        size="sm"
-        bordered
-        striped
-        sortDescriptor={sortDescriptor}
-        onSortChange={(next) => {
-          setSortDescriptor(next)
-          setPage(1)
-        }}
-        columns={columns}
-        items={pageRows}
-      />
+      <PanelBody padding="sm">
+        <Table
+          aria-label="Active services"
+          size="sm"
+          bordered
+          striped
+          sortDescriptor={sortDescriptor}
+          onSortChange={(next) => {
+            setSortDescriptor(next)
+            setPage(1)
+          }}
+          columns={columns}
+          items={pageRows}
+        />
+      </PanelBody>
 
-      <div className="flex items-center justify-between gap-xs">
+      <PanelFooter>
         <span className="text-caption-sm text-fg-subtle tabular-nums">
           {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, sortedRows.length)} of {sortedRows.length}
         </span>
@@ -347,8 +355,8 @@ function ServicesTableCard() {
           size="xs"
           variant="compact"
         />
-      </div>
-    </section>
+      </PanelFooter>
+    </Panel>
   )
 }
 
@@ -366,15 +374,17 @@ function SignInCard() {
   }
 
   return (
-    <section aria-label="Sign in demo" className={CARD_CLASS}>
-      <div className="flex flex-col gap-3xs">
-        <h2 className="text-heading-xs text-fg m-none">Sign in</h2>
-        <p className="text-caption-md text-fg-subtle m-none">
-          Access your workspace environment.
-        </p>
-      </div>
+    <Panel layer="layer-1" aria-label="Sign in demo">
+      <PanelHeader>
+        <div className="flex flex-col gap-3xs">
+          <h2 className="text-heading-xs text-fg m-none">Sign in</h2>
+          <p className="text-caption-md text-fg-subtle m-none">
+            Access your workspace environment.
+          </p>
+        </div>
+      </PanelHeader>
 
-      <div className="flex flex-col gap-sm">
+      <PanelBody padding="md" className="flex flex-col gap-sm">
         <TextField
           label="Email address"
           size="sm"
@@ -394,9 +404,9 @@ function SignInCard() {
           checked={remember}
           onCheckedChange={setRemember}
         />
-      </div>
+      </PanelBody>
 
-      <div className="flex items-center justify-end gap-xs pt-2xs">
+      <PanelFooter className="justify-end">
         <Button
           variant="subtle" color="neutral"
           size="sm"
@@ -411,8 +421,8 @@ function SignInCard() {
         <Button variant="solid" color="primary" size="sm" onClick={handleSubmit}>
           Sign in
         </Button>
-      </div>
-    </section>
+      </PanelFooter>
+    </Panel>
   )
 }
 
@@ -423,8 +433,8 @@ function ClusterConfigCard() {
   const [autoScale, setAutoScale] = useState(true)
 
   return (
-    <section aria-label="Cluster configuration demo" className={CARD_CLASS}>
-      <div className="flex items-center justify-between gap-xs">
+    <Panel layer="layer-1" aria-label="Cluster configuration demo">
+      <PanelHeader>
         <div className="flex flex-col gap-3xs">
           <h2 className="text-heading-xs text-fg m-none">Cluster Config</h2>
           <p className="text-caption-sm text-fg-subtle m-none">
@@ -432,68 +442,70 @@ function ClusterConfigCard() {
           </p>
         </div>
         <Chip size="xs" color="success">Healthy</Chip>
-      </div>
+      </PanelHeader>
 
-      <Tabs variant="segmented" defaultValue="runtime">
-        <TabList aria-label="Cluster configuration sections">
-          <Tab id="runtime">Runtime</Tab>
-          <Tab id="limits">Limits</Tab>
-        </TabList>
+      <PanelBody padding="md">
+        <Tabs variant="segmented" defaultValue="runtime">
+          <TabList aria-label="Cluster configuration sections">
+            <Tab id="runtime">Runtime</Tab>
+            <Tab id="limits">Limits</Tab>
+          </TabList>
 
-        <TabPanel id="runtime">
-          <div className="flex flex-col gap-sm pt-2xs">
-            <Select
-              label="Primary region"
-              size="sm"
-              value={region}
-              onValueChange={(key) => {
-                if (key) setRegion(key)
-              }}
-            >
-              <SelectItem id="us-east-1">us-east-1 (N. Virginia)</SelectItem>
-              <SelectItem id="eu-west-1">eu-west-1 (Ireland)</SelectItem>
-              <SelectItem id="ap-northeast-1">ap-northeast-1 (Tokyo)</SelectItem>
-            </Select>
-
-            <div className="flex items-center justify-between gap-sm">
-              <span className="text-label-sm text-fg">Compute tier</span>
-              <ToggleButtonGroup
-                selectionMode="single"
-                disallowEmptySelection
-                value={[tier]}
-                onValueChange={(keys) => {
-                  const next = keys[0] as 'standard' | 'dedicated' | undefined
-                  if (next) setTier(next)
+          <TabPanel id="runtime">
+            <div className="flex flex-col gap-sm pt-2xs">
+              <Select
+                label="Primary region"
+                size="sm"
+                value={region}
+                onValueChange={(key) => {
+                  if (key) setRegion(key)
                 }}
               >
-                <ToggleButton id="standard" size="xs">Standard</ToggleButton>
-                <ToggleButton id="dedicated" size="xs">Dedicated</ToggleButton>
-              </ToggleButtonGroup>
-            </div>
-          </div>
-        </TabPanel>
+                <SelectItem id="us-east-1">us-east-1 (N. Virginia)</SelectItem>
+                <SelectItem id="eu-west-1">eu-west-1 (Ireland)</SelectItem>
+                <SelectItem id="ap-northeast-1">ap-northeast-1 (Tokyo)</SelectItem>
+              </Select>
 
-        <TabPanel id="limits">
-          <div className="flex flex-col gap-sm pt-2xs">
-            <Slider
-              label="Max concurrency"
-              size="sm"
-              min={16}
-              max={256}
-              step={16}
-              value={concurrency}
-              onValueChange={setConcurrency}
-            />
-            <Switch
-              size="sm"
-              label="Automatic horizontal scaling"
-              checked={autoScale}
-              onCheckedChange={setAutoScale}
-            />
-          </div>
-        </TabPanel>
-      </Tabs>
-    </section>
+              <div className="flex items-center justify-between gap-sm">
+                <span className="text-label-sm text-fg">Compute tier</span>
+                <ToggleButtonGroup
+                  selectionMode="single"
+                  disallowEmptySelection
+                  value={[tier]}
+                  onValueChange={(keys) => {
+                    const next = keys[0] as 'standard' | 'dedicated' | undefined
+                    if (next) setTier(next)
+                  }}
+                >
+                  <ToggleButton id="standard" size="xs">Standard</ToggleButton>
+                  <ToggleButton id="dedicated" size="xs">Dedicated</ToggleButton>
+                </ToggleButtonGroup>
+              </div>
+            </div>
+          </TabPanel>
+
+          <TabPanel id="limits">
+            <div className="flex flex-col gap-sm pt-2xs">
+              <Slider
+                label="Max concurrency"
+                size="sm"
+                min={16}
+                max={256}
+                step={16}
+                value={concurrency}
+                onValueChange={setConcurrency}
+              />
+              <Switch
+                size="sm"
+                label="Automatic horizontal scaling"
+                checked={autoScale}
+                onCheckedChange={setAutoScale}
+              />
+            </div>
+          </TabPanel>
+        </Tabs>
+      </PanelBody>
+    </Panel>
   )
 }
 
@@ -501,37 +513,41 @@ function ReleasePolicyCard() {
   const [strategy, setStrategy] = useState('canary')
 
   return (
-    <section aria-label="Release policy demo" className={CARD_CLASS}>
-      <div className="flex flex-col gap-3xs">
-        <h2 className="text-heading-xs text-fg m-none">Release Policy</h2>
-        <p className="text-caption-md text-fg-subtle m-none">
-          Select rollout behavior for production deployments.
-        </p>
-      </div>
+    <Panel layer="layer-1" aria-label="Release policy demo">
+      <PanelHeader>
+        <div className="flex flex-col gap-3xs">
+          <h2 className="text-heading-xs text-fg m-none">Release Policy</h2>
+          <p className="text-caption-md text-fg-subtle m-none">
+            Select rollout behavior for production deployments.
+          </p>
+        </div>
+      </PanelHeader>
 
-      <RadioGroup
-        aria-label="Rollout strategy"
-        value={strategy}
-        onValueChange={setStrategy}
-      >
-        <Radio
-          value="canary"
-          label="Canary (10% traffic)"
-          description="Verify error rates before full promotion."
-        />
-        <Radio
-          value="rolling"
-          label="Rolling update"
-          description="Replace instances sequentially with zero downtime."
-        />
-        <Radio
-          value="immediate"
-          label="Immediate cutover"
-          description="Route all traffic to the new revision at once."
-        />
-      </RadioGroup>
+      <PanelBody padding="md">
+        <RadioGroup
+          aria-label="Rollout strategy"
+          value={strategy}
+          onValueChange={setStrategy}
+        >
+          <Radio
+            value="canary"
+            label="Canary (10% traffic)"
+            description="Verify error rates before full promotion."
+          />
+          <Radio
+            value="rolling"
+            label="Rolling update"
+            description="Replace instances sequentially with zero downtime."
+          />
+          <Radio
+            value="immediate"
+            label="Immediate cutover"
+            description="Route all traffic to the new revision at once."
+          />
+        </RadioGroup>
+      </PanelBody>
 
-      <div className="flex items-center justify-between gap-sm pt-2xs border-t border-subtle">
+      <PanelFooter>
         <span className="text-mono-xs text-fg-subtle">
           Mode: <span className="text-fg">{strategy}</span>
         </span>
@@ -542,8 +558,8 @@ function ReleasePolicyCard() {
         >
           Apply policy
         </Button>
-      </div>
-    </section>
+      </PanelFooter>
+    </Panel>
   )
 }
 

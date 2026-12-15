@@ -63,6 +63,7 @@ export const navSections: NavSection[] = [
       { id: 'menu', label: 'Menu 選單', title: 'Menu 選單', to: '/components/$id', params: { id: 'menu' } },
       { id: 'modal', label: 'Modal 互動視窗', title: 'Modal 互動視窗', to: '/components/$id', params: { id: 'modal' } },
       { id: 'pagination', label: 'Pagination 分頁', title: 'Pagination 分頁', to: '/components/$id', params: { id: 'pagination' } },
+      { id: 'panel', label: 'Panel 面板', title: 'Panel 面板', to: '/components/$id', params: { id: 'panel' } },
       { id: 'popover', label: 'Popover 浮動視窗', title: 'Popover 浮動視窗', to: '/components/$id', params: { id: 'popover' } },
       { id: 'radio', label: 'Radio 單選按鈕', title: 'Radio 單選按鈕', to: '/components/$id', params: { id: 'radio' } },
       { id: 'search-field', label: 'SearchField 搜尋欄位', title: 'SearchField 搜尋欄位', to: '/components/$id', params: { id: 'search-field' } },

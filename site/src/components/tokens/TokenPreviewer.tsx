@@ -2,6 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import {
   Button,
+  Panel,
+  PanelBody,
+  PanelGroup,
+  PanelHeader,
+  PanelResizeHandle,
   SearchField,
   Select,
   SelectItem,
@@ -10,7 +15,8 @@ import {
   TabList,
   Tabs,
   ToggleButton,
-  ToggleButtonGroup
+  ToggleButtonGroup,
+  useBreakpoint
 } from '@pact-design/react'
 import {
   RiArrowLeftLine,
@@ -76,16 +82,17 @@ function TokenGroupSection({
   theme: ThemeMode
 }) {
   return (
-    <section
+    <Panel
       id={group.id}
+      layer="base"
       aria-labelledby={`${group.id}-heading`}
-      className="flex flex-col gap-sm scroll-mt-md"
+      className="scroll-mt-md"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-xs">
+      <PanelHeader className="flex-wrap">
         <div className="flex items-baseline gap-xs min-w-0">
           <h2
             id={`${group.id}-heading`}
-            className="m-0 text-heading-sm font-semibold text-fg"
+            className="m-0 text-heading-xs font-semibold text-fg"
           >
             {group.title}
           </h2>
@@ -96,12 +103,12 @@ function TokenGroupSection({
         {group.subtitle && (
           <span className="text-caption-md text-fg-subtle">{group.subtitle}</span>
         )}
-      </div>
+      </PanelHeader>
 
-      <div className="max-w-full overflow-x-auto rounded-sm border border-default bg-base">
+      <PanelBody className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-body-sm">
           <thead>
-            <tr className="bg-layer-2 border-b border-default">
+            <tr className="bg-layer-1 border-b border-default">
               {group.hasSamples && (
                 <th className="h-control-sm py-2xs px-xs sm:px-sm text-label-xs font-medium text-fg-muted whitespace-nowrap w-20">
                   Sample
@@ -142,13 +149,14 @@ function TokenGroupSection({
             ))}
           </tbody>
         </table>
-      </div>
-    </section>
+      </PanelBody>
+    </Panel>
   )
 }
 
 export function TokenPreviewer() {
   const navigate = useNavigate()
+  const isDesktopToc = useBreakpoint('xl')
   const scrollRef = useRef<HTMLDivElement>(null)
 
   // Independent theme state — scoped strictly to the preview content area
@@ -222,192 +230,214 @@ export function TokenPreviewer() {
     ? activeGroupId
     : (snapshot.groups[0]?.id ?? '')
 
+  const tokenStreamContent = (
+    <div className="max-w-7xl mx-auto flex flex-col gap-lg pb-2xl">
+      <div className="flex items-center gap-xs text-caption-md text-fg-subtle">
+        <span className="uppercase font-medium text-fg-primary">{tier}</span>
+        <span aria-hidden="true">/</span>
+        <span>
+          {snapshot.filterOptions.find((o) => o.id === effectiveFilter)?.label ?? '全部類型'}
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>
+          目前預覽：<strong className="text-fg font-medium">{previewTheme === 'dark' ? '深色 Dark' : '淺色 Light'}</strong>
+        </span>
+      </div>
+
+      {snapshot.groups.length > 0 ? (
+        snapshot.groups.map((group) => (
+          <TokenGroupSection
+            key={group.id}
+            group={group}
+            theme={previewTheme}
+          />
+        ))
+      ) : (
+        <Panel layer="layer-1" padding="md" className="py-2xl text-center text-body-sm text-fg-subtle">
+          找不到符合「<strong className="text-fg font-medium">{query}</strong>」的 Design Token
+        </Panel>
+      )}
+    </div>
+  )
+
   return (
-    <div className="flex flex-col flex-1 min-h-0 overflow-hidden bg-base text-fg">
-      {/* Previewer Sub-Header (inherits site theme) */}
-      <div className="flex flex-wrap items-center justify-between gap-sm px-sm sm:px-md lg:px-xl py-sm bg-layer-1 border-b border-default shrink-0">
-        <div className="flex items-center gap-xs sm:gap-sm min-w-0">
-          <Button
-            variant="ghost"
-            color="neutral"
+    <div className="flex flex-col flex-1 min-h-0 overflow-hidden bg-layer-2 p-xs gap-xs text-fg">
+      {/* Previewer Controls Panel (inherits site theme) */}
+      <Panel layer="layer-1" className="shrink-0">
+        <PanelHeader className="flex-wrap py-xs px-sm sm:px-md">
+          <div className="flex items-center gap-xs sm:gap-sm min-w-0">
+            <Button
+              variant="ghost"
+              color="neutral"
+              size="sm"
+              onClick={() => navigate({ to: '/foundations/$id', params: { id: 'design-token' } })}
+              className="shrink-0"
+            >
+              <RiArrowLeftLine />
+              <span>返回 Design Token</span>
+            </Button>
+
+            <Separator orientation="vertical" className="h-4 hidden sm:block" />
+
+            <div className="hidden sm:flex items-baseline gap-xs min-w-0">
+              <h1 className="m-0 text-label-lg font-semibold text-fg truncate">
+                Token Previewer
+              </h1>
+              <span className="text-mono-xs ml-md text-fg-subtle tabular-nums shrink-0">
+                {snapshot.filteredCount}/{snapshot.totalInTier}
+              </span>
+            </div>
+          </div>
+
+          {/* Independent Previewer Theme Switch */}
+          <ToggleButtonGroup
+            aria-label="預覽主題模式"
+            selectionMode="single"
+            disallowEmptySelection
+            value={[previewTheme]}
+            onValueChange={(keys) => {
+              const next = keys[0]
+              if (next === 'light' || next === 'dark') {
+                setPreviewTheme(next)
+              }
+            }}
+          >
+            <ToggleButton id="light" size="sm" variant="solid" color="primary">
+              <RiSunLine />
+              <span className="hidden sm:inline">淺色 Light</span>
+            </ToggleButton>
+            <ToggleButton id="dark" size="sm" variant="solid" color="primary">
+              <RiMoonLine />
+              <span className="hidden sm:inline">深色 Dark</span>
+            </ToggleButton>
+          </ToggleButtonGroup>
+        </PanelHeader>
+
+        <PanelBody className="flex flex-col md:flex-row md:items-center justify-between gap-sm px-sm sm:px-md py-xs overflow-visible">
+          <Tabs
+            variant="segmented"
             size="sm"
-            onClick={() => navigate({ to: '/foundations/$id', params: { id: 'design-token' } })}
+            value={tier}
+            onValueChange={(key) => {
+              if (key === 'global' || key === 'system' || key === 'component') {
+                handleTierChange(key)
+              }
+            }}
             className="shrink-0"
           >
-            <RiArrowLeftLine />
-            <span>返回 Design Token</span>
-          </Button>
-
-          <Separator orientation="vertical" className="h-4 hidden sm:block" />
-
-          <div className="hidden sm:flex items-baseline gap-xs min-w-0">
-            <h1 className="m-0 text-label-lg font-semibold text-fg truncate">
-              Token Previewer
-            </h1>
-            <span className="text-mono-xs ml-md text-fg-subtle tabular-nums shrink-0">
-              {snapshot.filteredCount}/{snapshot.totalInTier}
-            </span>
-          </div>
-        </div>
-
-        {/* Independent Previewer Theme Switch */}
-        <ToggleButtonGroup
-          aria-label="預覽主題模式"
-          selectionMode="single"
-          disallowEmptySelection
-          value={[previewTheme]}
-          onValueChange={(keys) => {
-            const next = keys[0]
-            if (next === 'light' || next === 'dark') {
-              setPreviewTheme(next)
-            }
-          }}
-        >
-          <ToggleButton id="light" size="sm" variant="solid" color="primary">
-            <RiSunLine />
-            <span className="hidden sm:inline">淺色 Light</span>
-          </ToggleButton>
-          <ToggleButton id="dark" size="sm" variant="solid" color="primary">
-            <RiMoonLine />
-            <span className="hidden sm:inline">深色 Dark</span>
-          </ToggleButton>
-        </ToggleButtonGroup>
-      </div>
-
-      {/* Tier Tabs, Type Select & Search Toolbar (inherits site theme) */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-sm px-sm sm:px-md lg:px-xl py-sm bg-base border-b border-default shrink-0">
-        <Tabs
-          variant="segmented"
-          size="sm"
-          value={tier}
-          onValueChange={(key) => {
-            if (key === 'global' || key === 'system' || key === 'component') {
-              handleTierChange(key)
-            }
-          }}
-          className="shrink-0"
-        >
-          <TabList aria-label="Token 層級" className="w-full md:w-auto">
-            {TIER_TABS.map(({ id, label }) => (
-              <Tab key={id} id={id} className="flex-1 md:flex-none justify-center gap-2xs">
-                <span>{label}</span>
-                <span className="text-mono-xs text-fg-subtle tabular-nums">
-                  {snapshot.tierCounts[id]}
-                </span>
-              </Tab>
-            ))}
-          </TabList>
-        </Tabs>
-
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-xs flex-1 md:justify-end min-w-0">
-          <Select
-            size="sm"
-            aria-label="篩選 Token 類型"
-            value={effectiveFilter}
-            onValueChange={(key) => {
-              if (key !== null) handleFilterChange(key)
-            }}
-            className="w-full sm:w-56 shrink-0"
-          >
-            {snapshot.filterOptions.map((opt) => (
-              <SelectItem
-                key={opt.id}
-                id={opt.id}
-                textValue={`${opt.label} (${opt.count})`}
-              >
-                <div className="flex items-center justify-between gap-sm w-full">
-                  <span className="truncate">{opt.label}</span>
-                  <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">
-                    {opt.count}
+            <TabList aria-label="Token 層級" className="w-full md:w-auto">
+              {TIER_TABS.map(({ id, label }) => (
+                <Tab key={id} id={id} className="flex-1 md:flex-none justify-center gap-2xs">
+                  <span>{label}</span>
+                  <span className="text-mono-xs text-fg-subtle tabular-nums">
+                    {snapshot.tierCounts[id]}
                   </span>
-                </div>
-              </SelectItem>
-            ))}
-          </Select>
+                </Tab>
+              ))}
+            </TabList>
+          </Tabs>
 
-          <SearchField
-            size="sm"
-            aria-label="搜尋 Token"
-            placeholder="搜尋變數名稱、來源或輸出值…"
-            value={query}
-            onValueChange={setQuery}
-            onClear={() => setQuery('')}
-            className="w-full sm:w-64 lg:w-72"
-          />
-        </div>
-      </div>
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-xs flex-1 md:justify-end min-w-0">
+            <Select
+              size="sm"
+              aria-label="篩選 Token 類型"
+              value={effectiveFilter}
+              onValueChange={(key) => {
+                if (key !== null) handleFilterChange(key)
+              }}
+              className="w-full sm:w-56 shrink-0"
+            >
+              {snapshot.filterOptions.map((opt) => (
+                <SelectItem
+                  key={opt.id}
+                  id={opt.id}
+                  textValue={`${opt.label} (${opt.count})`}
+                >
+                  <div className="flex items-center justify-between gap-sm w-full">
+                    <span className="truncate">{opt.label}</span>
+                    <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">
+                      {opt.count}
+                    </span>
+                  </div>
+                </SelectItem>
+              ))}
+            </Select>
+
+            <SearchField
+              size="sm"
+              aria-label="搜尋 Token"
+              placeholder="搜尋變數名稱、來源或輸出值…"
+              value={query}
+              onValueChange={setQuery}
+              onClear={() => setQuery('')}
+              className="w-full sm:w-64 lg:w-72"
+            />
+          </div>
+        </PanelBody>
+      </Panel>
 
       {/* Main Scrollable Content + Right-Side Jump TOC (scoped independent theme) */}
       <div
-        ref={scrollRef}
         data-theme={previewTheme}
         style={{ colorScheme: previewTheme }}
-        className="flex-1 min-h-0 overflow-y-auto bg-base text-fg px-sm sm:px-md lg:px-xl py-lg"
+        className="flex-1 min-h-0 flex"
       >
-        <div className="max-w-7xl mx-auto flex gap-2xl items-start">
-          <div className="flex-1 min-w-0 flex flex-col gap-2xl pb-2xl">
-            <div className="flex flex-col gap-2xs">
-              <div className="flex items-center gap-xs text-caption-md text-fg-subtle">
-                <span className="uppercase font-medium text-fg-primary">{tier}</span>
-                <span aria-hidden="true">/</span>
-                <span>
-                  {snapshot.filterOptions.find((o) => o.id === effectiveFilter)?.label ?? '全部類型'}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span>
-                  目前預覽：<strong className="text-fg font-medium">{previewTheme === 'dark' ? '深色 Dark' : '淺色 Light'}</strong>
-                </span>
-              </div>
-            </div>
+        {isDesktopToc && snapshot.groups.length > 1 ? (
+          <PanelGroup orientation="horizontal" gap="xs">
+            <Panel id="token-stream-panel" layer="base" defaultSize={82} minSize={60}>
+              <PanelBody ref={scrollRef} padding="md" className="px-md lg:px-xl py-lg">
+                {tokenStreamContent}
+              </PanelBody>
+            </Panel>
 
-            {snapshot.groups.length > 0 ? (
-              snapshot.groups.map((group) => (
-                <TokenGroupSection
-                  key={group.id}
-                  group={group}
-                  theme={previewTheme}
-                />
-              ))
-            ) : (
-              <div className="p-2xl text-center rounded-sm border border-default bg-layer-1 text-body-sm text-fg-subtle">
-                找不到符合「<strong className="text-fg font-medium">{query}</strong>」的 Design Token
-              </div>
-            )}
-          </div>
+            <PanelResizeHandle aria-label="調整本頁目錄寬度" />
 
-          {snapshot.groups.length > 1 && (
-            <aside
-              aria-label="本頁目錄"
-              className="hidden xl:block w-52 shrink-0 sticky top-md self-start max-h-[calc(100dvh-11rem)] overflow-y-auto"
+            <Panel
+              id="token-toc-panel"
+              layer="layer-1"
+              defaultSize={18}
+              minSize={13}
+              maxSize={30}
+              collapsible
             >
-              <div className="text-label-xs font-semibold text-fg-subtle uppercase tracking-wider mb-xs pl-md">
-                On this page
-              </div>
-              <nav className="flex flex-col border-l border-default">
-                {snapshot.groups.map((group) => {
-                  const isActive = resolvedActiveId === group.id
-                  return (
-                    <a
-                      key={group.id}
-                      href={`#${group.id}`}
-                      onClick={(e) => {
-                        e.preventDefault()
-                        handleJumpToGroup(group.id)
-                      }}
-                      className={`py-2xs pl-md text-label-sm transition-colors block text-left -ml-1px border-l-2 cursor-pointer truncate ${
-                        isActive
-                          ? 'border-primary-strong text-fg font-medium'
-                          : 'border-transparent text-fg-subtle hover:text-fg'
-                      }`}
-                    >
-                      {group.title}
-                    </a>
-                  )
-                })}
-              </nav>
-            </aside>
-          )}
-        </div>
+              <PanelHeader>
+                <span className="text-label-xs font-semibold text-fg-subtle uppercase tracking-wider">
+                  On this page
+                </span>
+              </PanelHeader>
+              <PanelBody padding="sm">
+                <nav aria-label="本頁目錄" className="flex flex-col border-l border-default">
+                  {snapshot.groups.map((group) => {
+                    const isActive = resolvedActiveId === group.id
+                    return (
+                      <a
+                        key={group.id}
+                        href={`#${group.id}`}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          handleJumpToGroup(group.id)
+                        }}
+                        className={`py-2xs pl-md text-label-sm transition-colors block text-left -ml-1px border-l-2 cursor-pointer truncate ${
+                          isActive
+                            ? 'border-primary-strong text-fg font-medium'
+                            : 'border-transparent text-fg-subtle hover:text-fg'
+                        }`}
+                      >
+                        {group.title}
+                      </a>
+                    )
+                  })}
+                </nav>
+              </PanelBody>
+            </Panel>
+          </PanelGroup>
+        ) : (
+          <Panel layer="base" className="flex-1 min-h-0">
+            <PanelBody ref={scrollRef} padding="md" className="px-sm sm:px-md lg:px-xl py-lg">
+              {tokenStreamContent}
+            </PanelBody>
+          </Panel>
+        )}
       </div>
     </div>
   )

@@ -1,0 +1,323 @@
+---
+title: "Panel 面板"
+eyebrow: "元件"
+description: "工作區與多區塊介面的基礎容器，提供層次分明的表面、圓角與邊框設定，並可搭配群組進行巢狀比例調整。"
+---
+
+<ComponentPreview align="stretch">
+  <div className="h-[240px] w-full p-xs rounded-sm bg-layer-2">
+    <PanelGroup orientation="horizontal" gap="xs">
+      <Panel defaultSize={30} minSize={18} collapsible header="Outliner" padding="sm">
+        <span className="text-body-sm text-fg-muted">Scene hierarchy and filters</span>
+      </Panel>
+      <PanelResizeHandle aria-label="Resize outliner panel" />
+      <PanelGroup orientation="vertical" gap="xs" defaultSize={70} minSize={40}>
+        <Panel defaultSize={65} minSize={30} header="Viewport" padding="sm">
+          <span className="text-body-sm text-fg-muted">Primary workspace stage</span>
+        </Panel>
+        <PanelResizeHandle aria-label="Resize viewport height" />
+        <Panel defaultSize={35} minSize={25} header="Inspector" padding="sm">
+          <span className="text-body-sm text-fg-muted">Contextual details and properties</span>
+        </Panel>
+      </PanelGroup>
+    </PanelGroup>
+  </div>
+</ComponentPreview>
+
+```tsx
+import { Panel, PanelGroup, PanelResizeHandle } from '@pact-design/react'
+
+<PanelGroup orientation="horizontal" gap="xs">
+  <Panel defaultSize={30} minSize={18} collapsible header="Outliner" padding="sm">
+    Scene hierarchy and filters
+  </Panel>
+  <PanelResizeHandle aria-label="Resize outliner panel" />
+  <PanelGroup orientation="vertical" gap="xs" defaultSize={70} minSize={40}>
+    <Panel defaultSize={65} minSize={30} header="Viewport" padding="sm">
+      Primary workspace stage
+    </Panel>
+    <PanelResizeHandle aria-label="Resize viewport height" />
+    <Panel defaultSize={35} minSize={25} header="Inspector" padding="sm">
+      Contextual details and properties
+    </Panel>
+  </PanelGroup>
+</PanelGroup>
+```
+
+## 何時使用
+
+- 作為資料密集型應用、編輯器與工具型工作區的基本結構區塊，清楚劃分導覽大綱、主檢視區與屬性檢閱區。
+- 當畫面需要多層巢狀區塊時，可透過自動表面遞進呈現柔和而清晰的空間層級，無須仰賴厚重陰影。
+- 當多個並排或上下堆疊的區塊需要由使用者即時拖曳調整比例時，搭配 `PanelGroup` 與 `PanelResizeHandle` 組成支援鍵盤導覽與邊界收合的彈性版面。
+- 若只需單一可展開與收合的內容項目，請改用 **Disclosure 折疊面板**。
+
+## 表面層級
+
+`layer` 預設為 `auto`，會依外層面板自動遞進表面層級：最外層從 `base` 開始，依序進入 `layer-1` 與 `layer-2`，第三層起於 `layer-1` 與 `layer-2` 間交替，確保每一層巢狀容器都能與父層保持清晰對比。也可透過 `base`、`layer-1` 或 `layer-2` 明確指定固定表面。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col gap-md w-full">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+      <Panel layer="base" header="Base" padding="sm">
+        <span className="text-body-sm text-fg-muted">Primary canvas surface</span>
+      </Panel>
+      <Panel layer="layer-1" header="Layer 1" padding="sm">
+        <span className="text-body-sm text-fg-muted">Secondary container surface</span>
+      </Panel>
+      <Panel layer="layer-2" header="Layer 2" padding="sm">
+        <span className="text-body-sm text-fg-muted">Recessed or nested surface</span>
+      </Panel>
+    </div>
+
+    <Panel header="Auto Depth 0 (base)" padding="sm">
+      <Panel header="Auto Depth 1 (layer-1)" padding="sm">
+        <Panel header="Auto Depth 2 (layer-2)" padding="sm">
+          <Panel header="Auto Depth 3 (layer-1)" padding="sm">
+            <span className="text-body-sm text-fg-muted">
+              Nested panels alternate automatically to maintain visual separation.
+            </span>
+          </Panel>
+        </Panel>
+      </Panel>
+    </Panel>
+  </div>
+</ComponentPreview>
+
+```tsx
+<Panel layer="base" header="Base" padding="sm">Primary canvas surface</Panel>
+<Panel layer="layer-1" header="Layer 1" padding="sm">Secondary container surface</Panel>
+<Panel layer="layer-2" header="Layer 2" padding="sm">Recessed or nested surface</Panel>
+
+<Panel header="Auto Depth 0 (base)" padding="sm">
+  <Panel header="Auto Depth 1 (layer-1)" padding="sm">
+    <Panel header="Auto Depth 2 (layer-2)" padding="sm">
+      <Panel header="Auto Depth 3 (layer-1)" padding="sm">
+        Nested panels alternate automatically to maintain visual separation.
+      </Panel>
+    </Panel>
+  </Panel>
+</Panel>
+```
+
+## 圓角與邊框寬度
+
+`radius` 提供從 `none` 到 `lg` 的圓角階梯並預設為 `sm`，`borderWidth` 支援 `none`、`sm` 與 `md` 並預設為 `sm`，可依畫面密度與區塊角色自由調整。
+
+<ComponentPreview align="stretch">
+  <div className="flex flex-col gap-md w-full">
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-sm">
+      <Panel radius="none" padding="sm">Radius none</Panel>
+      <Panel radius="2xs" padding="sm">Radius 2xs</Panel>
+      <Panel radius="xs" padding="sm">Radius xs</Panel>
+      <Panel radius="sm" padding="sm">Radius sm</Panel>
+      <Panel radius="md" padding="sm">Radius md</Panel>
+      <Panel radius="lg" padding="sm">Radius lg</Panel>
+    </div>
+
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+      <Panel borderWidth="none" layer="layer-1" padding="sm">Border none</Panel>
+      <Panel borderWidth="sm" layer="layer-1" padding="sm">Border sm</Panel>
+      <Panel borderWidth="md" layer="layer-1" padding="sm">Border md</Panel>
+    </div>
+  </div>
+</ComponentPreview>
+
+```tsx
+<Panel radius="none" padding="sm">Radius none</Panel>
+<Panel radius="sm" padding="sm">Radius sm</Panel>
+<Panel radius="lg" padding="sm">Radius lg</Panel>
+
+<Panel borderWidth="none" layer="layer-1" padding="sm">Border none</Panel>
+<Panel borderWidth="sm" layer="layer-1" padding="sm">Border sm</Panel>
+<Panel borderWidth="md" layer="layer-1" padding="sm">Border md</Panel>
+```
+
+## 標頭、內容與頁尾插槽
+
+除使用 `header` 簡寫屬性外，亦可組合 `PanelHeader`、`PanelBody` 與 `PanelFooter` 建構工具列、捲動內容區與狀態頁尾。面板預設不加上內距以便容納滿版畫布或資料表，需要表單與文字留白時可透過 `padding` 設定 `sm` 或 `md`。
+
+<ComponentPreview align="stretch">
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-sm w-full">
+    <Panel>
+      <PanelHeader>
+        <span>Viewport</span>
+        <Button variant="ghost" size="xs">Reset</Button>
+      </PanelHeader>
+      <PanelBody padding="md">
+        <span className="text-body-sm text-fg-muted">
+          Scrollable body area pinned between a fixed header and footer.
+        </span>
+      </PanelBody>
+      <PanelFooter>
+        <span>24 items</span>
+        <span>100%</span>
+      </PanelFooter>
+    </Panel>
+
+    <Panel>
+      <PanelHeader divided={false}>
+        <span>Undivided Header</span>
+      </PanelHeader>
+      <PanelBody padding="sm">
+        <span className="text-body-sm text-fg-muted">
+          Set divided to false on PanelHeader or PanelFooter to omit hairline dividers.
+        </span>
+      </PanelBody>
+    </Panel>
+  </div>
+</ComponentPreview>
+
+```tsx
+import { Button, Panel, PanelBody, PanelFooter, PanelHeader } from '@pact-design/react'
+
+<Panel>
+  <PanelHeader>
+    <span>Viewport</span>
+    <Button variant="ghost" size="xs">Reset</Button>
+  </PanelHeader>
+  <PanelBody padding="md">
+    Scrollable body area pinned between a fixed header and footer.
+  </PanelBody>
+  <PanelFooter>
+    <span>24 items</span>
+    <span>100%</span>
+  </PanelFooter>
+</Panel>
+```
+
+## 可調整尺寸的巢狀工作區
+
+將多個 `Panel` 或子層 `PanelGroup` 直接放入 `PanelGroup`，並在可調整邊界加入 `PanelResizeHandle`，即可建構多欄多列的可調整工作區。拖曳超出相鄰面板的最小比例時會自動向後方相鄰區塊順延分配空間；雙擊分隔把可將相鄰兩塊重設回預設比例；聚焦分隔把後亦可使用方向鍵、`Shift` 加方向鍵、`Home`、`End` 與 `Enter` 進行無障礙操作。
+
+<ComponentPreview align="stretch">
+  <div className="h-[320px] w-full p-xs rounded-sm bg-layer-2">
+    <PanelGroup orientation="horizontal" gap="xs">
+      <Panel defaultSize={24} minSize={15} maxSize={45} collapsible header="Outliner" padding="sm">
+        <div className="flex flex-col gap-xs text-body-sm text-fg-muted">
+          <span>Assembly</span>
+          <span className="pl-md">Tank</span>
+          <span className="pl-lg">Pump</span>
+        </div>
+      </Panel>
+
+      <PanelResizeHandle aria-label="Resize outliner column" />
+
+      <PanelGroup orientation="vertical" gap="xs" defaultSize={54} minSize={30}>
+        <Panel defaultSize={64} minSize={25}>
+          <PanelHeader>
+            <span>Viewport</span>
+            <span className="text-caption-sm text-fg-subtle">Perspective</span>
+          </PanelHeader>
+          <PanelBody padding="md">
+            <span className="text-body-sm text-fg-muted">
+              Drag any gap handle or double-click a handle to reset adjacent panes.
+            </span>
+          </PanelBody>
+        </Panel>
+
+        <PanelResizeHandle aria-label="Resize viewport and timeline" />
+
+        <Panel defaultSize={36} minSize={20} header="Timeline" padding="sm">
+          <Panel header="Keyframe Detail" padding="sm">
+            <span className="text-body-sm text-fg-muted">Nested surface inside resizable pane</span>
+          </Panel>
+        </Panel>
+      </PanelGroup>
+
+      <PanelResizeHandle aria-label="Resize properties column" />
+
+      <Panel defaultSize={22} minSize={15} maxSize={40} collapsible header="Properties" padding="sm">
+        <div className="flex flex-col gap-xs text-body-sm text-fg-muted">
+          <span>Transform</span>
+          <span>Material</span>
+          <span>Constraints</span>
+        </div>
+      </Panel>
+    </PanelGroup>
+  </div>
+</ComponentPreview>
+
+```tsx
+import { Panel, PanelBody, PanelGroup, PanelHeader, PanelResizeHandle } from '@pact-design/react'
+
+<PanelGroup orientation="horizontal" gap="xs">
+  <Panel defaultSize={24} minSize={15} maxSize={45} collapsible header="Outliner" padding="sm">
+    Assembly / Tank / Pump
+  </Panel>
+
+  <PanelResizeHandle aria-label="Resize outliner column" />
+
+  <PanelGroup orientation="vertical" gap="xs" defaultSize={54} minSize={30}>
+    <Panel defaultSize={64} minSize={25}>
+      <PanelHeader>
+        <span>Viewport</span>
+      </PanelHeader>
+      <PanelBody padding="md">
+        Drag any gap handle or double-click a handle to reset adjacent panes.
+      </PanelBody>
+    </Panel>
+
+    <PanelResizeHandle aria-label="Resize viewport and timeline" />
+
+    <Panel defaultSize={36} minSize={20} header="Timeline" padding="sm">
+      <Panel header="Keyframe Detail" padding="sm">
+        Nested surface inside resizable pane
+      </Panel>
+    </Panel>
+  </PanelGroup>
+
+  <PanelResizeHandle aria-label="Resize properties column" />
+
+  <Panel defaultSize={22} minSize={15} maxSize={40} collapsible header="Properties" padding="sm">
+    Transform / Material / Constraints
+  </Panel>
+</PanelGroup>
+```
+
+## API 參考
+
+### Panel
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `layer` | `'base' \| 'layer-1' \| 'layer-2' \| 'auto'` | `'auto'` | 面板背景層級；設為 `'auto'` 時會依外層面板自動遞進並交替。 |
+| `radius` | `'none' \| '2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg'` | `'sm'` | 面板圓角尺度。 |
+| `borderWidth` | `'none' \| 'sm' \| 'md'` | `'sm'` | 面板外框寬度。 |
+| `padding` | `'none' \| 'sm' \| 'md'` | `'none'` | 面板內容內距；搭配插槽使用時會自動套用至 `PanelBody`。 |
+| `header` | `ReactNode` | `—` | 簡寫標頭內容，傳入時自動渲染 `PanelHeader` 並將子節點包入 `PanelBody`。 |
+| `id` | `string` | `—` | 面板識別碼，置於 `PanelGroup` 內時用於關聯分隔把控制目標。 |
+| `defaultSize` | `number` | `—` | 位於 `PanelGroup` 內的初始百分比尺寸，範圍 `0` 至 `100`。 |
+| `minSize` | `number` | `10` | 位於 `PanelGroup` 內的最小百分比尺寸。 |
+| `maxSize` | `number` | `100` | 位於 `PanelGroup` 內的最大百分比尺寸。 |
+| `collapsible` | `boolean` | `false` | 拖曳低於 `minSize` 一半或按下 `Enter` 時是否允許收合。 |
+| `collapsedSize` | `number` | `0` | 收合狀態的目標百分比尺寸。 |
+| `onResize` | `(size: number) => void` | `—` | 面板尺寸百分比變更時觸發的回呼函式。 |
+| `onCollapseChange` | `(collapsed: boolean) => void` | `—` | 面板收合狀態切換時觸發的回呼函式。 |
+| `className` | `string` | `—` | 套用於面板外層容器的自訂樣式類別。 |
+
+### PanelGroup
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 子面板的排列與分割軸向。 |
+| `gap` | `'none' \| '2xs' \| 'xs' \| 'sm'` | `'xs'` | 相鄰面板間的間距與分隔把寬度。 |
+| `layout` | `readonly number[]` | `—` | 受控模式的各子面板百分比配置陣列。 |
+| `defaultLayout` | `readonly number[]` | `—` | 非受控模式的初始百分比配置陣列。 |
+| `onLayoutChange` | `(sizes: number[]) => void` | `—` | 任一子面板尺寸變動時觸發的回呼函式。 |
+| `keyboardResizeBy` | `number` | `5` | 每次按下方向鍵調整的百分比步階；搭配 `Shift` 時為兩倍步階。 |
+| `defaultSize` / `minSize` / `maxSize` | `number` | `—` / `10` / `100` | 當此 `PanelGroup` 直接巢狀於父層 `PanelGroup` 時的尺寸限制。 |
+| `collapsible` / `collapsedSize` | `boolean` / `number` | `false` / `0` | 當此 `PanelGroup` 直接巢狀於父層 `PanelGroup` 時的收合設定。 |
+
+### PanelResizeHandle
+
+| 屬性 | 型別 | 預設值 | 說明 |
+| :--- | :--- | :--- | :--- |
+| `disabled` | `boolean` | `false` | 停用拖曳、雙擊重設與鍵盤調整功能。 |
+| `onDraggingChange` | `(dragging: boolean) => void` | `—` | 開始或結束拖曳時觸發的回呼函式。 |
+| `aria-label` | `string` | `'Resize panels'` | 提供螢幕閱讀器辨識分隔把用途的無障礙名稱。 |
+
+### 子元件
+
+- **`PanelHeader`**：面板頂部標頭列，預設為透明底色搭配底部細線，可透過 `divided={false}` 隱藏底線。
+- **`PanelBody`**：可獨立捲動的彈性內容區域，預設繼承外層 `Panel` 的 `padding` 設定，亦可單獨覆寫。
+- **`PanelFooter`**：面板底部狀態或操作列，預設帶有頂部細線，可透過 `divided={false}` 隱藏頂線。
