@@ -22,6 +22,8 @@ const TOKENS_GLOBAL_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/global.css'
 const TOKENS_SYSTEM_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/system.css')
 const TOKENS_LIGHT_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/themes/light.css')
 const TOKENS_DARK_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/themes/dark.css')
+const TOKENS_COMFORTABLE_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/densities/comfortable.css')
+const TOKENS_COMPACT_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/densities/compact.css')
 const TOKENS_COMPONENT_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/component.css')
 const THEME_CSS_PATH = path.join(ROOT_DIR, 'build/css/theme.css')
 const RESET_CSS_PATH = path.join(ROOT_DIR, 'build/css/reset.css')
@@ -103,6 +105,8 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
   const tokensSystemCss = fs.readFileSync(TOKENS_SYSTEM_CSS_PATH, 'utf-8')
   const tokensLightCss = fs.readFileSync(TOKENS_LIGHT_CSS_PATH, 'utf-8')
   const tokensDarkCss = fs.readFileSync(TOKENS_DARK_CSS_PATH, 'utf-8')
+  const tokensComfortableCss = fs.readFileSync(TOKENS_COMFORTABLE_CSS_PATH, 'utf-8')
+  const tokensCompactCss = fs.readFileSync(TOKENS_COMPACT_CSS_PATH, 'utf-8')
   const tokensComponentCss = fs.readFileSync(TOKENS_COMPONENT_CSS_PATH, 'utf-8')
   const tokensIndexCss = fs.readFileSync(TOKENS_INDEX_CSS_PATH, 'utf-8')
 
@@ -110,6 +114,7 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     ...extractDeclaredVars(tokensGlobalCss),
     ...extractDeclaredVars(tokensSystemCss),
     ...extractDeclaredVars(tokensLightCss),
+    ...extractDeclaredVars(tokensComfortableCss),
     ...extractDeclaredVars(tokensComponentCss)
   ])
 
@@ -150,11 +155,28 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.doesNotMatch(tokensIndexCss, /\[object Object\]|undefined|NaN|@custom-media/)
   })
 
-  it('re-resolves theme-dependent aliases on every [data-theme] element so nested theme subtrees stay correct', () => {
+  it('emits comfortable density on :root and compact as a [data-density] override of the same variables', () => {
+    const comfortable = extractDeclaredVars(tokensComfortableCss)
+    const compact = extractDeclaredVars(tokensCompactCss)
+    assert.match(tokensComfortableCss, /^:root,\s*\[data-density="comfortable"\]\s*\{/)
+    assert.match(tokensCompactCss, /^\[data-density="compact"\]\s*\{/)
+    assert.ok(comfortable.has('--pd-system-size-control-md'), 'Expected control sizes in the density layer')
+    assert.deepEqual([...compact.keys()].sort(), [...comfortable.keys()].sort())
+    for (const name of comfortable.keys()) {
+      assert.ok(!extractDeclaredVars(tokensSystemCss).has(name), `${name} must live only in the density files`)
+    }
+    // Compact must come after comfortable so it wins at equal specificity.
+    assert.ok(tokensIndexCss.indexOf('[data-density="compact"]') > tokensIndexCss.indexOf('[data-density="comfortable"]'))
+  })
+
+  it('re-resolves mode-dependent aliases on every [data-theme] and [data-density] element so nested subtrees stay correct', () => {
     // var() resolves where a custom property is declared; descendants inherit the computed value.
-    // A :root-only alias that (transitively) references a themed variable would freeze the root
-    // theme's value inside a nested [data-theme] subtree.
-    const themedVars = new Set(extractDeclaredVars(tokensLightCss).keys())
+    // A :root-only alias that (transitively) references a theme or density variable would freeze
+    // the root mode's value inside a nested [data-theme] or [data-density] subtree.
+    const themedVars = new Set([
+      ...extractDeclaredVars(tokensLightCss).keys(),
+      ...extractDeclaredVars(tokensComfortableCss).keys()
+    ])
     const allVars = new Map([...declaredVars, ...extractDeclaredVars(tokensDarkCss)])
     const memo = new Map()
     const reachesTheme = (name, stack = new Set()) => {
@@ -170,14 +192,14 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
 
     const splitScopes = (css) => {
       const rootOnly = css.match(/(?:^|\n):root\s*\{([^}]*)\}/)?.[1] ?? ''
-      const themeScoped = css.match(/:root,\s*\[data-theme\]\s*\{([^}]*)\}/)?.[1] ?? ''
+      const themeScoped = css.match(/:root,\s*\[data-theme\],\s*\[data-density\]\s*\{([^}]*)\}/)?.[1] ?? ''
       return { rootOnly: extractDeclaredVars(rootOnly), themeScoped: extractDeclaredVars(themeScoped) }
     }
 
     for (const [file, css] of [['system.css', tokensSystemCss], ['component.css', tokensComponentCss]]) {
       const { rootOnly, themeScoped } = splitScopes(css)
       assert.ok(rootOnly.size > 0, `Expected theme-independent :root block in ${file}`)
-      assert.ok(themeScoped.size > 0, `Expected ":root, [data-theme]" block in ${file}`)
+      assert.ok(themeScoped.size > 0, `Expected ":root, [data-theme], [data-density]" block in ${file}`)
       for (const name of rootOnly.keys()) {
         assert.ok(!reachesTheme(name), `${file}: ${name} references a themed variable but is declared on :root only`)
       }

@@ -12,6 +12,8 @@
     "./css/tokens/component": "./build/css/tokens/component.css",
     "./css/tokens/themes/light": "./build/css/tokens/themes/light.css",
     "./css/tokens/themes/dark": "./build/css/tokens/themes/dark.css",
+    "./css/tokens/densities/comfortable": "./build/css/tokens/densities/comfortable.css",
+    "./css/tokens/densities/compact": "./build/css/tokens/densities/compact.css",
     "./css/theme": "./build/css/theme.css",
     "./css/reset": "./build/css/reset.css",
     "./css/components": "./build/css/components.css",

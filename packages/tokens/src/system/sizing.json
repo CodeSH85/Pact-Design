@@ -46,28 +46,6 @@
           "$value": "{pd.global.size.80}",
           "$type": "dimension"
         },
-        "control": {
-          "xs": {
-            "$value": "{pd.global.size.24}",
-            "$type": "dimension"
-          },
-          "sm": {
-            "$value": "{pd.global.size.28}",
-            "$type": "dimension"
-          },
-          "md": {
-            "$value": "{pd.global.size.32}",
-            "$type": "dimension"
-          },
-          "lg": {
-            "$value": "{pd.global.size.36}",
-            "$type": "dimension"
-          },
-          "xl": {
-            "$value": "{pd.global.size.40}",
-            "$type": "dimension"
-          }
-        },
         "icon": {
           "xs": {
             "$value": "{pd.global.size.12}",

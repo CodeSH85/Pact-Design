@@ -70,7 +70,7 @@ export function loadTokenCatalog(): TokenCatalog {
     if (parts.length !== 2) continue
 
     const [tier, fileName] = parts
-    const modeMatch = fileName.match(/^(.+?)(\.(?:light|dark))?\.json$/)
+    const modeMatch = fileName.match(/^(.+?)(\.(?:light|dark|comfortable|compact))?\.json$/)
     if (!modeMatch) continue
 
     const stem = modeMatch[1]

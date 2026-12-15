@@ -1,0 +1,54 @@
+{
+  "pd": {
+    "system": {
+      "spacing": {
+        "control": {
+          "padding-x": {
+            "xs": {
+              "$value": "{pd.system.spacing.xs}",
+              "$type": "dimension"
+            },
+            "sm": {
+              "$value": "{pd.system.spacing.sm}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.spacing.md}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.spacing.lg}",
+              "$type": "dimension"
+            },
+            "xl": {
+              "$value": "{pd.system.spacing.xl}",
+              "$type": "dimension"
+            }
+          },
+          "gap": {
+            "xs": {
+              "$value": "{pd.system.spacing.2xs}",
+              "$type": "dimension"
+            },
+            "sm": {
+              "$value": "{pd.system.spacing.xs}",
+              "$type": "dimension"
+            },
+            "md": {
+              "$value": "{pd.system.spacing.xs}",
+              "$type": "dimension"
+            },
+            "lg": {
+              "$value": "{pd.system.spacing.sm}",
+              "$type": "dimension"
+            },
+            "xl": {
+              "$value": "{pd.system.spacing.sm}",
+              "$type": "dimension"
+            }
+          }
+        }
+      }
+    }
+  }
+}
