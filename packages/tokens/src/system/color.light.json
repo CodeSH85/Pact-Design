@@ -82,8 +82,26 @@
             }
           },
           "floating": {
-            "$value": "{pd.system.color.palette.neutral.0}",
-            "$type": "color"
+            "$root": {
+              "$value": "{pd.system.color.palette.neutral.0}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.palette.neutral.100}",
+              "$type": "color"
+            },
+            "active": {
+              "$value": "{pd.system.color.palette.neutral.200}",
+              "$type": "color"
+            },
+            "selected": {
+              "$value": "{pd.system.color.palette.neutral.100}",
+              "$type": "color"
+            },
+            "selected-hover": {
+              "$value": "{pd.system.color.palette.neutral.200}",
+              "$type": "color"
+            }
           },
           "field": {
             "$root": {
