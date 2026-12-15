@@ -31,6 +31,12 @@ import {
   MenuSection,
   MenuTrigger,
   Modal,
+  Panel,
+  PanelBody,
+  PanelFooter,
+  PanelGroup,
+  PanelHeader,
+  PanelResizeHandle,
   Popover,
   Radio,
   RadioGroup,
@@ -713,6 +719,92 @@ function TableAndVirtualizerFixture() {
   )
 }
 
+function PanelFixture() {
+  const [hLayout, setHLayout] = useState<number[]>([25, 55, 20])
+  const [vLayout, setVLayout] = useState<number[]>([65, 35])
+  const [collapsed, setCollapsed] = useState(false)
+
+  return (
+    <main style={{ padding: 16, display: 'grid', gap: 16 }}>
+      <h1>Panel Fixture</h1>
+      <div style={{ width: 800, height: 420 }}>
+        <PanelGroup
+          data-testid="workbench-h"
+          orientation="horizontal"
+          gap="xs"
+          onLayoutChange={setHLayout}
+        >
+          <Panel
+            id="e2e-outliner"
+            data-testid="pane-left"
+            defaultSize={25}
+            minSize={15}
+            maxSize={60}
+            collapsible
+            collapsedSize={0}
+            onCollapseChange={setCollapsed}
+            header="Outliner"
+            padding="sm"
+          >
+            Outliner Content
+          </Panel>
+
+          <PanelResizeHandle data-testid="handle-h-0" aria-label="Resize outliner panel" />
+
+          <PanelGroup
+            id="e2e-center-col"
+            data-testid="pane-center-group"
+            orientation="vertical"
+            gap="xs"
+            defaultSize={55}
+            minSize={30}
+            onLayoutChange={setVLayout}
+          >
+            <Panel id="e2e-viewport" data-testid="pane-top" defaultSize={65} minSize={25}>
+              <PanelHeader>
+                <span>Viewport</span>
+              </PanelHeader>
+              <PanelBody padding="sm">
+                <Panel data-testid="nested-layer-1" header="Nested Layer 1" padding="sm">
+                  <Panel data-testid="nested-layer-2" header="Nested Layer 2" padding="sm">
+                    <Panel data-testid="nested-layer-3" padding="sm">
+                      Nested Depth 3
+                    </Panel>
+                  </Panel>
+                </Panel>
+              </PanelBody>
+              <PanelFooter>Status: Ready</PanelFooter>
+            </Panel>
+
+            <PanelResizeHandle data-testid="handle-v-0" aria-label="Resize viewport height" />
+
+            <Panel id="e2e-bottom" data-testid="pane-bottom" defaultSize={35} minSize={20} header="Inspector" padding="sm">
+              Inspector Body
+            </Panel>
+          </PanelGroup>
+
+          <PanelResizeHandle data-testid="handle-h-1" aria-label="Resize properties panel" />
+
+          <Panel
+            id="e2e-properties"
+            data-testid="pane-right"
+            defaultSize={20}
+            minSize={15}
+            maxSize={50}
+            header="Properties"
+            padding="sm"
+          >
+            Properties Body
+          </Panel>
+        </PanelGroup>
+      </div>
+      <output data-testid="panel-h-layout">{hLayout.map((n) => Math.round(n)).join(',')}</output>
+      <output data-testid="panel-v-layout">{vLayout.map((n) => Math.round(n)).join(',')}</output>
+      <output data-testid="panel-collapsed">{collapsed ? 'collapsed' : 'expanded'}</output>
+    </main>
+  )
+}
+
 const FIXTURES: Record<string, () => React.JSX.Element> = {
   button: ButtonFixture,
   separator: SeparatorFixture,
@@ -728,14 +820,21 @@ const FIXTURES: Record<string, () => React.JSX.Element> = {
   'listbox-menu': ListBoxAndMenuFixture,
   'select-combobox': SelectAndComboBoxFixture,
   'dates-tree': DatesAndTreeFixture,
-  'table-virtual': TableAndVirtualizerFixture
+  'table-virtual': TableAndVirtualizerFixture,
+  panel: PanelFixture
 }
 
 function App() {
   const params = new URLSearchParams(window.location.search)
   const fixtureName = params.get('fixture') ?? 'button'
   const dir = params.get('dir') === 'rtl' ? 'rtl' : 'ltr'
+  const theme = params.get('theme')
   document.documentElement.dir = dir
+  if (theme === 'dark' || theme === 'light') {
+    document.documentElement.dataset.theme = theme
+  } else {
+    delete document.documentElement.dataset.theme
+  }
 
   const Fixture = FIXTURES[fixtureName] ?? ButtonFixture
   return <Fixture />

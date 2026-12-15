@@ -14,6 +14,23 @@ import {
   toggleDisclosureGroupKeys
 } from '../dist/components/disclosure/index.js'
 import {
+  createPanelGroupCore,
+  getPanelBodyProps,
+  getPanelFooterProps,
+  getPanelGroupProps,
+  getPanelHeaderProps,
+  getPanelProps,
+  getPanelResizeHandleProps,
+  normalizePanelConstraints,
+  normalizePanelLayout,
+  resetPanelPairLayout,
+  resizePanelLayout,
+  resolveNextPanelLayer,
+  resolvePanelHandleKeyAction,
+  resolvePanelLayer,
+  togglePanelCollapse
+} from '../dist/components/panel/index.js'
+import {
   createFieldIds,
   getFieldInputProps,
   getFieldLabelProps,
@@ -479,6 +496,88 @@ describe('@pact-design/core Wave 1 component cores', () => {
       getTableResizerProps({ resizing: true, columnLabel: 'Name', width: 180, minWidth: 60, maxWidth: 400 })['data-resizing'],
       ''
     )
+  })
+
+  it('implements Panel layer stepping, cascading layout math, collapsible snapping, RTL keyboard actions, and ARIA prop-getters', () => {
+    assert.equal(resolveNextPanelLayer(undefined), 'base')
+    assert.equal(resolveNextPanelLayer('base'), 'layer-1')
+    assert.equal(resolveNextPanelLayer('layer-1'), 'layer-2')
+    assert.equal(resolveNextPanelLayer('layer-2'), 'layer-1')
+    assert.equal(resolvePanelLayer('auto', 'base'), 'layer-1')
+    assert.equal(resolvePanelLayer('layer-2', 'base'), 'layer-2')
+
+    const constraints = [
+      normalizePanelConstraints({ id: 'left', defaultSize: 20, minSize: 15, maxSize: 80, collapsible: true, collapsedSize: 0 }),
+      normalizePanelConstraints({ id: 'center', defaultSize: 60, minSize: 20, maxSize: 80 }),
+      normalizePanelConstraints({ id: 'right', defaultSize: 20, minSize: 15, maxSize: 80 })
+    ]
+
+    const normalized = normalizePanelLayout(constraints)
+    assert.deepEqual(normalized, [20, 60, 20])
+
+    // Cascading resize: growing left by +45 pushes center to minSize (20) and cascades remaining 5 into right (20 -> 15)
+    const cascaded = resizePanelLayout(normalized, 0, 45, constraints)
+    assert.deepEqual(cascaded, [65, 20, 15])
+
+    // Snap-collapse left when dragged past halfway below minSize (20 -> 15 uses 5, leftover 10 >= 7.5 threshold)
+    const collapsed = resizePanelLayout(normalized, 0, -15, constraints)
+    assert.deepEqual(collapsed, [0, 80, 20])
+
+    // Snap-expand collapsed left when dragged past halfway to minSize (+10 >= 7.5)
+    const expanded = resizePanelLayout(collapsed, 0, 10, constraints)
+    assert.deepEqual(expanded, [15, 65, 20])
+
+    // Double-click pair reset restores proportional default split for pair [0, 1] while preserving pane 2
+    const reset = resetPanelPairLayout([50, 30, 20], 0, constraints, normalized)
+    assert.deepEqual(reset, [20, 60, 20])
+
+    // Toggle collapse saves and restores previous expanded size
+    const toggledClosed = togglePanelCollapse([25, 55, 20], 0, constraints, {})
+    assert.deepEqual(toggledClosed.sizes, [0, 80, 20])
+    const toggledOpen = togglePanelCollapse(toggledClosed.sizes, 0, constraints, toggledClosed.lastExpandedSizes)
+    assert.deepEqual(toggledOpen.sizes, [25, 55, 20])
+
+    // RTL-aware keyboard actions
+    assert.deepEqual(
+      resolvePanelHandleKeyAction({ key: 'ArrowRight', orientation: 'horizontal', dir: 'ltr', step: 5 }),
+      { type: 'delta', delta: 5 }
+    )
+    assert.deepEqual(
+      resolvePanelHandleKeyAction({ key: 'ArrowRight', orientation: 'horizontal', dir: 'rtl', step: 5, shiftKey: true }),
+      { type: 'delta', delta: -10 }
+    )
+    assert.deepEqual(
+      resolvePanelHandleKeyAction({ key: 'ArrowDown', orientation: 'vertical', dir: 'ltr', step: 5 }),
+      { type: 'delta', delta: 5 }
+    )
+    assert.deepEqual(
+      resolvePanelHandleKeyAction({ key: 'Enter', orientation: 'horizontal', dir: 'ltr' }),
+      { type: 'toggle-collapse' }
+    )
+
+    // Store & WAI-ARIA prop-getters
+    const groupCore = createPanelGroupCore(normalized)
+    assert.deepEqual(groupCore.resize(0, 10, constraints), [30, 50, 20])
+    assert.equal(getPanelProps({ layer: 'layer-1', radius: 'md', borderWidth: 'sm' }).role, undefined)
+    assert.equal(getPanelProps({ hasAccessibleName: true }).role, 'region')
+    assert.equal(getPanelHeaderProps({ divided: false })['data-divided'], 'false')
+    assert.equal(getPanelBodyProps({ padding: 'sm' })['data-padding'], 'sm')
+    assert.equal(getPanelFooterProps({ divided: true })['data-divided'], '')
+    assert.equal(getPanelGroupProps({ orientation: 'vertical', gap: 'xs' })['data-orientation'], 'vertical')
+
+    const handleProps = getPanelResizeHandleProps({
+      groupOrientation: 'horizontal',
+      valueNow: 24.6,
+      valueMin: 15,
+      valueMax: 80,
+      controlsId: 'left',
+      resizing: true
+    })
+    assert.equal(handleProps.role, 'separator')
+    assert.equal(handleProps['aria-orientation'], 'vertical')
+    assert.equal(handleProps['aria-valuenow'], 25)
+    assert.equal(handleProps['aria-controls'], 'left')
+    assert.equal(handleProps['data-resizing'], '')
   })
 
   it('enforces framework-agnostic runtime dependencies and zero token/framework imports in dist/', () => {

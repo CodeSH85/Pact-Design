@@ -119,6 +119,7 @@ describe('@pact-design/tokens W3C DTCG JSON Contract', () => {
       'component/disclosure.json',
       'component/field.json',
       'component/modal.json',
+      'component/panel.json',
       'component/popover.json',
       'component/radio.json',
       'component/switch.json',
