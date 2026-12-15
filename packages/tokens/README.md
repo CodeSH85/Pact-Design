@@ -37,8 +37,8 @@ For compiled CSS custom properties, `@custom-media` breakpoints, component style
 - **Static W3C DTCG 2025.10 JSON as SSOT**: Platform-agnostic JSON files in `src/{global,system,component}/` using `$value`, `$type`, `$root`, and `org.pact.*` `$extensions` (`org.pact.alpha` for dynamic `color-mix()` focus halos) with zero CSS- or framework-specific leakage.
 - **Official Schema & Contract Validation**: Every token file is validated offline via `Ajv` against the vendored W3C DTCG 2025.10 Format Schema (`schemas/dtcg-2025.10-format.json`), linted with `@eslint/json`, and verified by `test/token-contract.test.js` for alias `$type` safety, strict unidirectional 3-tier references (`global` → `system` → `component`), OKLCH ↔ Hex sync, key naming hygiene, and canonical formatting.
 - **Perceptually Uniform OKLCH Palettes & Primer-Aligned Semantics**: 13 OKLCH color scales (`gray`, `coolGray`, and `warmGray` `50`–`1200`; 10 chromatic hues `100`–`1200` with step `600` anchored at `L = 0.55`, 100% within the sRGB gamut) mapped into opaque, property-first `pd.system.color.{bg, fg, border}.*` roles.
-- **Split Base & Light/Dark Theme JSON**: Non-themed tokens live in base `*.json` (`:root`), while themed tokens live in symmetric `*.light.json` / `*.dark.json` pairs (`system/color`, `system/opacity`) with verified 100% key and `$type` parity.
-- **14 Scoped Component Token Modules**: Dedicated, theme-agnostic component tokens (`alert`, `badge`, `button`, `checkbox`, `chip`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `table`, `toast`) referencing `pd.system.*` exclusively.
+- **Split Base & Light/Dark Theme JSON**: Non-themed tokens live in base `*.json` (`:root`), while themed tokens live in symmetric `*.light.json` / `*.dark.json` pairs (`system/color`, `system/opacity`) with verified 100% key and `$type` parity. Density works the same way: `*.comfortable.json` / `*.compact.json` pairs (`system/sizing`, `system/spacing`) hold the control heights, row heights and control padding that the compact mode shrinks.
+- **17 Scoped Component Token Modules**: Dedicated, theme-agnostic component tokens (`alert`, `badge`, `button`, `checkbox`, `chip`, `disclosure`, `field`, `modal`, `panel`, `popover`, `radio`, `slider`, `switch`, `tab`, `table`, `toast`, `tooltip`) referencing `pd.system.*` exclusively.
 - **Typed Isomorphic Utilities (`./utils/*`)**: Runtime ESM modules with colocated `.d.ts` declarations for OKLCH/sRGB color conversion, APCA-W3 & WCAG 2.1 contrast calculation, DTCG token traversal, and string helpers—usable in both Node and browsers.
 
 ---
@@ -56,7 +56,7 @@ pnpm add @pact-design/tokens
 | Export | Target | Description |
 | :--- | :--- | :--- |
 | `@pact-design/tokens/global/*` | `./src/global/*` | Raw primitive DTCG JSON (`border.json`, `color.json`, `elevation.json`, `layout.json`, `motion.json`, `opacity.json`, `radius.json`, `sizing.json`, `spacing.json`, `typography.json`) |
-| `@pact-design/tokens/system/*` | `./src/system/*` | Semantic DTCG JSON (`color.{json,light.json,dark.json}`, `opacity.{json,light.json,dark.json}`, `border.json`, `elevation.json`, `layout.json`, `motion.json`, `radius.json`, `sizing.json`, `spacing.json`, `typography.json`) |
+| `@pact-design/tokens/system/*` | `./src/system/*` | Semantic DTCG JSON (`color.{json,light.json,dark.json}`, `opacity.{json,light.json,dark.json}`, `border.json`, `elevation.json`, `layout.json`, `motion.json`, `radius.json`, `sizing.{json,comfortable.json,compact.json}`, `spacing.{json,comfortable.json,compact.json}`, `typography.json`) |
 | `@pact-design/tokens/component/*` | `./src/component/*` | Component-scoped DTCG JSON (`alert.json`, `badge.json`, `button.json`, `checkbox.json`, `chip.json`, `disclosure.json`, `field.json`, `modal.json`, `popover.json`, `radio.json`, `switch.json`, `tab.json`, `table.json`, `toast.json`) |
 | `@pact-design/tokens/utils/*` | `./utils/*` | Typed isomorphic ESM utilities (`color`, `contrast`, `token`, `helper` — each with colocated `.d.ts`) |
 
@@ -77,8 +77,8 @@ import { calculateAPCA } from '@pact-design/tokens/utils/contrast.js'
 packages/tokens/
 ├── src/                     # Static W3C DTCG 2025.10 JSON single source of truth
 │   ├── global/              # 10 raw primitive JSON files (OKLCH palettes, scales, layout, motion, etc.)
-│   ├── system/              # 10 semantic domains + symmetric *.light.json / *.dark.json theme files
-│   └── component/           # 14 theme-agnostic component token JSON files
+│   ├── system/              # 10 semantic domains + *.light/*.dark theme and *.comfortable/*.compact density files
+│   └── component/           # 17 theme-agnostic component token JSON files
 ├── schemas/
 │   └── dtcg-2025.10-format.json # Vendored official W3C DTCG 2025.10 Format JSON Schema
 ├── scripts/

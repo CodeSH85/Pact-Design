@@ -97,6 +97,8 @@ Pact Design 將非主題變數與深淺主題覆寫拆分存放，讓淺色與�
 
 - **鍵名完全對稱**：主題相關檔案成對維護於 `*.light.json` 與 `*.dark.json`（如 `system/color` 與 `system/opacity`），契約測試會強制檢查雙邊 100% 一致的 Token 鍵名與 `$type`，且所有 `component/*.json` 皆透過 System 層保持主題無關。
 - **CSS 選擇器隔離**：非主題變數（如 `palette.*` 與 `fg.on-solid`）輸出至 `:root`（`system.css` / `component.css`），方便應用程式直接覆寫；淺色主題變數輸出至 `:root, [data-theme="light"]`（`themes/light.css`），深色覆寫變數則輸出至 `[data-theme="dark"]` 與 `@media (prefers-color-scheme: dark)`（`themes/dark.css`）。
+- **可巢狀的範圍**：`data-theme` 可以加在任何元素上，不限於 `<html>`。凡是最終指向主題 Token 的別名（例如元件 Token），都會在 `:root, [data-theme], [data-density]` 上重新宣告，因此深色頁面中的淺色區塊（或反過來）都能正確解析。
+- **密度模式沿用相同機制**：控制項高度、列高與控制項內距成對維護於 `*.comfortable.json` 與 `*.compact.json`（`system/sizing`、`system/spacing`），輸出為 `densities/comfortable.css`（`:root, [data-density="comfortable"]`）與 `densities/compact.css`（`[data-density="compact"]`）。主題與密度彼此獨立，可在同一元素或不同層級上任意組合，詳見「尺寸」規範的「密度模式」一節。
 
 ```css
 /* tokens/system.css */
@@ -126,7 +128,7 @@ Pact Design 將非主題變數與深淺主題覆寫拆分存放，讓淺色與�
 Pact Design 將純資料層與 Web 樣式層拆分為兩個協同套件，讓團隊可依專案架構彈性引入：
 
 1. **`@pact-design/tokens`**：直接以純靜態、跨平台的 **W3C DTCG 2025.10** JSON 檔（`src/{global,system,component}/*.json`）作為單一資料來源，附帶附型別的同構工具集（`utils/*.{js,d.ts}`），並內建官方 DTCG Schema 驗證、三層契約與 APCA/WCAG 對比度稽核。
-2. **`@pact-design/styles`**：透過 **Style Dictionary v5** 與 **Lightning CSS** 消費 `@pact-design/tokens` 的 DTCG JSON，編譯出 Primer 風格的拆分 CSS Token 檔、原生深淺色 `color-scheme` 與 `--pd-dir` RTL 主題層、局部重設樣式與 28 份元件語意樣式表，亦提供選用的 UnoCSS 預設集供應用程式層排版使用。
+2. **`@pact-design/styles`**：透過 **Style Dictionary v5** 與 **Lightning CSS** 消費 `@pact-design/tokens` 的 DTCG JSON，編譯出 Primer 風格的拆分 CSS Token 檔、原生深淺色 `color-scheme` 與 `--pd-dir` RTL 主題層、局部重設樣式與 30 份元件語意樣式表，亦提供選用的 UnoCSS 預設集供應用程式層排版使用。
 
 ```css
 /* 引入完整樣式表，包含所有 --pd-* 變數、深淺主題與元件樣式 */

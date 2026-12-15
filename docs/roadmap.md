@@ -38,7 +38,7 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 ### Phase 3 — Component Token Tier ✅ Completed
 
-- [x] **14 Scoped Component Token Modules (`packages/tokens/src/component/`)**: Authored theme-agnostic `alert`, `badge`, `button`, `checkbox`, `chip`, `disclosure`, `field`, `modal`, `popover`, `radio`, `switch`, `tab`, `table`, and `toast` tokens referencing `pd.system.*` exclusively without hardcoding raw primitives or bypassing tiers.
+- [x] **17 Scoped Component Token Modules (`packages/tokens/src/component/`)**: Authored theme-agnostic `alert`, `badge`, `button`, `checkbox`, `chip`, `disclosure`, `field`, `modal`, `panel`, `popover`, `radio`, `slider`, `switch`, `tab`, `table`, `toast`, and `tooltip` tokens referencing `pd.system.*` exclusively without hardcoding raw primitives or bypassing tiers.
 
 ---
 
@@ -46,22 +46,33 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 - [x] **Workspace Split (`packages/*` + `site/`)**: Migrated to a private `pnpm` monorepo separating `@pact-design/tokens`, `@pact-design/styles`, `@pact-design/react`, and `pact-site`.
 - [x] **Pure W3C DTCG JSON Distribution (`@pact-design/tokens`)**: Publishes static, platform-agnostic DTCG 2025.10 JSON directly from `src/{global,system,component}/*.json` with symmetric `*.light.json` / `*.dark.json` theme files.
-- [x] **Style Dictionary v5 + Lightning CSS Compiler (`@pact-design/styles`)**: Compiles DTCG JSON into readable, standard CSS—Primer-style atomic token/theme files (`tokens/*`), shared `theme.css` (`color-scheme`, `--pd-dir` RTL support, `prefers-reduced-motion`, keyframes), scoped `:where(.pd-reset)`, 28 compiled `.pd-*` component stylesheets, all-in-one `./css` and Tailwind v4–ready `./css/layered` bundles, and an optional `./uno` preset—with zero Lightning CSS or PostCSS requirement for consumers.
+- [x] **Style Dictionary v5 + Lightning CSS Compiler (`@pact-design/styles`)**: Compiles DTCG JSON into readable, standard CSS—Primer-style atomic token/theme files (`tokens/*`), shared `theme.css` (`color-scheme`, `--pd-dir` RTL support, `prefers-reduced-motion`, keyframes), scoped `:where(.pd-reset)`, 30 compiled `.pd-*` component stylesheets, all-in-one `./css` and Tailwind v4–ready `./css/layered` bundles, and an optional `./uno` preset—with zero Lightning CSS or PostCSS requirement for consumers.
 
 ---
 
 ### Phase 5 — Accessible React Components & Documentation Site ✅ Completed
 
-- [x] **36 Accessible UI Components (`@pact-design/react`)**: Shipped full accessible component suite (`Alert`, `Autocomplete`, `Badge`, `Breadcrumbs`, `Button`, `Calendar`, `Checkbox`, `Chip`, `ComboBox`, `DateField`, `DatePicker`, `Disclosure`, `DisclosureGroup`, `Field`, `FileTrigger`, `Form`, `ListBox`, `Menu`, `Modal`, `Pagination`, `Popover`, `Radio`, `SearchField`, `Select`, `Separator`, `Sheet`, `Slider`, `Switch`, `Tab`/`Tabs`, `Table`, `TextField`, `Toast`, `ToggleButton`, `Tooltip`, `Tree`, `Virtualizer`) with unified `variant`, `color`, and `emphasis` props and zero utility-CSS lock-in.
+- [x] **37 Accessible UI Components (`@pact-design/react`)**: Shipped full accessible component suite (`Alert`, `Autocomplete`, `Badge`, `Breadcrumbs`, `Button`, `Calendar`, `Checkbox`, `Chip`, `ComboBox`, `DateField`, `DatePicker`, `Disclosure`, `DisclosureGroup`, `Field`, `FileTrigger`, `Form`, `ListBox`, `Menu`, `Modal`, `Pagination`, `Panel`/`PanelGroup`, `Popover`, `Radio`, `SearchField`, `Select`, `Separator`, `Sheet`, `Slider`, `Switch`, `Tab`/`Tabs`, `Table`, `TextField`, `Toast`, `ToggleButton`, `Tooltip`, `Tree`, `Virtualizer`) with unified `variant`, `color`, and `emphasis` props and zero utility-CSS lock-in.
 - [x] **Responsive Breakpoint Hooks (`@pact-design/react/hooks`)**: Implemented `useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`, and `breakpoints`/`containers` helpers derived from `@pact-design/tokens` and inlined at build time via Rolldown.
-- [x] **Interactive Documentation & Playgrounds (`pact-site`)**: Built the landing page with interactive component showcase, 10 foundation specification pages, 36 component MDX guides with live demos, and Token & Component Playgrounds.
+- [x] **Interactive Documentation & Playgrounds (`pact-site`)**: Built the landing page with interactive component showcase, 10 foundation specification pages, 37 component MDX guides with live demos, and Token & Component Playgrounds.
 
 ---
 
 ### Phase 6 — Framework-Agnostic Behavior Core (`@pact-design/core`) & Complete React Aria Replacement ✅ Completed
 
-- [x] **Framework-Agnostic Core (`@pact-design/core`)**: Extracted state stores, DOM/focus/roving/overlay/collection kernels, build-time inlined breakpoint utilities, and WAI-ARIA prop-getters across all 32 interactive/headless components, encapsulating `@floating-ui/dom`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
-- [x] **Canonical React Prop API & Zero RAC Dependency**: Migrated all 36 components in `@pact-design/react` onto `@pact-design/core`, removed `react-aria-components` completely, and verified every wave with Playwright + `axe-core` real-browser accessibility tests.
+- [x] **Framework-Agnostic Core (`@pact-design/core`)**: Extracted state stores, DOM/focus/roving/overlay/collection kernels, build-time inlined breakpoint utilities, and WAI-ARIA prop-getters across all 33 interactive/headless components, encapsulating `@floating-ui/dom`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
+- [x] **Canonical React Prop API & Zero RAC Dependency**: Migrated all 37 components in `@pact-design/react` onto `@pact-design/core`, removed `react-aria-components` completely, and verified every wave with Playwright + `axe-core` real-browser accessibility tests.
+
+---
+
+### Phase 7 — Token Architecture Review ✅ Completed
+
+- [x] **Scoped Theme Modes**: `data-theme` works on any element, not only `<html>`; aliases that reach a themed token are re-declared on every `[data-theme]` element so nested light/dark subtrees resolve correctly.
+- [x] **Comfortable & Compact Density Modes**: `*.comfortable.json` / `*.compact.json` pairs for control heights, row heights and control padding, scoped with `data-density` the same way as themes. Compact stops at the 24px WCAG 2.2 SC 2.5.8 minimum target size.
+- [x] **Contrast-Driven Color Roles**: Field and switch boundaries meet WCAG SC 1.4.11; `secondary` moved to cyan, `info` gained its own palette slot, and `warning` uses dark ink on yellow, all routed through `pd.system.color.palette.*`.
+- [x] **Letter-Spacing in `em`**: An `org.pact.web` extension tells the CSS build to emit typography letter-spacing in `em` while the DTCG source stays in `rem`; heading tracking tightens with size on a named `0.01rem` grid.
+- [x] **Value-Named Global Scales**: Global spacing, size and radius steps are named by their px value (`spacing.8`, `size.32`, `radius.4`); system tokens keep T-shirt names.
+- [x] **Token-Only Component CSS**: Color × variant blocks are written once with the build-time `@pd-each-color` loop, and a contract test rejects literal lengths, durations and colors in component CSS.
 
 ---
 
@@ -87,7 +98,7 @@ Expand system-level tokens to cover specialized high-density UI patterns while s
 ### Priority 3 — Additional Components & Framework Adapters
 
 - [ ] **Workbench & Layout Primitives (identified via BOM Dashboard)**:
-  - [ ] **`Panel` & `SplitPane`**: Collapsible, dockable, and resizable multi-pane workspace shells (tree rail, main stage, inspector drawer).
+  - [x] **`Panel` & `PanelGroup`** *(shipped in `@pact-design/react`)*: Resizable, collapsible multi-pane workspace shells with nested surface layering. Follow-up: **docking** (dragging panes between groups).
   - [ ] **`Card` & `StatCard`**: Structured surface containers and compact interactive KPI/telemetry tiles.
   - [ ] **`Toolbar`**: Accessible ARIA toolbar grouping search fields, filter controls, density toggles, and action buttons with arrow-key navigation.
   - [x] **`Chip`** *(shipped in `@pact-design/react`)*: Compact solid-fill inline status and removable filter chips (replaced site-local `StatusPill`). Follow-up: **`TagGroup`** for multi-select keyboard-navigated tag lists.

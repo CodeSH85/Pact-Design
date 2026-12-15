@@ -9,7 +9,7 @@
 <h1 align="center">@pact-design/react</h1>
 
 <p align="center">
-  <strong>36 dense, compact, and accessible React UI components and responsive breakpoint hooks powered by @pact-design/core and Pact Design tokens.</strong>
+  <strong>37 dense, compact, and accessible React UI components and responsive breakpoint hooks powered by @pact-design/core and Pact Design tokens.</strong>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 
 `@pact-design/react` provides foundational, high-density React components styled with [Pact Design](https://github.com/CodeSH85/Pact-UI) tokens and [`@pact-design/styles`](../styles/README.md). Interactive behavior, keyboard navigation, focus management, and WAI-ARIA prop-getters are powered by [`@pact-design/core`](../core/README.md)—paired with compact, domain-neutral visual styling and unified `variant`, `color`, and `emphasis` props.
 
-All **36 components** are styled with pre-compiled static CSS and require **no** UnoCSS or Tailwind CSS setup, with zero runtime dependency on `react-aria-components`, `@pact-design/tokens`, or third-party icon libraries.
+All **37 components** are styled with pre-compiled static CSS and require **no** UnoCSS or Tailwind CSS setup, with zero runtime dependency on `react-aria-components`, `@pact-design/tokens`, or third-party icon libraries.
 
 ---
 
@@ -57,7 +57,7 @@ import '@pact-design/react/styles.css'
 | :--- | :--- | :--- |
 | `@pact-design/react` | `./dist/index.js` | Barrel export of all components, hooks, icon utilities, and prop helpers |
 | `@pact-design/react/styles.css` | `./dist/styles.css` | Compiled Pact Design CSS bundle |
-| `@pact-design/react/components` | `./dist/components/index.js` | All 36 UI component modules |
+| `@pact-design/react/components` | `./dist/components/index.js` | All 37 UI component modules |
 | `@pact-design/react/hooks` | `./dist/hooks/index.js` | Responsive hooks (`useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`) and breakpoint helpers |
 | `@pact-design/react/utils` | `./dist/utils/index.js` | Shared prop types (`PactColor`, `PactVariant`, `ControlSize`) and normalization helpers |
 | `@pact-design/react/<Component>` | `./dist/components/<Component>/index.js` | Direct per-component subpath imports (e.g., `@pact-design/react/Button`, `@pact-design/react/Table`) |
@@ -76,7 +76,7 @@ import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 
 ---
 
-## Components (36)
+## Components (37)
 
 ### Actions & Selection
 - **`Button`**: Push button and link button supporting `variant` (`solid`, `subtle`, `outline`, `ghost`, `link`), `color` (`neutral` default, `primary`, `secondary`, `info`, `success`, `warning`, `danger`), control heights (`xs`–`xl`), radii, and `icon` mode.
@@ -96,6 +96,7 @@ import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 ### Navigation & Layout
 - **`Breadcrumbs`**: Hierarchical navigation trail with automatic separator chevron and active item styling.
 - **`Disclosure` & `DisclosureGroup`**: Expandable accordion panels with leading icon slot, rotating chevron indicator, and grouped border-divider modes.
+- **`Panel` & `PanelGroup`**: Resizable, collapsible workspace panes (`Panel`, `PanelHeader`, `PanelBody`, `PanelFooter`, `PanelGroup`, `PanelResizeHandle`) with automatic nested surface layering (`layer="auto"`), `radius`, `borderWidth`, and `padding` options.
 - **`Pagination`**: Controlled/uncontrolled page navigation (`default` and `compact` variants, `xs`–`lg` sizes) with customizable icons and accessible labels.
 - **`Separator`**: Horizontal or vertical divider with `subtle`, `default`, and `strong` border emphasis.
 - **`Tab` & `Tabs`**: Multi-panel tab navigation supporting `underline`, `segmented`, and `pill` variants in horizontal and vertical orientations.
@@ -122,7 +123,7 @@ import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 - **`TextField`**: Single-line text input with prefix/suffix slots, clearable support, label, description, and validation error messaging.
 
 ### Data Display & Virtualization
-- **`Table`**: Dense data table (`Table`, `ResizableTableContainer`, `TableHeader`, `TableColumn`, `TableColumnResizer`, `TableBody`, `TableRow`, `TableCell`, `TableFooter`, `TableLoadMoreItem`) backed by `@tanstack/table-core` and `@tanstack/virtual-core` with sorting, row selection, column resizing, `sm`/`md`/`lg` densities, and built-in virtualization support.
+- **`Table`**: Dense data table (`Table`, `ResizableTableContainer`, `TableHeader`, `TableColumn`, `TableColumnResizer`, `TableBody`, `TableRow`, `TableCell`, `TableFooter`, `TableLoadMoreItem`) backed by `@tanstack/table-core` and `@tanstack/virtual-core` with sorting, row selection, column resizing, `sm`/`md`/`lg` row sizes (which also follow `data-density`), and built-in virtualization support.
 - **`Virtualizer`**: Windowed collection renderer backed by `@tanstack/virtual-core` with `list`, `table`, `grid`, and `waterfall` layout presets.
 
 ---
@@ -143,7 +144,7 @@ Breakpoint and container dimensions are derived from `@pact-design/tokens` (`glo
 ```txt
 packages/react/
 ├── src/
-│   ├── components/          # 36 core-powered React component directories + barrel index.ts
+│   ├── components/          # 37 core-powered React component directories + barrel index.ts
 │   ├── hooks/               # useMediaQuery, useBreakpoint, useCurrentBreakpoint & breakpoints
 │   ├── icons/               # Built-in SVG icon defaults & renderIcon slot helper
 │   ├── utils/               # Shared PactColor, PactVariant, ControlSize & prop resolvers
