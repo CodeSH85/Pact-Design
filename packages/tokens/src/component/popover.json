@@ -56,7 +56,7 @@
             "$type": "dimension"
           },
           "padding-x": {
-            "$value": "{pd.system.spacing.sm}",
+            "$value": "{pd.system.spacing.control.padding-x.sm}",
             "$type": "dimension"
           },
           "gap": {

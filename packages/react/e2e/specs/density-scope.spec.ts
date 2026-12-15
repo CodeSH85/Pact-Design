@@ -40,6 +40,9 @@ async function measure(page: Page, rootDensity: string | null, nested: string[])
       button: button.getBoundingClientRect().height,
       buttonXs: buttonXs.getBoundingClientRect().height,
       rowHeight: getComputedStyle(button).getPropertyValue('--pd-component-table-row-height-md').trim(),
+      headerHeight: getComputedStyle(button).getPropertyValue('--pd-component-table-header-height-md').trim(),
+      cellPaddingX: getComputedStyle(button).getPropertyValue('--pd-component-table-cell-padding-x-md').trim(),
+      itemPaddingX: getComputedStyle(button).getPropertyValue('--pd-component-popover-item-padding-x').trim(),
       switchWidth: track.getBoundingClientRect().width
     }
     button.remove()
@@ -60,6 +63,9 @@ test.describe('[data-density] token scoping', () => {
     expect(comfortable.button).toBe(32)
     expect(compact.button).toBe(28)
     expect(compact.rowHeight).not.toBe(comfortable.rowHeight)
+    expect(compact.headerHeight).not.toBe(comfortable.headerHeight)
+    expect(compact.cellPaddingX).not.toBe(comfortable.cellPaddingX)
+    expect(compact.itemPaddingX).not.toBe(comfortable.itemPaddingX)
 
     // xs is already at the WCAG 2.5.8 minimum target size, so compact leaves it alone.
     expect(comfortable.buttonXs).toBe(24)

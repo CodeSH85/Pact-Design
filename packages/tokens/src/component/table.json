@@ -19,15 +19,15 @@
         "header": {
           "height": {
             "sm": {
-              "$value": "{pd.system.size.lg}",
+              "$value": "{pd.system.size.control.md}",
               "$type": "dimension"
             },
             "md": {
-              "$value": "{pd.system.size.xl}",
+              "$value": "{pd.system.size.control.lg}",
               "$type": "dimension"
             },
             "lg": {
-              "$value": "{pd.system.size.2xl}",
+              "$value": "{pd.system.size.control.xl}",
               "$type": "dimension"
             }
           },
@@ -167,15 +167,15 @@
         "cell": {
           "padding-x": {
             "sm": {
-              "$value": "{pd.system.spacing.xs}",
+              "$value": "{pd.system.spacing.control.padding-x.xs}",
               "$type": "dimension"
             },
             "md": {
-              "$value": "{pd.system.spacing.sm}",
+              "$value": "{pd.system.spacing.control.padding-x.sm}",
               "$type": "dimension"
             },
             "lg": {
-              "$value": "{pd.system.spacing.md}",
+              "$value": "{pd.system.spacing.control.padding-x.md}",
               "$type": "dimension"
             }
           },
