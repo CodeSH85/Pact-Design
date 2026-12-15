@@ -1,0 +1,14 @@
+{
+  "pd": {
+    "component": {
+      "tooltip": {
+        "surface": {
+          "max-width": {
+            "$value": "{pd.system.layout.container.xs}",
+            "$type": "dimension"
+          }
+        }
+      }
+    }
+  }
+}

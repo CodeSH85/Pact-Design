@@ -297,7 +297,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pd-panel-resize-handle::after {
-    transition-duration: 0ms;
+    transition-duration: var(--pd-system-motion-duration-instant);
   }
 }
 

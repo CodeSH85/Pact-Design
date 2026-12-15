@@ -387,6 +387,49 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     }
   })
 
+  it('keeps component source free of literal lengths, durations and colors', () => {
+    // Every length, duration and color in component CSS comes from a token. A
+    // non-zero literal is allowed only on a line that says why, with a
+    // `/* literal: <reason> */` comment (e.g. the 1px visually-hidden pattern).
+    const LITERAL = /(?<![\w.#-])-?(?:\d*\.)?\d+(?:px|rem|em|ch|ex|ms|s)\b|#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/gi
+    const ZERO = /^-?(?:0*\.)?0+(?:[a-z]+)?$/i
+    const sourceDir = path.join(ROOT_DIR, 'src/components')
+    const offenders = []
+    for (const file of fs.readdirSync(sourceDir).filter((name) => name.endsWith('.css')).sort()) {
+      const lines = fs.readFileSync(path.join(sourceDir, file), 'utf-8').split('\n')
+      let inComment = false
+      lines.forEach((raw, index) => {
+        if (/\/\*\s*literal:\s*\S/.test(raw)) {
+          return
+        }
+        let line = raw
+        if (inComment) {
+          const end = line.indexOf('*/')
+          if (end === -1) {
+            return
+          }
+          line = line.slice(end + 2)
+          inComment = false
+        }
+        line = line.replace(/\/\*.*?\*\//g, '')
+        const open = line.indexOf('/*')
+        if (open !== -1) {
+          line = line.slice(0, open)
+          inComment = true
+        }
+        if (/^\s*@(?:media|custom-media)\b/.test(line)) {
+          return
+        }
+        for (const [match] of line.matchAll(LITERAL)) {
+          if (!ZERO.test(match)) {
+            offenders.push(`${file}:${index + 1}  ${match}  ${raw.trim()}`)
+          }
+        }
+      })
+    }
+    assert.deepEqual(offenders, [], 'Expected component CSS to use tokens (or a `/* literal: why */` comment)')
+  })
+
   it('emits self-contained index.css (unlayered components) and opt-in layered.css', () => {
     const indexCss = fs.readFileSync(INDEX_CSS_PATH, 'utf-8')
     const tokensIdx = indexCss.indexOf('@layer pact.tokens {')

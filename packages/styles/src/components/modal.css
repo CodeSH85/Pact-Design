@@ -51,8 +51,8 @@
   }
 
   &:where([data-size="full"]) {
-    max-width: calc(100vw - 2rem);
-    max-height: calc(100vh - 2rem);
+    max-width: calc(100vw - var(--pd-system-spacing-xl) * 2);
+    max-height: calc(100vh - var(--pd-system-spacing-xl) * 2);
   }
 }
 

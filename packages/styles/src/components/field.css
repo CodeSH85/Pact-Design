@@ -275,8 +275,8 @@
   gap: var(--pd-system-spacing-2xs);
 
   & .pd-field-input {
-    flex: 1 1 4rem;
-    min-width: 4rem;
+    flex: 1 1 var(--pd-system-size-4xl);
+    min-width: var(--pd-system-size-4xl);
     width: auto;
   }
 }
@@ -287,7 +287,7 @@
   gap: var(--pd-system-spacing-3xs);
   max-width: 100%;
   padding-inline: var(--pd-system-spacing-xs) var(--pd-system-spacing-2xs);
-  padding-block: 1px;
+  padding-block: var(--pd-system-spacing-3xs);
   border-radius: var(--pd-system-radius-2xs);
   background-color: var(--pd-system-color-bg-layer-1);
   border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);

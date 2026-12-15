@@ -46,6 +46,10 @@
           "$value": "{pd.global.size.80}",
           "$type": "dimension"
         },
+        "6xl": {
+          "$value": "{pd.global.size.128}",
+          "$type": "dimension"
+        },
         "icon": {
           "xs": {
             "$value": "{pd.global.size.12}",

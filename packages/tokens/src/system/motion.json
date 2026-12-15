@@ -41,6 +41,20 @@
             "$value": "{pd.global.motion.easing.linear}",
             "$type": "cubicBezier"
           }
+        },
+        "distance": {
+          "sm": {
+            "$value": "{pd.global.spacing.4}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.global.spacing.6}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.global.spacing.12}",
+            "$type": "dimension"
+          }
         }
       }
     }

@@ -44,7 +44,7 @@
   flex-direction: column;
   overflow: clip;
   z-index: 1;
-  transform: perspective(1000px);
+  transform: perspective(1000px); /* literal: 3D camera distance for the scale-back effect, not a layout length */
   will-change: transform, translate;
   --sheet-slide-x: 100%;
   --sheet-slide-y: 0px;
@@ -124,7 +124,7 @@
     border: var(--pd-system-border-width-sm) solid var(--pd-component-modal-content-border);
     border-radius: var(--pd-system-radius-md);
     --floating-slide-x: 0px;
-    --floating-slide-y: 12px;
+    --floating-slide-y: var(--pd-system-motion-distance-lg);
 
     &:where([data-entering]) {
       animation: pd-floating-in var(--pd-system-motion-duration-normal) var(--pd-system-motion-easing-enter);
@@ -197,6 +197,6 @@
 
 @keyframes pd-sheet-scale-back {
   to {
-    transform: translateZ(-120px);
+    transform: translateZ(-120px); /* literal: depth in the perspective(1000px) space above */
   }
 }
