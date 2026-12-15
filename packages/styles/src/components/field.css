@@ -38,7 +38,7 @@
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
 
-  &:hover {
+  &:where(:hover) {
     border-color: var(--pd-component-field-border-hover);
   }
 
@@ -55,7 +55,7 @@
   &:where([aria-invalid="true"], [data-invalid], :has([aria-invalid="true"])) {
     border-color: var(--pd-component-field-border-invalid);
 
-    &:hover {
+    &:where(:hover) {
       border-color: var(--pd-component-field-border-invalid-hover);
     }
 
@@ -214,7 +214,7 @@
     height: var(--pd-system-size-icon-sm);
   }
 
-  &:hover {
+  &:where(:hover) {
     color: var(--pd-component-field-text);
   }
 
@@ -313,7 +313,7 @@
     height: var(--pd-system-size-icon-xs);
   }
 
-  &:hover {
+  &:where(:hover) {
     color: var(--pd-component-field-text);
     background-color: var(--pd-system-color-bg-layer-1-hover);
   }

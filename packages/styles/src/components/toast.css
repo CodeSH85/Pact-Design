@@ -219,7 +219,7 @@
       }
 
       & .pd-toast-close:hover {
-        background-color: var(--pd-system-color-bg-layer-2-hover);
+        background-color: var(--pd-system-color-bg-floating-hover);
       }
     }
 
@@ -241,7 +241,7 @@
       }
 
       & .pd-toast-close:hover {
-        background-color: var(--pd-system-color-bg-layer-2-hover);
+        background-color: var(--pd-system-color-bg-floating-hover);
       }
     }
   }

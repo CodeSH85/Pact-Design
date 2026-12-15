@@ -105,16 +105,16 @@
   cursor: pointer;
   outline: none;
 
-  &:hover {
+  &:where(:hover) {
     background-color: var(--pd-component-field-bg);
     border-color: var(--pd-component-field-border-hover);
   }
 
-  &:active {
+  &:where(:active) {
     background-color: var(--pd-component-field-bg);
   }
 
-  &:focus-visible {
+  &:where(:focus-visible) {
     outline: none;
     border-color: var(--pd-component-field-border-focus);
     box-shadow: var(--pd-component-field-shadow-focus);
@@ -125,9 +125,17 @@
     box-shadow: var(--pd-component-field-shadow-focus);
   }
 
-  &:where([aria-invalid="true"], [data-invalid]):where([aria-expanded="true"], :focus-visible) {
-    border-color: var(--pd-component-field-border-invalid-focus);
-    box-shadow: var(--pd-component-field-shadow-invalid-focus);
+  &:where([aria-invalid="true"], [data-invalid]) {
+    border-color: var(--pd-component-field-border-invalid);
+
+    &:where(:hover) {
+      border-color: var(--pd-component-field-border-invalid-hover);
+    }
+
+    &:where([aria-expanded="true"], :focus-visible) {
+      border-color: var(--pd-component-field-border-invalid-focus);
+      box-shadow: var(--pd-component-field-shadow-invalid-focus);
+    }
   }
 
   &:where(:disabled, [aria-disabled="true"]) {
