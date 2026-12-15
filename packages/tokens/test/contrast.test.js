@@ -297,10 +297,12 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
 })
 
 describe('Semantic Role Hue Separation (Light & Dark DTCG JSON)', () => {
-  // `secondary` exists to be a second, distinguishable brand color. If its default hue sits next to
-  // another role, `color="secondary"` reads as that role (it once shared `blue` with `info`).
+  // Chromatic roles must not read as each other. Secondary once shared `blue` with info, and warning
+  // (orange, 42°) sat 17° from danger (red, 25°) at the same lightness with the same white ink.
   const MIN_HUE_DISTANCE = 30
-  const OTHER_ROLES = SEMANTIC_ROLES.filter((role) => role !== 'secondary' && role !== 'neutral')
+  const CHROMATIC_ROLES = SEMANTIC_ROLES.filter((role) => role !== 'neutral')
+  // Info following the brand hue is common practice, and `palette.info` lets a theme move it.
+  const EXEMPT_PAIRS = new Set(['primary|info'])
 
   function resolveHue(role, flatTokens) {
     const tokenId = `pd.system.color.bg.${role}.solid.$root`
@@ -312,16 +314,31 @@ describe('Semantic Role Hue Separation (Light & Dark DTCG JSON)', () => {
   }
 
   for (const [themeName, flatTokens] of [['light', lightTokens], ['dark', darkTokens]]) {
-    it(`keeps the default secondary hue at least ${MIN_HUE_DISTANCE}° from every other role in ${themeName}`, () => {
-      const secondaryHue = resolveHue('secondary', flatTokens)
-      for (const role of OTHER_ROLES) {
-        const diff = Math.abs(secondaryHue - resolveHue(role, flatTokens)) % 360
-        const distance = Math.min(diff, 360 - diff)
-        assert.ok(
-          distance >= MIN_HUE_DISTANCE,
-          `${themeName}: secondary is ${distance.toFixed(1)}° from ${role} (needs ≥ ${MIN_HUE_DISTANCE}°)`
-        )
+    it(`keeps every chromatic role at least ${MIN_HUE_DISTANCE}° of hue apart in ${themeName}`, () => {
+      for (const [i, a] of CHROMATIC_ROLES.entries()) {
+        for (const b of CHROMATIC_ROLES.slice(i + 1)) {
+          if (EXEMPT_PAIRS.has(`${a}|${b}`) || EXEMPT_PAIRS.has(`${b}|${a}`)) continue
+          const diff = Math.abs(resolveHue(a, flatTokens) - resolveHue(b, flatTokens)) % 360
+          const distance = Math.min(diff, 360 - diff)
+          assert.ok(
+            distance >= MIN_HUE_DISTANCE,
+            `${themeName}: ${a} is ${distance.toFixed(1)}° from ${b} (needs ≥ ${MIN_HUE_DISTANCE}°)`
+          )
+        }
       }
     })
   }
+
+  it('gives warning solids dark ink, so warning differs from danger in lightness as well as hue', () => {
+    for (const [themeName, flatTokens] of [['light', lightTokens], ['dark', darkTokens]]) {
+      const ink = resolveColorCss('pd.system.color.fg.warning.on-solid', flatTokens)
+      const inkRes = evaluateContrast(ink, '#ffffff', 4.5, 60)
+      assert.ok(inkRes.passesWcag, `${themeName}: warning on-solid (${ink}) must be dark ink`)
+      assert.notEqual(
+        ink,
+        resolveColorCss('pd.system.color.fg.danger.on-solid', flatTokens),
+        `${themeName}: warning and danger solids must not share ink`
+      )
+    }
+  })
 })
