@@ -290,6 +290,37 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.doesNotMatch(componentsCss, /&/, 'Expected Lightning CSS to flatten nested selectors in components.css')
   })
 
+  it('emits typography letter-spacing in em that renders the same as the DTCG rem value', () => {
+    const read = (file) => JSON.parse(fs.readFileSync(path.join(TOKENS_BUILD_DIR, file), 'utf-8'))
+    const { tokens } = flattenTokenFiles(
+      { 'global/typography.json': read('global/typography.json'), 'system/typography.json': read('system/typography.json') },
+      'light'
+    )
+    const systemVars = extractDeclaredVars(fs.readFileSync(TOKENS_SYSTEM_CSS_PATH, 'utf-8'))
+    const toPx = (dim) => dim.value * (dim.unit === 'rem' ? 16 : 1)
+
+    const typography = [...tokens.values()].filter((t) => t.type === 'typography' && t.path[1] === 'system')
+    assert.ok(typography.length > 0, 'Expected system typography tokens')
+
+    const problems = []
+    for (const token of typography) {
+      const name = `--${token.path.filter((seg) => seg !== '$root').join('-')}-letter-spacing`
+      const css = systemVars.get(name)
+      const resolved = resolveTokenValue(token.node.$value, tokens, [token.id])
+      const fontPx = toPx(resolved.fontSize)
+      const expectedPx = toPx(resolved.letterSpacing)
+      const match = css?.match(/^(-?[\d.]+)em$/)
+      if (token.web?.letterSpacingUnit !== 'em') {
+        problems.push(`${token.id}: expected the org.pact.web letterSpacingUnit "em" hint`)
+      } else if (!match) {
+        problems.push(`${name}: expected an em value, got ${css}`)
+      } else if (Math.abs(Number(match[1]) * fontPx - expectedPx) > 0.01) {
+        problems.push(`${name}: ${css} at ${fontPx}px is ${Number(match[1]) * fontPx}px, expected ${expectedPx}px`)
+      }
+    }
+    assert.deepEqual(problems, [])
+  })
+
   it('expands @pd-each-color so every colored component covers its full role list', () => {
     const componentsCss = fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
     assert.doesNotMatch(componentsCss, /@pd-each-color|__color__/, 'Expected @pd-each-color to be fully expanded')

@@ -6,10 +6,13 @@ import { toKebabCase } from '@pact-design/tokens/utils/helper.js'
 import {
   dimensionToCss,
   dimensionToPx,
+  letterSpacingToEm,
+  mergeWebExtension,
   parseDimension,
   parseTokenRef,
   TYPOGRAPHY_PROPS
 } from '@pact-design/tokens/utils/token.js'
+import type { WebExtension } from '@pact-design/tokens/utils/token.js'
 import { formatUnoTheme } from '../src/uno/preset.ts'
 import type { TokenMetaEntry } from '../src/uno/rules.ts'
 
@@ -21,10 +24,31 @@ const ROOT_SEG = '__root__'
 const rewriteRootRefs = (value: unknown): unknown =>
   typeof value === 'string' ? value.replace(/\.\$root\}/g, `.${ROOT_SEG}}`) : value
 
-function prepareDtcgTree(node: unknown, currentPath: string[] = []): unknown {
+type WebHints = WebExtension | undefined
+
+// Follows `{a.b.c}` references through the raw (pre-SD) tree to a literal value.
+function resolveRawRef(root: unknown, value: unknown, seen: string[] = []): unknown {
+  const ref = parseTokenRef(value)
+  if (!ref) return value
+  if (seen.includes(ref)) throw new Error(`Circular reference: ${[...seen, ref].join(' -> ')}`)
+  let node: unknown = root
+  for (const seg of ref.split('.')) node = (node as Record<string, unknown> | undefined)?.[seg]
+  if (!node || typeof node !== 'object' || !('$value' in node)) {
+    throw new Error(`Unresolved token reference {${ref}}`)
+  }
+  return resolveRawRef(root, (node as { $value: unknown }).$value, [...seen, ref])
+}
+
+function prepareDtcgTree(
+  node: unknown,
+  currentPath: string[] = [],
+  root: unknown = node,
+  inheritedWeb: WebHints = undefined
+): unknown {
   if (!node || typeof node !== 'object' || Array.isArray(node)) return node
 
   const record = node as Record<string, unknown>
+  const web = mergeWebExtension(inheritedWeb, record) as WebHints
   if ('$value' in record) {
     const type = record.$type as string | undefined
     const rawVal = record.$value
@@ -49,10 +73,25 @@ function prepareDtcgTree(node: unknown, currentPath: string[] = []): unknown {
       const meta = { filePath: record.filePath, isSource: record.isSource }
       const expanded: Record<string, unknown> = {}
 
+      const composite = rawVal as Record<string, unknown> | undefined
+      const letterSpacingEm = !alias && web?.letterSpacingUnit === 'em' && composite?.letterSpacing !== undefined
+        ? letterSpacingToEm(resolveRawRef(root, composite.letterSpacing), resolveRawRef(root, composite.fontSize))
+        : undefined
+
       for (const [prop, spec] of Object.entries(TYPOGRAPHY_PROPS)) {
+        if (prop === 'letterSpacing' && letterSpacingEm !== undefined) {
+          // A literal string: SD's dimension transforms must not reinterpret the em value.
+          expanded[spec.css] = {
+            ...meta,
+            $value: letterSpacingEm,
+            $type: 'string',
+            $extensions: { 'org.pact.generated': true }
+          }
+          continue
+        }
         const subVal = alias
           ? `{${String(rewriteRootRefs(alias))}.${spec.css}}`
-          : (rawVal as Record<string, unknown> | undefined)?.[prop]
+          : composite?.[prop]
         if (subVal !== undefined) {
           expanded[spec.css] = {
             ...meta,
@@ -86,7 +125,7 @@ function prepareDtcgTree(node: unknown, currentPath: string[] = []): unknown {
       continue
     }
     const nextKey = key === '$root' ? ROOT_SEG : key
-    out[nextKey] = prepareDtcgTree(child, [...currentPath, nextKey])
+    out[nextKey] = prepareDtcgTree(child, [...currentPath, nextKey], root, web)
   }
   return out
 }

@@ -23,6 +23,31 @@ export const SHADOW_PROPS = {
   color: { type: 'color', css: 'color', hint: 'shadow.color' }
 }
 
+/**
+ * `$extensions` key for web-only output hints. DTCG dimensions only allow px and rem, so
+ * `{ "letterSpacingUnit": "em" }` on a typography token (or any group above it) asks CSS
+ * generators to emit letter-spacing relative to that token's own font size. The `$value`
+ * stays DTCG-valid rem for design tools; both forms render identically at that size.
+ */
+export const WEB_EXTENSION = 'org.pact.web'
+
+/** Merges `org.pact.web` hints inherited from groups with the node's own (node wins). */
+export const mergeWebExtension = (inherited, node) => {
+  const own = node?.$extensions?.[WEB_EXTENSION]
+  return own && typeof own === 'object' ? { ...inherited, ...own } : inherited
+}
+
+/** Converts a resolved letter-spacing into em of the given resolved font size, e.g. "-0.008em". */
+export function letterSpacingToEm(letterSpacing, fontSize) {
+  const ls = dimensionToPx(letterSpacing)
+  const fs = dimensionToPx(fontSize)
+  if (ls === null || fs === null || fs === 0) {
+    throw new TokenError('letterSpacingUnit "em" needs px/rem letterSpacing and a non-zero px/rem fontSize')
+  }
+  const em = Math.round((ls / fs) * 10000) / 10000
+  return `${em === 0 ? 0 : em}em`
+}
+
 export const isTokenNode = (node) =>
   !!node && typeof node !== 'function' && typeof node === 'object' && !Array.isArray(node) && '$value' in node
 
@@ -93,9 +118,10 @@ export function flattenTokenFiles(files, theme = 'light') {
   const issues = []
   const sourceFiles = theme ? filterFilesForTheme(files, theme) : files
 
-  const walk = (node, path, inheritedType, file) => {
+  const walk = (node, path, inheritedType, file, inheritedWeb) => {
     if (!node || typeof node !== 'object' || Array.isArray(node)) return
     const type = node.$type ?? inheritedType
+    const web = mergeWebExtension(inheritedWeb, node)
     if (isTokenNode(node)) {
       const id = path.join('.')
       if (tokens.has(id)) {
@@ -105,15 +131,15 @@ export function flattenTokenFiles(files, theme = 'light') {
           message: `Duplicate token definition; overrides existing token from ${tokens.get(id).file}`
         })
       }
-      tokens.set(id, { id, path, file, node, type })
+      tokens.set(id, web ? { id, path, file, node, type, web } : { id, path, file, node, type })
       return
     }
     for (const [key, child] of orderedEntries(node)) {
-      if (key === '$root' || !key.startsWith('$')) walk(child, [...path, key], type, file)
+      if (key === '$root' || !key.startsWith('$')) walk(child, [...path, key], type, file, web)
     }
   }
 
-  for (const [file, json] of Object.entries(sourceFiles)) walk(json, [], undefined, file)
+  for (const [file, json] of Object.entries(sourceFiles)) walk(json, [], undefined, file, undefined)
 
   // Alias tokens without an explicit $type inherit the type of their target
   for (const token of tokens.values()) {
@@ -304,7 +330,14 @@ function buildCssBlock(tokens, filterPred = () => true) {
         for (const [prop, meta] of Object.entries(TYPOGRAPHY_PROPS)) {
           const sub = ref
             ? `var(${toCssVarName(ref)}-${toKebabCase(prop)})`
-            : raw?.[prop] !== undefined ? partToCss(meta.type, raw[prop], tokens, token.id) : null
+            : raw?.[prop] === undefined
+              ? null
+              : prop === 'letterSpacing' && token.web?.letterSpacingUnit === 'em'
+                ? letterSpacingToEm(
+                  resolveTokenValue(raw.letterSpacing, tokens, [token.id]),
+                  resolveTokenValue(raw.fontSize, tokens, [token.id])
+                )
+                : partToCss(meta.type, raw[prop], tokens, token.id)
           if (sub) lines.push(`  ${name}-${toKebabCase(prop)}: ${sub};`)
         }
         lines.push(

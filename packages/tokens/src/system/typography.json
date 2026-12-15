@@ -2,6 +2,11 @@
   "pd": {
     "system": {
       "font": {
+        "$extensions": {
+          "org.pact.web": {
+            "letterSpacingUnit": "em"
+          }
+        },
         "family": {
           "sans": {
             "$value": "{pd.global.font.family.sans}",
