@@ -64,6 +64,10 @@
   background-color: var(--pd-component-switch-thumb-bg-checked);
 }
 
+:where(.pd-switch:has(input:disabled)) .pd-switch-thumb {
+  background-color: var(--pd-component-switch-thumb-bg-disabled);
+}
+
 :where(.pd-switch:has(input:checked)) .pd-switch-thumb:where([data-size="sm"]) {
   transform: translateX(calc(var(--pd-component-switch-thumb-translate-sm) * var(--pd-dir, 1)));
 }

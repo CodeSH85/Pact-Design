@@ -33,7 +33,7 @@
           },
           "bg": {
             "unchecked": {
-              "$value": "{pd.system.color.bg.track}",
+              "$value": "{pd.system.color.bg.field.$root}",
               "$type": "color"
             },
             "checked": {
@@ -47,7 +47,7 @@
           },
           "border": {
             "unchecked": {
-              "$value": "{pd.system.color.border.$root}",
+              "$value": "{pd.system.color.border.field.$root}",
               "$type": "color"
             },
             "checked": {
@@ -91,11 +91,15 @@
           },
           "bg": {
             "$root": {
-              "$value": "{pd.system.color.fg.on-solid}",
+              "$value": "{pd.system.color.border.field.$root}",
               "$type": "color"
             },
             "checked": {
               "$value": "{pd.system.color.fg.primary.on-solid}",
+              "$type": "color"
+            },
+            "disabled": {
+              "$value": "{pd.system.color.fg.disabled}",
               "$type": "color"
             }
           },

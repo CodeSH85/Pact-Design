@@ -431,11 +431,11 @@
           },
           "field": {
             "$root": {
-              "$value": "{pd.system.color.palette.neutral.500}",
+              "$value": "{pd.system.color.palette.neutral.550}",
               "$type": "color"
             },
             "hover": {
-              "$value": "{pd.system.color.palette.neutral.300}",
+              "$value": "{pd.system.color.palette.neutral.400}",
               "$type": "color"
             }
           },

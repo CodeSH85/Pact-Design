@@ -42,7 +42,7 @@ Pact Design is actively developed as a `pnpm` monorepo with four publishable pac
 - **Dense & Compact**: Engineered around compact sizing and tight spatial rhythm (`24px`–`40px` control heights, `0px`–`4px` crisp radii) to maximize information visibility in data-heavy workspaces, tables, and multi-pane layouts.
 - **Straightforward & Functional**: Every token and component serves a clear structural or interactive purpose. Motion is strictly functional (`0ms`–`200ms` with linear and crisp easing curves—no bouncy spring overshoot or decorative flourishes).
 - **Domain-Neutral**: Built as a general-purpose foundation that adapts cleanly to any professional web application without domain-specific coupling.
-- **Accessible by Default**: Combines **APCA** perceptual contrast verification across Light and Dark themes with **`@pact-design/core`** keyboard navigation, focus management, and WAI-ARIA compliance verified by Playwright and `axe-core`.
+- **Accessible by Default**: Combines **APCA** perceptual text contrast and **WCAG 2.x SC 1.4.11** non-text control-boundary contrast verification across Light and Dark themes with **`@pact-design/core`** keyboard navigation, focus management, and WAI-ARIA compliance verified by Playwright and `axe-core`.
 
 ---
 

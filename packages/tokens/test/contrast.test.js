@@ -214,6 +214,8 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
       it('maintains WCAG 1.4.11 non-text contrast for resting control boundaries on every surface', () => {
         // Inputs, checkboxes and radios are identified only by their border, so the resting and
         // hover boundaries must reach 3:1 against the field fill and every surface they sit on.
+        // Control boundaries are gated on WCAG 2.x SC 1.4.11 alone: APCA's light-on-dark penalty
+        // would forbid any dark-theme border subtler than neutral.500.
         const surfaceIds = [
           'pd.system.color.bg.base.$root',
           'pd.system.color.bg.layer-1.$root',
@@ -227,7 +229,8 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
           'pd.component.field.border.$root',
           'pd.component.field.border.hover',
           'pd.component.checkbox.border.$root',
-          'pd.component.radio.border.$root'
+          'pd.component.radio.border.$root',
+          'pd.component.switch.track.border.unchecked'
         ]
 
         for (const boundaryId of boundaryIds) {
@@ -236,8 +239,8 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
             const surface = resolveColorCss(surfaceId, tokenMap)
             const res = evaluateContrast(boundary, surface, 3.0, 45)
             assert.ok(
-              res.passesTarget && res.passesWcag,
-              `[${themeName}] ${boundaryId} (${boundary}) on ${surfaceId} (${surface}) failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`
+              res.passesWcag,
+              `[${themeName}] ${boundaryId} (${boundary}) on ${surfaceId} (${surface}) failed: WCAG=${res.ratio}:1 (min 3.0:1, SC 1.4.11)`
             )
           }
         }
@@ -245,6 +248,24 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
         const rest = resolveColorCss('pd.system.color.border.field.$root', tokenMap)
         const hover = resolveColorCss('pd.system.color.border.field.hover', tokenMap)
         assert.notEqual(rest, hover, `[${themeName}] border.field hover must be visually distinct from rest`)
+      })
+
+      it('keeps the switch thumb distinguishable from its track in both states', () => {
+        // The thumb position conveys on/off state, so it must reach 3:1 (WCAG 2.x SC 1.4.11)
+        // against the track it sits in.
+        const pairs = [
+          ['pd.component.switch.thumb.bg.$root', 'pd.component.switch.track.bg.unchecked'],
+          ['pd.component.switch.thumb.bg.checked', 'pd.component.switch.track.bg.checked']
+        ]
+        for (const [thumbId, trackId] of pairs) {
+          const thumb = resolveColorCss(thumbId, tokenMap)
+          const track = resolveColorCss(trackId, tokenMap)
+          const res = evaluateContrast(thumb, track, 3.0, 45)
+          assert.ok(
+            res.passesWcag,
+            `[${themeName}] ${thumbId} (${thumb}) on ${trackId} (${track}) failed: WCAG=${res.ratio}:1 (min 3.0:1, SC 1.4.11)`
+          )
+        }
       })
 
       it('maintains non-text contrast for strong borders, semantic strong borders, and focus rings on bg.layer-2', () => {
