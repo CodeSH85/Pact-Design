@@ -102,11 +102,11 @@
         },
         "border": {
           "$root": {
-            "$value": "{pd.system.color.border.field}",
+            "$value": "{pd.system.color.border.field.$root}",
             "$type": "color"
           },
           "hover": {
-            "$value": "{pd.system.color.border.strong}",
+            "$value": "{pd.system.color.border.field.hover}",
             "$type": "color"
           },
           "focus": {
