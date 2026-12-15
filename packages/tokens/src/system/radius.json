@@ -3,35 +3,35 @@
     "system": {
       "radius": {
         "none": {
-          "$value": "{pd.global.radius.00}",
+          "$value": "{pd.global.radius.0}",
           "$type": "dimension"
         },
         "2xs": {
-          "$value": "{pd.global.radius.01}",
+          "$value": "{pd.global.radius.2}",
           "$type": "dimension"
         },
         "xs": {
-          "$value": "{pd.global.radius.02}",
+          "$value": "{pd.global.radius.3}",
           "$type": "dimension"
         },
         "sm": {
-          "$value": "{pd.global.radius.03}",
+          "$value": "{pd.global.radius.4}",
           "$type": "dimension"
         },
         "md": {
-          "$value": "{pd.global.radius.04}",
+          "$value": "{pd.global.radius.6}",
           "$type": "dimension"
         },
         "lg": {
-          "$value": "{pd.global.radius.05}",
+          "$value": "{pd.global.radius.8}",
           "$type": "dimension"
         },
         "xl": {
-          "$value": "{pd.global.radius.06}",
+          "$value": "{pd.global.radius.12}",
           "$type": "dimension"
         },
         "2xl": {
-          "$value": "{pd.global.radius.07}",
+          "$value": "{pd.global.radius.16}",
           "$type": "dimension"
         },
         "full": {
