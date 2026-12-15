@@ -35,12 +35,15 @@ import {
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import { useCoreStore } from '../useCoreStore.ts'
 
+export type OverlayOpenOrigin = 'pointer' | 'keyboard'
+
 export interface OverlayTriggerContextValue {
   open: boolean
   setOpen: (nextOpen: boolean) => void
   close: () => void
   triggerEl: HTMLElement | null
   modal: boolean
+  openOrigin?: OverlayOpenOrigin
 }
 
 export const OverlayTriggerContext = createContext<OverlayTriggerContextValue | null>(null)
@@ -77,6 +80,7 @@ export function DialogTrigger({
   children
 }: DialogTriggerProps) {
   const [triggerEl, setTriggerEl] = useState<HTMLElement | null>(null)
+  const [openOrigin, setOpenOrigin] = useState<OverlayOpenOrigin>('pointer')
   const coreRef = useRef<OverlayOpenCore | null>(null)
   if (!coreRef.current) {
     coreRef.current = createOverlayOpenCore(defaultOpen)
@@ -116,14 +120,22 @@ export function DialogTrigger({
       onClick: (event: MouseEvent<HTMLElement>) => {
         el.props.onClick?.(event)
         if (!event.defaultPrevented) {
+          if (!isOpen) {
+            setOpenOrigin(event.detail === 0 ? 'keyboard' : 'pointer')
+          }
           setOpen(!isOpen)
         }
       }
     })
   }
 
+  const contextValue = useMemo<OverlayTriggerContextValue>(
+    () => ({ open: isOpen, setOpen, close, triggerEl, modal: false, openOrigin }),
+    [isOpen, setOpen, close, triggerEl, openOrigin]
+  )
+
   return (
-    <OverlayTriggerContext.Provider value={{ open: isOpen, setOpen, close, triggerEl, modal: false }}>
+    <OverlayTriggerContext.Provider value={contextValue}>
       {triggerNode}
       {rest}
     </OverlayTriggerContext.Provider>

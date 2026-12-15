@@ -1,8 +1,10 @@
 import {
+  useCallback,
   useContext,
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type HTMLAttributes,
@@ -71,10 +73,33 @@ export function PopoverContent({
 
   const isOpen = open ?? overlayCtx?.open ?? false
   const anchorEl = triggerRef?.current ?? overlayCtx?.triggerEl ?? null
-  const close = () => {
-    onOpenChange?.(false)
-    overlayCtx?.close()
-  }
+  const onOpenChangeRef = useRef(onOpenChange)
+  onOpenChangeRef.current = onOpenChange
+  const overlayCtxRef = useRef(overlayCtx)
+  overlayCtxRef.current = overlayCtx
+
+  const setOpen = useCallback((next: boolean) => {
+    onOpenChangeRef.current?.(next)
+    overlayCtxRef.current?.setOpen(next)
+  }, [])
+
+  const close = useCallback(() => {
+    onOpenChangeRef.current?.(false)
+    overlayCtxRef.current?.close()
+  }, [])
+
+  const openOrigin = overlayCtx?.openOrigin ?? 'pointer'
+  const childOverlayContext = useMemo(
+    () => ({
+      open: isOpen,
+      setOpen,
+      close,
+      triggerEl: anchorEl,
+      modal: false,
+      openOrigin
+    }),
+    [isOpen, setOpen, close, anchorEl, openOrigin]
+  )
 
   useLayoutEffect(() => {
     if (!isOpen || !anchorEl || !floatingRef.current) {
@@ -112,8 +137,8 @@ export function PopoverContent({
       },
       onDismiss: (reason) => {
         dismissedByOutsidePointer = reason === 'pointer-outside'
-        onOpenChange?.(false)
-        overlayCtx?.close()
+        onOpenChangeRef.current?.(false)
+        overlayCtxRef.current?.close()
       }
     })
 
@@ -126,7 +151,7 @@ export function PopoverContent({
         restoreFocus(previouslyFocused)
       }
     }
-  }, [isOpen, layerId, anchorEl, onOpenChange, overlayCtx])
+  }, [isOpen, layerId, anchorEl])
 
   if (!isOpen || typeof document === 'undefined') {
     return null
@@ -140,18 +165,7 @@ export function PopoverContent({
   })
 
   return createPortal(
-    <OverlayTriggerContext.Provider
-      value={{
-        open: isOpen,
-        setOpen: (next) => {
-          onOpenChange?.(next)
-          overlayCtx?.setOpen(next)
-        },
-        close,
-        triggerEl: anchorEl,
-        modal: false
-      }}
-    >
+    <OverlayTriggerContext.Provider value={childOverlayContext}>
       <div
         ref={floatingRef}
         {...contentProps}

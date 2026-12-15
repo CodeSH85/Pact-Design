@@ -212,7 +212,9 @@ export function ListBox<T extends object = object>({
 
     const currentIndex = focusedKey !== null
       ? extractedItems.findIndex((item) => item.id === focusedKey)
-      : -1
+      : selectedKeys.length > 0
+        ? extractedItems.findIndex((item) => item.id === selectedKeys[0])
+        : -1
 
     if (event.key === 'ArrowDown') {
       event.preventDefault()

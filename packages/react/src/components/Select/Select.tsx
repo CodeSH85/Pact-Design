@@ -211,6 +211,7 @@ export function Select<
   const ids = useMemo(() => createSelectIds(baseId), [baseId])
   const triggerRef = useRef<HTMLButtonElement>(null)
   const popoverBodyRef = useRef<HTMLDivElement>(null)
+  const openOriginRef = useRef<'pointer' | 'keyboard'>('pointer')
 
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const isOpenControlled = open !== undefined
@@ -241,18 +242,37 @@ export function Select<
     onValueChange?.(payload)
   }
 
+  const extractedItemsRef = useRef(extractedItems)
+  extractedItemsRef.current = extractedItems
+  const selectedKeysRef = useRef(selectedKeys)
+  selectedKeysRef.current = selectedKeys
+
   useEffect(() => {
-    if (!isOpen) return
-    const initialKey = selectedKeys[0] ?? extractedItems[findFirstEnabledIndex(extractedItems)]?.id ?? null
+    if (!isOpen) {
+      setFocusedKey(null)
+      return
+    }
+    const itemsList = extractedItemsRef.current
+    const selected = selectedKeysRef.current
+    const openedByKeyboard = openOriginRef.current === 'keyboard'
+    const initialKey = openedByKeyboard
+      ? (selected[0] ?? itemsList[findFirstEnabledIndex(itemsList)]?.id ?? null)
+      : null
+
     setFocusedKey(initialKey)
-    if (!initialKey) return
-    requestAnimationFrame(() => {
-      const el = popoverBodyRef.current?.querySelector<HTMLElement>(
-        `#${CSS.escape(buildListBoxOptionId(ids.listboxId, initialKey))}`
-      )
-      el?.focus()
+    const frameId = requestAnimationFrame(() => {
+      if (initialKey) {
+        const el = popoverBodyRef.current?.querySelector<HTMLElement>(
+          `#${CSS.escape(buildListBoxOptionId(ids.listboxId, initialKey))}`
+        )
+        el?.focus({ preventScroll: true })
+      } else {
+        const listEl = popoverBodyRef.current?.querySelector<HTMLElement>('[role="listbox"]')
+        listEl?.focus({ preventScroll: true })
+      }
     })
-  }, [isOpen, ids.listboxId, extractedItems, selectedKeys])
+    return () => cancelAnimationFrame(frameId)
+  }, [isOpen, ids.listboxId])
 
   const handleSelectOption = (nextKeys: string[]) => {
     commitKeys(nextKeys)
@@ -267,6 +287,7 @@ export function Select<
     if (event.defaultPrevented || disabled) return
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
+      openOriginRef.current = 'keyboard'
       setOpenState(true)
     }
   }
@@ -332,7 +353,12 @@ export function Select<
             'pd-select-trigger',
             triggerProps?.className
           )}
-          onClick={() => setOpenState(!isOpen)}
+          onClick={(event) => {
+            if (!isOpen) {
+              openOriginRef.current = event.detail === 0 ? 'keyboard' : 'pointer'
+            }
+            setOpenState(!isOpen)
+          }}
           onKeyDown={handleTriggerKeyDown}
         >
           <SelectValue id={ids.valueId} isPlaceholder={selectedItems.length === 0}>
@@ -392,6 +418,18 @@ export function Select<
             aria-label={ariaLabel}
             aria-labelledby={!ariaLabel && label ? ids.labelId : undefined}
             {...listBoxProps}
+            onMouseLeave={(event) => {
+              listBoxProps?.onMouseLeave?.(event)
+              const listEl = popoverBodyRef.current?.querySelector<HTMLElement>('[role="listbox"]')
+              setFocusedKey(null)
+              if (
+                listEl &&
+                document.activeElement !== listEl &&
+                listEl.contains(document.activeElement)
+              ) {
+                listEl.focus({ preventScroll: true })
+              }
+            }}
           >
             {renderedChildren}
           </ListBox>
