@@ -4,6 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bundleAsync, Features } from 'lightningcss'
 import { formatUnoPreset, formatUnoTypes } from '../src/uno/preset.ts'
+import { expandColorLoops } from './expand-color-loops.ts'
 import { buildTokens } from './tokens.ts'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -28,20 +29,20 @@ async function compileEntry(entryPath: string, customMediaCss?: string): Promise
     targets: CSS_TARGETS,
     exclude: Features.LightDark,
     drafts: { customMedia: true },
-    resolver: customMediaCss
-      ? {
-        resolve(specifier, from) {
-          return specifier === VIRTUAL_CUSTOM_MEDIA
-            ? VIRTUAL_CUSTOM_MEDIA
-            : path.resolve(path.dirname(from), specifier)
-        },
-        read(filePath) {
-          if (filePath === VIRTUAL_CUSTOM_MEDIA) return customMediaCss
-          const content = fs.readFileSync(filePath, 'utf-8')
-          return filePath === entryPath ? `@import "${VIRTUAL_CUSTOM_MEDIA}";\n${content}` : content
-        }
+    resolver: {
+      resolve(specifier, from) {
+        return customMediaCss && specifier === VIRTUAL_CUSTOM_MEDIA
+          ? VIRTUAL_CUSTOM_MEDIA
+          : path.resolve(path.dirname(from), specifier)
+      },
+      read(filePath) {
+        if (customMediaCss && filePath === VIRTUAL_CUSTOM_MEDIA) return customMediaCss
+        const content = expandColorLoops(fs.readFileSync(filePath, 'utf-8'), filePath)
+        return customMediaCss && filePath === entryPath
+          ? `@import "${VIRTUAL_CUSTOM_MEDIA}";\n${content}`
+          : content
       }
-      : undefined
+    }
   })
   return Buffer.from(code).toString('utf-8').trimEnd()
 }

@@ -290,6 +290,34 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.doesNotMatch(componentsCss, /&/, 'Expected Lightning CSS to flatten nested selectors in components.css')
   })
 
+  it('expands @pd-each-color so every colored component covers its full role list', () => {
+    const componentsCss = fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
+    assert.doesNotMatch(componentsCss, /@pd-each-color|__color__/, 'Expected @pd-each-color to be fully expanded')
+
+    const systemColor = JSON.parse(fs.readFileSync(path.join(TOKENS_BUILD_DIR, 'system/color.light.json'), 'utf-8'))
+    const allRoles = Object.keys(systemColor.pd.system.color.bg).filter(
+      (role) => systemColor.pd.system.color.bg[role]?.solid
+    )
+    const statusRoles = allRoles.filter((role) => !['neutral', 'primary', 'secondary'].includes(role))
+    assert.deepEqual(statusRoles, ['info', 'success', 'warning', 'danger'])
+
+    const expected = {
+      'pd-button': allRoles,
+      'pd-toggle-button': allRoles,
+      'pd-badge': allRoles,
+      'pd-chip': allRoles,
+      'pd-alert': statusRoles,
+      'pd-toast': ['neutral', ...statusRoles]
+    }
+    for (const [block, roles] of Object.entries(expected)) {
+      const covered = new Set(
+        [...componentsCss.matchAll(new RegExp(`\\.${block}(?::where\\([^)]*\\))*:where\\(\\[data-color="([a-z]+)"\\]`, 'g'))].map((m) => m[1])
+      )
+      const missing = roles.filter((role) => !covered.has(role))
+      assert.deepEqual(missing, [], `Expected .${block} to style data-color ${missing.join(', ')}`)
+    }
+  })
+
   it('emits self-contained index.css (unlayered components) and opt-in layered.css', () => {
     const indexCss = fs.readFileSync(INDEX_CSS_PATH, 'utf-8')
     const tokensIdx = indexCss.indexOf('@layer pact.tokens {')
