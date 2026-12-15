@@ -52,7 +52,8 @@ const COMPONENTS = [
   'Tree',
   'Virtualizer',
   'Table',
-  'Pagination'
+  'Pagination',
+  'Panel'
 ]
 
 const PURE_DISPLAY_COMPONENTS = new Set(['Badge'])
@@ -90,7 +91,8 @@ const CORE_POWERED_COMPONENTS = new Set([
   'DatePicker',
   'Tree',
   'Virtualizer',
-  'Table'
+  'Table',
+  'Panel'
 ])
 
 const DISABLEABLE_COMPONENTS = [

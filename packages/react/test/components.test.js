@@ -34,6 +34,12 @@ import {
   ListBoxItem,
   ModalCloseButton,
   Pagination,
+  Panel,
+  PanelBody,
+  PanelFooter,
+  PanelGroup,
+  PanelHeader,
+  PanelResizeHandle,
   ResizableTableContainer,
   resolveBadgePlacement,
   resolveVirtualLayout,
@@ -841,5 +847,59 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.match(disabledHtml, /aria-disabled="true"/)
     assert.doesNotMatch(disabledHtml, /<span[^>]*\sdisabled(?:=|\s|>)/)
     assert.match(disabledHtml, /<button[^>]*disabled=""/)
+  })
+
+  it('renders Panel auto-layering, header/body/footer slots, and nested PanelGroup with SSR flex layout and separator ARIA', () => {
+    const nestedHtml = renderToStaticMarkup(
+      h(
+        Panel,
+        { 'aria-label': 'Outer Panel', header: 'Root Header', padding: 'sm' },
+        h(
+          Panel,
+          null,
+          h(
+            Panel,
+            null,
+            h(Panel, { radius: 'lg', borderWidth: 'md' }, 'Depth 3')
+          )
+        )
+      )
+    )
+    assert.match(nestedHtml, /role="region"/)
+    assert.match(nestedHtml, /data-layer="base"/)
+    assert.match(nestedHtml, /data-layer="layer-1"/)
+    assert.match(nestedHtml, /data-layer="layer-2"/)
+    assert.match(nestedHtml, /data-radius="lg"/)
+    assert.match(nestedHtml, /data-border-width="md"/)
+    assert.match(nestedHtml, /data-divided=""[^>]*class="pd-panel-header"[^>]*>Root Header<\/div>/)
+    assert.match(nestedHtml, /data-padding="sm"[^>]*class="pd-panel-body"/)
+
+    const groupHtml = renderToStaticMarkup(
+      h(
+        PanelGroup,
+        { orientation: 'horizontal', gap: 'xs' },
+        h(
+          Panel,
+          { id: 'outliner', defaultSize: 25, minSize: 15, collapsible: true },
+          h(PanelHeader, null, 'Outliner'),
+          h(PanelBody, { padding: 'sm' }, 'Tree'),
+          h(PanelFooter, null, 'Ready')
+        ),
+        h(PanelResizeHandle, { 'aria-label': 'Resize outliner' }),
+        h(
+          PanelGroup,
+          { id: 'center', orientation: 'vertical', defaultSize: 75, minSize: 30 },
+          h(Panel, { id: 'viewport', defaultSize: 70 }, 'Canvas'),
+          h(PanelResizeHandle, { 'aria-label': 'Resize viewport' }),
+          h(Panel, { id: 'inspector', defaultSize: 30 }, 'Details')
+        )
+      )
+    )
+    assert.match(groupHtml, /data-orientation="horizontal"[^>]*data-gap="xs"[^>]*class="pd-reset pd-panel-group"/)
+    assert.match(groupHtml, /id="outliner"[^>]*style="flex:25 1 0px"/)
+    assert.match(groupHtml, /id="center"[^>]*data-orientation="vertical"[^>]*style="flex:75 1 0px"/)
+    assert.match(groupHtml, /id="viewport"[^>]*style="flex:70 1 0px"/)
+    assert.match(groupHtml, /role="separator"[^>]*aria-orientation="vertical"[^>]*aria-valuenow="25"[^>]*aria-controls="outliner"/)
+    assert.match(groupHtml, /role="separator"[^>]*aria-orientation="horizontal"[^>]*aria-valuenow="70"[^>]*aria-controls="viewport"/)
   })
 })
