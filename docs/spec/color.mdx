@@ -72,6 +72,18 @@ Pact Design 定義了七組語意角色，包含主要、次要、成功、危�
 
 <ColorSemanticDemo />
 
+### 品牌色與調色盤插槽
+
+`primary` 與 `secondary` 是品牌色，`info` 是功能狀態色，三者各自透過 `palette.primary`、`palette.secondary` 與 `palette.info` 取色。覆寫對應的調色盤變數，就能在執行階段替換色系，不必修改任何語意 Token。
+
+| 調色盤插槽 | 預設色系 | 定位 |
+|---|---|---|
+| `palette.primary` | 靛藍（indigo） | 主要品牌色，用於最關鍵的行動與焦點指示 |
+| `palette.secondary` | 青（cyan） | 第二品牌色，需與主要色和所有狀態色明顯區隔 |
+| `palette.info` | 藍（blue） | 資訊提示，品牌主色改為藍色時可一併調整 |
+
+`secondary` 指的是「第二品牌色」，不是「次要強調層級」。需要降低強調程度的按鈕，請使用 `neutral` 搭配 `outline` 或 `subtle` 變體。自訂 `palette.secondary` 時，色相（OKLCH H）應與其他語意角色至少相差 30°；預設值已由 Token 測試把關。
+
 ---
 
 ## 透明度

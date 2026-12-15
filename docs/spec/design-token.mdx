@@ -82,7 +82,7 @@ Pact Design 將所有 Design Token 統一宣告於 `pd.<tier>.<domain>.*` 命名
 
 ### 屬性優先語意色彩、透明度與混合式焦點狀態
 
-- **屬性優先與 7 角色一致結構**：參考 GitHub Primer 的設計模式，所有功能色皆採不透明色階以確保編譯期靜態 APCA/WCAG 對比度稽核，並依 CSS 屬性劃分為 `bg`、`fg`、`border` 三大命名空間。7 組語意角色（`neutral`、`primary`、`secondary`、`info`、`success`、`warning`、`danger`）具備完全一致的結構：`bg.<role>.{subtle, solid}.{ $root, hover, active }`、`fg.<role>.{ $root, strong, stronger, on-solid }` 以及 `border.<role>.{ subtle, strong }`。其中 `primary`、`secondary` 與 `neutral` 的 `fg.<role>.on-solid` 連動至 `palette.<role>.contrast`，搭配高明度品牌色時只需覆寫對比前景色即可維持實心按鈕與標籤的可讀性。
+- **屬性優先與 7 角色一致結構**：參考 GitHub Primer 的設計模式，所有功能色皆採不透明色階以確保編譯期靜態 APCA/WCAG 對比度稽核，並依 CSS 屬性劃分為 `bg`、`fg`、`border` 三大命名空間。7 組語意角色（`neutral`、`primary`、`secondary`、`info`、`success`、`warning`、`danger`）具備完全一致的結構：`bg.<role>.{subtle, solid}.{ $root, hover, active }`、`fg.<role>.{ $root, strong, stronger, on-solid }` 以及 `border.<role>.{ subtle, strong }`。其中 `primary`、`secondary`、`info` 與 `neutral` 的 `fg.<role>.on-solid` 連動至 `palette.<role>.contrast`，搭配高明度品牌色時只需覆寫對比前景色即可維持實心按鈕與標籤的可讀性。
 - **透明度領域與動態 `color-mix()` 焦點光暈**：透過 `pd.global.opacity.*` 與 `pd.system.opacity.{disabled, muted, subtle, halo}` 提供標準化透明度；焦點光暈於 `system/color.json` 標註 `org.pact.alpha` 擴充，由 `@pact-design/styles` 編譯為執行期動態 `color-mix(in oklch, var(--pd-system-color-border-focus[-danger]) calc(var(--pd-system-opacity-halo) * 100%), transparent)`，覆寫品牌色盤（`--pd-system-color-palette-primary-*`）或光暈透明度時會自動連動更新。
 - **混合式焦點規範**：鍵盤 `:focus-visible` 在按鈕、分頁、清單與核取元件上維持高對比 `outline`（並提供 `border.focus.danger` 危險焦點色）；表單輸入框與 `SelectTrigger` 則採用 `--pd-system-elevation-focus` / `focus-danger` 柔和焦點光暈，並搭配 `@media (forced-colors: active)` 高對比模式備援外框。
 
