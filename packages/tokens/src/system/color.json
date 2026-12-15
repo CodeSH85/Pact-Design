@@ -51,6 +51,52 @@
           },
           "secondary": {
             "100": {
+              "$value": "{pd.global.color.cyan.100}",
+              "$type": "color"
+            },
+            "200": {
+              "$value": "{pd.global.color.cyan.200}",
+              "$type": "color"
+            },
+            "300": {
+              "$value": "{pd.global.color.cyan.300}",
+              "$type": "color"
+            },
+            "400": {
+              "$value": "{pd.global.color.cyan.400}",
+              "$type": "color"
+            },
+            "500": {
+              "$value": "{pd.global.color.cyan.500}",
+              "$type": "color"
+            },
+            "600": {
+              "$value": "{pd.global.color.cyan.600}",
+              "$type": "color"
+            },
+            "700": {
+              "$value": "{pd.global.color.cyan.700}",
+              "$type": "color"
+            },
+            "800": {
+              "$value": "{pd.global.color.cyan.800}",
+              "$type": "color"
+            },
+            "900": {
+              "$value": "{pd.global.color.cyan.900}",
+              "$type": "color"
+            },
+            "1000": {
+              "$value": "{pd.global.color.cyan.1000}",
+              "$type": "color"
+            },
+            "contrast": {
+              "$value": "{pd.global.color.white}",
+              "$type": "color"
+            }
+          },
+          "info": {
+            "100": {
               "$value": "{pd.global.color.blue.100}",
               "$type": "color"
             },
@@ -190,7 +236,7 @@
           "info": {
             "solid": {
               "active": {
-                "$value": "{pd.global.color.blue.800}",
+                "$value": "{pd.system.color.palette.info.800}",
                 "$type": "color"
               }
             }
@@ -245,7 +291,7 @@
           },
           "info": {
             "on-solid": {
-              "$value": "{pd.system.color.fg.on-solid}",
+              "$value": "{pd.system.color.palette.info.contrast}",
               "$type": "color"
             }
           },

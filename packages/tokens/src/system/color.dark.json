@@ -202,25 +202,25 @@
           "info": {
             "subtle": {
               "$root": {
-                "$value": "{pd.global.color.blue.900}",
+                "$value": "{pd.system.color.palette.info.900}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.global.color.blue.800}",
+                "$value": "{pd.system.color.palette.info.800}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.global.color.blue.700}",
+                "$value": "{pd.system.color.palette.info.700}",
                 "$type": "color"
               }
             },
             "solid": {
               "$root": {
-                "$value": "{pd.global.color.blue.700}",
+                "$value": "{pd.system.color.palette.info.700}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.global.color.blue.600}",
+                "$value": "{pd.system.color.palette.info.600}",
                 "$type": "color"
               }
             }
@@ -365,15 +365,15 @@
           },
           "info": {
             "$root": {
-              "$value": "{pd.global.color.blue.400}",
+              "$value": "{pd.system.color.palette.info.400}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.global.color.blue.300}",
+              "$value": "{pd.system.color.palette.info.300}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.global.color.blue.200}",
+              "$value": "{pd.system.color.palette.info.200}",
               "$type": "color"
             }
           },
@@ -479,11 +479,11 @@
           },
           "info": {
             "subtle": {
-              "$value": "{pd.global.color.blue.800}",
+              "$value": "{pd.system.color.palette.info.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.global.color.blue.400}",
+              "$value": "{pd.system.color.palette.info.400}",
               "$type": "color"
             }
           },

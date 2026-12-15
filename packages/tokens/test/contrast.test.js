@@ -295,3 +295,33 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
     })
   }
 })
+
+describe('Semantic Role Hue Separation (Light & Dark DTCG JSON)', () => {
+  // `secondary` exists to be a second, distinguishable brand color. If its default hue sits next to
+  // another role, `color="secondary"` reads as that role (it once shared `blue` with `info`).
+  const MIN_HUE_DISTANCE = 30
+  const OTHER_ROLES = SEMANTIC_ROLES.filter((role) => role !== 'secondary' && role !== 'neutral')
+
+  function resolveHue(role, flatTokens) {
+    const tokenId = `pd.system.color.bg.${role}.solid.$root`
+    const token = flatTokens.get(tokenId)
+    assert.ok(token, `Missing token "${tokenId}"`)
+    const value = resolveTokenValue(token.node.$value, flatTokens, [tokenId])
+    assert.equal(value.colorSpace, 'oklch', `${tokenId} must resolve to an OKLCH color`)
+    return value.components[2]
+  }
+
+  for (const [themeName, flatTokens] of [['light', lightTokens], ['dark', darkTokens]]) {
+    it(`keeps the default secondary hue at least ${MIN_HUE_DISTANCE}° from every other role in ${themeName}`, () => {
+      const secondaryHue = resolveHue('secondary', flatTokens)
+      for (const role of OTHER_ROLES) {
+        const diff = Math.abs(secondaryHue - resolveHue(role, flatTokens)) % 360
+        const distance = Math.min(diff, 360 - diff)
+        assert.ok(
+          distance >= MIN_HUE_DISTANCE,
+          `${themeName}: secondary is ${distance.toFixed(1)}° from ${role} (needs ≥ ${MIN_HUE_DISTANCE}°)`
+        )
+      }
+    })
+  }
+})

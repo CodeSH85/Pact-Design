@@ -30,7 +30,7 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 ### Phase 2 — Semantic Scales, Compact Density, Elevation, Motion & Layout ✅ Completed
 
 - [x] **Typography & Numeric Precision**: Established semantic font families (`sans`, `mono`), orthogonal weights, composite typography scales (`display`, `heading`, `body`, `label`, `caption`, `mono`), and `.tabular-nums` alignment.
-- [x] **7 Semantic Role Tonal Scales & Runtime Palette Indirection**: Implemented `primary`, `secondary`, `success`, `danger`, `warning`, `info`, and `neutral` solid, vivid, subtle/muted/soft container, foreground text, and border stops backed by `pd.system.color.palette.{primary, secondary, surface}.*`.
+- [x] **7 Semantic Role Tonal Scales & Runtime Palette Indirection**: Implemented `primary`, `secondary`, `success`, `danger`, `warning`, `info`, and `neutral` solid, vivid, subtle/muted/soft container, foreground text, and border stops backed by `pd.system.color.palette.{primary, secondary, info, neutral}.*` (`secondary` defaults to `cyan` so it stays distinct from `primary` and `info`).
 - [x] **Surface Hierarchy, Focus Rings & Dynamic Focus Halos**: Refined `surface.{base, layer-1, layer-2, elevated, control, disabled, backdrop}`, unified border/focus geometry (`default`, `flush`, `inset`), and derived translucent focus halos via `org.pact.alpha` → `color-mix(in oklch, …)`.
 - [x] **Dark-Mode Elevation, Z-Index, Functional Motion & Layout**: Added themed shadow alphas (`xs`–`xl`), focus halo shadows, z-index scale (`base`–`toast`), functional durations (`0ms`–`200ms`) and easing curves, plus viewport breakpoints (`sm`–`2xl`) and container widths (`xs`–`3xl`).
 

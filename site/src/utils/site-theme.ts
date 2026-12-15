@@ -32,7 +32,7 @@ export interface SiteThemeSelection {
 
 export const DEFAULT_SITE_THEME: SiteThemeSelection = {
   primary: 'indigo',
-  secondary: 'blue',
+  secondary: 'cyan',
   surface: 'gray'
 }
 
