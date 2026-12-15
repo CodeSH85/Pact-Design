@@ -150,6 +150,46 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.doesNotMatch(tokensIndexCss, /\[object Object\]|undefined|NaN|@custom-media/)
   })
 
+  it('re-resolves theme-dependent aliases on every [data-theme] element so nested theme subtrees stay correct', () => {
+    // var() resolves where a custom property is declared; descendants inherit the computed value.
+    // A :root-only alias that (transitively) references a themed variable would freeze the root
+    // theme's value inside a nested [data-theme] subtree.
+    const themedVars = new Set(extractDeclaredVars(tokensLightCss).keys())
+    const allVars = new Map([...declaredVars, ...extractDeclaredVars(tokensDarkCss)])
+    const memo = new Map()
+    const reachesTheme = (name, stack = new Set()) => {
+      if (themedVars.has(name)) return true
+      if (memo.has(name)) return memo.get(name)
+      if (stack.has(name)) return false
+      stack.add(name)
+      const result = extractCssVarRefs(allVars.get(name) ?? '').some((ref) => reachesTheme(ref, stack))
+      stack.delete(name)
+      memo.set(name, result)
+      return result
+    }
+
+    const splitScopes = (css) => {
+      const rootOnly = css.match(/(?:^|\n):root\s*\{([^}]*)\}/)?.[1] ?? ''
+      const themeScoped = css.match(/:root,\s*\[data-theme\]\s*\{([^}]*)\}/)?.[1] ?? ''
+      return { rootOnly: extractDeclaredVars(rootOnly), themeScoped: extractDeclaredVars(themeScoped) }
+    }
+
+    for (const [file, css] of [['system.css', tokensSystemCss], ['component.css', tokensComponentCss]]) {
+      const { rootOnly, themeScoped } = splitScopes(css)
+      assert.ok(rootOnly.size > 0, `Expected theme-independent :root block in ${file}`)
+      assert.ok(themeScoped.size > 0, `Expected ":root, [data-theme]" block in ${file}`)
+      for (const name of rootOnly.keys()) {
+        assert.ok(!reachesTheme(name), `${file}: ${name} references a themed variable but is declared on :root only`)
+      }
+      for (const name of themeScoped.keys()) {
+        assert.ok(reachesTheme(name), `${file}: ${name} is theme-scoped but never references a themed variable`)
+      }
+    }
+
+    // Light values are the baseline for nested system subtrees; the dark media block overrides them.
+    assert.match(tokensLightCss, /^:root,\s*\[data-theme="light"\],\s*\[data-theme="system"\]\s*\{/)
+  })
+
   it('emits compiled theme.css, reset.css, and single components.css without legacy components/ folder', () => {
     const themeCss = fs.readFileSync(THEME_CSS_PATH, 'utf-8')
     assert.match(themeCss, /:where\(:root,\s*\[dir=["']?ltr["']?\]\)\s*\{\s*--pd-dir:\s*1;?\s*\}/)

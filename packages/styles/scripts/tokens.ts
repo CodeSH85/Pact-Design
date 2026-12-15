@@ -103,6 +103,45 @@ function sortNumericScales(a: TransformedToken, b: TransformedToken): number {
 const isThemed = (token: TransformedToken): boolean =>
   Boolean(token.filePath?.endsWith('.light.json') || token.filePath?.endsWith('.dark.json'))
 
+// CSS custom properties resolve var() where they are declared, and descendants inherit the
+// computed result. A non-themed token declared on :root whose reference chain reaches a themed
+// token would therefore freeze the root theme's value, breaking nested [data-theme] subtrees.
+// Such tokens are re-declared on every [data-theme] element so they re-resolve locally.
+const THEME_SCOPE_SELECTOR = ':root, [data-theme]'
+const LIGHT_THEME_SELECTOR = ':root, [data-theme="light"], [data-theme="system"]'
+const REF_PATTERN = /\{([^{}]+)\}/g
+
+function collectThemeDependentNames(tokens: TransformedToken[]): Set<string> {
+  const byPath = new Map(tokens.map((token) => [token.path.join('.'), token]))
+  const memo = new Map<string, boolean>()
+
+  const visit = (token: TransformedToken, stack: Set<string>): boolean => {
+    const key = token.path.join('.')
+    const cached = memo.get(key)
+    if (cached !== undefined) return cached
+    if (stack.has(key)) return false
+    stack.add(key)
+
+    let dependent = isThemed(token)
+    if (!dependent) {
+      const raw = JSON.stringify(token.original?.$value ?? token.$value ?? '')
+      for (const [, ref] of raw.matchAll(REF_PATTERN)) {
+        const target = byPath.get(ref)
+        if (target && visit(target, stack)) {
+          dependent = true
+          break
+        }
+      }
+    }
+
+    stack.delete(key)
+    memo.set(key, dependent)
+    return dependent
+  }
+
+  return new Set(tokens.filter((token) => visit(token, new Set())).map((token) => token.name))
+}
+
 const isBreakpoint = (token: TransformedToken): boolean => {
   const path = token.path.filter((seg) => seg !== ROOT_SEG)
   return path[0] === 'pd' && path[1] === 'system' && path[2] === 'layout' && path[3] === 'breakpoint'
@@ -145,6 +184,25 @@ const SHARED_HOOKS: Config['hooks'] = {
     }
   },
   formats: {
+    'css/theme-scoped-variables': ({ dictionary }) => {
+      const themeDependent = collectThemeDependentNames(dictionary.unfilteredAllTokens ?? dictionary.allTokens)
+      const block = (selector: string, allTokens: TransformedToken[]): string => {
+        if (allTokens.length === 0) return ''
+        const vars = formattedVariables({
+          format: 'css',
+          dictionary: { ...dictionary, allTokens },
+          usesDtcg: true,
+          outputReferences: true,
+          sort: sortNumericScales
+        })
+        return `${selector} {\n${vars}\n}`
+      }
+
+      return [
+        block(':root', dictionary.allTokens.filter((token) => !themeDependent.has(token.name))),
+        block(THEME_SCOPE_SELECTOR, dictionary.allTokens.filter((token) => themeDependent.has(token.name)))
+      ].filter(Boolean).join('\n\n') + '\n'
+    },
     'css/dark-theme': ({ dictionary, options }) => {
       const lightLineSet = (options.lightLineSet as Set<string> | undefined) ?? new Set<string>()
       const vars = formattedVariables({
@@ -241,21 +299,19 @@ export async function buildTokens(tokensDir: string): Promise<TokenBuildResult> 
           },
           {
             destination: 'system.css',
-            format: 'css/variables',
-            filter: (t) => t.path[1] === 'system' && !isThemed(t) && !isBreakpoint(t),
-            options: { ...CSS_VAR_OPTIONS, selector: ':root' }
+            format: 'css/theme-scoped-variables',
+            filter: (t) => t.path[1] === 'system' && !isThemed(t) && !isBreakpoint(t)
           },
           {
             destination: 'light.css',
             format: 'css/variables',
             filter: (t) => (t.path[1] === 'system' || t.path[1] === 'component') && isThemed(t),
-            options: { ...CSS_VAR_OPTIONS, selector: ':root, [data-theme="light"]' }
+            options: { ...CSS_VAR_OPTIONS, selector: LIGHT_THEME_SELECTOR }
           },
           {
             destination: 'component.css',
-            format: 'css/variables',
-            filter: (t) => t.path[1] === 'component' && !isThemed(t),
-            options: { ...CSS_VAR_OPTIONS, selector: ':root' }
+            format: 'css/theme-scoped-variables',
+            filter: (t) => t.path[1] === 'component' && !isThemed(t)
           },
           {
             destination: 'custom-media.css',
