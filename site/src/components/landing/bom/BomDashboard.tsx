@@ -108,7 +108,8 @@ export function BomDashboard() {
   })
   const [selectedPartId, setSelectedPartId] = useState<string>('p-05')
   const [bottomTab, setBottomTab] = useState<'analytics' | 'alternates' | 'compliance'>('analytics')
-  const [showTree, setShowTree] = useState(true)
+  const [workbenchLayout, setWorkbenchLayout] = useState<number[]>(() => (isWideInspector ? [20, 56, 24] : [20, 80]))
+  const [lastTreeSize, setLastTreeSize] = useState(20)
   const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false)
   const [addModalOpen, setAddModalOpen] = useState(false)
   const [lastSyncedAt, setLastSyncedAt] = useState('14:28:12')
@@ -634,6 +635,28 @@ export function BomDashboard() {
   const batchTierKey = batchQty >= 5000 ? '5000' : batchQty >= 1000 ? '1000' : batchQty >= 500 ? '500' : '100'
   const failedComplianceCount = complianceRules.filter((r) => r.status === 'fail').length
 
+  const expectedPaneCount = isWideInspector ? 3 : 2
+  const activeWorkbenchLayout = workbenchLayout.length === expectedPaneCount
+    ? workbenchLayout
+    : isWideInspector
+      ? [20, 56, 24]
+      : [20, 80]
+  const showTree = activeWorkbenchLayout[0] > 0.01
+
+  const handleToggleTree = () => {
+    const next = [...activeWorkbenchLayout]
+    if (next[0] > 0.01) {
+      setLastTreeSize(next[0])
+      next[1] = next[1] + next[0]
+      next[0] = 0
+    } else {
+      const restore = Math.min(Math.max(lastTreeSize, 15), 32, Math.max(15, next[1] - 38))
+      next[0] = restore
+      next[1] = next[1] - restore
+    }
+    setWorkbenchLayout(next)
+  }
+
   const treePanelNode = (
     <Panel
       id="bom-tree-panel"
@@ -642,9 +665,6 @@ export function BomDashboard() {
       minSize={15}
       maxSize={32}
       collapsible
-      onCollapseChange={(isCollapsed) => {
-        if (isCollapsed) setShowTree(false)
-      }}
       aria-label="BOM 結構樹"
     >
       <PanelHeader>
@@ -1160,8 +1180,6 @@ export function BomDashboard() {
     </Panel>
   )
 
-  const centerDefaultSize = (showTree ? 0 : 20) + (isWideInspector ? 56 : 80)
-
   return (
     <section
       id="bom-dashboard-demo"
@@ -1181,7 +1199,7 @@ export function BomDashboard() {
                   size="xs"
                   icon
                   aria-label={showTree ? '收合 BOM 結構樹面板' : '展開 BOM 結構樹面板'}
-                  onClick={() => setShowTree((prev) => !prev)}
+                  onClick={handleToggleTree}
                   className="hidden lg:inline-flex"
                 >
                   <RiLayoutLeftLine />
@@ -1335,15 +1353,25 @@ export function BomDashboard() {
         {/* 3. Main Split Workbench Body */}
         {isDesktopWorkbench ? (
           <div className="h-[54rem] min-h-0">
-            <PanelGroup orientation="horizontal" gap="xs">
-              {showTree && treePanelNode}
-              {showTree && <PanelResizeHandle aria-label="調整 BOM 結構樹寬度" />}
+            <PanelGroup
+              orientation="horizontal"
+              gap="xs"
+              layout={activeWorkbenchLayout}
+              onLayoutChange={(next) => {
+                setWorkbenchLayout(next)
+                if (next[0] >= 15) {
+                  setLastTreeSize(next[0])
+                }
+              }}
+            >
+              {treePanelNode}
+              <PanelResizeHandle aria-label="調整 BOM 結構樹寬度" />
 
               <PanelGroup
                 id="bom-center-group"
                 orientation="vertical"
                 gap="xs"
-                defaultSize={centerDefaultSize}
+                defaultSize={isWideInspector ? 56 : 80}
                 minSize={38}
               >
                 {bomTablePanelNode}
