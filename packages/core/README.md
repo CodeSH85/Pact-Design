@@ -58,7 +58,7 @@ packages/core/
 ├── src/
 │   ├── kernel/              # store, dom, focus, roving, layer, overlay, popper, collection
 │   ├── utils/               # breakpoints (inlined from tokens), badge, pagination, clearable
-│   ├── components/          # 32 framework-agnostic component cores (button .. table)
+│   ├── components/          # 33 framework-agnostic component cores (button .. table)
 │   └── index.ts             # Package root entrypoint
 ├── scripts/
 │   └── build.ts             # TypeScript compiler + Rolldown breakpoints inliner

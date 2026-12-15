@@ -25,8 +25,7 @@ Pact-Design/
 ├── eslint.config.js             # Unified flat ESLint configuration
 ├── docs/                        # Shared design system specifications & MDX documentation
 │   ├── spec/                    # 10 foundation specification MDX pages
-│   ├── components/              # 36 component reference MDX pages
-│   ├── token.md                 # Token specification & architecture reference
+│   ├── components/              # 37 component reference MDX pages
 │   ├── roadmap.md               # Completed phases & future roadmap
 │   └── repo-structure.md        # Monorepo architecture decision record (this file)
 ├── site/                        # pact-site — Docs, Landing Page & Playgrounds ("private": true)
@@ -45,7 +44,7 @@ Pact-Design/
     │   └── test/                # DTCG schema/contract & APCA/WCAG contrast tests
     ├── styles/                  # @pact-design/styles (v0.1.0) — Web styling layer
     │   ├── package.json         # exports: "./css", "./css/layered", "./css/tokens*", "./css/{theme,reset,components}", "./uno"
-    │   ├── src/                 # Theme/reset CSS, 28 component stylesheets & UnoCSS rules (`uno/`)
+    │   ├── src/                 # Theme/reset CSS, 30 component stylesheets & UnoCSS rules (`uno/`)
     │   ├── scripts/             # Style Dictionary v5 + Lightning CSS build pipeline
     │   ├── test/                # CSS token/theme/component & UnoCSS contract tests
     │   └── build/               # Compiled CSS (`css/tokens/*`, `css/{theme,reset,components,index,layered}.css`) & UnoCSS (`uno/`)
@@ -57,7 +56,7 @@ Pact-Design/
     │   └── dist/                # Compiled ESM JS & .d.ts declarations
     ├── react/                   # @pact-design/react (v0.1.0) — React component library
     │   ├── package.json         # exports: ".", "./styles.css", "./components", "./hooks", "./utils", "./*"
-    │   ├── src/                 # 36 core-powered React components, responsive hooks, icons & utils
+    │   ├── src/                 # 37 core-powered React components, responsive hooks, icons & utils
     │   ├── e2e/                 # Playwright + axe-core browser accessibility tests
     │   ├── scripts/             # TypeScript + Rolldown build (bundles default SVG icons & styles.css)
     │   ├── test/                # SSR, hook & package-integrity tests
@@ -93,7 +92,7 @@ Rather than mixing web-specific CSS compilation, theme rules, and UnoCSS presets
   - Pure DTCG JSON distribution exported via `@pact-design/tokens/{global,system,component}/*` and `@pact-design/tokens/utils/*`
 - **`@pact-design/styles` (`packages/styles`)**:
   - Style Dictionary v5 + Lightning CSS build pipeline (`scripts/build.ts`, `scripts/sd.config.ts`, `scripts/transforms/`, `scripts/formats/`) emitting readable, unminified standard CSS (`minify: false`) with internal `@custom-media` resolution
-  - Web theme/reset/component stylesheets (`src/css/theme.css`, `src/css/reset.css`, 28 `src/components/*.css`) and UnoCSS preset rules (`src/uno/rules.ts`, `src/uno/preset.ts`)
+  - Web theme/reset/component stylesheets (`src/css/theme.css`, `src/css/reset.css`, 30 `src/components/*.css`) and UnoCSS preset rules (`src/uno/rules.ts`, `src/uno/preset.ts`)
   - Compiled CSS outputs (`build/css/tokens/{global,system,component,index}.css`, `build/css/tokens/themes/{light,dark}.css`, `build/css/{theme,reset,components,index,layered}.css`) and split UnoCSS preset (`build/uno/{theme,preset}.js`, `preset.d.ts`)
 
 This ensures `@pact-design/tokens` stays 100% platform-agnostic W3C DTCG JSON while external consumers of `@pact-design/styles` and `@pact-design/react` consume pure standard CSS without needing Lightning CSS, PostCSS, or UnoCSS.
@@ -121,7 +120,7 @@ flowchart TD
     Tokens["@pact-design/tokens<br/>(Pure W3C DTCG JSON & Utils)"]
     Styles["@pact-design/styles<br/>(Style Dictionary v5 + Lightning CSS,<br/>CSS Layers & UnoCSS Preset)"]
     Core["@pact-design/core<br/>(Framework-Agnostic Kernel, Utils & Cores)"]
-    React["@pact-design/react<br/>(36 Core-Powered React Components & Hooks)"]
+    React["@pact-design/react<br/>(37 Core-Powered React Components & Hooks)"]
     Vue["@pact-design/vue<br/>(Planned Vue Components)"]
     Site["pact-site<br/>(Docs, Landing Page & Playgrounds)"]
 
@@ -219,8 +218,8 @@ We intentionally avoid heavy monorepo orchestrators like **Nx** at this stage:
 - [x] Create `packages/tokens/` (`@pact-design/tokens`) with static W3C DTCG 2025.10 JSON as SSOT (`src/`), vendored official DTCG 2025.10 schema (`schemas/`), canonical formatter (`scripts/format.js`), typed isomorphic `utils/`, and automated DTCG contract & APCA/WCAG contrast tests (`test/`).
 - [x] Convert root `package.json` to `"private": true`, keeping only root orchestration scripts and shared lint/tooling `devDependencies`.
 - [x] Update `pnpm-workspace.yaml` to include `site` and `packages/*`, and enforce strict pnpm linking in `.npmrc`.
-- [x] Create `packages/styles/` (`@pact-design/styles`) compiling `@pact-design/tokens` DTCG JSON via Style Dictionary v5 + Lightning CSS into Primer-style CSS token/theme files, 28 component stylesheets, `./css` & `./css/layered` bundles, and the `./uno` preset.
-- [x] Create `packages/core/` (`@pact-design/core`) with framework-agnostic kernel, build-time inlined breakpoint utilities, 32 component cores, and facades over `@floating-ui/dom`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
-- [x] Build `packages/react/` (`@pact-design/react`) with 36 core-powered React components, responsive breakpoint hooks, SSR/hook/package-integrity tests, and Playwright + `axe-core` E2E tests (zero `react-aria-components` dependency).
-- [x] Build `site/` (`pact-site`) with landing page, 10 foundation specs, 36 component MDX docs with live demos, and Token & Component Playgrounds.
+- [x] Create `packages/styles/` (`@pact-design/styles`) compiling `@pact-design/tokens` DTCG JSON via Style Dictionary v5 + Lightning CSS into Primer-style CSS token/theme files, 30 component stylesheets, `./css` & `./css/layered` bundles, and the `./uno` preset.
+- [x] Create `packages/core/` (`@pact-design/core`) with framework-agnostic kernel, build-time inlined breakpoint utilities, 33 component cores, and facades over `@floating-ui/dom`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
+- [x] Build `packages/react/` (`@pact-design/react`) with 37 core-powered React components, responsive breakpoint hooks, SSR/hook/package-integrity tests, and Playwright + `axe-core` E2E tests (zero `react-aria-components` dependency).
+- [x] Build `site/` (`pact-site`) with landing page, 10 foundation specs, 37 component MDX docs with live demos, and Token & Component Playgrounds.
 - [ ] Scaffold `packages/vue/` (`@pact-design/vue`) consuming `@pact-design/core` and `@pact-design/styles` when Vue component library implementation begins.

@@ -9,7 +9,7 @@
 <h1 align="center">@pact-design/styles</h1>
 
 <p align="center">
-  <strong>Framework-agnostic Style Dictionary v5 + Lightning CSS styling layer, Primer-style CSS token/theme files, 28 component stylesheets, and an optional UnoCSS preset for Pact Design.</strong>
+  <strong>Framework-agnostic Style Dictionary v5 + Lightning CSS styling layer, Primer-style CSS token/theme files, 30 component stylesheets, and an optional UnoCSS preset for Pact Design.</strong>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 
 - **Primer-Style Atomic CSS Token & Theme Files**: `tokens/global.css`, `tokens/system.css`, `tokens/themes/light.css`, `tokens/themes/dark.css`, `tokens/densities/comfortable.css`, `tokens/densities/compact.css`, `tokens/component.css`, and `tokens/index.css` (including dynamic `color-mix()` focus halos and omitting compile-time breakpoints from `:root`).
 - **Shared Theme & Accessibility Layer (`theme.css`)**: Light/Dark `color-scheme`, centralized `--pd-dir` RTL multiplier, `prefers-reduced-motion` overrides, and shared overlay keyframes.
-- **Scoped Reset & 28 Component Stylesheets**: Zero-specificity `:where(.pd-reset)` (`reset.css`) and pre-compiled `.pd-*` component styles (`components.css`) structured around unified `data-variant`, `data-color`, and `data-emphasis` attributes.
+- **Scoped Reset & 30 Component Stylesheets**: Zero-specificity `:where(.pd-reset)` (`reset.css`) and pre-compiled `.pd-*` component styles (`components.css`) structured around unified `data-variant`, `data-color`, and `data-emphasis` attributes.
 - **All-in-One Standard CSS Bundles (`index.css`, `layered.css`)**: Internal `@custom-media` rules are resolved at build time so external consumers only need standard CSS—no Lightning CSS or PostCSS setup required.
 - **Optional UnoCSS Preset (`./uno`)**: Exposes `pactPreset`, `pactTheme`, and `pactThemeCss` derived directly from Style Dictionary's in-memory token set.
 
@@ -122,7 +122,7 @@ Pass `pactPreset({ preflights: true })` when using UnoCSS **without** importing 
 | `@pact-design/styles/css/tokens/component` | `./css/tokens/component` | `./build/css/tokens/component.css` | Non-themed component `--pd-component-*` variables |
 | `@pact-design/styles/css/theme` | `./css/theme` | `./build/css/theme.css` | `color-scheme`, `--pd-dir`, reduced-motion, and shared keyframes |
 | `@pact-design/styles/css/reset` | `./css/reset` | `./build/css/reset.css` | Scoped `:where(.pd-reset)` rules |
-| `@pact-design/styles/css/components` | `./css/components` | `./build/css/components.css` | All 28 compiled component stylesheets |
+| `@pact-design/styles/css/components` | `./css/components` | `./build/css/components.css` | All 30 compiled component stylesheets |
 | `@pact-design/styles/uno` | `./uno` | `./build/uno/preset.js` (+ `theme.js`, `preset.d.ts`) | `pactPreset`, `pactTheme`, and `pactThemeCss` |
 
 ---
@@ -135,7 +135,7 @@ packages/styles/
 │   ├── css/
 │   │   ├── theme.css          # Source Light/Dark color-scheme, --pd-dir, reduced-motion, keyframes
 │   │   └── reset.css          # Scoped .pd-reset rules
-│   ├── components/            # 28 semantic .pd-* component stylesheets + index.css barrel
+│   ├── components/            # 30 semantic .pd-* component stylesheets + index.css barrel
 │   └── uno/
 │       ├── preset.ts          # UnoCSS theme & preset formatters
 │       └── rules.ts           # Declarative token-path-to-UnoCSS slot rules
