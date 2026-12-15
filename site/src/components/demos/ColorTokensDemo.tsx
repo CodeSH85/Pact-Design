@@ -42,7 +42,77 @@ const OPACITY_ROLE_LABELS: Record<string, string> = {
   halo: '焦點光暈透明度（依主題自適應）'
 }
 
+/** Short reference label: `{pd.system.color.palette.neutral.1200}` → `palette.neutral.1200`. */
+function refLabel(value: unknown): string | undefined {
+  return parseTokenRef(value)?.replace(/^pd\.(system|global)\.color\./, '')
+}
+
 const NEUTRAL_BG_GROUPS = new Set(['base', 'layer-1', 'layer-2', 'floating', 'field', 'track'])
+
+type ColorPreviewKind = 'fill' | 'text' | 'border'
+
+function ColorPreview({ kind, color }: { kind: ColorPreviewKind; color: string }) {
+  const base = 'inline-flex items-center justify-center h-6 w-10 rounded-2xs'
+  if (kind === 'text') {
+    return (
+      <span style={{ color }} className={`${base} bg-layer-2 border-sm border-subtle text-label-sm font-medium`}>
+        Aa
+      </span>
+    )
+  }
+  if (kind === 'border') {
+    return <span style={{ border: `2px solid ${color}` }} className={`${base} bg-layer-2`} />
+  }
+  return <span style={{ background: color }} className={`${base} border-sm border-default`} />
+}
+
+interface ColorTokenTableProps {
+  title: string
+  description?: string
+  tokens: ReadonlyArray<Token>
+  preview?: ColorPreviewKind
+  /** Token id of the background to measure each token's contrast against; omit to hide the column. */
+  contrastOn?: string
+}
+
+function ColorTokenTable({ title, description, tokens, preview = 'fill', contrastOn }: ColorTokenTableProps) {
+  const { displayPath, val, v } = useTokenCatalogData()
+  return (
+    <TokenSpecTable
+      title={title}
+      description={description}
+      columns={[
+        { key: 'preview', header: '預覽', className: 'w-16' },
+        { key: 'token', header: 'Token' },
+        { key: 'value', header: '數值', className: 'w-24' },
+        { key: 'ref', header: '參照' },
+        ...(contrastOn ? [{ key: 'contrast', header: '對比', className: 'w-32' }] : [])
+      ]}
+    >
+      {tokens.map((t) => (
+        <TokenSpecRow key={t.id}>
+          <TokenSpecCell>
+            <ColorPreview kind={preview} color={v(t.id)} />
+          </TokenSpecCell>
+          <TokenSpecCell>
+            <TokenCodeChip tokenId={t.id} label={displayPath(t)} />
+          </TokenSpecCell>
+          <TokenSpecCell className="text-mono-xs tabular-nums text-fg-muted whitespace-nowrap">
+            {formatTokenValue('color', val(t.id))}
+          </TokenSpecCell>
+          <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
+            {refLabel(t.node.$value) ?? '—'}
+          </TokenSpecCell>
+          {contrastOn && (
+            <TokenSpecCell>
+              <ContrastBadge txtVal={val(t.id)} bgVal={val(contrastOn)} />
+            </TokenSpecCell>
+          )}
+        </TokenSpecRow>
+      ))}
+    </TokenSpecTable>
+  )
+}
 
 function useSemanticColorPairs() {
   const data = useTokenCatalogData()
@@ -85,7 +155,7 @@ function useSemanticColorPairs() {
 }
 
 export function ColorSurfaceDemo() {
-  const { byType, cleanPath, displayPath, pick, val, v, pairs, pairFor } = useSemanticColorPairs()
+  const { byType, cleanPath, pick, val, v, pairs, pairFor } = useSemanticColorPairs()
 
   const bgBaseId = pick('pd.system.color.bg.base.$root')
   const bgL1Id = pick('pd.system.color.bg.layer-1.$root')
@@ -94,7 +164,6 @@ export function ColorSurfaceDemo() {
   const bgFloatingId = pick('pd.system.color.bg.floating.$root')
   const bgHoverId = pick('pd.system.color.bg.base.hover')
   const bgSelectedId = pick('pd.system.color.bg.base.selected')
-  const txtPrimaryId = pick('pd.system.color.fg.$root')
 
   const bgTokens = byType('color').filter(
     (t) =>
@@ -266,54 +335,11 @@ export function ColorSurfaceDemo() {
         </div>
       </div>
 
-      {/* Background Layer Swatches */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xs">
-        {bgLayerTokens.map((t) => {
-          const fg = pickReadableTextColor(val(t.id))
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => copyId(t.id)}
-              title={`點擊複製 ${cssVarExpr(t.id)}`}
-              style={{ background: v(t.id), color: fg }}
-              className="flex flex-col items-start gap-3xs p-sm rounded-xs border-sm border-default text-left cursor-pointer transition-transform hover:-translate-y-1px"
-            >
-              <strong className="text-label-sm">{displayPath(t)}</strong>
-              <span className="text-mono-xs opacity-85">
-                {formatTokenValue('color', val(t.id))} → {parseTokenRef(t.node.$value) ?? '自訂值'}
-              </span>
-            </button>
-          )
-        })}
-      </div>
+      <ColorTokenTable title="背景層級" description="點擊 Token 可複製 CSS 變數。" tokens={bgLayerTokens} />
 
-      {/* Interactive Surface States */}
       {bgInteractiveTokens.length > 0 && (
-        <div className="flex flex-col gap-xs pt-xs">
-          <h3 className="text-label-md font-medium text-fg m-0">
-            互動表面狀態（Interactive Surface States）
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xs">
-            {bgInteractiveTokens.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => copyId(t.id)}
-                title={`點擊複製 ${cssVarExpr(t.id)}`}
-                style={{ background: v(t.id) }}
-                className="flex flex-col items-start gap-3xs p-sm rounded-xs border-sm border-default text-fg text-left cursor-pointer transition-transform hover:-translate-y-1px"
-              >
-                <strong className="text-label-sm">{displayPath(t)}</strong>
-                <span className="text-mono-xs text-fg-subtle">
-                  {formatTokenValue('color', val(t.id))} → {parseTokenRef(t.node.$value) ?? '自訂值'}
-                </span>
-                {txtPrimaryId && (
-                  <ContrastBadge txtVal={val(txtPrimaryId)} bgVal={val(t.id)} />
-                )}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-col gap-xs">
+          <ColorTokenTable title="互動表面狀態" tokens={bgInteractiveTokens} />
 
           {pairs.length > 0 && (
             <div className="rounded-xs border-sm border-default bg-base overflow-x-auto">
@@ -365,7 +391,7 @@ export function ColorSurfaceDemo() {
 }
 
 export function ColorTextBorderDemo() {
-  const { byType, displayPath, pick, val, v } = useTokenCatalogData()
+  const { byType, pick } = useTokenCatalogData()
   const bgL2Id = pick('pd.system.color.bg.layer-2.$root')
   const textTokens = byType('color').filter(
     (t) => t.path[1] === 'system' && t.path[2] === 'color' && t.path[3] === 'fg' && t.path.length === 5 && t.path[4] !== 'on-solid'
@@ -381,48 +407,33 @@ export function ColorTextBorderDemo() {
   if (textTokens.length === 0 && borderColorTokens.length === 0) return null
 
   return (
-    <div className="flex flex-col gap-xs my-xs">
-      <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
-        <h3 className="text-label-md font-medium text-fg m-0">
-          文字與邊框語意色（bg.layer-2 背景 APCA Lc 對比）
-        </h3>
-        <span className="text-caption-md text-fg-subtle">點擊卡片複製 CSS 變數</span>
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xs">
-        {textTokens.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => void copyTokenText(cssVarExpr(t.id))}
-            title={`點擊複製 ${cssVarExpr(t.id)}`}
-            style={{ color: v(t.id) }}
-            className="flex flex-col items-start gap-3xs p-sm rounded-xs bg-layer-2 border-sm border-default text-left cursor-pointer transition-transform hover:-translate-y-1px"
-          >
-            <strong className="text-label-sm">{displayPath(t)}</strong>
-            <span className="text-mono-xs opacity-85">
-              {formatTokenValue('color', val(t.id))} → {parseTokenRef(t.node.$value) ?? '自訂值'}
-            </span>
-            {bgL2Id && <ContrastBadge txtVal={val(t.id)} bgVal={val(bgL2Id)} />}
-          </button>
-        ))}
-        {borderColorTokens.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => void copyTokenText(cssVarExpr(t.id))}
-            title={`點擊複製 ${cssVarExpr(t.id)}`}
-            style={{ borderColor: v(t.id), borderWidth: '2px' }}
-            className="flex flex-col items-start gap-3xs p-sm rounded-xs bg-layer-2 border-solid text-fg text-left cursor-pointer transition-transform hover:-translate-y-1px"
-          >
-            <strong className="text-label-sm">{displayPath(t)}</strong>
-            <span className="text-mono-xs text-fg-subtle">
-              {formatTokenValue('color', val(t.id))} → {parseTokenRef(t.node.$value) ?? '自訂值'}
-            </span>
-            {bgL2Id && <ContrastBadge txtVal={val(t.id)} bgVal={val(bgL2Id)} />}
-          </button>
-        ))}
-      </div>
+    <div className="flex flex-col gap-md my-xs">
+      {textTokens.length > 0 && (
+        <ColorTokenTable
+          title="文字色"
+          description="對比值以 bg.layer-2 為背景計算。點擊 Token 可複製 CSS 變數。"
+          tokens={textTokens}
+          preview="text"
+          contrastOn={bgL2Id}
+        />
+      )}
+      {borderColorTokens.length > 0 && (
+        <ColorTokenTable title="邊框色" tokens={borderColorTokens} preview="border" />
+      )}
     </div>
+  )
+}
+
+/** Semantic reference label: `{pd.system.color.palette.primary.600}` → `primary.600`. */
+function roleRefLabel(token: Token): string {
+  return refLabel(token.node.$value)?.replace(/^palette\./, '') ?? '自訂值'
+}
+
+function RoleRefCell({ token }: { token?: Token }) {
+  return (
+    <TokenSpecCell className="whitespace-nowrap">
+      {token ? <TokenCodeChip tokenId={token.id} label={roleRefLabel(token)} /> : <span className="text-fg-subtle">—</span>}
+    </TokenSpecCell>
   )
 }
 
@@ -432,179 +443,132 @@ export function ColorSemanticDemo() {
 
   if (pairs.length === 0) return null
 
+  const subtlePairs = pairs.filter((p): p is SemanticColorPair & { subtle: Token; onSubtle: Token } =>
+    Boolean(p.subtle && p.onSubtle)
+  )
+  const textPairs = pairs.filter((p): p is SemanticColorPair & { text: Token } => Boolean(p.text))
+  const roleCell = (role: string) => (
+    <TokenSpecCell className="text-label-sm font-medium whitespace-nowrap">{role}</TokenSpecCell>
+  )
+
   return (
     <div className="flex flex-col gap-md my-xs">
-      {/* Solid Semantic Roles */}
-      <div className="flex flex-col gap-xs">
-        <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
-          <h3 className="text-label-md font-medium text-fg m-0">
-            實心語意與互動狀態（Solid Semantic Roles · Hover / Active）
-          </h3>
-          <span className="text-caption-md text-fg-subtle">點擊卡片或狀態標籤複製變數</span>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-xs">
-          {pairs.map(({ role, bg, on, hover, active }) => (
-            <div
-              key={bg.id}
-              onClick={() => void copyTokenText(cssVarExpr(bg.id))}
-              title={`點擊複製 ${cssVarExpr(bg.id)}`}
-              style={{ background: v(bg.id), color: v(on.id) }}
-              className="flex flex-col gap-2xs p-sm rounded-xs border-sm border-default cursor-pointer transition-transform hover:-translate-y-1px"
-            >
-              <strong className="text-label-md">{role}</strong>
-              <span className="text-mono-xs opacity-90">
-                {formatTokenValue('color', val(bg.id))} → {parseTokenRef(bg.node.$value) ?? '自訂值'}
-              </span>
-              <span
-                onClick={(e) => {
-                  e.stopPropagation()
-                  void copyTokenText(cssVarExpr(on.id))
-                }}
-                title={`點擊複製 ${cssVarExpr(on.id)}`}
-                className="text-mono-xs opacity-90 underline decoration-dotted w-fit"
-              >
-                fg.{role}.on-solid → {parseTokenRef(on.node.$value) ?? formatTokenValue('color', val(on.id))}
-              </span>
-              {(hover || active) && (
-                <div className="flex flex-wrap gap-2xs pt-3xs">
-                  {hover && (
+      <TokenSpecTable
+        title="實心底色與互動狀態"
+        description="預覽依序為預設、懸停與按下狀態。對比值為 on-solid 文字色對預設底色。"
+        columns={[
+          { key: 'role', header: '角色', className: 'w-24' },
+          { key: 'preview', header: '預覽', className: 'w-36' },
+          { key: 'bg', header: '底色' },
+          { key: 'hover', header: '懸停' },
+          { key: 'active', header: '按下' },
+          { key: 'on', header: '文字色' },
+          { key: 'contrast', header: '對比', className: 'w-32' }
+        ]}
+      >
+        {pairs.map(({ role, bg, on, hover, active }) => (
+          <TokenSpecRow key={bg.id}>
+            {roleCell(role)}
+            <TokenSpecCell>
+              <div className="flex gap-3xs">
+                {[bg, hover, active].map((state, i) =>
+                  state ? (
                     <span
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        void copyTokenText(cssVarExpr(hover.id))
-                      }}
-                      title={`點擊複製 ${cssVarExpr(hover.id)}`}
-                      style={{ background: v(hover.id), color: v(on.id) }}
-                      className="px-2xs py-3xs rounded-2xs text-mono-xs border-sm border-white/20"
+                      key={state.id}
+                      title={['預設', '懸停', '按下'][i]}
+                      style={{ background: v(state.id), color: v(on.id) }}
+                      className="inline-flex items-center justify-center h-6 w-10 rounded-2xs text-label-xs font-medium"
                     >
-                      hover · {(parseTokenRef(hover.node.$value) ?? '').split('.').at(-1)}
+                      Aa
                     </span>
-                  )}
-                  {active && (
-                    <span
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        void copyTokenText(cssVarExpr(active.id))
-                      }}
-                      title={`點擊複製 ${cssVarExpr(active.id)}`}
-                      style={{ background: v(active.id), color: v(on.id) }}
-                      className="px-2xs py-3xs rounded-2xs text-mono-xs border-sm border-white/20"
-                    >
-                      active · {(parseTokenRef(active.node.$value) ?? '').split('.').at(-1)}
-                    </span>
-                  )}
-                </div>
-              )}
+                  ) : null
+                )}
+              </div>
+            </TokenSpecCell>
+            <RoleRefCell token={bg} />
+            <RoleRefCell token={hover} />
+            <RoleRefCell token={active} />
+            <RoleRefCell token={on} />
+            <TokenSpecCell>
               <ContrastBadge txtVal={val(on.id)} bgVal={val(bg.id)} />
-            </div>
-          ))}
-        </div>
-      </div>
+            </TokenSpecCell>
+          </TokenSpecRow>
+        ))}
+      </TokenSpecTable>
 
-      {/* Subtle Status Containers */}
-      {pairs.some((p) => p.subtle && p.onSubtle) && (
-        <div className="flex flex-col gap-xs">
-          <h3 className="text-label-md font-medium text-fg m-0">
-            柔和狀態容器（Subtle Status Containers · bg.subtle / fg.strong / border.subtle）
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-xs">
-            {pairs
-              .filter((p): p is SemanticColorPair & { subtle: Token; onSubtle: Token } => Boolean(p.subtle && p.onSubtle))
-              .map(({ role, subtle, onSubtle, border }) => {
-                const name = role
-                return (
-                  <div
-                    key={subtle.id}
-                    onClick={() => void copyTokenText(cssVarExpr(subtle.id))}
-                    title={`點擊複製 ${cssVarExpr(subtle.id)}`}
-                    style={{
-                      background: v(subtle.id),
-                      color: v(onSubtle.id),
-                      borderColor: border ? v(border.id) : 'transparent',
-                      borderWidth: '2px'
-                    }}
-                    className="flex flex-col gap-3xs p-sm rounded-xs border-solid cursor-pointer transition-transform hover:-translate-y-1px"
-                  >
-                    <strong className="text-label-md">bg.{name}.subtle</strong>
-                    <span className="text-mono-xs">
-                      bg → {parseTokenRef(subtle.node.$value) ?? formatTokenValue('color', val(subtle.id))}
-                    </span>
-                    <span
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        void copyTokenText(cssVarExpr(onSubtle.id))
-                      }}
-                      title={`點擊複製 ${cssVarExpr(onSubtle.id)}`}
-                      className="text-mono-xs underline decoration-dotted w-fit"
-                    >
-                      fg.strong → {parseTokenRef(onSubtle.node.$value) ?? formatTokenValue('color', val(onSubtle.id))}
-                    </span>
-                    {border && (
-                      <span
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          void copyTokenText(cssVarExpr(border.id))
-                        }}
-                        title={`點擊複製 ${cssVarExpr(border.id)}`}
-                        className="text-mono-xs underline decoration-dotted w-fit"
-                      >
-                        border.subtle → {parseTokenRef(border.node.$value) ?? formatTokenValue('color', val(border.id))}
-                      </span>
-                    )}
-                    <ContrastBadge txtVal={val(onSubtle.id)} bgVal={val(subtle.id)} />
-                  </div>
-                )
-              })}
-          </div>
-        </div>
+      {subtlePairs.length > 0 && (
+        <TokenSpecTable
+          title="柔和狀態容器"
+          description="bg.<role>.subtle 搭配 fg.<role>.strong 與 border.<role>.subtle。對比值為文字對底色。"
+          columns={[
+            { key: 'role', header: '角色', className: 'w-24' },
+            { key: 'preview', header: '預覽', className: 'w-36' },
+            { key: 'bg', header: '底色' },
+            { key: 'fg', header: '文字色' },
+            { key: 'border', header: '邊框' },
+            { key: 'contrast', header: '對比', className: 'w-32' }
+          ]}
+        >
+          {subtlePairs.map(({ role, subtle, onSubtle, border }) => (
+            <TokenSpecRow key={subtle.id}>
+              {roleCell(role)}
+              <TokenSpecCell>
+                <span
+                  style={{
+                    background: v(subtle.id),
+                    color: v(onSubtle.id),
+                    border: `1px solid ${border ? v(border.id) : 'transparent'}`
+                  }}
+                  className="inline-flex items-center h-6 px-xs rounded-2xs text-label-xs font-medium"
+                >
+                  {role}
+                </span>
+              </TokenSpecCell>
+              <RoleRefCell token={subtle} />
+              <RoleRefCell token={onSubtle} />
+              <RoleRefCell token={border} />
+              <TokenSpecCell>
+                <ContrastBadge txtVal={val(onSubtle.id)} bgVal={val(subtle.id)} />
+              </TokenSpecCell>
+            </TokenSpecRow>
+          ))}
+        </TokenSpecTable>
       )}
 
-      {/* Semantic Foreground & Strong Borders */}
-      {pairs.some((p) => p.text) && (
-        <div className="flex flex-col gap-xs">
-          <h3 className="text-label-md font-medium text-fg m-0">
-            語意前景與強調邊框（fg.&lt;role&gt; &amp; border.&lt;role&gt;.strong on bg.subtle）
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xs">
-            {pairs
-              .filter((p): p is SemanticColorPair & { text: Token } => Boolean(p.text))
-              .map(({ role, text, borderStrong }) => {
-                const name = role
-                return (
-                  <div
-                    key={text.id}
-                    onClick={() => void copyTokenText(cssVarExpr(text.id))}
-                    title={`點擊複製 ${cssVarExpr(text.id)}`}
-                    style={{
-                      borderColor: borderStrong ? v(borderStrong.id) : undefined,
-                      borderWidth: '2px'
-                    }}
-                    className="flex flex-col gap-3xs p-sm rounded-xs bg-layer-1 border-solid cursor-pointer transition-transform hover:-translate-y-1px"
-                  >
-                    <strong style={{ color: v(text.id) }} className="text-label-md">
-                      fg.{name} · Link &amp; Icon
-                    </strong>
-                    <span className="text-mono-xs text-fg-subtle">
-                      fg → {parseTokenRef(text.node.$value) ?? formatTokenValue('color', val(text.id))}
-                    </span>
-                    {borderStrong && (
-                      <span
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          void copyTokenText(cssVarExpr(borderStrong.id))
-                        }}
-                        title={`點擊複製 ${cssVarExpr(borderStrong.id)}`}
-                        className="text-mono-xs text-fg-subtle underline decoration-dotted w-fit"
-                      >
-                        border.strong → {parseTokenRef(borderStrong.node.$value) ?? formatTokenValue('color', val(borderStrong.id))}
-                      </span>
-                    )}
-                    {bgL1Id && <ContrastBadge txtVal={val(text.id)} bgVal={val(bgL1Id)} />}
-                  </div>
-                )
-              })}
-          </div>
-        </div>
+      {textPairs.length > 0 && (
+        <TokenSpecTable
+          title="語意文字與強調邊框"
+          description="fg.<role> 用於連結與圖示，border.<role>.strong 用於強調外框。對比值以 bg.layer-1 為背景計算。"
+          columns={[
+            { key: 'role', header: '角色', className: 'w-24' },
+            { key: 'preview', header: '預覽', className: 'w-36' },
+            { key: 'fg', header: '文字色' },
+            { key: 'border', header: '強調邊框' },
+            { key: 'contrast', header: '對比', className: 'w-32' }
+          ]}
+        >
+          {textPairs.map(({ role, text, borderStrong }) => (
+            <TokenSpecRow key={text.id}>
+              {roleCell(role)}
+              <TokenSpecCell>
+                <span
+                  style={{
+                    color: v(text.id),
+                    border: `2px solid ${borderStrong ? v(borderStrong.id) : 'transparent'}`
+                  }}
+                  className="inline-flex items-center h-6 px-xs rounded-2xs bg-layer-1 text-label-xs font-medium"
+                >
+                  Link
+                </span>
+              </TokenSpecCell>
+              <RoleRefCell token={text} />
+              <RoleRefCell token={borderStrong} />
+              <TokenSpecCell>
+                {bgL1Id ? <ContrastBadge txtVal={val(text.id)} bgVal={val(bgL1Id)} /> : '—'}
+              </TokenSpecCell>
+            </TokenSpecRow>
+          ))}
+        </TokenSpecTable>
       )}
     </div>
   )

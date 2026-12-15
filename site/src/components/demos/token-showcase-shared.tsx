@@ -17,13 +17,15 @@ import { RiCheckLine, RiFileCopyLine } from '@remixicon/react'
 import { loadTokenCatalog } from '../../utils/tokens-loader'
 import type { ResolvedTokenEntry, ThemeMode, Token, TokenValue } from '../../types/tokens'
 
+/** Maps `getApcaLevel().css` to a chip color: body-text levels pass, UI-only levels warn. */
 export function apcaTone(css: string): ChipColor {
   switch (css) {
-    case 'aaa':
+    case 'Lc-90':
+    case 'Lc-75':
       return 'success'
-    case 'aa':
+    case 'Lc-60':
       return 'info'
-    case 'large':
+    case 'Lc-45':
       return 'warning'
     default:
       return 'danger'
@@ -208,8 +210,7 @@ export function ContrastBadge({ txtVal, bgVal }: ContrastBadgeProps) {
       title={`APCA: Lc ${sign} (${apca.usage}) · WCAG 2.1: ${ratio.toFixed(2)}:1 (${wcag})`}
       className="w-fit font-mono font-medium"
     >
-      <span>Lc {Math.abs(lc).toFixed(1)} · {apca.tier}</span>
-      <small className="opacity-75">({ratio.toFixed(1)}:1)</small>
+      Lc {Math.abs(lc).toFixed(0)} · {ratio.toFixed(1)}:1
     </Chip>
   )
 }
