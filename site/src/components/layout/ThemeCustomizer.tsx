@@ -4,6 +4,8 @@ import {
   Chip,
   Popover,
   Separator,
+  ToggleButton,
+  ToggleButtonGroup,
   Tooltip,
   TooltipTrigger,
   toast
@@ -24,6 +26,7 @@ import {
   SURFACE_PRESETS,
   type SiteThemeSelection
 } from '../../utils/site-theme'
+import { setPreviewDensity, usePreviewDensity } from '../../utils/preview-density'
 
 interface SwatchOption {
   id: string
@@ -99,6 +102,7 @@ function SwatchGroup({
 export function ThemeCustomizer() {
   const [selection, setSelection] = useState<SiteThemeSelection>(DEFAULT_SITE_THEME)
   const [copied, setCopied] = useState(false)
+  const density = usePreviewDensity()
 
   useEffect(() => {
     applySiteTheme(selection)
@@ -203,6 +207,26 @@ export function ThemeCustomizer() {
         selectedId={selection.surface}
         onSelect={(id) => setSelection((prev) => ({ ...prev, surface: id as SiteThemeSelection['surface'] }))}
       />
+
+      <div className="flex flex-col gap-xs">
+        <div className="flex items-center justify-between">
+          <span className="text-label-xs font-medium text-fg">Density</span>
+          <span className="text-caption-sm text-fg-subtle">僅套用於元件範例</span>
+        </div>
+        <ToggleButtonGroup
+          aria-label="元件範例密度"
+          selectionMode="single"
+          disallowEmptySelection
+          value={[density]}
+          onValueChange={(keys) => {
+            const next = keys[0]
+            if (next === 'comfortable' || next === 'compact') setPreviewDensity(next)
+          }}
+        >
+          <ToggleButton id="comfortable" size="sm" variant="solid" color="primary">Comfortable</ToggleButton>
+          <ToggleButton id="compact" size="sm" variant="solid" color="primary">Compact</ToggleButton>
+        </ToggleButtonGroup>
+      </div>
 
       <Separator />
 

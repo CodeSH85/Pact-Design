@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { usePreviewDensity } from '../../utils/preview-density'
 
 export interface ComponentPreviewProps {
   align?: 'center' | 'start' | 'stretch'
@@ -11,6 +12,7 @@ export function ComponentPreview({
   className = '',
   children
 }: ComponentPreviewProps) {
+  const density = usePreviewDensity()
   const layoutClass =
     align === 'stretch'
       ? 'flex-col items-stretch'
@@ -21,6 +23,7 @@ export function ComponentPreview({
   return (
     <div
       data-component-preview=""
+      data-density={density}
       className={`flex gap-sm sm:gap-md p-sm sm:p-md md:p-lg max-w-full overflow-x-auto rounded-sm bg-layer-2 border border-default ${layoutClass} ${className}`.trim()}
     >
       {children}

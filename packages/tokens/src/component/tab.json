@@ -59,29 +59,29 @@
           },
           "padding-x": {
             "sm": {
-              "$value": "{pd.system.spacing.sm}",
+              "$value": "{pd.system.spacing.control.padding-x.sm}",
               "$type": "dimension"
             },
             "md": {
-              "$value": "{pd.system.spacing.md}",
+              "$value": "{pd.system.spacing.control.padding-x.md}",
               "$type": "dimension"
             },
             "lg": {
-              "$value": "{pd.system.spacing.lg}",
+              "$value": "{pd.system.spacing.control.padding-x.lg}",
               "$type": "dimension"
             }
           },
           "gap": {
             "sm": {
-              "$value": "{pd.system.spacing.xs}",
+              "$value": "{pd.system.spacing.control.gap.sm}",
               "$type": "dimension"
             },
             "md": {
-              "$value": "{pd.system.spacing.xs}",
+              "$value": "{pd.system.spacing.control.gap.md}",
               "$type": "dimension"
             },
             "lg": {
-              "$value": "{pd.system.spacing.sm}",
+              "$value": "{pd.system.spacing.control.gap.lg}",
               "$type": "dimension"
             }
           },

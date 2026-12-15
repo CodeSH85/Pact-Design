@@ -99,15 +99,15 @@
         "row": {
           "height": {
             "sm": {
-              "$value": "{pd.system.size.lg}",
+              "$value": "{pd.system.size.row.sm}",
               "$type": "dimension"
             },
             "md": {
-              "$value": "{pd.system.size.2xl}",
+              "$value": "{pd.system.size.row.md}",
               "$type": "dimension"
             },
             "lg": {
-              "$value": "{pd.system.size.3xl}",
+              "$value": "{pd.system.size.row.lg}",
               "$type": "dimension"
             }
           },

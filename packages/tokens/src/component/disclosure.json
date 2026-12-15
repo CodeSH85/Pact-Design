@@ -45,19 +45,19 @@
           },
           "padding-x": {
             "$root": {
-              "$value": "{pd.system.spacing.md}",
+              "$value": "{pd.system.spacing.control.padding-x.md}",
               "$type": "dimension"
             },
             "sm": {
-              "$value": "{pd.system.spacing.sm}",
+              "$value": "{pd.system.spacing.control.padding-x.sm}",
               "$type": "dimension"
             },
             "md": {
-              "$value": "{pd.system.spacing.md}",
+              "$value": "{pd.system.spacing.control.padding-x.md}",
               "$type": "dimension"
             },
             "lg": {
-              "$value": "{pd.system.spacing.lg}",
+              "$value": "{pd.system.spacing.control.padding-x.lg}",
               "$type": "dimension"
             }
           },
