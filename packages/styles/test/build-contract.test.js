@@ -319,6 +319,22 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
       }
     }
     assert.deepEqual(problems, [])
+
+    // A larger display/heading size must never track looser (in em) than a smaller one.
+    const titles = typography
+      .filter((t) => ['display', 'heading'].includes(t.path[3]))
+      .map((t) => {
+        const name = `--${t.path.filter((seg) => seg !== '$root').join('-')}-letter-spacing`
+        const fontPx = toPx(resolveTokenValue(t.node.$value, tokens, [t.id]).fontSize)
+        return { id: t.id, fontPx, em: Number.parseFloat(systemVars.get(name)) }
+      })
+      .sort((a, b) => a.fontPx - b.fontPx)
+    const looser = titles.filter((t, i) => i > 0 && t.fontPx > titles[i - 1].fontPx && t.em > titles[i - 1].em)
+    assert.deepEqual(
+      looser.map((t) => `${t.id} (${t.fontPx}px, ${t.em}em)`),
+      [],
+      'Expected display/heading letter-spacing to tighten (or hold) as font size grows'
+    )
   })
 
   it('expands @pd-each-color so every colored component covers its full role list', () => {

@@ -166,70 +166,91 @@
           }
         },
         "letter-spacing": {
-          "01": {
+          "tight-7": {
+            "$value": {
+              "unit": "rem",
+              "value": -0.07
+            },
+            "$type": "dimension"
+          },
+          "tight-6": {
+            "$value": {
+              "unit": "rem",
+              "value": -0.06
+            },
+            "$type": "dimension"
+          },
+          "tight-5": {
+            "$value": {
+              "unit": "rem",
+              "value": -0.05
+            },
+            "$type": "dimension"
+          },
+          "tight-4": {
             "$value": {
               "unit": "rem",
               "value": -0.04
             },
             "$type": "dimension"
           },
-          "02": {
+          "tight-3": {
             "$value": {
               "unit": "rem",
               "value": -0.03
             },
             "$type": "dimension"
           },
-          "03": {
+          "tight-2": {
             "$value": {
               "unit": "rem",
               "value": -0.02
             },
             "$type": "dimension"
           },
-          "04": {
+          "tight-1": {
             "$value": {
               "unit": "rem",
               "value": -0.01
             },
             "$type": "dimension"
           },
-          "05": {
+          "normal": {
             "$value": {
               "unit": "rem",
               "value": 0
             },
             "$type": "dimension"
           },
-          "06": {
+          "wide-1": {
             "$value": {
               "unit": "rem",
               "value": 0.01
             },
             "$type": "dimension"
           },
-          "07": {
+          "wide-2": {
             "$value": {
               "unit": "rem",
               "value": 0.02
             },
             "$type": "dimension"
           },
-          "08": {
+          "wide-3": {
             "$value": {
               "unit": "rem",
               "value": 0.03
             },
             "$type": "dimension"
           },
-          "09": {
+          "wide-4": {
             "$value": {
               "unit": "rem",
               "value": 0.04
             },
             "$type": "dimension"
           },
-          "10": {
+          "wide-5": {
             "$value": {
               "unit": "rem",
               "value": 0.05
