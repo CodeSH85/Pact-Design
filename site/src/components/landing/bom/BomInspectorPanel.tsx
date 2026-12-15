@@ -3,6 +3,9 @@ import {
   Alert,
   Button,
   Chip,
+  Panel,
+  PanelBody,
+  PanelHeader,
   Select,
   SelectItem,
   Separator,
@@ -187,7 +190,7 @@ export function BomInspectorPanel({
       )}
 
       {/* Risk Score + Key Telemetry */}
-      <div className="flex flex-col gap-xs p-xs rounded-xs bg-base border border-subtle">
+      <Panel layer="base" radius="xs" padding="sm" className="gap-xs">
         <RiskMeterBar score={part.riskScore} />
         <div className="grid grid-cols-3 gap-xs pt-2xs border-t border-subtle">
           <div className="flex flex-col gap-3xs">
@@ -209,11 +212,11 @@ export function BomInspectorPanel({
             </span>
           </div>
         </div>
-      </div>
+      </Panel>
 
       {/* Market Trend Mini Chart */}
-      <div className="flex flex-col gap-xs p-xs rounded-xs bg-base border border-subtle">
-        <div className="flex items-center justify-between gap-xs">
+      <Panel layer="base" radius="xs">
+        <PanelHeader>
           <span className="text-label-xs text-fg font-medium">市場走勢追蹤</span>
           <div className="flex items-center gap-2xs">
             <Select
@@ -243,18 +246,19 @@ export function BomInspectorPanel({
               <SelectItem id="12">12 個月</SelectItem>
             </Select>
           </div>
-        </div>
-        <PartTrendChart
-          data={trendSlice}
-          metric={trendMetric}
-          priceFactor={priceFactor * volumeDiscount}
-          height={132}
-        />
-      </div>
+        </PanelHeader>
+        <PanelBody padding="sm">
+          <PartTrendChart
+            data={trendSlice}
+            metric={trendMetric}
+            priceFactor={priceFactor * volumeDiscount}
+            height={132}
+          />
+        </PanelBody>
+      </Panel>
 
       {/* Specs Metadata Section */}
-      <div className="flex flex-col gap-xs p-xs rounded-xs bg-base border border-subtle">
-        <span className="text-label-xs text-fg font-medium">基本規格與封裝</span>
+      <Panel layer="base" radius="xs" header="基本規格與封裝" padding="sm">
         <dl className="grid grid-cols-2 gap-x-sm gap-y-2xs m-none text-caption-sm">
           <div className="flex flex-col gap-3xs">
             <dt className="text-fg-subtle">元件分類</dt>
@@ -279,81 +283,84 @@ export function BomInspectorPanel({
             <dd className="m-none text-mono-xs text-fg-muted">{subsystem.sheet}</dd>
           </div>
         </dl>
-      </div>
+      </Panel>
 
       {/* Distributor Quotes Section */}
-      <div className="flex flex-col gap-xs p-xs rounded-xs bg-base border border-subtle">
-        <div className="flex items-center justify-between">
+      <Panel layer="base" radius="xs">
+        <PanelHeader>
           <span className="text-label-xs text-fg font-medium">授權通路報價</span>
           <span className="text-mono-xs text-fg-subtle tabular-nums">{part.quotes.length} 家通路</span>
-        </div>
-        <div className="flex flex-col divide-y divide-subtle">
-          {part.quotes.map((q) => {
-            const quotePrice = q.unitPrice * priceFactor * volumeDiscount
-            return (
-              <div key={q.vendor} className="flex items-center justify-between gap-xs py-2xs first:pt-none last:pb-none">
-                <div className="flex flex-col">
-                  <span className="text-label-xs text-fg font-medium">{q.vendor}</span>
-                  <span className="text-caption-sm text-fg-subtle tabular-nums">
-                    庫存 {q.stock.toLocaleString()} · {q.leadTimeWeeks}w
-                  </span>
+        </PanelHeader>
+        <PanelBody padding="sm">
+          <div className="flex flex-col divide-y divide-subtle">
+            {part.quotes.map((q) => {
+              const quotePrice = q.unitPrice * priceFactor * volumeDiscount
+              return (
+                <div key={q.vendor} className="flex items-center justify-between gap-xs py-2xs first:pt-none last:pb-none">
+                  <div className="flex flex-col">
+                    <span className="text-label-xs text-fg font-medium">{q.vendor}</span>
+                    <span className="text-caption-sm text-fg-subtle tabular-nums">
+                      庫存 {q.stock.toLocaleString()} · {q.leadTimeWeeks}w
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-xs">
+                    <span className="text-mono-xs text-fg tabular-nums">
+                      {formatUsd(quotePrice, quotePrice < 1 ? 3 : 2)}
+                    </span>
+                    <Button
+                      variant="subtle"
+                      color="neutral"
+                      size="xs"
+                      icon
+                      aria-label={`向 ${q.vendor} 建立詢價`}
+                      onClick={() => toast.success('已加入採購詢價單', `${q.vendor} · ${part.mpn} (${batchQty * part.qty} pcs)`)}
+                    >
+                      <RiShoppingCartLine />
+                    </Button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-xs">
-                  <span className="text-mono-xs text-fg tabular-nums">
-                    {formatUsd(quotePrice, quotePrice < 1 ? 3 : 2)}
-                  </span>
-                  <Button
-                    variant="subtle"
-                    color="neutral"
-                    size="xs"
-                    icon
-                    aria-label={`向 ${q.vendor} 建立詢價`}
-                    onClick={() => toast.success('已加入採購詢價單', `${q.vendor} · ${part.mpn} (${batchQty * part.qty} pcs)`)}
-                  >
-                    <RiShoppingCartLine />
-                  </Button>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </div>
+              )
+            })}
+          </div>
+        </PanelBody>
+      </Panel>
 
       {/* Volume Simulation & Engineering Note */}
-      <div className="flex flex-col gap-sm p-xs rounded-xs bg-base border border-subtle">
-        <span className="text-label-xs text-fg font-medium">批量成本試算與備註</span>
-        <Slider
-          label={`目標投產規模（${batchQty.toLocaleString()} 板）`}
-          size="sm"
-          min={100}
-          max={5000}
-          step={100}
-          value={batchQty}
-          onValueChange={onBatchQtyChange}
-        />
-        <div className="grid grid-cols-2 gap-xs p-xs rounded-2xs bg-layer-1 border border-subtle text-caption-sm">
-          <div className="flex flex-col gap-3xs">
-            <span className="text-fg-subtle">階梯折扣</span>
-            <span className="text-mono-xs text-fg tabular-nums font-medium">
-              {Math.round((1 - volumeDiscount) * 100)}% OFF
-            </span>
+      <Panel layer="base" radius="xs" header="批量成本試算與備註">
+        <PanelBody padding="sm" className="flex flex-col gap-sm">
+          <Slider
+            label={`目標投產規模（${batchQty.toLocaleString()} 板）`}
+            size="sm"
+            min={100}
+            max={5000}
+            step={100}
+            value={batchQty}
+            onValueChange={onBatchQtyChange}
+          />
+          <div className="grid grid-cols-2 gap-xs p-xs rounded-2xs bg-layer-1 border border-subtle text-caption-sm">
+            <div className="flex flex-col gap-3xs">
+              <span className="text-fg-subtle">階梯折扣</span>
+              <span className="text-mono-xs text-fg tabular-nums font-medium">
+                {Math.round((1 - volumeDiscount) * 100)}% OFF
+              </span>
+            </div>
+            <div className="flex flex-col gap-3xs">
+              <span className="text-fg-subtle">批次採購總額</span>
+              <span className="text-mono-xs text-fg tabular-nums font-medium">
+                {formatUsd(batchExtendedCost, 0)}
+              </span>
+            </div>
           </div>
-          <div className="flex flex-col gap-3xs">
-            <span className="text-fg-subtle">批次採購總額</span>
-            <span className="text-mono-xs text-fg tabular-nums font-medium">
-              {formatUsd(batchExtendedCost, 0)}
-            </span>
-          </div>
-        </div>
-        <Separator />
-        <TextField
-          label="工程備註"
-          size="sm"
-          value={part.note}
-          onValueChange={(val) => onUpdateNote(part.id, val)}
-          placeholder="輸入替代評估或採購注意事項..."
-        />
-      </div>
+          <Separator />
+          <TextField
+            label="工程備註"
+            size="sm"
+            value={part.note}
+            onValueChange={(val) => onUpdateNote(part.id, val)}
+            placeholder="輸入替代評估或採購注意事項..."
+          />
+        </PanelBody>
+      </Panel>
     </div>
   )
 }
