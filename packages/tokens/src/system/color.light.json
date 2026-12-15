@@ -430,8 +430,14 @@
             "$type": "color"
           },
           "field": {
-            "$value": "{pd.system.color.palette.neutral.400}",
-            "$type": "color"
+            "$root": {
+              "$value": "{pd.system.color.palette.neutral.600}",
+              "$type": "color"
+            },
+            "hover": {
+              "$value": "{pd.system.color.palette.neutral.800}",
+              "$type": "color"
+            }
           },
           "strong": {
             "$value": "{pd.system.color.palette.neutral.600}",

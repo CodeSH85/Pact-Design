@@ -211,6 +211,42 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
         }
       })
 
+      it('maintains WCAG 1.4.11 non-text contrast for resting control boundaries on every surface', () => {
+        // Inputs, checkboxes and radios are identified only by their border, so the resting and
+        // hover boundaries must reach 3:1 against the field fill and every surface they sit on.
+        const surfaceIds = [
+          'pd.system.color.bg.base.$root',
+          'pd.system.color.bg.layer-1.$root',
+          'pd.system.color.bg.layer-2.$root',
+          'pd.system.color.bg.floating.$root',
+          'pd.system.color.bg.field.$root'
+        ]
+        const boundaryIds = [
+          'pd.system.color.border.field.$root',
+          'pd.system.color.border.field.hover',
+          'pd.component.field.border.$root',
+          'pd.component.field.border.hover',
+          'pd.component.checkbox.border.$root',
+          'pd.component.radio.border.$root'
+        ]
+
+        for (const boundaryId of boundaryIds) {
+          const boundary = resolveColorCss(boundaryId, tokenMap)
+          for (const surfaceId of surfaceIds) {
+            const surface = resolveColorCss(surfaceId, tokenMap)
+            const res = evaluateContrast(boundary, surface, 3.0, 45)
+            assert.ok(
+              res.passesTarget && res.passesWcag,
+              `[${themeName}] ${boundaryId} (${boundary}) on ${surfaceId} (${surface}) failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`
+            )
+          }
+        }
+
+        const rest = resolveColorCss('pd.system.color.border.field.$root', tokenMap)
+        const hover = resolveColorCss('pd.system.color.border.field.hover', tokenMap)
+        assert.notEqual(rest, hover, `[${themeName}] border.field hover must be visually distinct from rest`)
+      })
+
       it('maintains non-text contrast for strong borders, semantic strong borders, and focus rings on bg.layer-2', () => {
         const layer2Bg = resolveColorCss('pd.system.color.bg.layer-2.$root', tokenMap)
         const neutralStrong = resolveColorCss('pd.system.color.border.strong', tokenMap)
