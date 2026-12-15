@@ -38,7 +38,7 @@
               "fontSize": "{pd.global.font.size.11}",
               "fontWeight": "{pd.system.font.weight.bold}",
               "lineHeight": "{pd.global.font.line-height.02}",
-              "letterSpacing": "{pd.global.font.letter-spacing.03}"
+              "letterSpacing": "{pd.global.font.letter-spacing.tight-5}"
             },
             "$type": "typography"
           },
@@ -48,7 +48,7 @@
               "fontSize": "{pd.global.font.size.12}",
               "fontWeight": "{pd.system.font.weight.bold}",
               "lineHeight": "{pd.global.font.line-height.01}",
-              "letterSpacing": "{pd.global.font.letter-spacing.02}"
+              "letterSpacing": "{pd.global.font.letter-spacing.tight-7}"
             },
             "$type": "typography"
           }
@@ -61,7 +61,7 @@
                 "fontSize": "{pd.global.font.size.05}",
                 "fontWeight": "{pd.system.font.weight.bold}",
                 "lineHeight": "{pd.global.font.line-height.06}",
-                "letterSpacing": "{pd.global.font.letter-spacing.05}"
+                "letterSpacing": "{pd.global.font.letter-spacing.normal}"
               },
               "$type": "typography"
             },
@@ -71,7 +71,7 @@
                 "fontSize": "{pd.global.font.size.05}",
                 "fontWeight": "{pd.system.font.weight.normal}",
                 "lineHeight": "{pd.global.font.line-height.06}",
-                "letterSpacing": "{pd.global.font.letter-spacing.05}"
+                "letterSpacing": "{pd.global.font.letter-spacing.normal}"
               },
               "$type": "typography"
             },
@@ -81,7 +81,7 @@
                 "fontSize": "{pd.global.font.size.05}",
                 "fontWeight": "{pd.system.font.weight.medium}",
                 "lineHeight": "{pd.global.font.line-height.06}",
-                "letterSpacing": "{pd.global.font.letter-spacing.05}"
+                "letterSpacing": "{pd.global.font.letter-spacing.normal}"
               },
               "$type": "typography"
             }
@@ -93,7 +93,7 @@
                 "fontSize": "{pd.global.font.size.06}",
                 "fontWeight": "{pd.system.font.weight.bold}",
                 "lineHeight": "{pd.global.font.line-height.06}",
-                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-1}"
               },
               "$type": "typography"
             },
@@ -103,7 +103,7 @@
                 "fontSize": "{pd.global.font.size.06}",
                 "fontWeight": "{pd.system.font.weight.normal}",
                 "lineHeight": "{pd.global.font.line-height.06}",
-                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-1}"
               },
               "$type": "typography"
             },
@@ -113,7 +113,7 @@
                 "fontSize": "{pd.global.font.size.06}",
                 "fontWeight": "{pd.system.font.weight.medium}",
                 "lineHeight": "{pd.global.font.line-height.06}",
-                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-1}"
               },
               "$type": "typography"
             }
@@ -125,7 +125,7 @@
                 "fontSize": "{pd.global.font.size.07}",
                 "fontWeight": "{pd.system.font.weight.bold}",
                 "lineHeight": "{pd.global.font.line-height.05}",
-                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-2}"
               },
               "$type": "typography"
             },
@@ -135,7 +135,7 @@
                 "fontSize": "{pd.global.font.size.07}",
                 "fontWeight": "{pd.system.font.weight.normal}",
                 "lineHeight": "{pd.global.font.line-height.05}",
-                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-2}"
               },
               "$type": "typography"
             },
@@ -145,7 +145,7 @@
                 "fontSize": "{pd.global.font.size.07}",
                 "fontWeight": "{pd.system.font.weight.medium}",
                 "lineHeight": "{pd.global.font.line-height.05}",
-                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-2}"
               },
               "$type": "typography"
             }
@@ -157,7 +157,7 @@
                 "fontSize": "{pd.global.font.size.08}",
                 "fontWeight": "{pd.system.font.weight.bold}",
                 "lineHeight": "{pd.global.font.line-height.04}",
-                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-3}"
               },
               "$type": "typography"
             },
@@ -167,7 +167,7 @@
                 "fontSize": "{pd.global.font.size.08}",
                 "fontWeight": "{pd.system.font.weight.normal}",
                 "lineHeight": "{pd.global.font.line-height.04}",
-                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-3}"
               },
               "$type": "typography"
             },
@@ -177,7 +177,7 @@
                 "fontSize": "{pd.global.font.size.08}",
                 "fontWeight": "{pd.system.font.weight.medium}",
                 "lineHeight": "{pd.global.font.line-height.04}",
-                "letterSpacing": "{pd.global.font.letter-spacing.04}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-3}"
               },
               "$type": "typography"
             }
@@ -189,7 +189,7 @@
                 "fontSize": "{pd.global.font.size.10}",
                 "fontWeight": "{pd.system.font.weight.bold}",
                 "lineHeight": "{pd.global.font.line-height.03}",
-                "letterSpacing": "{pd.global.font.letter-spacing.03}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-4}"
               },
               "$type": "typography"
             },
@@ -199,7 +199,7 @@
                 "fontSize": "{pd.global.font.size.10}",
                 "fontWeight": "{pd.system.font.weight.normal}",
                 "lineHeight": "{pd.global.font.line-height.03}",
-                "letterSpacing": "{pd.global.font.letter-spacing.03}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-4}"
               },
               "$type": "typography"
             },
@@ -209,7 +209,7 @@
                 "fontSize": "{pd.global.font.size.10}",
                 "fontWeight": "{pd.system.font.weight.medium}",
                 "lineHeight": "{pd.global.font.line-height.03}",
-                "letterSpacing": "{pd.global.font.letter-spacing.03}"
+                "letterSpacing": "{pd.global.font.letter-spacing.tight-4}"
               },
               "$type": "typography"
             }
@@ -222,7 +222,7 @@
               "fontSize": "{pd.global.font.size.04}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.08}",
-              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              "letterSpacing": "{pd.global.font.letter-spacing.normal}"
             },
             "$type": "typography"
           },
@@ -232,7 +232,7 @@
               "fontSize": "{pd.global.font.size.05}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.08}",
-              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              "letterSpacing": "{pd.global.font.letter-spacing.normal}"
             },
             "$type": "typography"
           },
@@ -242,7 +242,7 @@
               "fontSize": "{pd.global.font.size.06}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.09}",
-              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              "letterSpacing": "{pd.global.font.letter-spacing.normal}"
             },
             "$type": "typography"
           }
@@ -254,7 +254,7 @@
               "fontSize": "{pd.global.font.size.03}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.05}",
-              "letterSpacing": "{pd.global.font.letter-spacing.07}"
+              "letterSpacing": "{pd.global.font.letter-spacing.wide-2}"
             },
             "$type": "typography"
           },
@@ -264,7 +264,7 @@
               "fontSize": "{pd.global.font.size.04}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.05}",
-              "letterSpacing": "{pd.global.font.letter-spacing.06}"
+              "letterSpacing": "{pd.global.font.letter-spacing.wide-1}"
             },
             "$type": "typography"
           },
@@ -274,7 +274,7 @@
               "fontSize": "{pd.global.font.size.05}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.05}",
-              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              "letterSpacing": "{pd.global.font.letter-spacing.normal}"
             },
             "$type": "typography"
           },
@@ -284,7 +284,7 @@
               "fontSize": "{pd.global.font.size.06}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.05}",
-              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              "letterSpacing": "{pd.global.font.letter-spacing.normal}"
             },
             "$type": "typography"
           }
@@ -296,7 +296,7 @@
               "fontSize": "{pd.global.font.size.02}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.06}",
-              "letterSpacing": "{pd.global.font.letter-spacing.07}"
+              "letterSpacing": "{pd.global.font.letter-spacing.wide-2}"
             },
             "$type": "typography"
           },
@@ -306,7 +306,7 @@
               "fontSize": "{pd.global.font.size.03}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.06}",
-              "letterSpacing": "{pd.global.font.letter-spacing.06}"
+              "letterSpacing": "{pd.global.font.letter-spacing.wide-1}"
             },
             "$type": "typography"
           }
@@ -318,7 +318,7 @@
               "fontSize": "{pd.global.font.size.03}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.06}",
-              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              "letterSpacing": "{pd.global.font.letter-spacing.normal}"
             },
             "$type": "typography"
           },
@@ -328,7 +328,7 @@
               "fontSize": "{pd.global.font.size.04}",
               "fontWeight": "{pd.system.font.weight.normal}",
               "lineHeight": "{pd.global.font.line-height.06}",
-              "letterSpacing": "{pd.global.font.letter-spacing.05}"
+              "letterSpacing": "{pd.global.font.letter-spacing.normal}"
             },
             "$type": "typography"
           }
