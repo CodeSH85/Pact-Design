@@ -109,7 +109,11 @@ describe('@pact-design/tokens W3C DTCG JSON Contract', () => {
       'system/opacity.dark.json',
       'system/radius.json',
       'system/sizing.json',
+      'system/sizing.comfortable.json',
+      'system/sizing.compact.json',
       'system/spacing.json',
+      'system/spacing.comfortable.json',
+      'system/spacing.compact.json',
       'system/typography.json',
       'component/alert.json',
       'component/badge.json',
@@ -145,9 +149,9 @@ describe('@pact-design/tokens W3C DTCG JSON Contract', () => {
     assert.deepEqual(failures, [], `DTCG 2025.10 schema validation failed:\n${failures.join('\n')}`)
   })
 
-  it('flattens cleanly without duplicate ids or missing $type and resolves every alias in Light and Dark', () => {
-    for (const mode of ['light', 'dark']) {
-      const { tokens: flat, issues } = flattenTokenFiles(files, mode)
+  it('flattens cleanly without duplicate ids or missing $type and resolves every alias in every theme and density', () => {
+    for (const [mode, density] of [['light', 'comfortable'], ['dark', 'comfortable'], ['light', 'compact']]) {
+      const { tokens: flat, issues } = flattenTokenFiles(files, mode, density)
       assert.deepEqual(issues, [], `Unexpected flatten issues in ${mode}: ${JSON.stringify(issues)}`)
       assert.ok(flat.size > 0, `Expected non-empty token catalog in ${mode}`)
 
@@ -301,6 +305,46 @@ describe('@pact-design/tokens W3C DTCG JSON Contract', () => {
         )
       }
     }
+  })
+
+  it('keeps *.comfortable.json and *.compact.json in key parity and limited to the density surface', () => {
+    const DENSITY_SURFACE = ['pd.system.size.control.', 'pd.system.size.row.', 'pd.system.spacing.control.']
+    const comfortableFiles = Object.keys(files).filter((f) => f.endsWith('.comfortable.json'))
+    assert.ok(comfortableFiles.length > 0, 'Expected density *.comfortable.json files')
+
+    for (const comfortableFile of comfortableFiles) {
+      const compactFile = comfortableFile.replace(/\.comfortable\.json$/, '.compact.json')
+      assert.ok(compactFile in files, `Missing compact counterpart for ${comfortableFile}: ${compactFile}`)
+
+      const comfortable = flattenTokenFiles({ [comfortableFile]: files[comfortableFile] }, null, 'comfortable').tokens
+      const compact = flattenTokenFiles({ [compactFile]: files[compactFile] }, null, 'compact').tokens
+      assert.deepEqual([...compact.keys()].sort(), [...comfortable.keys()].sort(), `Key mismatch: ${compactFile}`)
+
+      const outside = [...comfortable.keys()].filter((id) => !DENSITY_SURFACE.some((prefix) => id.startsWith(prefix)))
+      assert.deepEqual(outside, [], `Density files may only define ${DENSITY_SURFACE.join(', ')}`)
+    }
+    const compactOnly = Object.keys(files).filter(
+      (f) => f.endsWith('.compact.json') && !(f.replace(/\.compact\.json$/, '.comfortable.json') in files)
+    )
+    assert.deepEqual(compactOnly, [], 'Every *.compact.json needs a *.comfortable.json counterpart')
+  })
+
+  it('makes compact density no larger than comfortable and keeps controls at the 24px WCAG 2.5.8 minimum', () => {
+    const comfortable = flattenTokenFiles(files, 'light', 'comfortable').tokens
+    const compact = flattenTokenFiles(files, 'light', 'compact').tokens
+    const px = (flat, id) => dimensionToPx(resolveTokenValue(flat.get(id).node.$value, flat, [id]))
+
+    const problems = []
+    for (const id of compact.keys()) {
+      if (!/^pd\.system\.(size\.(control|row)|spacing\.control)\./.test(id)) continue
+      const small = px(compact, id)
+      const large = px(comfortable, id)
+      if (small > large) problems.push(`${id}: compact ${small}px > comfortable ${large}px`)
+      if (/^pd\.system\.size\.(control|row)\./.test(id) && small < 24) {
+        problems.push(`${id}: compact ${small}px is below the 24px minimum target size`)
+      }
+    }
+    assert.deepEqual(problems, [])
   })
 
   it('enforces key naming hygiene and valid DTCG reserved properties', () => {

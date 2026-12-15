@@ -58,14 +58,22 @@ export function isTokenNode(node: unknown): node is TokenNodeLike
 export function parseTokenRef(value: unknown): string | null
 export function orderedEntries<T>(obj: Record<string, T>): Array<[string, T]>
 export function stringifyTokens(value: unknown, indent?: string): string
+export type DensityMode = 'comfortable' | 'compact'
+export const DENSITY_MODES: DensityMode[]
 export function getThemeFromPath(file: string): ThemeMode | null
+export function getDensityFromPath(file: string): DensityMode | null
 export function getTierFromPath(file: string): string | undefined
 export function getFileStem(file: string): string
 export function getCategoryFromPath(file: string): string
-export function filterFilesForTheme<T extends Record<string, unknown>>(files: T, theme?: ThemeMode): T
+export function filterFilesForTheme<T extends Record<string, unknown>>(
+  files: T,
+  theme?: ThemeMode | null,
+  density?: DensityMode | null
+): T
 export function flattenTokenFiles(
   files: Record<string, unknown>,
-  theme?: ThemeMode | null
+  theme?: ThemeMode | null,
+  density?: DensityMode | null
 ): { tokens: Map<string, FlatToken>; issues: TokenIssue[] }
 export function resolveTokenValue(
   value: unknown,

@@ -142,15 +142,22 @@ function sortNumericScales(a: TransformedToken, b: TransformedToken): number {
 const isThemed = (token: TransformedToken): boolean =>
   Boolean(token.filePath?.endsWith('.light.json') || token.filePath?.endsWith('.dark.json'))
 
+const isDensity = (token: TransformedToken): boolean =>
+  Boolean(token.filePath?.endsWith('.comfortable.json') || token.filePath?.endsWith('.compact.json'))
+
+const isModeScoped = (token: TransformedToken): boolean => isThemed(token) || isDensity(token)
+
 // CSS custom properties resolve var() where they are declared, and descendants inherit the
-// computed result. A non-themed token declared on :root whose reference chain reaches a themed
-// token would therefore freeze the root theme's value, breaking nested [data-theme] subtrees.
-// Such tokens are re-declared on every [data-theme] element so they re-resolve locally.
-const THEME_SCOPE_SELECTOR = ':root, [data-theme]'
+// computed result. A mode-less token declared on :root whose reference chain reaches a theme or
+// density token would therefore freeze the root mode's value, breaking nested [data-theme] or
+// [data-density] subtrees. Such tokens are re-declared on every mode element so they re-resolve.
+const MODE_SCOPE_SELECTOR = ':root, [data-theme], [data-density]'
 const LIGHT_THEME_SELECTOR = ':root, [data-theme="light"], [data-theme="system"]'
+const COMFORTABLE_DENSITY_SELECTOR = ':root, [data-density="comfortable"]'
+const COMPACT_DENSITY_SELECTOR = '[data-density="compact"]'
 const REF_PATTERN = /\{([^{}]+)\}/g
 
-function collectThemeDependentNames(tokens: TransformedToken[]): Set<string> {
+function collectModeDependentNames(tokens: TransformedToken[]): Set<string> {
   const byPath = new Map(tokens.map((token) => [token.path.join('.'), token]))
   const memo = new Map<string, boolean>()
 
@@ -161,7 +168,7 @@ function collectThemeDependentNames(tokens: TransformedToken[]): Set<string> {
     if (stack.has(key)) return false
     stack.add(key)
 
-    let dependent = isThemed(token)
+    let dependent = isModeScoped(token)
     if (!dependent) {
       const raw = JSON.stringify(token.original?.$value ?? token.$value ?? '')
       for (const [, ref] of raw.matchAll(REF_PATTERN)) {
@@ -224,7 +231,7 @@ const SHARED_HOOKS: Config['hooks'] = {
   },
   formats: {
     'css/theme-scoped-variables': ({ dictionary }) => {
-      const themeDependent = collectThemeDependentNames(dictionary.unfilteredAllTokens ?? dictionary.allTokens)
+      const modeDependent = collectModeDependentNames(dictionary.unfilteredAllTokens ?? dictionary.allTokens)
       const block = (selector: string, allTokens: TransformedToken[]): string => {
         if (allTokens.length === 0) return ''
         const vars = formattedVariables({
@@ -238,8 +245,8 @@ const SHARED_HOOKS: Config['hooks'] = {
       }
 
       return [
-        block(':root', dictionary.allTokens.filter((token) => !themeDependent.has(token.name))),
-        block(THEME_SCOPE_SELECTOR, dictionary.allTokens.filter((token) => themeDependent.has(token.name)))
+        block(':root', dictionary.allTokens.filter((token) => !modeDependent.has(token.name))),
+        block(MODE_SCOPE_SELECTOR, dictionary.allTokens.filter((token) => modeDependent.has(token.name)))
       ].filter(Boolean).join('\n\n') + '\n'
     },
     'css/dark-theme': ({ dictionary, options }) => {
@@ -306,16 +313,23 @@ export interface TokenBuildResult {
   systemCss: string
   lightThemeCss: string
   darkThemeCss: string
+  comfortableDensityCss: string
+  compactDensityCss: string
   componentCss: string
   customMediaCss: string
   unoThemeJs: string
 }
 
-function createSources(tokensDir: string, excludedMode: 'light' | 'dark'): string[] {
+function createSources(
+  tokensDir: string,
+  excludedTheme: 'light' | 'dark',
+  excludedDensity: 'comfortable' | 'compact'
+): string[] {
+  const modeless = `!(*.${excludedTheme}|*.${excludedDensity}).json`
   return [
     `${tokensDir}/global/**/*.json`,
-    `${tokensDir}/system/**/!(*.${excludedMode}).json`,
-    `${tokensDir}/component/**/!(*.${excludedMode}).json`
+    `${tokensDir}/system/**/${modeless}`,
+    `${tokensDir}/component/**/${modeless}`
   ]
 }
 
@@ -324,7 +338,7 @@ export async function buildTokens(tokensDir: string): Promise<TokenBuildResult> 
     usesDtcg: true,
     log: { verbosity: 'silent' },
     preprocessors: ['dtcg/prepare'],
-    source: createSources(tokensDir, 'dark'),
+    source: createSources(tokensDir, 'dark', 'compact'),
     hooks: SHARED_HOOKS,
     platforms: {
       css: {
@@ -339,7 +353,7 @@ export async function buildTokens(tokensDir: string): Promise<TokenBuildResult> 
           {
             destination: 'system.css',
             format: 'css/theme-scoped-variables',
-            filter: (t) => t.path[1] === 'system' && !isThemed(t) && !isBreakpoint(t)
+            filter: (t) => t.path[1] === 'system' && !isModeScoped(t) && !isBreakpoint(t)
           },
           {
             destination: 'light.css',
@@ -348,9 +362,15 @@ export async function buildTokens(tokensDir: string): Promise<TokenBuildResult> 
             options: { ...CSS_VAR_OPTIONS, selector: LIGHT_THEME_SELECTOR }
           },
           {
+            destination: 'comfortable.css',
+            format: 'css/variables',
+            filter: isDensity,
+            options: { ...CSS_VAR_OPTIONS, selector: COMFORTABLE_DENSITY_SELECTOR }
+          },
+          {
             destination: 'component.css',
             format: 'css/theme-scoped-variables',
-            filter: (t) => t.path[1] === 'component' && !isThemed(t)
+            filter: (t) => t.path[1] === 'component' && !isModeScoped(t)
           },
           {
             destination: 'custom-media.css',
@@ -377,7 +397,7 @@ export async function buildTokens(tokensDir: string): Promise<TokenBuildResult> 
     usesDtcg: true,
     log: { verbosity: 'silent' },
     preprocessors: ['dtcg/prepare'],
-    source: createSources(tokensDir, 'light'),
+    source: createSources(tokensDir, 'light', 'compact'),
     hooks: SHARED_HOOKS,
     platforms: {
       css: {
@@ -396,11 +416,36 @@ export async function buildTokens(tokensDir: string): Promise<TokenBuildResult> 
 
   const [{ output: darkOutput }] = await darkSd.formatPlatform('css')
 
+  const compactSd = new StyleDictionary({
+    usesDtcg: true,
+    log: { verbosity: 'silent' },
+    preprocessors: ['dtcg/prepare'],
+    source: createSources(tokensDir, 'dark', 'comfortable'),
+    hooks: SHARED_HOOKS,
+    platforms: {
+      css: {
+        transforms: CSS_TRANSFORMS,
+        files: [
+          {
+            destination: 'compact.css',
+            format: 'css/variables',
+            filter: isDensity,
+            options: { ...CSS_VAR_OPTIONS, selector: COMPACT_DENSITY_SELECTOR }
+          }
+        ]
+      }
+    }
+  })
+
+  const [{ output: compactOutput }] = await compactSd.formatPlatform('css')
+
   return {
     globalCss: lightOutputs['global.css'],
     systemCss: lightOutputs['system.css'],
     lightThemeCss: lightOutputs['light.css'],
     darkThemeCss: String(darkOutput).trimEnd(),
+    comfortableDensityCss: lightOutputs['comfortable.css'],
+    compactDensityCss: String(compactOutput).trimEnd(),
     componentCss: lightOutputs['component.css'],
     customMediaCss: lightOutputs['custom-media.css'],
     unoThemeJs: `${lightOutputs['uno-theme.js']}\n`

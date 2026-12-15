@@ -80,6 +80,8 @@ export async function buildStyles(): Promise<void> {
     tokens.systemCss,
     tokens.lightThemeCss,
     tokens.darkThemeCss,
+    tokens.comfortableDensityCss,
+    tokens.compactDensityCss,
     tokens.componentCss
   ].join('\n\n')
 
@@ -105,6 +107,8 @@ export async function buildStyles(): Promise<void> {
     'css/tokens/system.css': tokens.systemCss,
     'css/tokens/themes/light.css': tokens.lightThemeCss,
     'css/tokens/themes/dark.css': tokens.darkThemeCss,
+    'css/tokens/densities/comfortable.css': tokens.comfortableDensityCss,
+    'css/tokens/densities/compact.css': tokens.compactDensityCss,
     'css/tokens/component.css': tokens.componentCss,
     'css/tokens/index.css': tokensIndexCss,
     'css/theme.css': themeCss,

@@ -1,0 +1,44 @@
+{
+  "pd": {
+    "system": {
+      "size": {
+        "control": {
+          "xs": {
+            "$value": "{pd.global.size.24}",
+            "$type": "dimension"
+          },
+          "sm": {
+            "$value": "{pd.global.size.24}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.global.size.28}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.global.size.32}",
+            "$type": "dimension"
+          },
+          "xl": {
+            "$value": "{pd.global.size.36}",
+            "$type": "dimension"
+          }
+        },
+        "row": {
+          "sm": {
+            "$value": "{pd.global.size.28}",
+            "$type": "dimension"
+          },
+          "md": {
+            "$value": "{pd.global.size.32}",
+            "$type": "dimension"
+          },
+          "lg": {
+            "$value": "{pd.global.size.40}",
+            "$type": "dimension"
+          }
+        }
+      }
+    }
+  }
+}

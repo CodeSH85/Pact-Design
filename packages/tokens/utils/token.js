@@ -96,27 +96,36 @@ export const getThemeFromPath = (file) =>
 
 export const getTierFromPath = (file) => file.split('/').at(-2)
 
+/** Density modes; `comfortable` is the default and is emitted on `:root`. */
+export const DENSITY_MODES = ['comfortable', 'compact']
+
+export const getDensityFromPath = (file) =>
+  file.endsWith('.compact.json') ? 'compact' : file.endsWith('.comfortable.json') ? 'comfortable' : null
+
 export const getFileStem = (file) =>
-  file.split('/').at(-1).replace(/\.(light|dark)\.json$/, '').replace(/\.json$/, '')
+  file.split('/').at(-1).replace(/\.(light|dark|comfortable|compact)\.json$/, '').replace(/\.json$/, '')
 
 export const getCategoryFromPath = (file) =>
   getTierFromPath(file) === 'component' ? 'component' : getFileStem(file)
 
-export const filterFilesForTheme = (files, theme = 'light') =>
+/** Keeps mode-less files plus the files of the given theme and density (null skips that axis). */
+export const filterFilesForTheme = (files, theme = 'light', density = 'comfortable') =>
   Object.fromEntries(
     Object.entries(files).filter(([file]) => {
       const t = getThemeFromPath(file)
-      return t === null || t === theme
+      const d = getDensityFromPath(file)
+      return (!theme || t === null || t === theme) && (!density || d === null || d === density)
     })
   )
 
 /**
- * Flattens a map of token JSON files into a single `Map<id, Token>` for the given theme mode.
+ * Flattens a map of token JSON files into a single `Map<id, Token>` for the given theme and
+ * density modes. Pass null for either to keep every file of that axis.
  */
-export function flattenTokenFiles(files, theme = 'light') {
+export function flattenTokenFiles(files, theme = 'light', density = 'comfortable') {
   const tokens = new Map()
   const issues = []
-  const sourceFiles = theme ? filterFilesForTheme(files, theme) : files
+  const sourceFiles = filterFilesForTheme(files, theme, density)
 
   const walk = (node, path, inheritedType, file, inheritedWeb) => {
     if (!node || typeof node !== 'object' || Array.isArray(node)) return

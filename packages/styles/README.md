@@ -28,7 +28,7 @@
 
 `@pact-design/styles` consumes the pure W3C DTCG 2025.10 JSON from [`@pact-design/tokens`](../tokens/README.md) and compiles readable, standard CSS outputs via **Style Dictionary v5** and **Lightning CSS** (with internal `drafts.customMedia: true` and `minify: false`):
 
-- **Primer-Style Atomic CSS Token & Theme Files**: `tokens/global.css`, `tokens/system.css`, `tokens/themes/light.css`, `tokens/themes/dark.css`, `tokens/component.css`, and `tokens/index.css` (including dynamic `color-mix()` focus halos and omitting compile-time breakpoints from `:root`).
+- **Primer-Style Atomic CSS Token & Theme Files**: `tokens/global.css`, `tokens/system.css`, `tokens/themes/light.css`, `tokens/themes/dark.css`, `tokens/densities/comfortable.css`, `tokens/densities/compact.css`, `tokens/component.css`, and `tokens/index.css` (including dynamic `color-mix()` focus halos and omitting compile-time breakpoints from `:root`).
 - **Shared Theme & Accessibility Layer (`theme.css`)**: Light/Dark `color-scheme`, centralized `--pd-dir` RTL multiplier, `prefers-reduced-motion` overrides, and shared overlay keyframes.
 - **Scoped Reset & 28 Component Stylesheets**: Zero-specificity `:where(.pd-reset)` (`reset.css`) and pre-compiled `.pd-*` component styles (`components.css`) structured around unified `data-variant`, `data-color`, and `data-emphasis` attributes.
 - **All-in-One Standard CSS Bundles (`index.css`, `layered.css`)**: Internal `@custom-media` rules are resolved at build time so external consumers only need standard CSS—no Lightning CSS or PostCSS setup required.
@@ -77,6 +77,8 @@ Import individual token tiers, theme files, or layers when you want fine-grained
 @import '@pact-design/styles/css/tokens/system';
 @import '@pact-design/styles/css/tokens/themes/light';
 @import '@pact-design/styles/css/tokens/themes/dark';
+@import '@pact-design/styles/css/tokens/densities/comfortable';
+@import '@pact-design/styles/css/tokens/densities/compact';
 @import '@pact-design/styles/css/tokens/component';
 /* Or combined tokens: @import '@pact-design/styles/css/tokens'; */
 
@@ -115,6 +117,8 @@ Pass `pactPreset({ preflights: true })` when using UnoCSS **without** importing 
 | `@pact-design/styles/css/tokens/system` | `./css/tokens/system` | `./build/css/tokens/system.css` | Non-themed semantic `--pd-system-*` variables |
 | `@pact-design/styles/css/tokens/themes/light` | `./css/tokens/themes/light` | `./build/css/tokens/themes/light.css` | Light theme `--pd-system-*` & themed `--pd-component-*` variables |
 | `@pact-design/styles/css/tokens/themes/dark` | `./css/tokens/themes/dark` | `./build/css/tokens/themes/dark.css` | Dark theme + `prefers-color-scheme: dark` overrides |
+| `@pact-design/styles/css/tokens/densities/comfortable` | `./css/tokens/densities/comfortable` | `./build/css/tokens/densities/comfortable.css` | Default density control sizes on `:root` and `[data-density="comfortable"]` |
+| `@pact-design/styles/css/tokens/densities/compact` | `./css/tokens/densities/compact` | `./build/css/tokens/densities/compact.css` | `[data-density="compact"]` overrides; import after comfortable |
 | `@pact-design/styles/css/tokens/component` | `./css/tokens/component` | `./build/css/tokens/component.css` | Non-themed component `--pd-component-*` variables |
 | `@pact-design/styles/css/theme` | `./css/theme` | `./build/css/theme.css` | `color-scheme`, `--pd-dir`, reduced-motion, and shared keyframes |
 | `@pact-design/styles/css/reset` | `./css/reset` | `./build/css/reset.css` | Scoped `:where(.pd-reset)` rules |
