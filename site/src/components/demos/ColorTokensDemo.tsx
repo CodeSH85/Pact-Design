@@ -91,7 +91,7 @@ export function ColorSurfaceDemo() {
   const bgL1Id = pick('pd.system.color.bg.layer-1.$root')
   const bgL1SelectedId = pick('pd.system.color.bg.layer-1.selected', 'pd.system.color.bg.layer-2.$root')
   const bgL2Id = pick('pd.system.color.bg.layer-2.$root')
-  const bgFloatingId = pick('pd.system.color.bg.floating')
+  const bgFloatingId = pick('pd.system.color.bg.floating.$root')
   const bgHoverId = pick('pd.system.color.bg.base.hover')
   const bgSelectedId = pick('pd.system.color.bg.base.selected')
   const txtPrimaryId = pick('pd.system.color.fg.$root')
