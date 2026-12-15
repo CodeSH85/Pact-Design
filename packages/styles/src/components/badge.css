@@ -68,111 +68,24 @@
     }
   }
 
-  &:where([data-color="primary"]) {
-    &:where([data-variant="solid"], :not([data-variant])) {
-      background-color: var(--pd-system-color-bg-primary-solid);
-      color: var(--pd-system-color-fg-primary-on-solid);
-    }
+  /* Brand and status colors */
+  @pd-each-color primary, secondary, info, success, warning, danger {
+    &:where([data-color="__color__"]) {
+      &:where([data-variant="solid"], :not([data-variant])) {
+        background-color: var(--pd-system-color-bg-__color__-solid);
+        color: var(--pd-system-color-fg-__color__-on-solid);
+      }
 
-    &:where([data-variant="subtle"]) {
-      background-color: var(--pd-system-color-bg-primary-subtle);
-      color: var(--pd-system-color-fg-primary-strong);
-      border-color: var(--pd-system-color-border-primary-subtle);
-    }
+      &:where([data-variant="subtle"]) {
+        background-color: var(--pd-system-color-bg-__color__-subtle);
+        color: var(--pd-system-color-fg-__color__-strong);
+        border-color: var(--pd-system-color-border-__color__-subtle);
+      }
 
-    &:where([data-variant="outline"]) {
-      color: var(--pd-system-color-fg-primary);
-      border-color: var(--pd-system-color-border-primary-subtle);
-    }
-  }
-
-  &:where([data-color="secondary"]) {
-    &:where([data-variant="solid"], :not([data-variant])) {
-      background-color: var(--pd-system-color-bg-secondary-solid);
-      color: var(--pd-system-color-fg-secondary-on-solid);
-    }
-
-    &:where([data-variant="subtle"]) {
-      background-color: var(--pd-system-color-bg-secondary-subtle);
-      color: var(--pd-system-color-fg-secondary-strong);
-      border-color: var(--pd-system-color-border-secondary-subtle);
-    }
-
-    &:where([data-variant="outline"]) {
-      color: var(--pd-system-color-fg-secondary);
-      border-color: var(--pd-system-color-border-secondary-subtle);
-    }
-  }
-
-  &:where([data-color="info"]) {
-    &:where([data-variant="solid"], :not([data-variant])) {
-      background-color: var(--pd-system-color-bg-info-solid);
-      color: var(--pd-system-color-fg-info-on-solid);
-    }
-
-    &:where([data-variant="subtle"]) {
-      background-color: var(--pd-system-color-bg-info-subtle);
-      color: var(--pd-system-color-fg-info-strong);
-      border-color: var(--pd-system-color-border-info-subtle);
-    }
-
-    &:where([data-variant="outline"]) {
-      color: var(--pd-system-color-fg-info);
-      border-color: var(--pd-system-color-border-info-subtle);
-    }
-  }
-
-  &:where([data-color="success"]) {
-    &:where([data-variant="solid"], :not([data-variant])) {
-      background-color: var(--pd-system-color-bg-success-solid);
-      color: var(--pd-system-color-fg-success-on-solid);
-    }
-
-    &:where([data-variant="subtle"]) {
-      background-color: var(--pd-system-color-bg-success-subtle);
-      color: var(--pd-system-color-fg-success-strong);
-      border-color: var(--pd-system-color-border-success-subtle);
-    }
-
-    &:where([data-variant="outline"]) {
-      color: var(--pd-system-color-fg-success);
-      border-color: var(--pd-system-color-border-success-subtle);
-    }
-  }
-
-  &:where([data-color="warning"]) {
-    &:where([data-variant="solid"], :not([data-variant])) {
-      background-color: var(--pd-system-color-bg-warning-solid);
-      color: var(--pd-system-color-fg-warning-on-solid);
-    }
-
-    &:where([data-variant="subtle"]) {
-      background-color: var(--pd-system-color-bg-warning-subtle);
-      color: var(--pd-system-color-fg-warning-strong);
-      border-color: var(--pd-system-color-border-warning-subtle);
-    }
-
-    &:where([data-variant="outline"]) {
-      color: var(--pd-system-color-fg-warning);
-      border-color: var(--pd-system-color-border-warning-subtle);
-    }
-  }
-
-  &:where([data-color="danger"]) {
-    &:where([data-variant="solid"], :not([data-variant])) {
-      background-color: var(--pd-system-color-bg-danger-solid);
-      color: var(--pd-system-color-fg-danger-on-solid);
-    }
-
-    &:where([data-variant="subtle"]) {
-      background-color: var(--pd-system-color-bg-danger-subtle);
-      color: var(--pd-system-color-fg-danger-strong);
-      border-color: var(--pd-system-color-border-danger-subtle);
-    }
-
-    &:where([data-variant="outline"]) {
-      color: var(--pd-system-color-fg-danger);
-      border-color: var(--pd-system-color-border-danger-subtle);
+      &:where([data-variant="outline"]) {
+        color: var(--pd-system-color-fg-__color__);
+        border-color: var(--pd-system-color-border-__color__-subtle);
+      }
     }
   }
 

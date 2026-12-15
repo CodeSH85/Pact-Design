@@ -35,81 +35,19 @@
     }
   }
 
-  &:where([data-color="primary"]) {
-    background-color: var(--pd-system-color-bg-primary-solid);
-    color: var(--pd-system-color-fg-primary-on-solid);
+  /* Brand and status colors */
+  @pd-each-color primary, secondary, info, success, warning, danger {
+    &:where([data-color="__color__"]) {
+      background-color: var(--pd-system-color-bg-__color__-solid);
+      color: var(--pd-system-color-fg-__color__-on-solid);
 
-    & .pd-chip-close:hover {
-      background-color: var(--pd-system-color-bg-primary-solid-hover);
-    }
+      & .pd-chip-close:hover {
+        background-color: var(--pd-system-color-bg-__color__-solid-hover);
+      }
 
-    & .pd-chip-close:active {
-      background-color: var(--pd-system-color-bg-primary-solid-active);
-    }
-  }
-
-  &:where([data-color="secondary"]) {
-    background-color: var(--pd-system-color-bg-secondary-solid);
-    color: var(--pd-system-color-fg-secondary-on-solid);
-
-    & .pd-chip-close:hover {
-      background-color: var(--pd-system-color-bg-secondary-solid-hover);
-    }
-
-    & .pd-chip-close:active {
-      background-color: var(--pd-system-color-bg-secondary-solid-active);
-    }
-  }
-
-  &:where([data-color="info"]) {
-    background-color: var(--pd-system-color-bg-info-solid);
-    color: var(--pd-system-color-fg-info-on-solid);
-
-    & .pd-chip-close:hover {
-      background-color: var(--pd-system-color-bg-info-solid-hover);
-    }
-
-    & .pd-chip-close:active {
-      background-color: var(--pd-system-color-bg-info-solid-active);
-    }
-  }
-
-  &:where([data-color="success"]) {
-    background-color: var(--pd-system-color-bg-success-solid);
-    color: var(--pd-system-color-fg-success-on-solid);
-
-    & .pd-chip-close:hover {
-      background-color: var(--pd-system-color-bg-success-solid-hover);
-    }
-
-    & .pd-chip-close:active {
-      background-color: var(--pd-system-color-bg-success-solid-active);
-    }
-  }
-
-  &:where([data-color="warning"]) {
-    background-color: var(--pd-system-color-bg-warning-solid);
-    color: var(--pd-system-color-fg-warning-on-solid);
-
-    & .pd-chip-close:hover {
-      background-color: var(--pd-system-color-bg-warning-solid-hover);
-    }
-
-    & .pd-chip-close:active {
-      background-color: var(--pd-system-color-bg-warning-solid-active);
-    }
-  }
-
-  &:where([data-color="danger"]) {
-    background-color: var(--pd-system-color-bg-danger-solid);
-    color: var(--pd-system-color-fg-danger-on-solid);
-
-    & .pd-chip-close:hover {
-      background-color: var(--pd-system-color-bg-danger-solid-hover);
-    }
-
-    & .pd-chip-close:active {
-      background-color: var(--pd-system-color-bg-danger-solid-active);
+      & .pd-chip-close:active {
+        background-color: var(--pd-system-color-bg-__color__-solid-active);
+      }
     }
   }
 

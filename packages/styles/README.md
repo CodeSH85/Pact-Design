@@ -137,16 +137,37 @@ packages/styles/
 │       └── rules.ts           # Declarative token-path-to-UnoCSS slot rules
 ├── scripts/
 │   ├── build.ts               # Single-pass Lightning CSS & output runner
+│   ├── expand-color-loops.ts  # Build-time @pd-each-color expansion for color × variant blocks
 │   ├── tokens.ts              # Style Dictionary v5 preprocessor, transforms, & CSS/Uno formats
 │   └── env.d.ts               # Minimal Node.js builtin declarations for typecheck
 ├── test/
-│   └── build-contract.test.js # CSS token/theme/component & UnoCSS contract tests
+│   ├── build-contract.test.js # CSS token/theme/component & UnoCSS contract tests
+│   └── expand-color-loops.test.js
 └── build/                     # Generated CSS & UnoCSS preset (gitignored)
 ```
 
 ---
 
 ## Development
+
+### Color × variant blocks
+
+Components whose `data-color` roles share the same structure write that structure once with `@pd-each-color`. The build expands it before Lightning CSS runs, so the compiled CSS contains only flat, plain rules: there are no private `--_*` variables.
+
+```css
+.pd-badge {
+  @pd-each-color primary, secondary, info, success, warning, danger {
+    &:where([data-color="__color__"]) {
+      background-color: var(--pd-system-color-bg-__color__-solid);
+      color: var(--pd-system-color-fg-__color__-on-solid);
+    }
+  }
+}
+```
+
+The body is repeated once per listed color, and every `__color__` is replaced with that color's name. A role that needs a different selector, such as the default role that also matches `:not([data-color])`, is written by hand outside the loop. The contract test checks that each colored component covers its full role list.
+
+### Commands
 
 ```bash
 # Compile DTCG JSON -> CSS + UnoCSS preset and run contract tests
