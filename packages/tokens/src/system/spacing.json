@@ -3,51 +3,51 @@
     "system": {
       "spacing": {
         "none": {
-          "$value": "{pd.global.spacing.00}",
+          "$value": "{pd.global.spacing.0}",
           "$type": "dimension"
         },
         "3xs": {
-          "$value": "{pd.global.spacing.01}",
+          "$value": "{pd.global.spacing.1}",
           "$type": "dimension"
         },
         "2xs": {
-          "$value": "{pd.global.spacing.02}",
+          "$value": "{pd.global.spacing.2}",
           "$type": "dimension"
         },
         "xs": {
-          "$value": "{pd.global.spacing.03}",
+          "$value": "{pd.global.spacing.4}",
           "$type": "dimension"
         },
         "sm": {
-          "$value": "{pd.global.spacing.04}",
+          "$value": "{pd.global.spacing.6}",
           "$type": "dimension"
         },
         "md": {
-          "$value": "{pd.global.spacing.05}",
+          "$value": "{pd.global.spacing.8}",
           "$type": "dimension"
         },
         "lg": {
-          "$value": "{pd.global.spacing.06}",
+          "$value": "{pd.global.spacing.12}",
           "$type": "dimension"
         },
         "xl": {
-          "$value": "{pd.global.spacing.07}",
+          "$value": "{pd.global.spacing.16}",
           "$type": "dimension"
         },
         "2xl": {
-          "$value": "{pd.global.spacing.08}",
+          "$value": "{pd.global.spacing.20}",
           "$type": "dimension"
         },
         "3xl": {
-          "$value": "{pd.global.spacing.09}",
+          "$value": "{pd.global.spacing.24}",
           "$type": "dimension"
         },
         "4xl": {
-          "$value": "{pd.global.spacing.10}",
+          "$value": "{pd.global.spacing.32}",
           "$type": "dimension"
         },
         "5xl": {
-          "$value": "{pd.global.spacing.12}",
+          "$value": "{pd.global.spacing.48}",
           "$type": "dimension"
         }
       }

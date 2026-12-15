@@ -16,9 +16,11 @@ Pact Design 將所有 Design Token 統一宣告於 `pd.<tier>.<domain>.*` 命名
 
 | 層級 | CSS 變數前綴 | 職責說明 | 範例 |
 | :--- | :--- | :--- | :--- |
-| **Global 原始層** | `--pd-global-*` | 儲存不含情境語意的基礎原始值，涵蓋 13 組 OKLCH 色盤、尺寸與間距階梯、字重、透明度與動效刻度。 | `--pd-global-color-indigo-600`、`--pd-global-spacing-05` |
+| **Global 原始層** | `--pd-global-*` | 儲存不含情境語意的基礎原始值，涵蓋 13 組 OKLCH 色盤、尺寸與間距階梯、字重、透明度與動效刻度。 | `--pd-global-color-indigo-600`、`--pd-global-spacing-8` |
 | **System 語意層** | `--pd-system-*` | 賦予設計意圖與主題感知能力，採用屬性優先的 `bg` / `fg` / `border` 色彩架構、分層背景矩陣、焦點環、陰影與複合排版字階。 | `--pd-system-color-bg-layer-1`、`--pd-system-color-fg` |
 | **Component 元件層** | `--pd-component-*` | 針對特定互動元件的屬性插槽（`bg`、`text`、`border`、`icon`）封裝專屬變數，嚴格只參照 System 層。 | `--pd-component-field-border-focus`、`--pd-component-modal-overlay-bg` |
+
+Global 層的間距、尺寸與圓角階梯以 px 數值命名（`spacing.8` = 8px、`size.40` = 40px、`radius.6` = 6px），實際輸出單位仍為 rem。名稱即數值，插入新階不必重新編號；T-shirt 尺度（`xs`、`sm`、`md`…）只存在於 System 層，元件與使用者應一律消費 System 層。
 
 ---
 
