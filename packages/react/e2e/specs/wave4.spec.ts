@@ -30,7 +30,7 @@ test.describe('Wave 4 core-powered React collections and pickers', () => {
     await expectNoA11yViolations(page)
   })
 
-  test('Menu opens on click, executes keyboard actions, supports radio selection, and restores focus on Escape', async({ page }) => {
+  test('Menu opens on click without highlighting first item, supports keyboard open/navigation, radio selection, and restores focus on Escape', async({ page }) => {
     await page.goto('/?fixture=listbox-menu')
 
     const trigger = page.getByTestId('menu-trigger')
@@ -38,12 +38,24 @@ test.describe('Wave 4 core-powered React collections and pickers', () => {
 
     const menu = page.getByRole('menu', { name: 'Row Actions' })
     await expect(menu).toBeVisible()
+    await expect(menu.locator('[data-focused]')).toHaveCount(0)
     await expectNoA11yViolations(page)
 
-    // ArrowDown from Edit skips Disabled Action and focuses Delete
+    // First ArrowDown focuses Edit; second ArrowDown skips Disabled Action and focuses Delete
     await page.keyboard.press('ArrowDown')
+    await expect(menu.getByRole('menuitem', { name: 'Edit' })).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(menu.getByRole('menuitem', { name: 'Delete' })).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page.getByTestId('menu-action-val')).toHaveText('delete')
+    await expect(menu).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+
+    // Keyboard open focuses the first enabled item immediately
+    await page.keyboard.press('Enter')
+    await expect(menu).toBeVisible()
+    await expect(menu.getByRole('menuitem', { name: 'Edit' })).toBeFocused()
+    await page.keyboard.press('Escape')
     await expect(menu).toHaveCount(0)
     await expect(trigger).toBeFocused()
 
@@ -70,9 +82,28 @@ test.describe('Wave 4 core-powered React collections and pickers', () => {
     await frameworkBtn.click()
     const listbox = page.getByRole('listbox', { name: 'Framework' })
     await expect(listbox).toBeVisible()
+    await expect(listbox).toBeFocused()
     await expectNoA11yViolations(page)
 
-    await listbox.getByRole('option', { name: 'Solid' }).click()
+    // Keyboard navigation from selected React -> Vue -> skips disabled Svelte -> Solid -> back to Vue
+    await page.keyboard.press('ArrowDown')
+    await expect(listbox.getByRole('option', { name: 'Vue' })).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(listbox.getByRole('option', { name: 'Solid' })).toBeFocused()
+    await page.keyboard.press('ArrowUp')
+    await expect(listbox.getByRole('option', { name: 'Vue' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.getByTestId('select-single-val')).toHaveText('vue')
+    await expect(listbox).toHaveCount(0)
+    await expect(frameworkBtn).toBeFocused()
+
+    // Keyboard open via ArrowDown focuses selected Vue, ArrowDown skips Svelte to Solid
+    await frameworkBtn.press('ArrowDown')
+    await expect(listbox).toBeVisible()
+    await expect(listbox.getByRole('option', { name: 'Vue' })).toBeFocused()
+    await page.keyboard.press('ArrowDown')
+    await expect(listbox.getByRole('option', { name: 'Solid' })).toBeFocused()
+    await page.keyboard.press('Enter')
     await expect(page.getByTestId('select-single-val')).toHaveText('solid')
     await expect(listbox).toHaveCount(0)
     await expect(frameworkBtn).toBeFocused()

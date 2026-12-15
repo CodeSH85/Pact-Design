@@ -193,6 +193,7 @@ export function MenuList({
   className,
   'aria-label': ariaLabel,
   onKeyDown,
+  onMouseLeave,
   children,
   ...props
 }: MenuListProps) {
@@ -208,20 +209,27 @@ export function MenuList({
   const [focusedKey, setFocusedKey] = useState<string | null>(null)
 
   const extractedItems = useMemo(() => extractCollectionItems(children), [children])
+  const extractedItemsRef = useRef(extractedItems)
+  extractedItemsRef.current = extractedItems
+  const openOriginRef = useRef(overlayCtx?.openOrigin ?? 'pointer')
+  openOriginRef.current = overlayCtx?.openOrigin ?? 'pointer'
 
   useEffect(() => {
-    const firstIdx = findFirstEnabledIndex(extractedItems)
-    if (firstIdx < 0) {
-      menuRef.current?.focus()
+    const itemsList = extractedItemsRef.current
+    const openedByKeyboard = openOriginRef.current === 'keyboard'
+    const firstIdx = findFirstEnabledIndex(itemsList)
+    if (!openedByKeyboard || firstIdx < 0) {
+      setFocusedKey(null)
+      menuRef.current?.focus({ preventScroll: true })
       return
     }
-    const first = extractedItems[firstIdx]
+    const first = itemsList[firstIdx]
     setFocusedKey(first.id)
     const el = menuRef.current?.querySelector<HTMLElement>(
       `#${CSS.escape(buildMenuOptionId(baseId, first.id))}`
     )
-    el?.focus()
-  }, [baseId, extractedItems])
+    el?.focus({ preventScroll: true })
+  }, [baseId])
 
   const focusItemByIndex = (idx: number) => {
     if (idx < 0 || idx >= extractedItems.length) return
@@ -315,6 +323,17 @@ export function MenuList({
         {...getMenuProps({ id: baseId, ariaLabel })}
         className={clsx('pd-menu', className)}
         onKeyDown={handleKeyDown}
+        onMouseLeave={(event) => {
+          onMouseLeave?.(event)
+          setFocusedKey(null)
+          if (
+            menuRef.current &&
+            document.activeElement !== menuRef.current &&
+            menuRef.current.contains(document.activeElement)
+          ) {
+            menuRef.current.focus({ preventScroll: true })
+          }
+        }}
         {...props}
       >
         {children}
