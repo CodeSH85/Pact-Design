@@ -1,4 +1,5 @@
 .pd-switch-track {
+  /* Track width = thumb + its travel + inner padding on both sides, so the thumb always fits. */
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
@@ -13,12 +14,12 @@
   transition-timing-function: var(--pd-system-motion-easing);
 
   &:where([data-size="sm"]) {
-    width: var(--pd-component-switch-track-width-sm);
+    width: calc(var(--pd-component-switch-thumb-size-sm) + var(--pd-component-switch-thumb-translate-sm) + var(--pd-component-switch-track-padding) * 2);
     height: var(--pd-component-switch-track-height-sm);
   }
 
   &:where([data-size="md"], :not([data-size])) {
-    width: var(--pd-component-switch-track-width-md);
+    width: calc(var(--pd-component-switch-thumb-size-md) + var(--pd-component-switch-thumb-translate-md) + var(--pd-component-switch-track-padding) * 2);
     height: var(--pd-component-switch-track-height-md);
   }
 }

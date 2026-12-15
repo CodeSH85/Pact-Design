@@ -3,16 +3,6 @@
     "component": {
       "switch": {
         "track": {
-          "width": {
-            "sm": {
-              "$value": "{pd.system.size.control.sm}",
-              "$type": "dimension"
-            },
-            "md": {
-              "$value": "{pd.system.size.xl}",
-              "$type": "dimension"
-            }
-          },
           "height": {
             "sm": {
               "$value": "{pd.system.size.xs}",
