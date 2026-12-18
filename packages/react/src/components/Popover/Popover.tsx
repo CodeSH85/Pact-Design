@@ -71,8 +71,11 @@ export function PopoverContent({
   )
   const [positioned, setPositioned] = useState(false)
 
-  const isOpen = open ?? overlayCtx?.open ?? false
+  const isControlledByProp = open !== undefined
+  const isOpen = isControlledByProp ? open : (overlayCtx?.open ?? false)
   const anchorEl = triggerRef?.current ?? overlayCtx?.triggerEl ?? null
+  const isControlledByPropRef = useRef(isControlledByProp)
+  isControlledByPropRef.current = isControlledByProp
   const onOpenChangeRef = useRef(onOpenChange)
   onOpenChangeRef.current = onOpenChange
   const overlayCtxRef = useRef(overlayCtx)
@@ -80,12 +83,16 @@ export function PopoverContent({
 
   const setOpen = useCallback((next: boolean) => {
     onOpenChangeRef.current?.(next)
-    overlayCtxRef.current?.setOpen(next)
+    if (!isControlledByPropRef.current) {
+      overlayCtxRef.current?.setOpen(next)
+    }
   }, [])
 
   const close = useCallback(() => {
     onOpenChangeRef.current?.(false)
-    overlayCtxRef.current?.close()
+    if (!isControlledByPropRef.current) {
+      overlayCtxRef.current?.close()
+    }
   }, [])
 
   const openOrigin = overlayCtx?.openOrigin ?? 'pointer'

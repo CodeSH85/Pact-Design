@@ -3,6 +3,7 @@ import { describe, it } from 'node:test'
 import { parseDate } from '@internationalized/date'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { getElementRef } from '../dist/internal/index.js'
 import {
   Alert,
   AlertActions,
@@ -901,5 +902,44 @@ describe('@pact-design/react component contracts (SSR)', () => {
     assert.match(groupHtml, /id="viewport"[^>]*style="flex:70 1 0px"/)
     assert.match(groupHtml, /role="separator"[^>]*aria-orientation="vertical"[^>]*aria-valuenow="25"[^>]*aria-controls="outliner"/)
     assert.match(groupHtml, /role="separator"[^>]*aria-orientation="horizontal"[^>]*aria-valuenow="70"[^>]*aria-controls="viewport"/)
+  })
+
+  it('renders Calendar table headers and cells directly inside <tr> without wrapper <span> elements', () => {
+    const html = renderToStaticMarkup(
+      h(Calendar, {
+        'aria-label': 'Release Calendar',
+        defaultValue: parseDate('2026-12-13'),
+        locale: 'en-US'
+      })
+    )
+    const tableMatch = html.match(/<table[\s\S]*?<\/table>/)
+    assert.ok(tableMatch, 'Expected Calendar to render a <table>')
+    assert.doesNotMatch(tableMatch[0], /<span\b/, 'Calendar <table> must not wrap <th>/<td> in <span>')
+    assert.match(tableMatch[0], /<thead[^>]*><tr><th\b/)
+    assert.match(tableMatch[0], /<tbody[^>]*><tr><td\b/)
+  })
+
+  it('reads refs from both React 19 props.ref and React 18 own element.ref without invoking warning getters', () => {
+    const react19Ref = React.createRef()
+    const elWithRef = h('button', { ref: react19Ref }, 'Trigger')
+    assert.equal(getElementRef(elWithRef), react19Ref)
+
+    const elWithoutRef = h('button', null, 'No Ref')
+    assert.equal(getElementRef(elWithoutRef), undefined)
+
+    const react18Ref = React.createRef()
+    const react18LikeEl = { type: 'button', props: {}, ref: react18Ref }
+    assert.equal(getElementRef(react18LikeEl), react18Ref)
+
+    let getterInvoked = false
+    const getterGuardedEl = { type: 'button', props: {} }
+    Object.defineProperty(getterGuardedEl, 'ref', {
+      get() {
+        getterInvoked = true
+        return null
+      }
+    })
+    assert.equal(getElementRef(getterGuardedEl), undefined)
+    assert.equal(getterInvoked, false)
   })
 })

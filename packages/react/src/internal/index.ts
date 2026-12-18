@@ -1,5 +1,6 @@
 export * from './collectionChildren.ts'
 export * from './FieldChrome.tsx'
+export * from './refs.ts'
 export * from './style.ts'
 export * from './useCoreStore.ts'
 export * from './virtualizerContext.ts'

@@ -89,9 +89,17 @@ test.describe('Wave 1 core-powered React components', () => {
     await expect(usernameInput).toHaveValue('')
     await expect(usernameInput).toBeFocused()
 
-    // SearchField Enter submits and Escape clears
+    // SearchField ignores Enter and Escape while IME composing
     const searchInput = page.getByLabel('Filter items')
     await searchInput.focus()
+    await searchInput.evaluate((el) => {
+      el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true, cancelable: true }))
+      el.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', isComposing: true, bubbles: true, cancelable: true }))
+    })
+    await expect(page.getByTestId('submitted-query')).toHaveText('')
+    await expect(searchInput).toHaveValue('initial')
+
+    // SearchField Enter submits and Escape clears
     await page.keyboard.press('Enter')
     await expect(page.getByTestId('submitted-query')).toHaveText('initial')
 

@@ -139,6 +139,7 @@ export function SearchField({
   }
 
   const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing || event.key === 'Process') return
     const action = resolveSearchFieldKeyAction({
       key: event.key,
       value: currentValue,
