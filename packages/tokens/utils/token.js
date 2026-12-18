@@ -274,7 +274,7 @@ export function valueToCss(type, v) {
 }
 
 /** Formats a resolved token value for human-readable UI display. */
-export function formatTokenValue(type, v) {
+export function formatTokenValue(type, v, web) {
   if (v === undefined) return ''
   switch (type) {
     case 'color': {
@@ -291,11 +291,14 @@ export function formatTokenValue(type, v) {
     case 'fontFamily': return fontFamilyToCss(v)
     case 'typography': {
       const size = dimensionToPx(v.fontSize)
+      const ls = web?.letterSpacingUnit === 'em' && v.letterSpacing && v.fontSize
+        ? letterSpacingToEm(v.letterSpacing, v.fontSize)
+        : dimensionToCss(v.letterSpacing)
       const parts = [
         size !== null ? `${round(size, 2)}px` : dimensionToCss(v.fontSize),
         `/ ${v.lineHeight}`,
         `· ${v.fontWeight}`,
-        `· ls ${dimensionToCss(v.letterSpacing)}`
+        `· ls ${ls}`
       ]
       return parts.join(' ')
     }
