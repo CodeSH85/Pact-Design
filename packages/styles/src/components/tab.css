@@ -185,6 +185,11 @@
   font: var(--pd-system-font-body-sm);
   letter-spacing: var(--pd-system-font-body-sm-letter-spacing);
   color: var(--pd-component-tab-panel-text);
+
+  &:focus-visible {
+    outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
+    outline-offset: var(--pd-system-border-focus-offset);
+  }
 }
 
 @media (forced-colors: active) {

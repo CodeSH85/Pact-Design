@@ -7,6 +7,11 @@
   overflow: auto;
   padding: var(--pd-component-popover-listbox-padding);
 
+  &:focus-visible {
+    outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) var(--pd-system-color-border-focus);
+    outline-offset: var(--pd-system-border-focus-offset-inset);
+  }
+
   &:where([data-surface="bordered"]) {
     background-color: var(--pd-system-color-bg-base);
     border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border);
