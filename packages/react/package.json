@@ -3,6 +3,21 @@
   "version": "0.1.0",
   "description": "Dense, compact, and accessible React UI components built on @pact-design/core and Pact Design tokens",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeSH85/Pact-UI.git",
+    "directory": "packages/react"
+  },
+  "homepage": "https://github.com/CodeSH85/Pact-UI/tree/main/packages/react",
+  "bugs": {
+    "url": "https://github.com/CodeSH85/Pact-UI/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -19,6 +34,14 @@
     "./hooks": {
       "types": "./dist/hooks/index.d.ts",
       "default": "./dist/hooks/index.js"
+    },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "default": "./dist/icons/index.js"
+    },
+    "./provider": {
+      "types": "./dist/provider/index.d.ts",
+      "default": "./dist/provider/index.js"
     },
     "./utils": {
       "types": "./dist/utils/index.d.ts",

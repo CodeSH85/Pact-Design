@@ -3,6 +3,21 @@
   "version": "0.1.0",
   "description": "Framework-agnostic CSS layers, theme color-scheme rules, and UnoCSS preset for Pact Design",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeSH85/Pact-UI.git",
+    "directory": "packages/styles"
+  },
+  "homepage": "https://github.com/CodeSH85/Pact-UI/tree/main/packages/styles",
+  "bugs": {
+    "url": "https://github.com/CodeSH85/Pact-UI/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     "./css": "./build/css/index.css",
     "./css/layered": "./build/css/layered.css",
@@ -26,8 +41,7 @@
     "*.css"
   ],
   "files": [
-    "build",
-    "src"
+    "build"
   ],
   "scripts": {
     "build": "node ./scripts/build.ts && pnpm test",

@@ -3,14 +3,32 @@
   "version": "1.0.0",
   "description": "Domain-neutral W3C DTCG 2025.10 design token system engineered for dense, compact, and straightforward user interfaces",
   "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeSH85/Pact-UI.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://github.com/CodeSH85/Pact-UI/tree/main/packages/tokens",
+  "bugs": {
+    "url": "https://github.com/CodeSH85/Pact-UI/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     "./global/*": "./src/global/*",
     "./system/*": "./src/system/*",
     "./component/*": "./src/component/*",
+    "./schemas/*": "./schemas/*",
     "./utils/*": "./utils/*"
   },
   "files": [
     "src",
+    "schemas",
     "utils"
   ],
   "scripts": {
