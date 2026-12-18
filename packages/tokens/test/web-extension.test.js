@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { buildPreviewCss, flattenTokenFiles, letterSpacingToEm } from '../utils/token.js'
+import { buildPreviewCss, flattenTokenFiles, formatTokenValue, letterSpacingToEm, resolveTokenValue } from '../utils/token.js'
 
 const rem = (value) => ({ unit: 'rem', value })
 
@@ -68,5 +68,16 @@ describe('org.pact.web letterSpacingUnit', () => {
     assert.deepEqual(errors, [])
     assert.match(css, /--pd-system-font-heading-letter-spacing: -0\.008em;/)
     assert.match(css, /--pd-system-font-raw-letter-spacing: var\(--pd-global-font-ls-tight\);/)
+  })
+
+  it('formats typography letter-spacing in em when formatTokenValue receives the web hint', () => {
+    const { tokens } = flattenTokenFiles(files, null)
+    const heading = tokens.get('pd.system.font.heading')
+    const raw = tokens.get('pd.system.font.raw')
+    const headingVal = resolveTokenValue(heading.node.$value, tokens, [heading.id])
+    const rawVal = resolveTokenValue(raw.node.$value, tokens, [raw.id])
+
+    assert.match(formatTokenValue('typography', headingVal, heading.web), /ls -0\.008em$/)
+    assert.match(formatTokenValue('typography', rawVal, raw.web), /ls -0\.01rem$/)
   })
 })

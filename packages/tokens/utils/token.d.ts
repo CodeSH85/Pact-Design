@@ -95,7 +95,7 @@ export function parseDimension(value: unknown): { value: number; unit: string }
 export function dimensionToCss(v: unknown): string
 export function fontFamilyToCss(v: unknown): string
 export function valueToCss(type: string | undefined, v: unknown): string | null
-export function formatTokenValue(type: string | undefined, v: unknown): string
+export function formatTokenValue(type: string | undefined, v: unknown, web?: WebExtension): string
 export function buildPreviewCss(
   tokens: Map<string, FlatToken>,
   darkTokens?: Map<string, FlatToken> | null
