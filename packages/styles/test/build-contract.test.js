@@ -321,6 +321,8 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
       /\.pd-button:where\(\[data-color="danger"\]\):where\(\[data-variant="outline"\],\s*\[data-variant="ghost"\]\):where\(:hover\)\s*\{[^}]*color:\s*var\(--pd-system-color-fg-danger-strong\)/,
       'Expected chromatic outline/ghost button hover to step text color up to fg.<role>.strong on subtle backgrounds'
     )
+    assert.match(componentsCss, /\.pd-tab-panel:focus-visible\s*\{[^}]*outline:/, 'Expected .pd-tab-panel:focus-visible outline')
+    assert.match(componentsCss, /\.pd-listbox:focus-visible\s*\{[^}]*outline:/, 'Expected .pd-listbox:focus-visible outline')
     assert.match(componentsCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/)
     assert.doesNotMatch(componentsCss, /@custom-media/, 'Expected Lightning CSS to compile away all @custom-media rules')
     assert.doesNotMatch(componentsCss, /:lang\(/, 'Expected RTL selectors to avoid Lightning CSS :lang() fallback')
