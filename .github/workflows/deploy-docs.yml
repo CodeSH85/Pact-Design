@@ -8,6 +8,7 @@ on:
       - 'packages/**'
       - 'site/**'
       - 'docs/spec/**'
+      - 'docs/components/**'
       - 'package.json'
       - 'pnpm-lock.yaml'
       - 'pnpm-workspace.yaml'
@@ -59,13 +60,13 @@ jobs:
         run: |
           pnpm lint
           pnpm typecheck
-          pnpm test
+          pnpm -r test
 
       - name: Build React documentation site
         env:
           VITE_BASE: ${{ steps.pages.outputs.base_path }}/
         run: |
-          pnpm site:build
+          pnpm --filter pact-site build
           cp ./site/dist/index.html ./site/dist/404.html
 
       - name: Upload Pages artifact
