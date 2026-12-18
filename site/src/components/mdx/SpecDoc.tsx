@@ -1,4 +1,4 @@
-import { useEffect, type ComponentType } from 'react'
+import { useEffect, useState, type ComponentType } from 'react'
 import { MDXProvider, type useMDXComponents } from '@mdx-js/react'
 import { mdxComponents } from './MdxComponents'
 import { DocFooter } from '../layout/DocFooter'
@@ -33,33 +33,65 @@ export interface SpecDocProps {
   showHeader?: boolean
 }
 
-const specModules = import.meta.glob<MdxSpecModule>('../../../../docs/spec/*.mdx', { eager: true })
-const componentModules = import.meta.glob<MdxSpecModule>('../../../../docs/components/*.mdx', { eager: true })
+type MdxLoader = () => Promise<MdxSpecModule>
 
-function buildRegistry(modules: Record<string, MdxSpecModule>): Record<string, SpecRegistryEntry> {
-  const registry: Record<string, SpecRegistryEntry> = {}
-  for (const [filePath, mod] of Object.entries(modules)) {
+const specLoaders = import.meta.glob<MdxSpecModule>('../../../../docs/spec/*.mdx')
+const componentLoaders = import.meta.glob<MdxSpecModule>('../../../../docs/components/*.mdx')
+
+function buildLoaderRegistry(modules: Record<string, MdxLoader>): Record<string, MdxLoader> {
+  const registry: Record<string, MdxLoader> = {}
+  for (const [filePath, loader] of Object.entries(modules)) {
     const fileName = filePath.split('/').pop()
     if (!fileName) continue
     const id = fileName.replace(/\.mdx$/, '')
-    registry[id] = {
-      id,
-      Content: mod.default,
-      frontmatter: mod.frontmatter ?? {}
-    }
+    registry[id] = loader
   }
   return registry
 }
 
-const registries: Record<DocCategory, Record<string, SpecRegistryEntry>> = {
-  spec: buildRegistry(specModules),
-  components: buildRegistry(componentModules)
+const loaderRegistries: Record<DocCategory, Record<string, MdxLoader>> = {
+  spec: buildLoaderRegistry(specLoaders),
+  components: buildLoaderRegistry(componentLoaders)
 }
 
+const resolvedCache = new Map<string, SpecRegistryEntry>()
+
 export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocProps) {
-  const entry = registries[category][id]
+  const cacheKey = `${category}:${id}`
+  const loader = loaderRegistries[category][id]
+  const [entry, setEntry] = useState<SpecRegistryEntry | null>(() => resolvedCache.get(cacheKey) ?? null)
+
+  useEffect(() => {
+    const cached = resolvedCache.get(cacheKey)
+    if (cached) {
+      setEntry(cached)
+      return
+    }
+    if (!loader) {
+      setEntry(null)
+      return
+    }
+
+    let cancelled = false
+    setEntry(null)
+    loader().then((mod) => {
+      if (cancelled) return
+      const loaded: SpecRegistryEntry = {
+        id,
+        Content: mod.default,
+        frontmatter: mod.frontmatter ?? {}
+      }
+      resolvedCache.set(cacheKey, loaded)
+      setEntry(loaded)
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [cacheKey, id, loader])
+
   const title = entry?.frontmatter.title || 'Pact Design'
-  const { headings, activeId, onNavigate } = useDocHeadings(title)
+  const { headings, activeId, onNavigate } = useDocHeadings(title, entry ? cacheKey : '')
 
   useEffect(() => {
     document.title = title === 'Pact Design'
@@ -67,10 +99,22 @@ export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocPro
       : `${title} | Pact Design`
   }, [title])
 
-  if (!entry) {
+  if (!loader) {
     return (
       <div className="p-md bg-danger-subtle text-fg-danger-strong border border-danger-subtle rounded-xs text-body-sm">
-        Doc markdown entry &ldquo;{id}&rdquo; not found in <code>docs/{category}/{id}.mdx</code>
+        找不到文件「{id}」（<code>docs/{category}/{id}.mdx</code>）。
+      </div>
+    )
+  }
+
+  if (!entry) {
+    return (
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex-1 flex items-center justify-center py-2xl text-body-sm text-fg-subtle"
+      >
+        載入文件中…
       </div>
     )
   }

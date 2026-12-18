@@ -320,7 +320,7 @@ const SYSTEM_COLOR_GROUP_ORDER: Record<string, { title: string; subtitle: string
   fg: { title: 'Foreground', subtitle: '主要、次要、弱化、停用與語意前景文字色', order: 3 },
   border: { title: 'Border & Focus', subtitle: '中性邊框、語意邊框與焦點環色彩', order: 4 },
   shadow: { title: 'Shadow Colors', subtitle: '陰影色層定義', order: 5 },
-  palette: { title: 'Theme Palette Aliases', subtitle: '可覆寫的 Primary / Secondary / Neutral 主題色盤別名', order: 6 },
+  palette: { title: 'Theme Palette Aliases', subtitle: '可覆寫的七組語意角色色盤別名（Primary / Secondary / Info / Success / Warning / Danger / Neutral）', order: 6 },
   util: { title: 'Utility Colors', subtitle: '輔助基礎色', order: 7 }
 }
 
@@ -495,7 +495,7 @@ function buildRow(token: Token, tier: PreviewTier, allTokens: Map<string, Token>
   }
 
   let resolvedCss = ''
-  let outputValue = formatTokenValue(type, resolved.value)
+  let outputValue = formatTokenValue(type, resolved.value, token.web)
   let resolvedPx: number | null | undefined
 
   if (type === 'dimension') {
@@ -546,17 +546,21 @@ export interface TierCatalogSnapshot {
 
 export function buildTokenPreviewerData({
   theme,
+  density = 'comfortable',
   tier,
   selectedFilter,
   query
 }: {
   theme: ThemeMode
+  density?: 'comfortable' | 'compact'
   tier: PreviewTier
   selectedFilter: string
   query: string
 }): TierCatalogSnapshot {
   const catalog = loadTokenCatalog()
-  const tokensMap = theme === 'dark' ? catalog.darkTokens : catalog.lightTokens
+  const tokensMap = theme === 'dark'
+    ? (density === 'compact' ? catalog.darkCompactTokens : catalog.darkTokens)
+    : (density === 'compact' ? catalog.lightCompactTokens : catalog.lightTokens)
 
   const tierCounts: Record<PreviewTier, number> = {
     global: 0,

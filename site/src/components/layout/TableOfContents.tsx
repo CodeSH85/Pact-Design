@@ -21,7 +21,7 @@ function slugify(text: string): string {
     .replace(/[^\p{L}\p{N}\-_]/gu, '')
 }
 
-export function useDocHeadings(pageTitle = '總覽'): DocHeadingsState {
+export function useDocHeadings(pageTitle = '總覽', contentKey = ''): DocHeadingsState {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const routerHash = useRouterState({ select: (s) => s.location.hash })
   const [headings, setHeadings] = useState<TocHeading[]>([])
@@ -78,7 +78,7 @@ export function useDocHeadings(pageTitle = '總覽'): DocHeadingsState {
     }, 60)
 
     return () => clearTimeout(timer)
-  }, [pathname, routerHash, pageTitle])
+  }, [pathname, routerHash, pageTitle, contentKey])
 
   // Track active heading as user scrolls inside <main>
   useEffect(() => {

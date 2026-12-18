@@ -9,7 +9,7 @@ export interface DocFooterProps {
 type Direction = 'prev' | 'next'
 
 const LINK_BASE_CLASS =
-  'flex flex-col gap-2xs p-sm sm:p-md border border-default rounded-xs hover:border-strong hover:bg-layer-1-hover transition-colors group cursor-pointer text-left'
+  'flex flex-col gap-2xs p-sm sm:p-md border border-default rounded-xs hover:border-strong hover:bg-layer-1-hover transition-colors group cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-offset-2'
 
 const EYEBROW_BASE_CLASS =
   'flex items-center gap-xs text-caption-sm text-fg-subtle group-hover:text-fg-primary transition-colors'
@@ -57,8 +57,8 @@ export function DocFooter({ currentId }: DocFooterProps) {
   }
 
   return (
-    <footer aria-label="上下頁導覽" className="mt-auto mb-lg pt-lg sm:pt-xl border-t border-default">
-      <nav className="grid grid-cols-1 sm:grid-cols-2 gap-sm sm:gap-md">
+    <footer className="mt-auto mb-lg pt-lg sm:pt-xl border-t border-default">
+      <nav aria-label="上下頁導覽" className="grid grid-cols-1 sm:grid-cols-2 gap-sm sm:gap-md">
         {prev && <FooterNavLink item={prev} direction="prev" />}
         {next && <FooterNavLink item={next} direction="next" />}
       </nav>
