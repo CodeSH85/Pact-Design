@@ -152,10 +152,16 @@ describe('@pact-design/tokens W3C DTCG JSON Contract', () => {
   })
 
   it('flattens cleanly without duplicate ids or missing $type and resolves every alias in every theme and density', () => {
-    for (const [mode, density] of [['light', 'comfortable'], ['dark', 'comfortable'], ['light', 'compact']]) {
+    const modeDensities = [
+      ['light', 'comfortable'],
+      ['dark', 'comfortable'],
+      ['light', 'compact'],
+      ['dark', 'compact']
+    ]
+    for (const [mode, density] of modeDensities) {
       const { tokens: flat, issues } = flattenTokenFiles(files, mode, density)
-      assert.deepEqual(issues, [], `Unexpected flatten issues in ${mode}: ${JSON.stringify(issues)}`)
-      assert.ok(flat.size > 0, `Expected non-empty token catalog in ${mode}`)
+      assert.deepEqual(issues, [], `Unexpected flatten issues in ${mode}/${density}: ${JSON.stringify(issues)}`)
+      assert.ok(flat.size > 0, `Expected non-empty token catalog in ${mode}/${density}`)
 
       for (const token of flat.values()) {
         const resolved = resolveTokenValue(token.node.$value, flat, [token.id])
@@ -183,8 +189,8 @@ describe('@pact-design/tokens W3C DTCG JSON Contract', () => {
   it('enforces alias $type compatibility for direct, composite, and extension references', () => {
     const mismatches = []
 
-    for (const mode of ['light', 'dark']) {
-      const { tokens: flat } = flattenTokenFiles(files, mode)
+    for (const [mode, density] of [['light', 'comfortable'], ['dark', 'comfortable'], ['light', 'compact'], ['dark', 'compact']]) {
+      const { tokens: flat } = flattenTokenFiles(files, mode, density)
 
       for (const token of flat.values()) {
         const val = token.node.$value
@@ -234,8 +240,8 @@ describe('@pact-design/tokens W3C DTCG JSON Contract', () => {
   it('enforces strict unidirectional 3-tier dependencies (global -> system -> component)', () => {
     const violations = []
 
-    for (const mode of ['light', 'dark']) {
-      const { tokens: flat } = flattenTokenFiles(files, mode)
+    for (const [mode, density] of [['light', 'comfortable'], ['dark', 'comfortable'], ['light', 'compact'], ['dark', 'compact']]) {
+      const { tokens: flat } = flattenTokenFiles(files, mode, density)
 
       for (const token of flat.values()) {
         const tier = token.path[1]
