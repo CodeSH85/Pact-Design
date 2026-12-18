@@ -25,6 +25,8 @@ export interface TokenCatalog {
   files: TokenFiles
   lightTokens: Map<string, Token>
   darkTokens: Map<string, Token>
+  lightCompactTokens: Map<string, Token>
+  darkCompactTokens: Map<string, Token>
 }
 
 const TOKEN_MODULES = import.meta.glob<TokenGroupJson>(
@@ -82,13 +84,17 @@ export function loadTokenCatalog(): TokenCatalog {
     files[key] = files[key] ? mergeTokenGroup(files[key], cloned) : cloned
   }
 
-  const light = flattenTokenFiles(files, 'light')
-  const dark = flattenTokenFiles(files, 'dark')
+  const light = flattenTokenFiles(files, 'light', 'comfortable')
+  const dark = flattenTokenFiles(files, 'dark', 'comfortable')
+  const lightCompact = flattenTokenFiles(files, 'light', 'compact')
+  const darkCompact = flattenTokenFiles(files, 'dark', 'compact')
 
   cachedData = {
     files,
     lightTokens: light.tokens,
-    darkTokens: dark.tokens
+    darkTokens: dark.tokens,
+    lightCompactTokens: lightCompact.tokens,
+    darkCompactTokens: darkCompact.tokens
   }
   return cachedData
 }

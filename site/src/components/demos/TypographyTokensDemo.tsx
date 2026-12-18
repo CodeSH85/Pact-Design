@@ -37,7 +37,7 @@ export function TypographyStylesDemo() {
               <TokenCodeChip tokenId={t.id} label={displayPath(t)} />
             </TokenSpecCell>
             <TokenSpecCell className="text-mono-xs text-fg-subtle whitespace-nowrap">
-              {formatTokenValue('typography', val(t.id) ?? {})}
+              {formatTokenValue('typography', val(t.id) ?? {}, t.web)}
             </TokenSpecCell>
             <TokenSpecCell>
               <div style={fontStyle(t.id)} className="text-fg truncate max-w-16rem sm:max-w-26rem">

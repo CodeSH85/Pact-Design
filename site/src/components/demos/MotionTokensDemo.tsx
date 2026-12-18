@@ -37,8 +37,7 @@ function MotionTrackRow({
     <tr
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onClick={() => setToggled((prev) => !prev)}
-      className="hover:bg-layer-1-hover last:[&_td]:border-b-0 cursor-pointer"
+      className="hover:bg-layer-1-hover last:[&_td]:border-b-0"
     >
       <TokenSpecCell className="whitespace-nowrap">
         <TokenCodeChip tokenId={token.id} label={label} />
@@ -52,11 +51,16 @@ function MotionTrackRow({
         {formatTokenValue(token.type, resolvedVal)}
       </TokenSpecCell>
       <TokenSpecCell className="min-w-12rem">
-        <div
+        <button
+          type="button"
+          aria-pressed={active}
+          aria-label={`切換 ${label} 動態預覽`}
+          onClick={() => setToggled((prev) => !prev)}
           style={{ containerType: 'inline-size' }}
-          className="relative h-6 rounded-full bg-layer-2 border-sm border-default overflow-hidden p-3xs flex items-center"
+          className="relative w-full h-6 rounded-full bg-layer-2 border-sm border-default overflow-hidden p-3xs flex items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-offset-2"
         >
-          <div
+          <span
+            aria-hidden="true"
             className="w-4 h-4 rounded-full bg-primary-solid"
             style={{
               transform: active ? 'translateX(calc(100cqw - 100% - 4px))' : 'translateX(0)',
@@ -67,7 +71,7 @@ function MotionTrackRow({
                 : vCss
             }}
           />
-        </div>
+        </button>
       </TokenSpecCell>
     </tr>
   )

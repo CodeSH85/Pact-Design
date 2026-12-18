@@ -179,6 +179,12 @@ export function RootLayout() {
 
   return (
     <div className="flex flex-col h-dvh overflow-hidden bg-base text-fg">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-toast focus:px-sm focus:py-xs focus:rounded-xs focus:bg-primary-solid focus:text-fg-primary-on-solid focus:outline-2 focus:outline-solid focus:outline-focus"
+      >
+        跳至主要內容
+      </a>
       <header className="flex items-center shrink-0 bg-layer-1 w-full justify-between gap-xs sm:gap-md py-sm px-sm sm:px-md lg:px-xl border-b border-default">
         <div className="flex items-center gap-xs sm:gap-md lg:gap-lg flex-1 min-w-0">
           <Button
@@ -193,7 +199,10 @@ export function RootLayout() {
             <RiMenuLine />
           </Button>
 
-          <Link to="/" className="flex items-center shrink-0">
+          <Link
+            to="/"
+            className="flex items-center shrink-0 rounded-2xs focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-offset-2"
+          >
             <img
               src={iconLogoSrc}
               width={28}
@@ -329,7 +338,7 @@ export function RootLayout() {
               <PanelResizeHandle aria-label="調整側邊導覽面板寬度" />
 
               <Panel id="site-main-panel" layer="base" defaultSize={80} minSize={50}>
-                <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-y-auto">
+                <main id="main-content" tabIndex={-1} ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-y-auto outline-none">
                   <div className="flex flex-col py-md px-md sm:px-lg lg:px-xl min-h-full">
                     <Outlet />
                   </div>
@@ -338,15 +347,15 @@ export function RootLayout() {
             </PanelGroup>
           </div>
         ) : isTokenPreviewer ? (
-          <main ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden flex flex-col">
+          <main id="main-content" tabIndex={-1} ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-hidden flex flex-col outline-none">
             <Outlet />
           </main>
         ) : isLandingPage ? (
-          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto">
+          <main id="main-content" tabIndex={-1} ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto outline-none">
             <Outlet />
           </main>
         ) : (
-          <main ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto">
+          <main id="main-content" tabIndex={-1} ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto outline-none">
             <div className="flex flex-col py-md px-md sm:px-lg min-h-full">
               <Outlet />
             </div>

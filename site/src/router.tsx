@@ -1,32 +1,92 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import {
   createRootRoute,
   createRoute,
   createRouter,
-  redirect
+  redirect,
+  useNavigate
 } from '@tanstack/react-router'
+import { Button } from '@pact-design/react'
 import { RootLayout } from './components/layout/RootLayout'
 import { DocFooter } from './components/layout/DocFooter'
-import { LandingPage } from './components/landing/LandingPage'
-import { SpecDoc } from './components/mdx/SpecDoc'
-import { TokenPreviewer } from './components/tokens/TokenPreviewer'
-import { ComponentPlayground } from './components/playground/ComponentPlayground'
+
+const LandingPage = lazy(() =>
+  import('./components/landing/LandingPage').then((m) => ({ default: m.LandingPage }))
+)
+const SpecDoc = lazy(() =>
+  import('./components/mdx/SpecDoc').then((m) => ({ default: m.SpecDoc }))
+)
+const TokenPreviewer = lazy(() =>
+  import('./components/tokens/TokenPreviewer').then((m) => ({ default: m.TokenPreviewer }))
+)
+const ComponentPlayground = lazy(() =>
+  import('./components/playground/ComponentPlayground').then((m) => ({ default: m.ComponentPlayground }))
+)
+
+function RouteFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex-1 flex items-center justify-center py-2xl text-body-sm text-fg-subtle"
+    >
+      載入頁面中…
+    </div>
+  )
+}
+
+function NotFoundPage() {
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    document.title = '找不到頁面 | Pact Design'
+  }, [])
+
+  return (
+    <div className="flex-1 flex flex-col items-center justify-center gap-md py-2xl text-center">
+      <span className="text-mono-sm text-fg-primary">404</span>
+      <h1 className="m-0 text-heading-lg text-fg">找不到此頁面</h1>
+      <p className="m-0 text-body-md text-fg-subtle max-w-md">
+        此路徑不存在或已移動。請返回首頁或從文件導覽重新選擇章節。
+      </p>
+      <div className="flex items-center gap-sm">
+        <Button color="primary" size="sm" onClick={() => navigate({ to: '/' })}>
+          返回首頁
+        </Button>
+        <Button variant="subtle" color="neutral" size="sm" onClick={() => navigate({ to: '/introduction' })}>
+          前往文件
+        </Button>
+      </div>
+    </div>
+  )
+}
 
 const rootRoute = createRootRoute({
-  component: RootLayout
+  component: RootLayout,
+  notFoundComponent: NotFoundPage
 })
 
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: LandingPage
+  component: function IndexPage() {
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <LandingPage />
+      </Suspense>
+    )
+  }
 })
 
 const introductionRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/introduction',
   component: function IntroductionPage() {
-    return <SpecDoc id="introduction" />
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <SpecDoc id="introduction" />
+      </Suspense>
+    )
   }
 })
 
@@ -34,7 +94,11 @@ const principlesRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/principles',
   component: function PrinciplesPage() {
-    return <SpecDoc id="principles" />
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <SpecDoc id="principles" />
+      </Suspense>
+    )
   }
 })
 
@@ -43,14 +107,24 @@ const foundationRoute = createRoute({
   path: '/foundations/$id',
   component: function FoundationPage() {
     const { id } = foundationRoute.useParams()
-    return <SpecDoc id={id} />
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <SpecDoc id={id} />
+      </Suspense>
+    )
   }
 })
 
 const tokensRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/tokens',
-  component: TokenPreviewer
+  component: function TokensPage() {
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <TokenPreviewer />
+      </Suspense>
+    )
+  }
 })
 
 const playgroundRoute = createRoute({
@@ -74,7 +148,11 @@ const componentDocRoute = createRoute({
   path: '/components/$id',
   component: function ComponentDocPage() {
     const { id } = componentDocRoute.useParams()
-    return <SpecDoc category="components" id={id} />
+    return (
+      <Suspense fallback={<RouteFallback />}>
+        <SpecDoc category="components" id={id} />
+      </Suspense>
+    )
   }
 })
 
@@ -96,7 +174,9 @@ const componentPlaygroundRoute = createRoute({
           </p>
         </header>
 
-        <ComponentPlayground />
+        <Suspense fallback={<RouteFallback />}>
+          <ComponentPlayground />
+        </Suspense>
 
         <DocFooter currentId="components-playground" />
       </div>

@@ -159,8 +159,9 @@ export function TokenPreviewer() {
   const isDesktopToc = useBreakpoint('xl')
   const scrollRef = useRef<HTMLDivElement>(null)
 
-  // Independent theme state — scoped strictly to the preview content area
+  // Independent theme and density state — scoped strictly to the preview content area
   const [previewTheme, setPreviewTheme] = useState<ThemeMode>('light')
+  const [previewDensity, setPreviewDensity] = useState<'comfortable' | 'compact'>('comfortable')
   const [tier, setTier] = useState<PreviewTier>('system')
   const [selectedFilter, setSelectedFilter] = useState<string>('all')
   const [query, setQuery] = useState<string>('')
@@ -171,8 +172,8 @@ export function TokenPreviewer() {
   }, [])
 
   const snapshot = useMemo(
-    () => buildTokenPreviewerData({ theme: previewTheme, tier, selectedFilter, query }),
-    [previewTheme, tier, selectedFilter, query]
+    () => buildTokenPreviewerData({ theme: previewTheme, density: previewDensity, tier, selectedFilter, query }),
+    [previewTheme, previewDensity, tier, selectedFilter, query]
   )
 
   const effectiveFilter = snapshot.filterOptions.some((o) => o.id === selectedFilter)
@@ -241,6 +242,8 @@ export function TokenPreviewer() {
         <span aria-hidden="true">·</span>
         <span>
           目前預覽：<strong className="text-fg font-medium">{previewTheme === 'dark' ? '深色 Dark' : '淺色 Light'}</strong>
+          {' · '}
+          <strong className="text-fg font-medium">{previewDensity === 'compact' ? '精簡 Compact' : '舒適 Comfortable'}</strong>
         </span>
       </div>
 
@@ -289,28 +292,50 @@ export function TokenPreviewer() {
             </div>
           </div>
 
-          {/* Independent Previewer Theme Switch */}
-          <ToggleButtonGroup
-            aria-label="預覽主題模式"
-            selectionMode="single"
-            disallowEmptySelection
-            value={[previewTheme]}
-            onValueChange={(keys) => {
-              const next = keys[0]
-              if (next === 'light' || next === 'dark') {
-                setPreviewTheme(next)
-              }
-            }}
-          >
-            <ToggleButton id="light" size="sm" variant="solid" color="primary">
-              <RiSunLine />
-              <span className="hidden sm:inline">淺色 Light</span>
-            </ToggleButton>
-            <ToggleButton id="dark" size="sm" variant="solid" color="primary">
-              <RiMoonLine />
-              <span className="hidden sm:inline">深色 Dark</span>
-            </ToggleButton>
-          </ToggleButtonGroup>
+          {/* Independent Previewer Theme & Density Switches */}
+          <div className="flex items-center gap-xs flex-wrap">
+            <ToggleButtonGroup
+              aria-label="預覽密度模式"
+              selectionMode="single"
+              disallowEmptySelection
+              value={[previewDensity]}
+              onValueChange={(keys) => {
+                const next = keys[0]
+                if (next === 'comfortable' || next === 'compact') {
+                  setPreviewDensity(next)
+                }
+              }}
+            >
+              <ToggleButton id="comfortable" size="sm" variant="solid" color="primary">
+                <span>Comfortable</span>
+              </ToggleButton>
+              <ToggleButton id="compact" size="sm" variant="solid" color="primary">
+                <span>Compact</span>
+              </ToggleButton>
+            </ToggleButtonGroup>
+
+            <ToggleButtonGroup
+              aria-label="預覽主題模式"
+              selectionMode="single"
+              disallowEmptySelection
+              value={[previewTheme]}
+              onValueChange={(keys) => {
+                const next = keys[0]
+                if (next === 'light' || next === 'dark') {
+                  setPreviewTheme(next)
+                }
+              }}
+            >
+              <ToggleButton id="light" size="sm" variant="solid" color="primary">
+                <RiSunLine />
+                <span className="hidden sm:inline">淺色 Light</span>
+              </ToggleButton>
+              <ToggleButton id="dark" size="sm" variant="solid" color="primary">
+                <RiMoonLine />
+                <span className="hidden sm:inline">深色 Dark</span>
+              </ToggleButton>
+            </ToggleButtonGroup>
+          </div>
         </PanelHeader>
 
         <PanelBody className="flex flex-col md:flex-row md:items-center justify-between gap-sm px-sm sm:px-md py-xs overflow-visible">
@@ -379,6 +404,7 @@ export function TokenPreviewer() {
       {/* Main Scrollable Content + Right-Side Jump TOC (scoped independent theme) */}
       <div
         data-theme={previewTheme}
+        data-density={previewDensity}
         style={{ colorScheme: previewTheme }}
         className="flex-1 min-h-0 flex"
       >

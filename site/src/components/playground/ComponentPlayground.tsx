@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import { parseDate, type CalendarDate } from '@internationalized/date'
+import { usePreviewDensity } from '../../utils/preview-density'
+import { usePreviewDirection } from '../../utils/preview-direction'
 import {
   Alert,
   Autocomplete,
@@ -115,7 +117,9 @@ function createPlaygroundRows(count: number): PlaygroundTableRow[] {
 }
 
 export function ComponentPlayground() {
-  const [lastAction, setLastAction] = useState<string>('Ready — interact with any React Aria control below')
+  const density = usePreviewDensity()
+  const direction = usePreviewDirection()
+  const [lastAction, setLastAction] = useState<string>('Ready — interact with any Pact Design control below')
   const [checks, setChecks] = useState<CheckOptionsState>({
     compact: true,
     apca: true,
@@ -240,7 +244,12 @@ export function ComponentPlayground() {
   ]
 
   return (
-    <div className="flex flex-col gap-xl">
+    <div
+      data-component-preview=""
+      data-density={density}
+      dir={direction}
+      className="flex flex-col gap-xl"
+    >
       {/* Live status bar */}
       <div className="flex flex-wrap items-center justify-between gap-xs px-sm sm:px-md py-xs sm:py-sm rounded-sm bg-layer-2 border border-subtle sticky top-0 z-docked shadow-elevation-xs">
         <span className="text-caption-md font-medium text-fg-muted shrink-0">Event Log</span>
@@ -450,7 +459,7 @@ export function ComponentPlayground() {
           <div className="flex flex-col gap-2xs">
             <h2 className="text-heading-sm text-fg">Slider</h2>
             <p className="text-body-sm text-fg-subtle m-0">
-              Accessible continuous, range, and zero-offset sliders built on React Aria.
+              Accessible continuous, range, and zero-offset sliders built on @pact-design/core.
             </p>
           </div>
 
@@ -675,7 +684,7 @@ export function ComponentPlayground() {
             position="right"
             size="md"
             title="Token Inspector Sheet"
-            description="Swipeable edge drawer powered by React Aria Sheet."
+            description="Edge drawer powered by @pact-design/core Sheet."
             footer={(
               <Button color="primary" size="sm" onClick={() => setLastAction('Sheet Action')}>
                 Apply Tokens
@@ -851,7 +860,7 @@ export function ComponentPlayground() {
               items={[
                 { id: 'home', label: 'Home', href: '#' },
                 { id: 'components', label: 'Components', href: '#' },
-                { id: 'react', label: 'React Aria' }
+                { id: 'react', label: 'Pact React' }
               ]}
               onItemClick={(key) => setLastAction(`Breadcrumb: ${key}`)}
             />
@@ -869,7 +878,7 @@ export function ComponentPlayground() {
                 Three-tier architecture: Global, System Semantic, and Component-scoped tokens.
               </TabPanel>
               <TabPanel id="tab-components">
-                20 accessible components built with React Aria and Pact Design tokens.
+                37 accessible components built on @pact-design/core and Pact Design tokens.
               </TabPanel>
               <TabPanel id="tab-accessibility">
                 Calibrated against APCA-W3 for verified perceptual text readability.

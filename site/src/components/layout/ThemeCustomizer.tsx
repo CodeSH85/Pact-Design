@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import {
   Button,
   Chip,
@@ -27,6 +27,7 @@ import {
   type SiteThemeSelection
 } from '../../utils/site-theme'
 import { setPreviewDensity, usePreviewDensity } from '../../utils/preview-density'
+import { setPreviewDirection, usePreviewDirection } from '../../utils/preview-direction'
 
 interface SwatchOption {
   id: string
@@ -52,6 +53,27 @@ function SwatchGroup({
   columns = 5,
   onSelect
 }: SwatchGroupProps) {
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([])
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = options.length
+    if (count === 0) return
+    let nextIndex = -1
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      nextIndex = (index + 1) % count
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      nextIndex = (index - 1 + count) % count
+    } else if (event.key === 'Home') {
+      nextIndex = 0
+    } else if (event.key === 'End') {
+      nextIndex = count - 1
+    }
+    if (nextIndex < 0) return
+    event.preventDefault()
+    onSelect(options[nextIndex].id)
+    buttonRefs.current[nextIndex]?.focus()
+  }
+
   return (
     <div className="flex flex-col gap-xs">
       <div className="flex items-center justify-between">
@@ -63,19 +85,25 @@ function SwatchGroup({
         role="radiogroup"
         aria-label={title}
       >
-        {options.map((opt) => {
+        {options.map((opt, index) => {
           const isSelected = opt.id === selectedId
           return (
             <TooltipTrigger key={opt.id} delay={400}>
               <button
+                ref={(el) => {
+                  buttonRefs.current[index] = el
+                }}
                 type="button"
                 role="radio"
+                tabIndex={isSelected ? 0 : -1}
                 aria-checked={isSelected}
                 aria-label={`${title}: ${opt.label}`}
                 onClick={() => onSelect(opt.id)}
+                onKeyDown={(event) => handleKeyDown(event, index)}
                 className={[
                   'w-7 h-7 rounded-full cursor-pointer transition-transform border-sm',
                   'flex items-center justify-center p-0 mx-auto',
+                  'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-offset-2',
                   isSelected
                     ? 'ring-2 ring-focus ring-offset-2 ring-offset-base border-transparent scale-105'
                     : 'border-default hover:scale-110'
@@ -103,6 +131,7 @@ export function ThemeCustomizer() {
   const [selection, setSelection] = useState<SiteThemeSelection>(DEFAULT_SITE_THEME)
   const [copied, setCopied] = useState(false)
   const density = usePreviewDensity()
+  const direction = usePreviewDirection()
 
   useEffect(() => {
     applySiteTheme(selection)
@@ -225,6 +254,26 @@ export function ThemeCustomizer() {
         >
           <ToggleButton id="comfortable" size="sm" variant="solid" color="primary">Comfortable</ToggleButton>
           <ToggleButton id="compact" size="sm" variant="solid" color="primary">Compact</ToggleButton>
+        </ToggleButtonGroup>
+      </div>
+
+      <div className="flex flex-col gap-xs">
+        <div className="flex items-center justify-between">
+          <span className="text-label-xs font-medium text-fg">Direction</span>
+          <span className="text-caption-sm text-fg-subtle">僅套用於元件範例</span>
+        </div>
+        <ToggleButtonGroup
+          aria-label="元件範例書寫方向"
+          selectionMode="single"
+          disallowEmptySelection
+          value={[direction]}
+          onValueChange={(keys) => {
+            const next = keys[0]
+            if (next === 'ltr' || next === 'rtl') setPreviewDirection(next)
+          }}
+        >
+          <ToggleButton id="ltr" size="sm" variant="solid" color="primary">LTR</ToggleButton>
+          <ToggleButton id="rtl" size="sm" variant="solid" color="primary">RTL</ToggleButton>
         </ToggleButtonGroup>
       </div>
 

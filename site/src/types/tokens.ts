@@ -79,6 +79,7 @@ export interface Token {
   file: string
   node: TokenNode
   type?: string
+  web?: { letterSpacingUnit?: 'em'; [key: string]: unknown }
 }
 
 export interface TokenIssue {
