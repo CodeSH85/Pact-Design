@@ -3,6 +3,21 @@
   "version": "0.1.0",
   "description": "Framework-agnostic state machines, DOM utilities, and WAI-ARIA prop-getters for Pact Design",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodeSH85/Pact-UI.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/CodeSH85/Pact-UI/tree/main/packages/core",
+  "bugs": {
+    "url": "https://github.com/CodeSH85/Pact-UI/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
