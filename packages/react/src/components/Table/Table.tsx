@@ -19,7 +19,7 @@ import {
   type ThHTMLAttributes
 } from 'react'
 import { clsx } from 'clsx'
-import { toggleCollectionSelection } from '@pact-design/core/kernel'
+import { getDirection, toggleCollectionSelection } from '@pact-design/core/kernel'
 import {
   computeNextTableSort,
   createTanStackTableInstance,
@@ -180,6 +180,9 @@ export function TableColumnResizer({ className, onPointerDown, onKeyDown, ...pro
   const tableCtx = useContext(TableContext)
   const colCtx = useContext(TableColumnContext)
   const [resizing, setResizing] = useState(false)
+  const dragCleanupRef = useRef<(() => void) | null>(null)
+
+  useEffect(() => () => dragCleanupRef.current?.(), [])
 
   const currentWidth = colCtx ? (tableCtx?.columnWidths[colCtx.columnId] ?? colCtx.width) : 140
   const minWidth = colCtx?.minWidth ?? 60
@@ -191,27 +194,36 @@ export function TableColumnResizer({ className, onPointerDown, onKeyDown, ...pro
     event.stopPropagation()
     event.preventDefault()
 
+    dragCleanupRef.current?.()
     const handleEl = event.currentTarget
     const headerEl = handleEl.closest<HTMLElement>('.pd-table-column')
     const startX = event.clientX
     const startWidth = headerEl ? headerEl.getBoundingClientRect().width : currentWidth
+    const dir = getDirection(handleEl)
 
     setResizing(true)
     handleEl.setPointerCapture?.(event.pointerId)
 
     const handleMove = (moveEvent: globalThis.PointerEvent) => {
-      const delta = moveEvent.clientX - startX
+      const rawDelta = moveEvent.clientX - startX
+      const delta = dir === 'rtl' ? -rawDelta : rawDelta
       const clamped = Math.min(maxWidth, Math.max(minWidth, Math.round(startWidth + delta)))
       tableCtx.onResizeColumn(colCtx.columnId, clamped)
     }
 
-    const handleUp = () => {
-      setResizing(false)
+    const cleanup = () => {
       window.removeEventListener('pointermove', handleMove)
       window.removeEventListener('pointerup', handleUp)
       window.removeEventListener('pointercancel', handleUp)
+      dragCleanupRef.current = null
     }
 
+    const handleUp = () => {
+      setResizing(false)
+      cleanup()
+    }
+
+    dragCleanupRef.current = cleanup
     window.addEventListener('pointermove', handleMove)
     window.addEventListener('pointerup', handleUp)
     window.addEventListener('pointercancel', handleUp)
@@ -223,7 +235,9 @@ export function TableColumnResizer({ className, onPointerDown, onKeyDown, ...pro
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault()
       event.stopPropagation()
-      const delta = event.key === 'ArrowRight' ? 12 : -12
+      const dir = getDirection(event.currentTarget)
+      const step = event.key === 'ArrowRight' ? 12 : -12
+      const delta = dir === 'rtl' ? -step : step
       const clamped = Math.min(maxWidth, Math.max(minWidth, currentWidth + delta))
       tableCtx.onResizeColumn(colCtx.columnId, clamped)
     }

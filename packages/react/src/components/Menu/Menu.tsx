@@ -27,7 +27,7 @@ import {
 } from '@pact-design/core/menu'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import {
-  DialogTrigger,
+  OverlayTrigger,
   OverlayTriggerContext,
   type DialogTriggerProps
 } from '../../internal/Dialog/index.ts'
@@ -201,7 +201,12 @@ export function MenuList({
   const baseId = id ?? generatedId
   const menuRef = useRef<HTMLDivElement>(null)
   const overlayCtx = useContext(OverlayTriggerContext)
-  const typeaheadRef = useRef(createTypeaheadController(500))
+  const typeaheadRef = useRef<ReturnType<typeof createTypeaheadController> | null>(null)
+  if (!typeaheadRef.current) {
+    typeaheadRef.current = createTypeaheadController(500)
+  }
+
+  useEffect(() => () => typeaheadRef.current?.reset(), [])
 
   const [uncontrolledKeys, setUncontrolledKeys] = useState<string[]>(defaultValue)
   const isControlled = value !== undefined
@@ -298,8 +303,8 @@ export function MenuList({
       }
       return
     }
-    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      const matchIdx = typeaheadRef.current.push(event.key, extractedItems, currentIndex)
+    if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.nativeEvent.isComposing && event.key !== 'Process') {
+      const matchIdx = typeaheadRef.current?.push(event.key, extractedItems, currentIndex) ?? -1
       if (matchIdx >= 0) {
         event.preventDefault()
         focusItemByIndex(matchIdx)
@@ -350,7 +355,9 @@ export function MenuPopover({ children, ...props }: PopoverContentProps) {
   )
 }
 
-export const MenuTrigger = DialogTrigger
+export function MenuTrigger(props: DialogTriggerProps) {
+  return <OverlayTrigger {...props} haspopup="menu" openOnArrowKeys />
+}
 
 export interface MenuItemData {
   type?: 'item' | 'separator' | 'group'

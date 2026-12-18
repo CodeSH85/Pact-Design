@@ -346,6 +346,7 @@ export function Select<
           variant="ghost"
           color="neutral"
           size={size}
+          {...triggerProps}
           {...coreTriggerProps}
           className={clsx(
             'pd-field-group',
@@ -354,6 +355,8 @@ export function Select<
             triggerProps?.className
           )}
           onClick={(event) => {
+            triggerProps?.onClick?.(event)
+            if (event.defaultPrevented) return
             if (!isOpen) {
               openOriginRef.current = event.detail === 0 ? 'keyboard' : 'pointer'
             }

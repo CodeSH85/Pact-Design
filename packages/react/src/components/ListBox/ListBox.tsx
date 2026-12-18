@@ -108,7 +108,12 @@ export function ListBox<T extends object = object>({
   const listRef = useRef<HTMLDivElement>(null)
   const virtualCtx = useContext(PactVirtualizerContext)
   const isVirtualized = Boolean(virtualCtx)
-  const typeaheadRef = useRef(createTypeaheadController(500))
+  const typeaheadRef = useRef<ReturnType<typeof createTypeaheadController> | null>(null)
+  if (!typeaheadRef.current) {
+    typeaheadRef.current = createTypeaheadController(500)
+  }
+
+  useEffect(() => () => typeaheadRef.current?.reset(), [])
 
   const coreRef = useRef<ListBoxCore | null>(null)
   if (!coreRef.current) {
@@ -243,8 +248,8 @@ export function ListBox<T extends object = object>({
       }
       return
     }
-    if (!virtualFocus && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      const matchIdx = typeaheadRef.current.push(event.key, extractedItems, currentIndex)
+    if (!virtualFocus && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.nativeEvent.isComposing && event.key !== 'Process') {
+      const matchIdx = typeaheadRef.current?.push(event.key, extractedItems, currentIndex) ?? -1
       if (matchIdx >= 0) {
         event.preventDefault()
         focusItemByIndex(matchIdx)

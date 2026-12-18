@@ -22,7 +22,7 @@ import {
   type DateSegmentModel
 } from '@pact-design/core/date-field'
 import { createFieldIds } from '@pact-design/core/field'
-import { dataAttrs } from '@pact-design/core/kernel'
+import { dataAttrs, getDirection } from '@pact-design/core/kernel'
 import { type IconSlot } from '../../icons/index.ts'
 import { FieldClearButton } from '../../internal/index.ts'
 import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
@@ -61,19 +61,20 @@ export function DateSegment({ segment, className, onKeyDown, onBlur, ...props }:
 
   const handleKeyDown = (event: KeyboardEvent<HTMLSpanElement>) => {
     onKeyDown?.(event)
-    if (event.defaultPrevented || !ctx || !segment.isEditable || ctx.disabled) return
+    if (event.defaultPrevented || !ctx || !segment.isEditable || ctx.disabled || event.nativeEvent.isComposing || event.key === 'Process') return
     const type = segment.type as 'year' | 'month' | 'day'
+    const dir = getDirection(event.currentTarget)
 
     if (event.key === 'ArrowRight') {
       event.preventDefault()
       ctx.onResetEntered()
-      ctx.focusAdjacentSegment(event.currentTarget, 1)
+      ctx.focusAdjacentSegment(event.currentTarget, dir === 'rtl' ? -1 : 1)
       return
     }
     if (event.key === 'ArrowLeft') {
       event.preventDefault()
       ctx.onResetEntered()
-      ctx.focusAdjacentSegment(event.currentTarget, -1)
+      ctx.focusAdjacentSegment(event.currentTarget, dir === 'rtl' ? 1 : -1)
       return
     }
     if (ctx.readOnly) return

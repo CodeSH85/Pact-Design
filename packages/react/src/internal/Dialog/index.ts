@@ -5,6 +5,7 @@ export {
   DialogFooter,
   DialogHeader,
   DialogTrigger,
+  OverlayTrigger,
   OverlayTriggerContext,
   type DialogBodyProps,
   type DialogCloseButtonProps,
