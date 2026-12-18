@@ -68,44 +68,44 @@
   }
 }
 
-.pd-table-container .pd-table:where([data-bordered]) {
+:where(.pd-table-container) .pd-table:where([data-bordered]) {
   border: 0;
   border-radius: 0;
 }
 
-table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:first-child {
+:where(table.pd-table[data-bordered] > thead.pd-table-header > tr:first-child) > .pd-table-column:where(:first-child) {
   border-start-start-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
 }
 
-table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:last-child {
+:where(table.pd-table[data-bordered] > thead.pd-table-header > tr:first-child) > .pd-table-column:where(:last-child) {
   border-start-end-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
 }
 
-table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:first-child,
-table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :first-child {
+:where(table.pd-table[data-bordered] > tbody.pd-table-body:last-child > tr.pd-table-row:last-child) > .pd-table-cell:where(:first-child),
+:where(table.pd-table[data-bordered] > tfoot.pd-table-footer:last-child > tr:last-child > :first-child) {
   border-end-start-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
 }
 
-table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:last-child,
-table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :last-child {
+:where(table.pd-table[data-bordered] > tbody.pd-table-body:last-child > tr.pd-table-row:last-child) > .pd-table-cell:where(:last-child),
+:where(table.pd-table[data-bordered] > tfoot.pd-table-footer:last-child > tr:last-child > :last-child) {
   border-end-end-radius: max(0px, calc(var(--pd-component-table-container-radius) - var(--pd-system-border-width-sm)));
 }
 
-.pd-table-container table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:first-child {
+:where(.pd-table-container table.pd-table[data-bordered] > thead.pd-table-header > tr:first-child) > .pd-table-column:where(:first-child) {
   border-start-start-radius: 0;
 }
 
-.pd-table-container table.pd-table:where([data-bordered]) > thead.pd-table-header > tr:first-child > .pd-table-column:last-child {
+:where(.pd-table-container table.pd-table[data-bordered] > thead.pd-table-header > tr:first-child) > .pd-table-column:where(:last-child) {
   border-start-end-radius: 0;
 }
 
-.pd-table-container table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:first-child,
-.pd-table-container table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :first-child {
+:where(.pd-table-container table.pd-table[data-bordered] > tbody.pd-table-body:last-child > tr.pd-table-row:last-child) > .pd-table-cell:where(:first-child),
+:where(.pd-table-container table.pd-table[data-bordered] > tfoot.pd-table-footer:last-child > tr:last-child > :first-child) {
   border-end-start-radius: 0;
 }
 
-.pd-table-container table.pd-table:where([data-bordered]) > tbody.pd-table-body:last-child > tr.pd-table-row:last-child > .pd-table-cell:last-child,
-.pd-table-container table.pd-table:where([data-bordered]) > tfoot.pd-table-footer:last-child > tr:last-child > :last-child {
+:where(.pd-table-container table.pd-table[data-bordered] > tbody.pd-table-body:last-child > tr.pd-table-row:last-child) > .pd-table-cell:where(:last-child),
+:where(.pd-table-container table.pd-table[data-bordered] > tfoot.pd-table-footer:last-child > tr:last-child > :last-child) {
   border-end-end-radius: 0;
 }
 
@@ -307,83 +307,71 @@ div.pd-table-body {
   }
 }
 
-tr.pd-table-row {
+.pd-table-row:where(tr) {
   background-color: transparent;
 }
 
-tr.pd-table-row > .pd-table-cell,
-div.pd-table-row {
+:where(tr.pd-table-row) > .pd-table-cell,
+.pd-table-row:where(div) {
   background-color: var(--pd-component-table-row-bg);
 }
 
-tr.pd-table-row > .pd-table-cell {
+:where(tr.pd-table-row) > .pd-table-cell {
   transition-property: background-color;
   transition-duration: var(--pd-system-motion-duration-fast);
   transition-timing-function: var(--pd-system-motion-easing);
 }
 
-div.pd-table-row {
+.pd-table-row:where(div) {
   width: 100%;
   height: 100%;
   box-sizing: border-box;
   border-block-end: var(--pd-system-border-width-sm) solid var(--pd-component-table-row-border);
 }
 
-tr.pd-table-row:hover > .pd-table-cell,
-div.pd-table-row:hover {
+:where(tr.pd-table-row:hover) > .pd-table-cell,
+.pd-table-row:where(div:hover) {
   background-color: var(--pd-component-table-row-bg-hover);
 }
 
-tr.pd-table-row:where([aria-selected="true"]) > .pd-table-cell,
-div.pd-table-row:where([aria-selected="true"]) {
+:where(tr.pd-table-row[aria-selected="true"]) > .pd-table-cell,
+.pd-table-row:where(div[aria-selected="true"]) {
   background-color: var(--pd-component-table-row-bg-selected);
 }
 
-tr.pd-table-row:where([aria-selected="true"]):hover > .pd-table-cell,
-div.pd-table-row:where([aria-selected="true"]):hover {
+:where(tr.pd-table-row[aria-selected="true"]:hover) > .pd-table-cell,
+.pd-table-row:where(div[aria-selected="true"]:hover) {
   background-color: var(--pd-component-table-row-bg-selected-hover);
 }
 
-tr.pd-table-row:where([aria-disabled="true"]):hover > .pd-table-cell,
-div.pd-table-row:where([aria-disabled="true"]):hover {
+:where(tr.pd-table-row[aria-disabled="true"]:hover) > .pd-table-cell,
+.pd-table-row:where(div[aria-disabled="true"]:hover) {
   background-color: var(--pd-component-table-row-bg);
 }
 
-.pd-table:where([data-striped]) {
-  & tr.pd-table-row:nth-child(even) > .pd-table-cell,
-  & tr.pd-table-row.pd-table-row-even > .pd-table-cell,
-  & div.pd-table-row.pd-table-row-even,
-  & div.pd-table-row:where([data-even]) {
-    background-color: var(--pd-component-table-row-striped-bg);
-  }
+:where(.pd-table[data-striped] tr.pd-table-row:is(:nth-child(even), .pd-table-row-even)) > .pd-table-cell,
+:where(.pd-table[data-striped]) .pd-table-row:where(div:is(.pd-table-row-even, [data-even])) {
+  background-color: var(--pd-component-table-row-striped-bg);
+}
 
-  & tr.pd-table-row:nth-child(even):hover > .pd-table-cell,
-  & tr.pd-table-row.pd-table-row-even:hover > .pd-table-cell,
-  & div.pd-table-row.pd-table-row-even:hover,
-  & div.pd-table-row:where([data-even]):hover {
-    background-color: var(--pd-component-table-row-striped-bg-hover);
-  }
+:where(.pd-table[data-striped] tr.pd-table-row:is(:nth-child(even), .pd-table-row-even):hover) > .pd-table-cell,
+:where(.pd-table[data-striped]) .pd-table-row:where(div:is(.pd-table-row-even, [data-even]):hover) {
+  background-color: var(--pd-component-table-row-striped-bg-hover);
+}
 
-  & tr.pd-table-row:nth-child(even):where([aria-selected="true"]) > .pd-table-cell,
-  & tr.pd-table-row.pd-table-row-even:where([aria-selected="true"]) > .pd-table-cell,
-  & div.pd-table-row.pd-table-row-even:where([aria-selected="true"]),
-  & div.pd-table-row:where([data-even]):where([aria-selected="true"]) {
-    background-color: var(--pd-component-table-row-striped-bg-selected);
-  }
+:where(.pd-table[data-striped] tr.pd-table-row:is(:nth-child(even), .pd-table-row-even)[aria-selected="true"]) > .pd-table-cell,
+:where(.pd-table[data-striped]) .pd-table-row:where(div:is(.pd-table-row-even, [data-even])[aria-selected="true"]) {
+  background-color: var(--pd-component-table-row-striped-bg-selected);
+}
 
-  & tr.pd-table-row:nth-child(even):where([aria-selected="true"]):hover > .pd-table-cell,
-  & tr.pd-table-row.pd-table-row-even:where([aria-selected="true"]):hover > .pd-table-cell,
-  & div.pd-table-row.pd-table-row-even:where([aria-selected="true"]):hover,
-  & div.pd-table-row:where([data-even]):where([aria-selected="true"]):hover {
-    background-color: var(--pd-component-table-row-striped-bg-selected-hover);
-  }
+:where(.pd-table[data-striped] tr.pd-table-row:is(:nth-child(even), .pd-table-row-even)[aria-selected="true"]:hover) > .pd-table-cell,
+:where(.pd-table[data-striped]) .pd-table-row:where(div:is(.pd-table-row-even, [data-even])[aria-selected="true"]:hover) {
+  background-color: var(--pd-component-table-row-striped-bg-selected-hover);
+}
 
-  & tr.pd-table-row:nth-child(even):where([aria-disabled="true"]):hover > .pd-table-cell,
-  & tr.pd-table-row.pd-table-row-even:where([aria-disabled="true"]):hover > .pd-table-cell,
-  & div.pd-table-row.pd-table-row-even:where([aria-disabled="true"]):hover,
-  & div.pd-table-row:where([data-even]):where([aria-disabled="true"]):hover {
-    background-color: var(--pd-component-table-row-striped-bg);
-  }
+:where(.pd-table[data-striped] tr.pd-table-row:is(:nth-child(even), .pd-table-row-even)[aria-disabled="true"]:hover) > .pd-table-cell,
+:where(.pd-table[data-striped]) .pd-table-row:where(div:is(.pd-table-row-even, [data-even])[aria-disabled="true"]:hover) {
+  background-color: var(--pd-component-table-row-striped-bg);
 }
 
 .pd-table-cell {
