@@ -33,6 +33,7 @@ import {
   getPaginationRange,
   ListBox,
   ListBoxItem,
+  MenuTrigger,
   ModalCloseButton,
   Pagination,
   Panel,
@@ -941,5 +942,25 @@ describe('@pact-design/react component contracts (SSR)', () => {
     })
     assert.equal(getElementRef(getterGuardedEl), undefined)
     assert.equal(getterInvoked, false)
+  })
+
+  it('forwards custom triggerProps on Select trigger and emits aria-haspopup="menu" on MenuTrigger', () => {
+    const selectHtml = renderToStaticMarkup(
+      h(
+        Select,
+        {
+          label: 'Runtime',
+          triggerProps: { title: 'Choose runtime', 'aria-description': 'Target engine' }
+        },
+        h(SelectItem, { id: 'node' }, 'Node.js')
+      )
+    )
+    assert.match(selectHtml, /title="Choose runtime"/)
+    assert.match(selectHtml, /aria-description="Target engine"/)
+
+    const menuHtml = renderToStaticMarkup(
+      h(MenuTrigger, null, h(Button, null, 'Actions'))
+    )
+    assert.match(menuHtml, /aria-haspopup="menu"/)
   })
 })

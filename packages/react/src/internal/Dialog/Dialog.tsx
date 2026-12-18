@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
   type HTMLAttributes,
+  type KeyboardEvent,
   type MouseEvent,
   type ReactElement,
   type ReactNode,
@@ -65,12 +66,19 @@ export interface DialogTriggerProps {
   children?: ReactNode
 }
 
-export function DialogTrigger({
+interface OverlayTriggerProps extends DialogTriggerProps {
+  haspopup?: 'dialog' | 'menu'
+  openOnArrowKeys?: boolean
+}
+
+export function OverlayTrigger({
   open,
   defaultOpen = false,
   onOpenChange,
+  haspopup = 'dialog',
+  openOnArrowKeys = false,
   children
-}: DialogTriggerProps) {
+}: OverlayTriggerProps) {
   const [triggerEl, setTriggerEl] = useState<HTMLElement | null>(null)
   const [openOrigin, setOpenOrigin] = useState<OverlayOpenOrigin>('pointer')
   const coreRef = useRef<OverlayOpenCore | null>(null)
@@ -98,6 +106,7 @@ export function DialogTrigger({
     const el = rawTrigger as ReactElement<{
       ref?: Ref<HTMLElement>
       onClick?: (event: MouseEvent<HTMLElement>) => void
+      onKeyDown?: (event: KeyboardEvent<HTMLElement>) => void
       'aria-expanded'?: boolean | 'true' | 'false'
       'aria-haspopup'?: string
     }>
@@ -110,7 +119,7 @@ export function DialogTrigger({
         assignRef(childRef, node)
       },
       'aria-expanded': isOpen,
-      'aria-haspopup': el.props['aria-haspopup'] ?? 'dialog',
+      'aria-haspopup': el.props['aria-haspopup'] ?? haspopup,
       onClick: (event: MouseEvent<HTMLElement>) => {
         el.props.onClick?.(event)
         if (!event.defaultPrevented) {
@@ -119,7 +128,24 @@ export function DialogTrigger({
           }
           setOpen(!isOpen)
         }
-      }
+      },
+      ...(openOnArrowKeys
+        ? {
+          onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
+            el.props.onKeyDown?.(event)
+            if (
+              !event.defaultPrevented &&
+              !isOpen &&
+              event.currentTarget.getAttribute('aria-disabled') !== 'true' &&
+              (event.key === 'ArrowDown' || event.key === 'ArrowUp')
+            ) {
+              event.preventDefault()
+              setOpenOrigin('keyboard')
+              setOpen(true)
+            }
+          }
+        }
+        : {})
     })
   }
 
@@ -134,6 +160,10 @@ export function DialogTrigger({
       {rest}
     </OverlayTriggerContext.Provider>
   )
+}
+
+export function DialogTrigger(props: DialogTriggerProps) {
+  return <OverlayTrigger {...props} haspopup="dialog" />
 }
 
 export interface DialogProps extends Omit<HTMLAttributes<HTMLElement>, 'role'> {

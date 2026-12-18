@@ -34,6 +34,7 @@ test.describe('Wave 4 core-powered React collections and pickers', () => {
     await page.goto('/?fixture=listbox-menu')
 
     const trigger = page.getByTestId('menu-trigger')
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'menu')
     await trigger.click()
 
     const menu = page.getByRole('menu', { name: 'Row Actions' })
@@ -51,8 +52,15 @@ test.describe('Wave 4 core-powered React collections and pickers', () => {
     await expect(menu).toHaveCount(0)
     await expect(trigger).toBeFocused()
 
-    // Keyboard open focuses the first enabled item immediately
+    // Keyboard open via Enter and ArrowDown both focus the first enabled item immediately
     await page.keyboard.press('Enter')
+    await expect(menu).toBeVisible()
+    await expect(menu.getByRole('menuitem', { name: 'Edit' })).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(menu).toHaveCount(0)
+    await expect(trigger).toBeFocused()
+
+    await page.keyboard.press('ArrowDown')
     await expect(menu).toBeVisible()
     await expect(menu.getByRole('menuitem', { name: 'Edit' })).toBeFocused()
     await page.keyboard.press('Escape')

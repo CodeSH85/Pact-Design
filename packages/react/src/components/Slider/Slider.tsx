@@ -74,6 +74,8 @@ export function SliderTrack({
   onPointerDown,
   onPointerMove,
   onPointerUp,
+  onPointerCancel,
+  onLostPointerCapture,
   children,
   ...props
 }: SliderTrackProps) {
@@ -131,6 +133,25 @@ export function SliderTrack({
     }
   }
 
+  const cancelDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (activeThumbRef.current === null) return
+    activeThumbRef.current = null
+    ctx.endDrag()
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+  }
+
+  const handlePointerCancel = (event: PointerEvent<HTMLDivElement>) => {
+    onPointerCancel?.(event)
+    cancelDrag(event)
+  }
+
+  const handleLostPointerCapture = (event: PointerEvent<HTMLDivElement>) => {
+    onLostPointerCapture?.(event)
+    cancelDrag(event)
+  }
+
   return (
     <div
       ref={trackRef}
@@ -139,6 +160,8 @@ export function SliderTrack({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
+      onLostPointerCapture={handleLostPointerCapture}
       {...props}
     >
       {children}
