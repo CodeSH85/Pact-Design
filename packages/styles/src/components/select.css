@@ -118,6 +118,11 @@
     outline: none;
     border-color: var(--pd-component-field-border-focus);
     box-shadow: var(--pd-component-field-shadow-focus);
+
+    @media (forced-colors: active) {
+      outline: var(--pd-system-border-focus-width) var(--pd-system-border-focus-style) Highlight;
+      outline-offset: var(--pd-system-border-focus-offset);
+    }
   }
 
   &:where([aria-expanded="true"]) {

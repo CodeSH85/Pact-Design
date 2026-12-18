@@ -59,6 +59,7 @@
 
       & .pd-alert-close:hover {
         background-color: var(--pd-system-color-bg-info-subtle);
+        color: var(--pd-system-color-fg-info-strong);
       }
     }
   }
@@ -99,6 +100,7 @@
 
         & .pd-alert-close:hover {
           background-color: var(--pd-system-color-bg-__color__-subtle);
+          color: var(--pd-system-color-fg-__color__-strong);
         }
       }
     }

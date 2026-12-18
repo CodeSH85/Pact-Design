@@ -151,10 +151,12 @@
 
         &:where(:hover) {
           background-color: var(--pd-system-color-bg-__color__-subtle);
+          color: var(--pd-system-color-fg-__color__-strong);
         }
 
         &:where(:active) {
           background-color: var(--pd-system-color-bg-__color__-subtle-hover);
+          color: var(--pd-system-color-fg-__color__-strong);
         }
       }
 
