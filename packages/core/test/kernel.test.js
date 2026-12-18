@@ -104,8 +104,22 @@ describe('@pact-design/core kernel', () => {
 
     assert.equal(stack.size(), 2)
     assert.equal(stack.top()?.id, 'popover')
+    assert.equal(stack.contains('modal-node'), true)
+    assert.equal(stack.contains('popover-node'), true)
+    assert.equal(stack.contains('outside'), false)
     assert.equal(stack.handlePointerDown('popover-node'), false)
     assert.equal(stack.handlePointerDown('outside'), true)
+
+    // Escape-only layer (e.g. Tooltip) dismisses first on Escape without blocking pointer-outside for lower layers
+    const removeTooltip = stack.push({
+      id: 'tooltip',
+      dismissOnPointerOutside: false,
+      onDismiss: (reason) => events.push(`tooltip:${reason}`)
+    })
+    assert.equal(stack.handlePointerDown('outside'), true)
+    assert.equal(stack.dismissTop('escape'), true)
+    removeTooltip()
+
     assert.equal(stack.dismissTop('escape'), true)
 
     removePopover()
@@ -117,6 +131,8 @@ describe('@pact-design/core kernel', () => {
 
     assert.deepEqual(events, [
       'popover:pointer-outside',
+      'popover:pointer-outside',
+      'tooltip:escape',
       'popover:escape',
       'modal:escape'
     ])

@@ -72,12 +72,17 @@ export function isolateOutsideContent(overlayRoot: HTMLElement | null): () => vo
   }
 }
 
+const focusTrapStack: symbol[] = []
+
 export function trapFocus(container: HTMLElement | null): () => void {
   if (typeof document === 'undefined' || !container) {
     return () => {}
   }
 
   const previouslyFocused = document.activeElement
+  const trapId = Symbol('focus-trap')
+  focusTrapStack.push(trapId)
+
   if (!container.contains(previouslyFocused)) {
     if (!focusFirst(container)) {
       container.focus()
@@ -86,6 +91,15 @@ export function trapFocus(container: HTMLElement | null): () => void {
 
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key !== 'Tab') return
+    // Only the topmost active focus trap handles Tab in nested modals/sheets
+    if (focusTrapStack[focusTrapStack.length - 1] !== trapId) return
+
+    const active = document.activeElement
+    // Allow Tab navigation inside a portaled overlay (e.g. Popover/Select/Menu) layered above this modal
+    if (!container.contains(active) && defaultLayerStack.contains(active)) {
+      return
+    }
+
     const tabbable = getTabbableElements(container)
     if (tabbable.length === 0) {
       event.preventDefault()
@@ -95,7 +109,6 @@ export function trapFocus(container: HTMLElement | null): () => void {
 
     const first = tabbable[0]
     const last = tabbable[tabbable.length - 1]
-    const active = document.activeElement
 
     if (event.shiftKey) {
       if (active === first || !container.contains(active)) {
@@ -110,7 +123,14 @@ export function trapFocus(container: HTMLElement | null): () => void {
 
   document.addEventListener('keydown', handleKeyDown)
 
+  let released = false
   return () => {
+    if (released) return
+    released = true
+    const idx = focusTrapStack.lastIndexOf(trapId)
+    if (idx >= 0) {
+      focusTrapStack.splice(idx, 1)
+    }
     document.removeEventListener('keydown', handleKeyDown)
     restoreFocus(previouslyFocused)
   }
