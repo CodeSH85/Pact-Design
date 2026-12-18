@@ -1,6 +1,9 @@
 name: CI Checks
 
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
@@ -12,7 +15,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Lint, Typecheck, Test & Build
+    name: Lint, Typecheck, Test, E2E & Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -41,8 +44,22 @@ jobs:
       - name: Run TypeScript typecheck
         run: pnpm typecheck
 
-      - name: Run automated test suite
-        run: pnpm test
+      - name: Run package unit and contract tests
+        run: pnpm -r test
 
-      - name: Verify site and tokens build
-        run: pnpm site:build
+      - name: Install Playwright Chromium
+        run: pnpm --filter @pact-design/react exec playwright install --with-deps chromium
+
+      - name: Run Playwright E2E test suite
+        run: pnpm test:e2e
+
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: packages/react/test-results/
+          if-no-files-found: ignore
+
+      - name: Verify documentation site build
+        run: pnpm --filter pact-site build
