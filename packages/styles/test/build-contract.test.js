@@ -306,6 +306,21 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
       .filter((attr) => !ALLOWED_DATA_ATTRS.has(attr))
     assert.deepEqual(unknownDataAttrs, [], `Unexpected non-contract data-* selectors in components.css: ${unknownDataAttrs.join(', ')}`)
     assert.match(componentsCss, /@media\s*\(forced-colors:\s*active\)/)
+    assert.match(
+      componentsCss,
+      /@media\s*\(forced-colors:\s*active\)\s*\{[^}]*\.pd-select-trigger:where\(:focus-visible\)/,
+      'Expected .pd-select-trigger:focus-visible to define a forced-colors outline fallback'
+    )
+    assert.match(
+      componentsCss,
+      /@media\s*\(forced-colors:\s*active\)\s*\{[^}]*\.pd-toast:where\(\[data-variant="solid"\]\)/,
+      'Expected solid .pd-toast to define a forced-colors border fallback'
+    )
+    assert.match(
+      componentsCss,
+      /\.pd-button:where\(\[data-color="danger"\]\):where\(\[data-variant="outline"\],\s*\[data-variant="ghost"\]\):where\(:hover\)\s*\{[^}]*color:\s*var\(--pd-system-color-fg-danger-strong\)/,
+      'Expected chromatic outline/ghost button hover to step text color up to fg.<role>.strong on subtle backgrounds'
+    )
     assert.match(componentsCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/)
     assert.doesNotMatch(componentsCss, /@custom-media/, 'Expected Lightning CSS to compile away all @custom-media rules')
     assert.doesNotMatch(componentsCss, /:lang\(/, 'Expected RTL selectors to avoid Lightning CSS :lang() fallback')

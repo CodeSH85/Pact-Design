@@ -282,6 +282,7 @@
 
         & .pd-toast-close:hover {
           background-color: var(--pd-system-color-bg-__color__-subtle);
+          color: var(--pd-system-color-fg-__color__-strong);
         }
       }
     }
@@ -337,4 +338,10 @@
 .pd-toast-close-icon {
   width: var(--pd-system-size-icon-xs);
   height: var(--pd-system-size-icon-xs);
+}
+
+@media (forced-colors: active) {
+  .pd-toast:where([data-variant="solid"]) {
+    border-color: CanvasText;
+  }
 }
