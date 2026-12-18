@@ -30,7 +30,9 @@ import {
   FieldClearButton,
   resolveCollectionNodes
 } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
+import { useFormFieldValidation } from '../Form/index.ts'
 import {
   FieldButton,
   FieldGroup,
@@ -150,7 +152,7 @@ export function ComboBox<
   disabled = false,
   readOnly = false,
   required = false,
-  invalid = false,
+  invalid,
   clearable,
   onClear,
   icons,
@@ -162,6 +164,8 @@ export function ComboBox<
   items,
   ...props
 }: ComboBoxProps<T, M>) {
+  const { messages } = usePactConfig()
+  const { isInvalid, resolvedErrorMessage, clearFieldError } = useFormFieldValidation(name, invalid, errorMessage)
   const baseId = useId()
   const ids = useMemo(() => createComboBoxIds(baseId), [baseId])
   const groupRef = useRef<HTMLDivElement>(null)
@@ -211,6 +215,7 @@ export function ComboBox<
 
   const commitKeys = (nextKeys: string[]) => {
     if (!isValueControlled) setUncontrolledKeys(nextKeys)
+    clearFieldError()
     const payload = (isMultiple ? nextKeys : (nextKeys[0] ?? null)) as ComboBoxValueType<M>
     onValueChange?.(payload)
   }
@@ -239,7 +244,7 @@ export function ComboBox<
   const resolvedClearable = resolveClearable(clearable, false)
   const hasValue = selectedKeys.length > 0 || currentInput.length > 0
   const showClear = resolvedClearable.enabled && !disabled && !readOnly && hasValue
-  const hasError = Boolean(invalid && errorMessage)
+  const hasError = Boolean(resolvedErrorMessage)
 
   const handleGroupClick = (event: MouseEvent<HTMLDivElement>) => {
     if (disabled || readOnly) return
@@ -337,7 +342,7 @@ export function ComboBox<
     disabled,
     readOnly,
     required,
-    invalid,
+    invalid: isInvalid,
     hasDescription: Boolean(description),
     hasError,
     externalDescribedBy: inputProps?.['aria-describedby']
@@ -347,7 +352,7 @@ export function ComboBox<
     <div
       className={clsx('pd-field', className)}
       aria-disabled={disabled ? 'true' : undefined}
-      {...dataAttrs({ invalid: invalid ? true : undefined })}
+      {...dataAttrs({ invalid: isInvalid ? true : undefined })}
       {...props}
     >
       {label && (
@@ -368,7 +373,7 @@ export function ComboBox<
         <FieldGroup
           size={size}
           disabled={disabled}
-          invalid={invalid}
+          invalid={isInvalid}
           className={clsx(
             'pd-field-group-compact-end',
             isMultiple && 'pd-field-group-multiline'
@@ -383,7 +388,7 @@ export function ComboBox<
                   {!disabled && !readOnly && (
                     <FieldButton
                       className="pd-combobox-tag-remove"
-                      aria-label={`Remove ${item.textValue}`}
+                      aria-label={messages.removeItem(item.textValue)}
                       onClick={() => {
                         commitKeys(selectedKeys.filter((k) => k !== item.id))
                         inputRef.current?.focus()
@@ -442,7 +447,7 @@ export function ComboBox<
             )}
             <FieldButton
               disabled={disabled || readOnly}
-              aria-label="Toggle options"
+              aria-label={messages.toggleOptions}
               tabIndex={-1}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => {
@@ -465,7 +470,7 @@ export function ComboBox<
       )}
       {hasError && (
         <span id={ids.errorId} role="alert" className="pd-field-error">
-          {errorMessage}
+          {resolvedErrorMessage}
         </span>
       )}
 

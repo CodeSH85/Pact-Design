@@ -3,6 +3,7 @@ export {
   FormActions,
   FormContext,
   FormSection,
+  useFormFieldValidation,
   type FormActionsAlign,
   type FormActionsProps,
   type FormContextValue,

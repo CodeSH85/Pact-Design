@@ -59,4 +59,28 @@ test.describe('Nested [data-theme] token scoping', () => {
     await page.emulateMedia({ colorScheme: 'dark' })
     expect(await readNested(page, 'light', 'system')).toEqual(dark)
   })
+
+  test('PactProvider portalContainer keeps Modal inside scoped theme/density subtree, localizes labels, and clears Select Form errors on change', async({ page }) => {
+    await page.goto('/?fixture=provider-scope&theme=light')
+
+    const scopedRoot = page.getByTestId('scoped-portal-root')
+    await page.getByTestId('scoped-modal-trigger').click()
+
+    const dialog = scopedRoot.getByRole('dialog', { name: 'Scoped Modal' })
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByRole('button', { name: '關閉' })).toBeVisible()
+
+    // Compact md button inside portaled Modal inherits compact 28px control height (comfortable is 32px)
+    const modalBtnHeight = await dialog.getByTestId('scoped-modal-btn').evaluate((el) => el.getBoundingClientRect().height)
+    expect(modalBtnHeight).toBe(28)
+
+    await dialog.getByRole('button', { name: '關閉' }).click()
+    await expect(dialog).toHaveCount(0)
+
+    // Form validationErrors propagate to Select and clear once an option is chosen
+    await expect(scopedRoot.getByText('Role is required')).toBeVisible()
+    await scopedRoot.getByRole('button', { name: /Role/i }).click()
+    await scopedRoot.getByRole('option', { name: 'Admin' }).click()
+    await expect(scopedRoot.getByText('Role is required')).toHaveCount(0)
+  })
 })

@@ -1,5 +1,6 @@
 import {
   createContext,
+  forwardRef,
   useContext,
   useEffect,
   useId,
@@ -22,7 +23,8 @@ import {
   type CheckboxGroupCore
 } from '@pact-design/core/checkbox'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
-import { HIDDEN_CONTROL_INPUT_STYLE, useCoreStore } from '../../internal/index.ts'
+import { assignRef, HIDDEN_CONTROL_INPUT_STYLE, useCoreStore } from '../../internal/index.ts'
+import { useFormFieldValidation } from '../Form/index.ts'
 
 export interface CheckboxIcons {
   check?: IconSlot
@@ -57,24 +59,27 @@ export interface CheckboxProps
   children?: ReactNode
 }
 
-export function Checkbox({
-  checked,
-  defaultChecked = false,
-  indeterminate = false,
-  onCheckedChange,
-  value,
-  name,
-  disabled,
-  readOnly,
-  required,
-  invalid,
-  label,
-  description,
-  icons,
-  className,
-  children,
-  ...inputProps
-}: CheckboxProps) {
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
+  {
+    checked,
+    defaultChecked = false,
+    indeterminate = false,
+    onCheckedChange,
+    value,
+    name,
+    disabled,
+    readOnly,
+    required,
+    invalid,
+    label,
+    description,
+    icons,
+    className,
+    children,
+    ...inputProps
+  },
+  ref
+) {
   const group = useContext(CheckboxGroupContext)
   const inputRef = useRef<HTMLInputElement>(null)
   const coreRef = useRef<CheckboxCore | null>(null)
@@ -129,7 +134,10 @@ export function Checkbox({
   return (
     <label className={clsx('pd-selection-control', 'pd-checkbox', className)}>
       <input
-        ref={inputRef}
+        ref={(node) => {
+          inputRef.current = node
+          assignRef(ref, node)
+        }}
         {...coreInputProps}
         style={HIDDEN_CONTROL_INPUT_STYLE}
         onChange={handleChange}
@@ -159,7 +167,7 @@ export function Checkbox({
       )}
     </label>
   )
-}
+})
 
 export interface CheckboxGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
   label?: ReactNode
@@ -185,11 +193,12 @@ export function CheckboxGroup({
   name,
   disabled = false,
   readOnly = false,
-  invalid = false,
+  invalid,
   className,
   children,
   ...props
 }: CheckboxGroupProps) {
+  const { isInvalid, resolvedErrorMessage, clearFieldError } = useFormFieldValidation(name, invalid, errorMessage)
   const baseId = useId()
   const ids = useMemo(() => createCheckboxGroupIds(baseId), [baseId])
 
@@ -204,20 +213,21 @@ export function CheckboxGroup({
   const isSelected = (itemValue: string) => selectedValues.includes(itemValue)
   const toggleValue = (itemValue: string, nextChecked: boolean) => {
     if (disabled || readOnly) return
+    clearFieldError()
     const next = isControlled
       ? toggleCheckboxGroupValue(selectedValues, itemValue, nextChecked)
       : coreRef.current!.toggleItem(itemValue, nextChecked)
     onValueChange?.(next)
   }
 
-  const hasError = Boolean(invalid && errorMessage)
+  const hasError = Boolean(resolvedErrorMessage)
   const groupProps = getCheckboxGroupProps({
     ids,
     hasLabel: Boolean(label),
     hasDescription: Boolean(description),
     hasError,
     disabled,
-    invalid
+    invalid: isInvalid
   })
 
   return (
@@ -226,7 +236,7 @@ export function CheckboxGroup({
         name,
         disabled,
         readOnly,
-        invalid,
+        invalid: isInvalid,
         isSelected,
         toggleValue
       }}
@@ -249,7 +259,7 @@ export function CheckboxGroup({
         <div className="pd-checkbox-group-items">{children}</div>
         {hasError && (
           <span id={ids.errorId} role="alert" className="pd-field-error">
-            {errorMessage}
+            {resolvedErrorMessage}
           </span>
         )}
       </div>

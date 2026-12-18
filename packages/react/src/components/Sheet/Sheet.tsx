@@ -40,6 +40,7 @@ import {
   type DialogProps,
   type DialogTriggerProps
 } from '../../internal/Dialog/index.ts'
+import { usePortalContainer, type PortalContainer } from '../../provider/index.ts'
 
 export type { SheetPosition, SheetSize }
 export type SheetIcons = DialogIcons
@@ -69,6 +70,7 @@ export interface SheetOverlayProps extends HTMLAttributes<HTMLDivElement> {
   dismissable?: boolean
   backdropClassName?: string
   backdropProps?: SheetBackdropProps
+  portalContainer?: PortalContainer
   children?: ReactNode
 }
 
@@ -80,6 +82,7 @@ export function SheetOverlay({
   className,
   backdropClassName,
   backdropProps,
+  portalContainer,
   style,
   children,
   ...props
@@ -87,6 +90,7 @@ export function SheetOverlay({
   const layerId = useId()
   const overlayCtx = useContext(OverlayTriggerContext)
   const overlayRef = useRef<HTMLDivElement>(null)
+  const resolvedPortalContainer = usePortalContainer(portalContainer)
 
   const isControlledByProp = open !== undefined
   const isOpen = isControlledByProp ? open : (overlayCtx?.open ?? false)
@@ -150,7 +154,7 @@ export function SheetOverlay({
     }
   }, [isOpen, layerId, close])
 
-  if (!isOpen || typeof document === 'undefined') {
+  if (!isOpen || !resolvedPortalContainer) {
     return null
   }
 
@@ -177,7 +181,7 @@ export function SheetOverlay({
         {children}
       </div>
     </OverlayTriggerContext.Provider>,
-    document.body
+    resolvedPortalContainer
   )
 }
 
@@ -254,6 +258,7 @@ export interface SheetProps extends Omit<DialogTriggerProps, 'children'> {
   overlayClassName?: string
   panelClassName?: string
   contentClassName?: string
+  portalContainer?: PortalContainer
   children?: ReactNode
 }
 
@@ -269,6 +274,7 @@ export function Sheet({
   overlayClassName,
   panelClassName,
   contentClassName,
+  portalContainer,
   open,
   defaultOpen,
   onOpenChange,
@@ -280,6 +286,7 @@ export function Sheet({
       dismissable={dismissable}
       open={trigger ? undefined : open}
       onOpenChange={trigger ? undefined : onOpenChange}
+      portalContainer={portalContainer}
       className={overlayClassName}
     >
       <SheetPanel

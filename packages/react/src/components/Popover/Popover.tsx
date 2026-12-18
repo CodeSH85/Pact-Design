@@ -33,6 +33,7 @@ import {
   type DialogProps,
   type DialogTriggerProps
 } from '../../internal/Dialog/index.ts'
+import { usePortalContainer, type PortalContainer } from '../../provider/index.ts'
 
 export type { PopoverPlacement }
 
@@ -45,6 +46,7 @@ export interface PopoverContentProps extends HTMLAttributes<HTMLDivElement> {
   sameWidth?: boolean
   showArrow?: boolean
   triggerRef?: { current: HTMLElement | null }
+  portalContainer?: PortalContainer
   children?: ReactNode
 }
 
@@ -57,6 +59,7 @@ export function PopoverContent({
   sameWidth = false,
   showArrow = false,
   triggerRef,
+  portalContainer,
   className,
   style,
   children,
@@ -65,6 +68,7 @@ export function PopoverContent({
   const layerId = useId()
   const overlayCtx = useContext(OverlayTriggerContext)
   const floatingRef = useRef<HTMLDivElement>(null)
+  const resolvedPortalContainer = usePortalContainer(portalContainer)
   const normalizedPlacement: FloatingPlacement = normalizeFloatingPlacement(placement)
   const [resolvedSide, setResolvedSide] = useState<FloatingSide>(
     () => getPlacementSide(normalizedPlacement)
@@ -160,7 +164,7 @@ export function PopoverContent({
     }
   }, [isOpen, layerId, anchorEl])
 
-  if (!isOpen || typeof document === 'undefined') {
+  if (!isOpen || !resolvedPortalContainer) {
     return null
   }
 
@@ -194,7 +198,7 @@ export function PopoverContent({
         {children}
       </div>
     </OverlayTriggerContext.Provider>,
-    document.body
+    resolvedPortalContainer
   )
 }
 

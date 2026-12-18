@@ -43,6 +43,7 @@ import {
   type VirtualizerCore
 } from '@pact-design/core/virtualizer'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { dataAttrs, PactVirtualizerContext, useOptionalCoreStore } from '../../internal/index.ts'
 import { Checkbox } from '../Checkbox/index.ts'
 import { Virtualizer } from '../Virtualizer/index.ts'
@@ -280,6 +281,7 @@ export function TableHeader<T extends object = object>({
   ...props
 }: TableHeaderProps<T>) {
   const ctx = useContext(TableContext)
+  const { messages } = usePactConfig()
   const hasSelectionColumn = Boolean(
     showSelectionColumn &&
     ctx &&
@@ -341,7 +343,7 @@ export function TableHeader<T extends object = object>({
             >
               {ctx.selectionMode === 'multiple' ? (
                 <Checkbox
-                  aria-label="Select all rows"
+                  aria-label={messages.selectAllRows}
                   checked={allSelected}
                   indeterminate={someSelected}
                   onCheckedChange={() => ctx.onToggleAllSelection()}
@@ -372,7 +374,7 @@ export function TableHeader<T extends object = object>({
           >
             {ctx?.selectionMode === 'multiple' ? (
               <Checkbox
-                aria-label="Select all rows"
+                aria-label={messages.selectAllRows}
                 checked={allSelected}
                 indeterminate={someSelected}
                 onCheckedChange={() => ctx.onToggleAllSelection()}
@@ -699,6 +701,7 @@ export function TableRow<T extends object = object, V = unknown>({
     return cloneElement(cell as ReactElement<{ __colIndex?: number }>, { __colIndex: colIndex })
   })
 
+  const { messages } = usePactConfig()
   const rowProps = getTableRowProps({
     selected: isSelected,
     disabled,
@@ -749,7 +752,7 @@ export function TableRow<T extends object = object, V = unknown>({
         {hasSelectionCell && (
           <div role="gridcell" aria-colindex={1} className="pd-table-cell pd-table-selection-cell">
             <Checkbox
-              aria-label={`Select row ${id}`}
+              aria-label={messages.selectRow(id)}
               checked={Boolean(isSelected)}
               disabled={disabled}
               onCheckedChange={() => ctx.onToggleRowSelection(id)}
@@ -773,7 +776,7 @@ export function TableRow<T extends object = object, V = unknown>({
       {hasSelectionCell && (
         <td role="gridcell" className="pd-table-cell pd-table-selection-cell">
           <Checkbox
-            aria-label={`Select row ${id}`}
+            aria-label={messages.selectRow(id)}
             checked={Boolean(isSelected)}
             disabled={disabled}
             onCheckedChange={() => ctx?.onToggleRowSelection(id)}

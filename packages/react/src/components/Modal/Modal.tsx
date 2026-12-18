@@ -38,6 +38,7 @@ import {
   type DialogProps,
   type DialogTriggerProps
 } from '../../internal/Dialog/index.ts'
+import { usePortalContainer, type PortalContainer } from '../../provider/index.ts'
 
 export type { ModalSize }
 export type ModalIcons = DialogIcons
@@ -48,6 +49,7 @@ export interface ModalContentProps extends HTMLAttributes<HTMLDivElement> {
   size?: ModalSize
   dismissable?: boolean
   overlayClassName?: string
+  portalContainer?: PortalContainer
   children?: ReactNode
 }
 
@@ -58,6 +60,7 @@ export function ModalContent({
   dismissable = true,
   className,
   overlayClassName,
+  portalContainer,
   children,
   ...props
 }: ModalContentProps) {
@@ -65,6 +68,7 @@ export function ModalContent({
   const overlayCtx = useContext(OverlayTriggerContext)
   const overlayRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const resolvedPortalContainer = usePortalContainer(portalContainer)
 
   const isControlledByProp = open !== undefined
   const isOpen = isControlledByProp ? open : (overlayCtx?.open ?? false)
@@ -127,7 +131,7 @@ export function ModalContent({
     }
   }, [isOpen, layerId, close])
 
-  if (!isOpen || typeof document === 'undefined') {
+  if (!isOpen || !resolvedPortalContainer) {
     return null
   }
 
@@ -155,7 +159,7 @@ export function ModalContent({
         </div>
       </div>
     </OverlayTriggerContext.Provider>,
-    document.body
+    resolvedPortalContainer
   )
 }
 
@@ -208,6 +212,7 @@ export interface ModalProps extends Omit<DialogTriggerProps, 'children'> {
   dismissable?: boolean
   size?: ModalSize
   icons?: ModalIcons
+  portalContainer?: PortalContainer
   children?: ReactNode
 }
 
@@ -219,6 +224,7 @@ export function Modal({
   size = 'md',
   dismissable = true,
   icons,
+  portalContainer,
   children,
   ...props
 }: ModalProps) {
@@ -226,7 +232,7 @@ export function Modal({
     return (
       <DialogTrigger {...props}>
         {trigger}
-        <ModalContent size={size} dismissable={dismissable}>
+        <ModalContent size={size} dismissable={dismissable} portalContainer={portalContainer}>
           <ModalDialog>
             {(title || description) && (
               <ModalHeader title={title} description={description} icons={icons} />

@@ -27,12 +27,14 @@ import {
   resolveCollectionNodes,
   type ExtractedCollectionItem
 } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import {
   resolveClearable,
   type ClearableProp
 } from '../../utils/index.ts'
 import { Button, type ButtonActionProps } from '../Button/index.ts'
 import { type FieldSize } from '../Field/index.ts'
+import { useFormFieldValidation } from '../Form/index.ts'
 import {
   buildListBoxOptionId,
   ListBox,
@@ -183,7 +185,7 @@ export function Select<
   description,
   errorMessage,
   name,
-  placeholder = 'Select an option',
+  placeholder,
   size = 'md',
   selectionMode = 'single' as M,
   value,
@@ -193,7 +195,7 @@ export function Select<
   defaultOpen = false,
   onOpenChange,
   disabled = false,
-  invalid = false,
+  invalid,
   items,
   clearable,
   onClear,
@@ -207,6 +209,9 @@ export function Select<
   children,
   ...props
 }: SelectProps<T, M>) {
+  const { messages } = usePactConfig()
+  const resolvedPlaceholder = placeholder ?? messages.selectPlaceholder
+  const { isInvalid, resolvedErrorMessage, clearFieldError } = useFormFieldValidation(name, invalid, errorMessage)
   const baseId = useId()
   const ids = useMemo(() => createSelectIds(baseId), [baseId])
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -238,6 +243,7 @@ export function Select<
 
   const commitKeys = (nextKeys: string[]) => {
     if (!isValueControlled) setUncontrolledKeys(nextKeys)
+    clearFieldError()
     const payload = (selectionMode === 'multiple' ? nextKeys : (nextKeys[0] ?? null)) as SelectValueType<M>
     onValueChange?.(payload)
   }
@@ -294,7 +300,7 @@ export function Select<
 
   const resolvedClearable = resolveClearable(clearable, false)
   const showClear = resolvedClearable.enabled && !disabled && selectedKeys.length > 0
-  const hasError = Boolean(invalid && errorMessage)
+  const hasError = Boolean(resolvedErrorMessage)
 
   const handleClear = () => {
     commitKeys([])
@@ -305,13 +311,13 @@ export function Select<
 
   const displayedValue = selectedItems.length > 0
     ? (renderValue ? renderValue(selectedItems) : selectedItems.map((i) => i.textValue).join(', '))
-    : placeholder
+    : resolvedPlaceholder
 
   const coreTriggerProps = getSelectTriggerProps({
     ids,
     open: isOpen,
     disabled,
-    invalid,
+    invalid: isInvalid,
     hasClear: showClear,
     hasLabel: Boolean(label),
     hasDescription: Boolean(description),
@@ -323,7 +329,7 @@ export function Select<
     <div
       className={clsx('pd-field', className)}
       aria-disabled={disabled ? 'true' : undefined}
-      {...dataAttrs({ invalid: invalid ? true : undefined })}
+      {...dataAttrs({ invalid: isInvalid ? true : undefined })}
       {...props}
     >
       {label && (
@@ -389,7 +395,7 @@ export function Select<
       )}
       {hasError && (
         <span id={ids.errorId} role="alert" className="pd-field-error">
-          {errorMessage}
+          {resolvedErrorMessage}
         </span>
       )}
 

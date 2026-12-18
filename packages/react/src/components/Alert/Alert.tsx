@@ -1,7 +1,8 @@
-import { useState, type HTMLAttributes, type ReactNode } from 'react'
+import { forwardRef, useState, type HTMLAttributes, type ReactNode } from 'react'
 import { clsx } from 'clsx'
 import { renderIcon, type IconSlot, type PactIconName } from '../../icons/index.ts'
 import { dataAttrs } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { type PactColor, type PactVariant } from '../../utils/index.ts'
 import { Button } from '../Button/index.ts'
 
@@ -96,25 +97,30 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   children?: ReactNode
 }
 
-export function Alert({
-  color = 'info',
-  variant = 'subtle',
-  title,
-  header,
-  action,
-  icon,
-  icons,
-  closable = false,
-  isOpen,
-  defaultOpen = true,
-  onClose,
-  onOpenChange,
-  closeLabel = 'Close',
-  role,
-  className,
-  children,
-  ...props
-}: AlertProps) {
+export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
+  {
+    color = 'info',
+    variant = 'subtle',
+    title,
+    header,
+    action,
+    icon,
+    icons,
+    closable = false,
+    isOpen,
+    defaultOpen = true,
+    onClose,
+    onOpenChange,
+    closeLabel,
+    role,
+    className,
+    children,
+    ...props
+  },
+  ref
+) {
+  const { messages } = usePactConfig()
+  const resolvedCloseLabel = closeLabel ?? messages.close
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen)
   const isControlled = isOpen !== undefined
   const visible = isControlled ? isOpen : uncontrolledOpen
@@ -143,6 +149,7 @@ export function Alert({
 
   return (
     <div
+      ref={ref}
       role={resolvedRole}
       {...dataAttrs({ color, variant })}
       className={clsx('pd-alert', className)}
@@ -168,7 +175,7 @@ export function Alert({
           size="xs"
           radius="2xs"
           icon
-          aria-label={closeLabel}
+          aria-label={resolvedCloseLabel}
           className="pd-alert-close"
           onClick={handleClose}
         >
@@ -177,6 +184,6 @@ export function Alert({
       )}
     </div>
   )
-}
+})
 
 export default Alert

@@ -1,4 +1,5 @@
 import {
+  forwardRef,
   useContext,
   useId,
   useMemo,
@@ -20,6 +21,7 @@ import {
 } from '@pact-design/core/search-field'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import { FieldChrome, FieldClearButton, useCoreStore, useOptionalCoreStore } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
 import {
   FieldContext,
@@ -56,30 +58,35 @@ export interface SearchFieldProps extends Omit<HTMLAttributes<HTMLDivElement>, '
   inputProps?: InputProps
 }
 
-export function SearchField({
-  label,
-  description,
-  errorMessage,
-  name,
-  value,
-  defaultValue = '',
-  onValueChange,
-  onSubmit,
-  onClear,
-  disabled = false,
-  readOnly = false,
-  required = false,
-  invalid,
-  placeholder = 'Search...',
-  size = 'md',
-  clearable,
-  icons,
-  inputProps,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-  className,
-  ...props
-}: SearchFieldProps) {
+export const SearchField = forwardRef<HTMLDivElement, SearchFieldProps>(function SearchField(
+  {
+    label,
+    description,
+    errorMessage,
+    name,
+    value,
+    defaultValue = '',
+    onValueChange,
+    onSubmit,
+    onClear,
+    disabled = false,
+    readOnly = false,
+    required = false,
+    invalid,
+    placeholder,
+    size = 'md',
+    clearable,
+    icons,
+    inputProps,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    className,
+    ...props
+  },
+  ref
+) {
+  const { messages } = usePactConfig()
+  const resolvedPlaceholder = placeholder ?? messages.searchPlaceholder
   const baseId = useId()
   const ids = useMemo(() => createFieldIds(baseId), [baseId])
   const inputRef = useRef<HTMLInputElement>(null)
@@ -135,7 +142,7 @@ export function SearchField({
   }
 
   const handleInputInvalid = (event: FormEvent<HTMLInputElement>) => {
-    setNativeError(event.currentTarget.validationMessage || 'Invalid value')
+    setNativeError(event.currentTarget.validationMessage || messages.invalidValue)
   }
 
   const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -183,6 +190,7 @@ export function SearchField({
       }}
     >
       <div
+        ref={ref}
         {...rootProps}
         className={clsx('pd-field', 'pd-search-field', className)}
         {...props}
@@ -199,7 +207,7 @@ export function SearchField({
             {renderIcon(icons?.search, 'search', 'pd-search-field-icon')}
             <Input
               ref={inputRef}
-              placeholder={placeholder}
+              placeholder={resolvedPlaceholder}
               aria-label={ariaLabel}
               aria-labelledby={ariaLabelledBy}
               {...inputProps}
@@ -217,6 +225,6 @@ export function SearchField({
       </div>
     </FieldContext.Provider>
   )
-}
+})
 
 export default SearchField

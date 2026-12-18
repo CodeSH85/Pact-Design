@@ -18,6 +18,7 @@ import {
   PanelGroupContext,
   PanelHandleSlotContext
 } from './PanelContext.ts'
+import { usePactConfig } from '../../provider/index.ts'
 
 export interface PanelResizeHandleProps extends HTMLAttributes<HTMLDivElement> {
   disabled?: boolean
@@ -244,9 +245,10 @@ export const PanelResizeHandle = forwardRef<HTMLDivElement, PanelResizeHandlePro
       resizing: isResizing
     })
 
+    const { messages } = usePactConfig()
     const defaultAriaLabel =
       props['aria-label'] === undefined && props['aria-labelledby'] === undefined
-        ? 'Resize panels'
+        ? messages.resizePanels
         : undefined
 
     return (

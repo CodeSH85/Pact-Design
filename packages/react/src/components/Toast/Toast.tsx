@@ -20,6 +20,7 @@ import {
 } from '@pact-design/core/toast'
 import { renderIcon, type IconSlot, type PactIconName } from '../../icons/index.ts'
 import { useCoreStore } from '../../internal/index.ts'
+import { usePactConfig, usePortalContainer, type PortalContainer } from '../../provider/index.ts'
 import { Button } from '../Button/index.ts'
 
 export { ToastQueue, type QueuedToast, type ToastColor, type ToastOptions, type ToastPlacement, type ToastVariant }
@@ -77,6 +78,7 @@ export function Toast<T extends object = ToastData>({
   ...props
 }: ToastProps<T>) {
   const regionCtx = useContext(ToastRegionContext)
+  const { messages } = usePactConfig()
   const colorIconSlot = icon ?? icons?.[color]
 
   const handleClose = () => {
@@ -102,7 +104,7 @@ export function Toast<T extends object = ToastData>({
         size="xs"
         radius="2xs"
         icon
-        aria-label="Close"
+        aria-label={messages.close}
         className="pd-toast-close"
         onClick={handleClose}
       >
@@ -162,6 +164,7 @@ export interface ToastRegionProps<T extends object = ToastData>
   queue?: ToastQueue<T>
   placement?: ToastPlacement
   icons?: ToastIcons
+  portalContainer?: PortalContainer
   children?: (renderProps: { toast: QueuedToast<T> }) => ReactElement
 }
 
@@ -169,14 +172,16 @@ export function ToastRegion<T extends object = ToastData>({
   queue = toastQueue as unknown as ToastQueue<T>,
   placement = 'bottom-end',
   icons,
+  portalContainer,
   className,
   'aria-label': ariaLabel,
   children,
   ...props
 }: ToastRegionProps<T>) {
   const state = useCoreStore(queue.store)
+  const resolvedPortalContainer = usePortalContainer(portalContainer)
 
-  if (state.visibleToasts.length === 0 || typeof document === 'undefined') {
+  if (state.visibleToasts.length === 0 || !resolvedPortalContainer) {
     return null
   }
 
@@ -221,7 +226,7 @@ export function ToastRegion<T extends object = ToastData>({
         {state.visibleToasts.map((item) => renderToast({ toast: item }))}
       </div>
     </ToastRegionContext.Provider>,
-    document.body
+    resolvedPortalContainer
   )
 }
 

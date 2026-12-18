@@ -17,6 +17,7 @@ import {
   Button,
   Calendar,
   Checkbox,
+  CheckboxGroup,
   Chip,
   ComboBox,
   ComboBoxItem,
@@ -28,6 +29,7 @@ import {
   DisclosureIcon,
   DisclosurePanel,
   FileTrigger,
+  Form,
   clampPage,
   formatBadgeContent,
   getPaginationRange,
@@ -35,6 +37,7 @@ import {
   ListBoxItem,
   MenuTrigger,
   ModalCloseButton,
+  PactProvider,
   Pagination,
   Panel,
   PanelBody,
@@ -42,6 +45,8 @@ import {
   PanelGroup,
   PanelHeader,
   PanelResizeHandle,
+  Radio,
+  RadioGroup,
   ResizableTableContainer,
   resolveBadgePlacement,
   resolveVirtualLayout,
@@ -962,5 +967,62 @@ describe('@pact-design/react component contracts (SSR)', () => {
       h(MenuTrigger, null, h(Button, null, 'Actions'))
     )
     assert.match(menuHtml, /aria-haspopup="menu"/)
+  })
+
+  it('propagates PactProvider messages and Form validationErrors across form controls', () => {
+    const localizedHtml = renderToStaticMarkup(
+      h(
+        PactProvider,
+        {
+          locale: 'zh-TW',
+          messages: {
+            previousMonth: '上個月',
+            nextMonth: '下個月',
+            calendar: '行事曆',
+            selectPlaceholder: '請選擇項目',
+            searchPlaceholder: '搜尋關鍵字…',
+            close: '關閉'
+          }
+        },
+        h(Calendar, { defaultValue: parseDate('2026-12-13') }),
+        h(Select, { label: '角色' }, h(SelectItem, { id: 'admin' }, 'Admin')),
+        h(SearchField, { label: '篩選' }),
+        h(Alert, { closable: true }, '提示內容')
+      )
+    )
+    assert.match(localizedHtml, /aria-label="行事曆"/)
+    assert.match(localizedHtml, /aria-label="上個月"/)
+    assert.match(localizedHtml, /aria-label="下個月"/)
+    assert.match(localizedHtml, /請選擇項目/)
+    assert.match(localizedHtml, /placeholder="搜尋關鍵字…"/)
+    assert.match(localizedHtml, /aria-label="關閉"/)
+
+    const formHtml = renderToStaticMarkup(
+      h(
+        Form,
+        {
+          validationErrors: {
+            role: 'Role is required',
+            tags: 'Select at least one tag',
+            due: 'Due date required',
+            schedule: 'Schedule date required',
+            agree: 'Confirmation required',
+            plan: 'Choose a plan'
+          }
+        },
+        h(Select, { name: 'role', label: 'Role' }, h(SelectItem, { id: 'admin' }, 'Admin')),
+        h(ComboBox, { name: 'tags', label: 'Tags' }, h(ComboBoxItem, { id: 'a' }, 'Alpha')),
+        h(DateField, { name: 'due', label: 'Due' }),
+        h(DatePicker, { name: 'schedule', label: 'Schedule' }),
+        h(CheckboxGroup, { name: 'agree', label: 'Agree' }, h(Checkbox, { value: 'yes' }, 'Yes')),
+        h(RadioGroup, { name: 'plan', label: 'Plan' }, h(Radio, { value: 'pro' }, 'Pro'))
+      )
+    )
+    assert.match(formHtml, /Role is required/)
+    assert.match(formHtml, /Select at least one tag/)
+    assert.match(formHtml, /Due date required/)
+    assert.match(formHtml, /Schedule date required/)
+    assert.match(formHtml, /Confirmation required/)
+    assert.match(formHtml, /Choose a plan/)
   })
 })

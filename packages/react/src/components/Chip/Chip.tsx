@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode } from 'react'
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import { clsx } from 'clsx'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import { dataAttrs } from '../../internal/index.ts'
@@ -32,27 +32,31 @@ export interface ChipProps
   children?: ReactNode
 }
 
-export function Chip({
-  color = 'neutral',
-  size = 'sm',
-  radius = '2xs',
-  icon,
-  dot = false,
-  closable,
-  onClose,
-  closeLabel = 'Remove',
-  icons,
-  disabled,
-  isDisabled,
-  className,
-  children,
-  ...props
-}: ChipProps) {
+export const Chip = forwardRef<HTMLSpanElement, ChipProps>(function Chip(
+  {
+    color = 'neutral',
+    size = 'sm',
+    radius = '2xs',
+    icon,
+    dot = false,
+    closable,
+    onClose,
+    closeLabel = 'Remove',
+    icons,
+    disabled,
+    isDisabled,
+    className,
+    children,
+    ...props
+  },
+  ref
+) {
   const resolvedDisabled = resolveDisabled({ disabled, isDisabled })
   const isClosable = closable ?? Boolean(onClose)
 
   return (
     <span
+      ref={ref}
       {...dataAttrs({
         color,
         size,
@@ -90,6 +94,6 @@ export function Chip({
       )}
     </span>
   )
-}
+})
 
 export default Chip

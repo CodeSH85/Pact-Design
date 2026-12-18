@@ -18,6 +18,7 @@ import { dataAttrs } from '@pact-design/core/kernel'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import { Dialog } from '../../internal/Dialog/index.ts'
 import { FieldClearButton } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
 import { Button } from '../Button/index.ts'
 import {
@@ -39,6 +40,7 @@ import {
   type DateInputProps
 } from '../DateField/DateField.tsx'
 import { FieldGroup, type FieldSize } from '../Field/index.ts'
+import { useFormFieldValidation } from '../Form/index.ts'
 import { PopoverContent, type PopoverContentProps } from '../Popover/index.ts'
 
 export {
@@ -107,7 +109,7 @@ export function DatePicker<T extends DateValue = DateValue>({
   isDateUnavailable,
   disabled = false,
   readOnly = false,
-  invalid = false,
+  invalid,
   locale,
   size = 'md',
   clearable,
@@ -121,6 +123,8 @@ export function DatePicker<T extends DateValue = DateValue>({
   children,
   ...props
 }: DatePickerProps<T>) {
+  const { messages } = usePactConfig()
+  const { isInvalid, resolvedErrorMessage, clearFieldError } = useFormFieldValidation(name, invalid, errorMessage)
   const baseId = useId()
   const ids = useMemo(() => createDatePickerIds(baseId), [baseId])
   const groupRef = useRef<HTMLDivElement>(null)
@@ -139,17 +143,20 @@ export function DatePicker<T extends DateValue = DateValue>({
   const controller = useDateFieldController({
     value,
     defaultValue,
-    onValueChange,
+    onValueChange: (next) => {
+      clearFieldError()
+      onValueChange?.(next)
+    },
     locale,
     disabled,
     readOnly,
-    invalid,
+    invalid: isInvalid,
     containerRef: groupRef
   })
 
   const resolvedClearable = resolveClearable(clearable, false)
   const showClear = resolvedClearable.enabled && !disabled && !readOnly && controller.currentValue != null
-  const hasError = Boolean(invalid && errorMessage)
+  const hasError = Boolean(resolvedErrorMessage)
 
   const handleGroupClick = (event: MouseEvent<HTMLDivElement>) => {
     if (disabled || readOnly) return
@@ -167,7 +174,7 @@ export function DatePicker<T extends DateValue = DateValue>({
   const groupAria = getDatePickerGroupProps({
     ids,
     disabled,
-    invalid,
+    invalid: isInvalid,
     hasLabel: Boolean(label),
     hasDescription: Boolean(description),
     hasError,
@@ -177,7 +184,8 @@ export function DatePicker<T extends DateValue = DateValue>({
   const triggerProps = getDatePickerTriggerProps({
     ids,
     open: isOpen,
-    disabled: disabled || readOnly
+    disabled: disabled || readOnly,
+    ariaLabel: messages.openCalendar
   })
 
   return (
@@ -185,7 +193,7 @@ export function DatePicker<T extends DateValue = DateValue>({
       <div
         className={clsx('pd-field', className)}
         aria-disabled={disabled ? 'true' : undefined}
-        {...dataAttrs({ invalid: invalid ? true : undefined })}
+        {...dataAttrs({ invalid: isInvalid ? true : undefined })}
         {...props}
       >
         {label && (
@@ -207,7 +215,7 @@ export function DatePicker<T extends DateValue = DateValue>({
               <FieldGroup
                 size={size}
                 disabled={disabled}
-                invalid={invalid}
+                invalid={isInvalid}
                 {...groupAria}
                 className="pd-field-group-compact-end pd-field-group-between"
                 onClick={handleGroupClick}
@@ -245,7 +253,7 @@ export function DatePicker<T extends DateValue = DateValue>({
               placement="bottom-start"
               {...popoverProps}
             >
-              <Dialog id={ids.dialogId} aria-label="Calendar" className="pd-date-picker-dialog">
+              <Dialog id={ids.dialogId} aria-label={messages.calendar} className="pd-date-picker-dialog">
                 <Calendar
                   value={controller.currentValue}
                   onValueChange={(nextDate) => {
@@ -258,7 +266,7 @@ export function DatePicker<T extends DateValue = DateValue>({
                   isDateUnavailable={isDateUnavailable}
                   disabled={disabled}
                   readOnly={readOnly}
-                  invalid={invalid}
+                  invalid={isInvalid}
                   locale={locale}
                   {...calendarProps}
                 />
@@ -274,7 +282,7 @@ export function DatePicker<T extends DateValue = DateValue>({
         )}
         {hasError && (
           <span id={ids.errorId} role="alert" className="pd-field-error">
-            {errorMessage}
+            {resolvedErrorMessage}
           </span>
         )}
       </div>

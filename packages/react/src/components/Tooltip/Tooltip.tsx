@@ -35,6 +35,7 @@ import {
   type TooltipPlacement
 } from '@pact-design/core/tooltip'
 import { assignRef, getElementRef, useCoreStore } from '../../internal/index.ts'
+import { usePortalContainer, type PortalContainer } from '../../provider/index.ts'
 
 export type { TooltipPlacement }
 
@@ -197,6 +198,7 @@ export interface TooltipProps extends HTMLAttributes<HTMLDivElement> {
   offset?: number
   crossOffset?: number
   showArrow?: boolean
+  portalContainer?: PortalContainer
   children?: ReactNode
 }
 
@@ -205,6 +207,7 @@ export function Tooltip({
   offset = 6,
   crossOffset = 0,
   showArrow = false,
+  portalContainer,
   className,
   style,
   children,
@@ -212,6 +215,7 @@ export function Tooltip({
 }: TooltipProps) {
   const ctx = useContext(TooltipContext)
   const floatingRef = useRef<HTMLDivElement>(null)
+  const resolvedPortalContainer = usePortalContainer(portalContainer)
   const normalizedPlacement: FloatingPlacement = normalizeFloatingPlacement(placement)
   const [resolvedSide, setResolvedSide] = useState<FloatingSide>(
     () => getPlacementSide(normalizedPlacement)
@@ -236,7 +240,7 @@ export function Tooltip({
     })
   }, [ctx?.open, ctx?.triggerEl, normalizedPlacement, offset, crossOffset])
 
-  if (!ctx?.open || typeof document === 'undefined') {
+  if (!ctx?.open || !resolvedPortalContainer) {
     return null
   }
 
@@ -271,7 +275,7 @@ export function Tooltip({
       )}
       {children}
     </div>,
-    document.body
+    resolvedPortalContainer
   )
 }
 

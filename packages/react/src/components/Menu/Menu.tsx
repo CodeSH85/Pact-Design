@@ -32,6 +32,7 @@ import {
   type DialogTriggerProps
 } from '../../internal/Dialog/index.ts'
 import { extractCollectionItems } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { Button } from '../Button/index.ts'
 import { PopoverContent, type PopoverContentProps } from '../Popover/index.ts'
 import { Separator, type SeparatorProps } from '../Separator/index.ts'
@@ -390,7 +391,7 @@ export interface MenuProps extends Omit<DialogTriggerProps, 'children'> {
 
 export function Menu({
   trigger,
-  triggerLabel = 'Actions',
+  triggerLabel,
   items,
   icons,
   placement = 'bottom-start',
@@ -405,12 +406,15 @@ export function Menu({
   children,
   ...props
 }: MenuProps) {
+  const { messages } = usePactConfig()
+  const resolvedTriggerLabel = triggerLabel ?? messages.actions
+
   if (items) {
     return (
       <MenuTrigger {...props}>
         {trigger ?? (
           <Button variant="subtle" color="neutral" size="md" disabled={disabled}>
-            <span>{triggerLabel}</span>
+            <span>{resolvedTriggerLabel}</span>
             {renderIcon(icons?.chevron, 'chevronDown', 'pd-menu-trigger-icon')}
           </Button>
         )}

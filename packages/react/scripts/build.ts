@@ -72,6 +72,7 @@ export async function buildReact(): Promise<void> {
   prependUseClient(path.join(DIST_DIR, 'hooks'))
   prependUseClient(path.join(DIST_DIR, 'icons'))
   prependUseClient(path.join(DIST_DIR, 'internal'))
+  prependUseClient(path.join(DIST_DIR, 'provider'))
 }
 
 await buildReact()

@@ -158,10 +158,19 @@ describe('@pact-design/react package integrity', () => {
       types: './dist/components/index.d.ts',
       default: './dist/components/index.js'
     })
+    assert.deepEqual(packageJson.exports['./icons'], {
+      types: './dist/icons/index.d.ts',
+      default: './dist/icons/index.js'
+    })
+    assert.deepEqual(packageJson.exports['./provider'], {
+      types: './dist/provider/index.d.ts',
+      default: './dist/provider/index.js'
+    })
     assert.deepEqual(packageJson.exports['./utils'], {
       types: './dist/utils/index.d.ts',
       default: './dist/utils/index.js'
     })
+    assert.equal(packageJson.publishConfig?.access, 'public')
   })
 
   it('emits compiled dist/ ESM, TypeScript declarations, use-client directives, and self-contained styles.css', () => {
@@ -170,6 +179,12 @@ describe('@pact-design/react package integrity', () => {
     assert.ok(fs.existsSync(path.join(distRoot, 'index.d.ts')), 'dist/index.d.ts must exist')
     assert.ok(fs.existsSync(path.join(distRoot, 'icons/index.js')), 'dist/icons/index.js must exist')
     assert.ok(fs.existsSync(path.join(distRoot, 'icons/defaults.js')), 'dist/icons/defaults.js must exist')
+    assert.ok(fs.existsSync(path.join(distRoot, 'provider/index.js')), 'dist/provider/index.js must exist')
+    assert.ok(fs.existsSync(path.join(distRoot, 'provider/index.d.ts')), 'dist/provider/index.d.ts must exist')
+    assert.ok(
+      fs.readFileSync(path.join(distRoot, 'provider/PactProvider.js'), 'utf-8').startsWith('\'use client\''),
+      'provider/PactProvider.js must start with \'use client\''
+    )
     assert.ok(fs.existsSync(path.join(distRoot, 'utils/index.js')), 'dist/utils/index.js must exist')
     assert.ok(fs.existsSync(path.join(distRoot, 'utils/index.d.ts')), 'dist/utils/index.d.ts must exist')
     assert.equal(
@@ -250,6 +265,7 @@ describe('@pact-design/react package integrity', () => {
 
     assert.match(rootIndex, /export\s+\*\s+from\s+['"]\.\/components\/index\.ts['"]/)
     assert.match(rootIndex, /export\s+\*\s+from\s+['"]\.\/icons\/index\.ts['"]/)
+    assert.match(rootIndex, /export\s+\*\s+from\s+['"]\.\/provider\/index\.ts['"]/)
     assert.match(rootIndex, /export\s+\*\s+from\s+['"]\.\/utils\/index\.ts['"]/)
 
     const compIndexPath = path.join(PACKAGE_ROOT, 'src/components/index.ts')
