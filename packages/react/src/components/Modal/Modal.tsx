@@ -1,7 +1,9 @@
 import {
+  useCallback,
   useContext,
   useEffect,
   useId,
+  useMemo,
   useRef,
   type HTMLAttributes,
   type MouseEvent,
@@ -64,11 +66,42 @@ export function ModalContent({
   const overlayRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
 
-  const isOpen = open ?? overlayCtx?.open ?? false
-  const close = () => {
-    onOpenChange?.(false)
-    overlayCtx?.close()
-  }
+  const isControlledByProp = open !== undefined
+  const isOpen = isControlledByProp ? open : (overlayCtx?.open ?? false)
+  const isControlledByPropRef = useRef(isControlledByProp)
+  isControlledByPropRef.current = isControlledByProp
+  const dismissableRef = useRef(dismissable)
+  dismissableRef.current = dismissable
+  const onOpenChangeRef = useRef(onOpenChange)
+  onOpenChangeRef.current = onOpenChange
+  const overlayCtxRef = useRef(overlayCtx)
+  overlayCtxRef.current = overlayCtx
+
+  const setOpen = useCallback((next: boolean) => {
+    onOpenChangeRef.current?.(next)
+    if (!isControlledByPropRef.current) {
+      overlayCtxRef.current?.setOpen(next)
+    }
+  }, [])
+
+  const close = useCallback(() => {
+    onOpenChangeRef.current?.(false)
+    if (!isControlledByPropRef.current) {
+      overlayCtxRef.current?.close()
+    }
+  }, [])
+
+  const triggerEl = isControlledByProp ? null : (overlayCtx?.triggerEl ?? null)
+  const childOverlayContext = useMemo(
+    () => ({
+      open: isOpen,
+      setOpen,
+      close,
+      triggerEl,
+      modal: true
+    }),
+    [isOpen, setOpen, close, triggerEl]
+  )
 
   useEffect(() => {
     if (!isOpen) return
@@ -80,9 +113,8 @@ export function ModalContent({
       id: layerId,
       contains: (target) => Boolean(target instanceof Node && panelRef.current?.contains(target)),
       onDismiss: (reason) => {
-        if (reason === 'escape' && dismissable) {
-          onOpenChange?.(false)
-          overlayCtx?.close()
+        if (reason === 'escape' && dismissableRef.current) {
+          close()
         }
       }
     })
@@ -93,7 +125,7 @@ export function ModalContent({
       releaseInert()
       releaseFocus()
     }
-  }, [isOpen, layerId, dismissable, onOpenChange, overlayCtx])
+  }, [isOpen, layerId, close])
 
   if (!isOpen || typeof document === 'undefined') {
     return null
@@ -106,18 +138,7 @@ export function ModalContent({
   }
 
   return createPortal(
-    <OverlayTriggerContext.Provider
-      value={{
-        open: isOpen,
-        setOpen: (next) => {
-          onOpenChange?.(next)
-          overlayCtx?.setOpen(next)
-        },
-        close,
-        triggerEl: overlayCtx?.triggerEl ?? null,
-        modal: true
-      }}
-    >
+    <OverlayTriggerContext.Provider value={childOverlayContext}>
       <div
         ref={overlayRef}
         {...getModalOverlayProps()}

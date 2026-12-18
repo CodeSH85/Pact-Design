@@ -33,6 +33,7 @@ import {
   type ButtonVariant
 } from '../../components/Button/index.ts'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
+import { assignRef, getElementRef } from '../refs.ts'
 import { useCoreStore } from '../useCoreStore.ts'
 
 export type OverlayOpenOrigin = 'pointer' | 'keyboard'
@@ -56,15 +57,6 @@ interface DialogContextValue {
 }
 
 const DialogContext = createContext<DialogContextValue | null>(null)
-
-function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {
-  if (!ref) return
-  if (typeof ref === 'function') {
-    ref(value)
-  } else {
-    (ref as { current: T | null }).current = value
-  }
-}
 
 export interface DialogTriggerProps {
   open?: boolean
@@ -110,10 +102,12 @@ export function DialogTrigger({
       'aria-haspopup'?: string
     }>
 
+    const childRef = getElementRef<HTMLElement>(el)
+
     triggerNode = cloneElement(el, {
       ref: (node: HTMLElement | null) => {
         setTriggerEl(node)
-        assignRef(el.props.ref, node)
+        assignRef(childRef, node)
       },
       'aria-expanded': isOpen,
       'aria-haspopup': el.props['aria-haspopup'] ?? 'dialog',

@@ -31,6 +31,10 @@ import {
   MenuSection,
   MenuTrigger,
   Modal,
+  ModalBody,
+  ModalContent,
+  ModalDialog,
+  ModalHeader,
   Panel,
   PanelBody,
   PanelFooter,
@@ -382,6 +386,10 @@ function SliderAndTooltipFixture() {
 
 function OverlaysAndToastFixture() {
   const [sheetOpen, setSheetOpen] = useState(false)
+  const [sheetNote, setSheetNote] = useState('')
+  const [controlledModalOpen, setControlledModalOpen] = useState(false)
+  const [modalNote, setModalNote] = useState('')
+  const [innerModalOpen, setInnerModalOpen] = useState(false)
 
   return (
     <main style={{ padding: 32 }}>
@@ -396,23 +404,77 @@ function OverlaysAndToastFixture() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <Button data-testid="modal-first-action" variant="subtle">First Action</Button>
           <Popover trigger={<Button data-testid="nested-popover-trigger">Open Inner Popover</Button>}>
-            <p>Inner popover content</p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <p>Inner popover content</p>
+              <Button data-testid="popover-btn-1" size="xs" variant="subtle">Popover First</Button>
+              <Button data-testid="popover-btn-2" size="xs" variant="subtle">Popover Second</Button>
+            </div>
           </Popover>
         </div>
       </Modal>
+
+      <Button data-testid="controlled-modal-trigger" onClick={() => setControlledModalOpen(true)}>
+        Open Controlled Modal
+      </Button>
+      <ModalContent
+        open={controlledModalOpen}
+        onOpenChange={(next) => setControlledModalOpen(next)}
+      >
+        <ModalDialog>
+          <ModalHeader title="Controlled Settings" description="State updates keep focus stable." />
+          <ModalBody>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <TextField
+                label="Release Note"
+                value={modalNote}
+                onValueChange={setModalNote}
+                inputProps={{ 'data-testid': 'controlled-modal-input' } as Record<string, string>}
+              />
+              <TooltipTrigger delay={0} closeDelay={0}>
+                <Button data-testid="modal-tooltip-trigger" variant="subtle">Inspect Status</Button>
+                <Tooltip>Tooltip inside modal</Tooltip>
+              </TooltipTrigger>
+              <Button data-testid="inner-modal-trigger" variant="subtle" onClick={() => setInnerModalOpen(true)}>
+                Open Inner Modal
+              </Button>
+              <ModalContent
+                open={innerModalOpen}
+                onOpenChange={(next) => setInnerModalOpen(next)}
+                size="sm"
+              >
+                <ModalDialog>
+                  <ModalHeader title="Nested Confirmation" />
+                  <ModalBody>
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <Button data-testid="inner-modal-first" variant="subtle">Inner First</Button>
+                      <Button data-testid="inner-modal-second" color="primary">Inner Second</Button>
+                    </div>
+                  </ModalBody>
+                </ModalDialog>
+              </ModalContent>
+            </div>
+          </ModalBody>
+        </ModalDialog>
+      </ModalContent>
 
       <Button data-testid="open-sheet-btn" onClick={() => setSheetOpen(true)}>
         Open Sheet
       </Button>
       <Sheet
         open={sheetOpen}
-        onOpenChange={setSheetOpen}
+        onOpenChange={(next) => setSheetOpen(next)}
         position="left"
         size="sm"
         title="Navigation Drawer"
         description="Workspace navigation"
       >
         <p>Sheet drawer content</p>
+        <TextField
+          label="Filter Drawer"
+          value={sheetNote}
+          onValueChange={setSheetNote}
+          inputProps={{ 'data-testid': 'sheet-note-input' } as Record<string, string>}
+        />
       </Sheet>
 
       <Button

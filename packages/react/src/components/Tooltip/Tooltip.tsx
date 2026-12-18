@@ -19,6 +19,7 @@ import {
 import { createPortal } from 'react-dom'
 import { clsx } from 'clsx'
 import {
+  bindDismissableLayer,
   getFloatingContainerStyle,
   getPlacementSide,
   normalizeFloatingPlacement,
@@ -33,7 +34,7 @@ import {
   type TooltipCore,
   type TooltipPlacement
 } from '@pact-design/core/tooltip'
-import { useCoreStore } from '../../internal/index.ts'
+import { assignRef, getElementRef, useCoreStore } from '../../internal/index.ts'
 
 export type { TooltipPlacement }
 
@@ -45,15 +46,6 @@ interface TooltipContextValue {
 }
 
 const TooltipContext = createContext<TooltipContextValue | null>(null)
-
-function assignRef<T>(ref: Ref<T> | undefined, value: T | null): void {
-  if (!ref) return
-  if (typeof ref === 'function') {
-    ref(value)
-  } else {
-    (ref as { current: T | null }).current = value
-  }
-}
 
 export interface TooltipTriggerProps {
   open?: boolean
@@ -100,18 +92,20 @@ export function TooltipTrigger({
 
   useEffect(() => {
     if (!isOpen) return
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        if (isControlled) {
-          onOpenChangeRef.current?.(false)
-        } else {
-          coreRef.current?.close(true)
+    return bindDismissableLayer({
+      id: tooltipId,
+      dismissOnPointerOutside: false,
+      onDismiss: (reason) => {
+        if (reason === 'escape') {
+          if (isControlled) {
+            onOpenChangeRef.current?.(false)
+          } else {
+            coreRef.current?.close(true)
+          }
         }
       }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, isControlled])
+    })
+  }, [isOpen, isControlled, tooltipId])
 
   const openTooltip = (immediate = false) => {
     if (disabled) return
@@ -150,10 +144,12 @@ export function TooltipTrigger({
       .filter(Boolean)
       .join(' ') || undefined
 
+    const childRef = getElementRef<HTMLElement>(el)
+
     triggerNode = cloneElement(el, {
       ref: (node: HTMLElement | null) => {
         setTriggerEl(node)
-        assignRef(el.props.ref, node)
+        assignRef(childRef, node)
       },
       'aria-describedby': mergedDescribedBy,
       onPointerEnter: (event: PointerEvent<HTMLElement>) => {

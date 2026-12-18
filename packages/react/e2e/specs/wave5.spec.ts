@@ -7,6 +7,7 @@ test.describe('Wave 5 core-powered dates, tree, virtualizer, and table', () => {
 
     const calendar = page.getByRole('application', { name: 'Release Calendar' })
     await expect(calendar.getByRole('heading')).toContainText('December 2026')
+    await expect(calendar.locator('table.pd-calendar-grid span')).toHaveCount(0)
 
     const day13 = calendar.getByRole('button', { name: /December 13, 2026/i })
     await day13.focus()

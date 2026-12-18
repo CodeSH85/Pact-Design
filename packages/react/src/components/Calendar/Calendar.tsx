@@ -1,4 +1,5 @@
 import {
+  Fragment,
   createContext,
   useContext,
   useId,
@@ -192,9 +193,9 @@ export function CalendarGridHeader({ className, children, ...props }: CalendarGr
     <thead className={clsx(className)} {...props}>
       <tr>
         {weekdays.map((day, index) => (
-          <span key={`${day}-${index}`} style={{ display: 'contents' }}>
+          <Fragment key={`${day}-${index}`}>
             {children(day)}
-          </span>
+          </Fragment>
         ))}
       </tr>
     </thead>
@@ -217,9 +218,9 @@ export function CalendarGridBody({ className, children, ...props }: CalendarGrid
       {weeks.map((week, wIdx) => (
         <tr key={`week-${wIdx}`}>
           {week.map((date) => (
-            <span key={date.toString()} style={{ display: 'contents' }}>
+            <Fragment key={date.toString()}>
               {children(date)}
-            </span>
+            </Fragment>
           ))}
         </tr>
       ))}
