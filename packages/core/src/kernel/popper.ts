@@ -11,6 +11,7 @@ import {
   type Side,
   type Strategy
 } from '@floating-ui/dom'
+import { getDirection, type Direction } from './dom.ts'
 
 export type FloatingPlacement = Placement
 export type FloatingSide = Side
@@ -53,8 +54,10 @@ export function getPlacementSide(placement: FloatingPlacement): FloatingSide {
   return placement.split('-')[0] as FloatingSide
 }
 
-export function normalizeFloatingPlacement(input?: string): FloatingPlacement {
+export function normalizeFloatingPlacement(input?: string, dir: Direction = 'ltr'): FloatingPlacement {
   if (!input) return 'top'
+  if (input === 'start') return dir === 'rtl' ? 'right' : 'left'
+  if (input === 'end') return dir === 'rtl' ? 'left' : 'right'
   return SPACE_PLACEMENT_MAP[input] ?? (input as FloatingPlacement)
 }
 
@@ -70,7 +73,7 @@ export function trackFloatingPosition(
 ): () => void {
   if (!reference || !floating) return () => {}
 
-  const placement = normalizeFloatingPlacement(options.placement)
+  const placement = normalizeFloatingPlacement(options.placement, getDirection(reference))
   const strategy = options.strategy ?? 'fixed'
   const middleware: Middleware[] = [
     offset({
