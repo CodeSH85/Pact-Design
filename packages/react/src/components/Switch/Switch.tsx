@@ -1,4 +1,5 @@
 import {
+  forwardRef,
   useRef,
   type ChangeEvent,
   type InputHTMLAttributes,
@@ -31,22 +32,25 @@ export interface SwitchProps
   children?: ReactNode
 }
 
-export function Switch({
-  checked,
-  defaultChecked = false,
-  onCheckedChange,
-  disabled = false,
-  readOnly = false,
-  required = false,
-  name,
-  value,
-  size = 'md',
-  label,
-  description,
-  className,
-  children,
-  ...inputProps
-}: SwitchProps) {
+export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
+  {
+    checked,
+    defaultChecked = false,
+    onCheckedChange,
+    disabled = false,
+    readOnly = false,
+    required = false,
+    name,
+    value,
+    size = 'md',
+    label,
+    description,
+    className,
+    children,
+    ...inputProps
+  },
+  ref
+) {
   const coreRef = useRef<SwitchCore | null>(null)
   if (!coreRef.current) {
     coreRef.current = createSwitchCore(defaultChecked)
@@ -79,6 +83,7 @@ export function Switch({
   return (
     <label className={clsx('pd-selection-control', 'pd-switch', className)}>
       <input
+        ref={ref}
         {...coreInputProps}
         style={HIDDEN_CONTROL_INPUT_STYLE}
         onChange={handleChange}
@@ -104,6 +109,6 @@ export function Switch({
       )}
     </label>
   )
-}
+})
 
 export default Switch

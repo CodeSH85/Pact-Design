@@ -25,8 +25,10 @@ import { createFieldIds } from '@pact-design/core/field'
 import { dataAttrs, getDirection } from '@pact-design/core/kernel'
 import { type IconSlot } from '../../icons/index.ts'
 import { FieldClearButton } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
 import { FieldGroup, type FieldSize } from '../Field/index.ts'
+import { useFormFieldValidation } from '../Form/index.ts'
 
 export interface DateFieldIcons {
   clear?: IconSlot
@@ -151,7 +153,8 @@ export function useDateFieldController(options: {
   invalid: boolean
   containerRef: { current: HTMLElement | null }
 }) {
-  const resolvedLocale = options.locale ?? (typeof navigator !== 'undefined' ? navigator.language : 'en-US')
+  const { locale: providerLocale } = usePactConfig()
+  const resolvedLocale = options.locale ?? providerLocale ?? (typeof navigator !== 'undefined' ? navigator.language : 'en-US')
   const [uncontrolledValue, setUncontrolledValue] = useState<DateValue | null>(options.defaultValue ?? null)
   const isControlled = options.value !== undefined
   const currentValue = isControlled ? options.value : uncontrolledValue
@@ -276,7 +279,7 @@ export function DateField<T extends DateValue = DateValue>({
   onValueChange,
   disabled = false,
   readOnly = false,
-  invalid = false,
+  invalid,
   locale,
   size = 'md',
   clearable,
@@ -291,21 +294,25 @@ export function DateField<T extends DateValue = DateValue>({
   const baseId = useId()
   const ids = useMemo(() => createFieldIds(baseId), [baseId])
   const groupRef = useRef<HTMLDivElement>(null)
+  const { isInvalid, resolvedErrorMessage, clearFieldError } = useFormFieldValidation(name, invalid, errorMessage)
 
   const controller = useDateFieldController({
     value,
     defaultValue,
-    onValueChange,
+    onValueChange: (next) => {
+      clearFieldError()
+      onValueChange?.(next)
+    },
     locale,
     disabled,
     readOnly,
-    invalid,
+    invalid: isInvalid,
     containerRef: groupRef
   })
 
   const resolvedClearable = resolveClearable(clearable, false)
   const showClear = resolvedClearable.enabled && !disabled && !readOnly && controller.currentValue != null
-  const hasError = Boolean(invalid && errorMessage)
+  const hasError = Boolean(resolvedErrorMessage)
 
   const handleClear = () => {
     controller.clearAll()
@@ -318,7 +325,7 @@ export function DateField<T extends DateValue = DateValue>({
       <div
         className={clsx('pd-field', className)}
         aria-disabled={disabled ? 'true' : undefined}
-        {...dataAttrs({ invalid: invalid ? true : undefined })}
+        {...dataAttrs({ invalid: isInvalid ? true : undefined })}
         {...props}
       >
         {label && (
@@ -338,7 +345,7 @@ export function DateField<T extends DateValue = DateValue>({
             <FieldGroup
               size={size}
               disabled={disabled}
-              invalid={invalid}
+              invalid={isInvalid}
               aria-label={ariaLabel}
               aria-labelledby={!ariaLabel && label ? ids.labelId : undefined}
               className={clsx(resolvedClearable.enabled && 'pd-field-group-compact-end')}
@@ -361,7 +368,7 @@ export function DateField<T extends DateValue = DateValue>({
         )}
         {hasError && (
           <span id={ids.errorId} role="alert" className="pd-field-error">
-            {errorMessage}
+            {resolvedErrorMessage}
           </span>
         )}
       </div>

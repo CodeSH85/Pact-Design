@@ -1,4 +1,5 @@
 export * from './components/index.ts'
 export * from './hooks/index.ts'
 export * from './icons/index.ts'
+export * from './provider/index.ts'
 export * from './utils/index.ts'

@@ -33,6 +33,7 @@ import {
   type SliderSize
 } from '@pact-design/core/slider'
 import { useCoreStore, VISUALLY_HIDDEN_STYLE } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 
 export type { SliderOrientation, SliderSize }
 
@@ -303,9 +304,10 @@ export interface SliderOutputProps extends Omit<OutputHTMLAttributes<HTMLOutputE
 
 export function SliderOutput({ className, children, ...props }: SliderOutputProps) {
   const ctx = useSliderContext('SliderOutput')
+  const { locale } = usePactConfig()
   const formatter = useMemo(
-    () => (ctx.formatOptions ? new Intl.NumberFormat(undefined, ctx.formatOptions) : null),
-    [ctx.formatOptions]
+    () => (ctx.formatOptions ? new Intl.NumberFormat(locale, ctx.formatOptions) : null),
+    [locale, ctx.formatOptions]
   )
   const formatNum = (val: number) => (formatter ? formatter.format(val) : String(val))
   const content = typeof children === 'function'

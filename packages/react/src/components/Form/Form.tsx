@@ -1,5 +1,7 @@
 import {
   createContext,
+  forwardRef,
+  useContext,
   useEffect,
   useRef,
   type FormEvent,
@@ -16,6 +18,7 @@ import {
   type FormValidationCore,
   type FormValidationErrors
 } from '@pact-design/core/form'
+import { useOptionalCoreStore } from '../../internal/index.ts'
 
 export type { FormActionsAlign, FormGap, FormValidationErrors }
 
@@ -26,6 +29,26 @@ export interface FormContextValue {
 export const FormContext = createContext<FormContextValue>({
   validationCore: null
 })
+
+export function useFormFieldValidation(
+  name: string | undefined,
+  invalid: boolean | undefined,
+  errorMessage: ReactNode
+) {
+  const { validationCore } = useContext(FormContext)
+  const formErrors = useOptionalCoreStore(validationCore?.store)
+  const externalErrors = validationCore && formErrors ? validationCore.getFieldErrors(name) : []
+  const isInvalid = invalid ?? externalErrors.length > 0
+  const resolvedErrorMessage = isInvalid
+    ? (errorMessage ?? (externalErrors.length > 0 ? externalErrors.join(' ') : undefined))
+    : undefined
+  const clearFieldError = () => {
+    if (name && validationCore) {
+      validationCore.clearFieldError(name)
+    }
+  }
+  return { isInvalid, resolvedErrorMessage, clearFieldError, externalErrors }
+}
 
 export interface FormSectionProps {
   title?: ReactNode
@@ -68,14 +91,17 @@ export interface FormProps extends FormHTMLAttributes<HTMLFormElement> {
   children?: ReactNode
 }
 
-export function Form({
-  gap = 'md',
-  validationErrors,
-  className,
-  onReset,
-  children,
-  ...props
-}: FormProps) {
+export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
+  {
+    gap = 'md',
+    validationErrors,
+    className,
+    onReset,
+    children,
+    ...props
+  },
+  ref
+) {
   const coreRef = useRef<FormValidationCore | null>(null)
   if (!coreRef.current) {
     coreRef.current = createFormValidationCore(validationErrors)
@@ -93,6 +119,7 @@ export function Form({
   return (
     <FormContext.Provider value={{ validationCore: coreRef.current }}>
       <form
+        ref={ref}
         {...getFormProps({ gap })}
         className={clsx('pd-form', className)}
         onReset={handleReset}
@@ -102,6 +129,6 @@ export function Form({
       </form>
     </FormContext.Provider>
   )
-}
+})
 
 export default Form

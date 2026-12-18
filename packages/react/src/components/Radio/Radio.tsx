@@ -1,5 +1,6 @@
 import {
   createContext,
+  forwardRef,
   useContext,
   useId,
   useMemo,
@@ -19,6 +20,7 @@ import {
   type RadioOrientation
 } from '@pact-design/core/radio'
 import { HIDDEN_CONTROL_INPUT_STYLE, useCoreStore } from '../../internal/index.ts'
+import { useFormFieldValidation } from '../Form/index.ts'
 
 export type { RadioOrientation }
 
@@ -49,15 +51,18 @@ export interface RadioProps
   children?: ReactNode
 }
 
-export function Radio({
-  value,
-  disabled,
-  label,
-  description,
-  className,
-  children,
-  ...inputProps
-}: RadioProps) {
+export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
+  {
+    value,
+    disabled,
+    label,
+    description,
+    className,
+    children,
+    ...inputProps
+  },
+  ref
+) {
   const group = useContext(RadioGroupContext)
   const isSelected = group.value === value
   const resolvedDisabled = Boolean(disabled ?? group.disabled)
@@ -80,6 +85,7 @@ export function Radio({
   return (
     <label className={clsx('pd-selection-control', 'pd-radio', className)}>
       <input
+        ref={ref}
         {...coreInputProps}
         style={HIDDEN_CONTROL_INPUT_STYLE}
         onChange={handleChange}
@@ -105,7 +111,7 @@ export function Radio({
       )}
     </label>
   )
-}
+})
 
 export interface RadioGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
   label?: ReactNode
@@ -135,11 +141,12 @@ export function RadioGroup({
   disabled = false,
   readOnly = false,
   required = false,
-  invalid = false,
+  invalid,
   className,
   children,
   ...props
 }: RadioGroupProps) {
+  const { isInvalid, resolvedErrorMessage, clearFieldError } = useFormFieldValidation(name, invalid, errorMessage)
   const baseId = useId()
   const ids = useMemo(() => createRadioGroupIds(baseId), [baseId])
   const groupName = name ?? `radio-group-${baseId}`
@@ -154,13 +161,14 @@ export function RadioGroup({
 
   const selectValue = (nextValue: string) => {
     if (disabled || readOnly) return
+    clearFieldError()
     if (!isControlled) {
       coreRef.current?.setValue(nextValue)
     }
     onValueChange?.(nextValue)
   }
 
-  const hasError = Boolean(invalid && errorMessage)
+  const hasError = Boolean(resolvedErrorMessage)
   const groupProps = getRadioGroupProps({
     ids,
     orientation,
@@ -169,7 +177,7 @@ export function RadioGroup({
     hasError,
     disabled,
     required,
-    invalid
+    invalid: isInvalid
   })
 
   return (
@@ -203,7 +211,7 @@ export function RadioGroup({
         </div>
         {hasError && (
           <span id={ids.errorId} role="alert" className="pd-field-error">
-            {errorMessage}
+            {resolvedErrorMessage}
           </span>
         )}
       </div>

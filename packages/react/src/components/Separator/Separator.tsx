@@ -1,4 +1,4 @@
-import { type HTMLAttributes } from 'react'
+import { forwardRef, type HTMLAttributes } from 'react'
 import { clsx } from 'clsx'
 import {
   getSeparatorProps,
@@ -15,14 +15,17 @@ export interface SeparatorProps extends HTMLAttributes<HTMLElement> {
   elementType?: 'hr' | 'div' | 'span'
 }
 
-export function Separator({
-  orientation = 'horizontal',
-  emphasis = 'subtle',
-  decorative = false,
-  elementType,
-  className,
-  ...props
-}: SeparatorProps) {
+export const Separator = forwardRef<HTMLElement, SeparatorProps>(function Separator(
+  {
+    orientation = 'horizontal',
+    emphasis = 'subtle',
+    decorative = false,
+    elementType,
+    className,
+    ...props
+  },
+  ref
+) {
   const Tag = elementType ?? (orientation === 'horizontal' ? 'hr' : 'div')
   const coreProps = getSeparatorProps({
     orientation,
@@ -33,11 +36,12 @@ export function Separator({
 
   return (
     <Tag
+      ref={ref as never}
       {...coreProps}
       className={clsx('pd-separator', className)}
       {...props}
     />
   )
-}
+})
 
 export default Separator

@@ -1,4 +1,4 @@
-import { type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
+import { forwardRef, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react'
 import { clsx } from 'clsx'
 import {
   formatBadgeContent as formatCoreBadgeContent,
@@ -52,25 +52,28 @@ export interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'conte
   children: ReactNode
 }
 
-export function Badge({
-  color = 'neutral',
-  variant = 'solid',
-  size = 'sm',
-  content,
-  dot = false,
-  max = 99,
-  showZero = false,
-  invisible = false,
-  placement = 'top-end',
-  overlap = 'rectangular',
-  offset,
-  badgeClassName,
-  badgeProps,
-  className,
-  style,
-  children,
-  ...props
-}: BadgeProps) {
+export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
+  {
+    color = 'neutral',
+    variant = 'solid',
+    size = 'sm',
+    content,
+    dot = false,
+    max = 99,
+    showZero = false,
+    invisible = false,
+    placement = 'top-end',
+    overlap = 'rectangular',
+    offset,
+    badgeClassName,
+    badgeProps,
+    className,
+    style,
+    children,
+    ...props
+  },
+  ref
+) {
   const resolvedPlacement = resolveBadgePlacement(placement)
 
   const isNumericZero = typeof content === 'number' && content === 0
@@ -104,6 +107,7 @@ export function Badge({
 
   return (
     <span
+      ref={ref}
       className={clsx('pd-badge-anchor', className)}
       style={style}
       {...props}
@@ -128,6 +132,6 @@ export function Badge({
       </span>
     </span>
   )
-}
+})
 
 export default Badge

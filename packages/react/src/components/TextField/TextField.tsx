@@ -1,4 +1,5 @@
 import {
+  forwardRef,
   useContext,
   useId,
   useMemo,
@@ -19,6 +20,7 @@ import {
 } from '@pact-design/core/text-field'
 import { type IconSlot } from '../../icons/index.ts'
 import { FieldChrome, FieldClearButton, useCoreStore, useOptionalCoreStore } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { resolveClearable, type ClearableProp } from '../../utils/index.ts'
 import {
   FieldContext,
@@ -58,34 +60,38 @@ export interface TextFieldProps extends Omit<HTMLAttributes<HTMLDivElement>, 'on
   children?: ReactNode
 }
 
-export function TextField({
-  label,
-  description,
-  errorMessage,
-  name,
-  type = 'text',
-  value,
-  defaultValue = '',
-  onValueChange,
-  disabled = false,
-  readOnly = false,
-  required = false,
-  invalid,
-  autoComplete,
-  prefix,
-  suffix,
-  placeholder,
-  size = 'md',
-  clearable,
-  onClear,
-  icons,
-  inputProps,
-  'aria-label': ariaLabel,
-  'aria-labelledby': ariaLabelledBy,
-  className,
-  children,
-  ...props
-}: TextFieldProps) {
+export const TextField = forwardRef<HTMLDivElement, TextFieldProps>(function TextField(
+  {
+    label,
+    description,
+    errorMessage,
+    name,
+    type = 'text',
+    value,
+    defaultValue = '',
+    onValueChange,
+    disabled = false,
+    readOnly = false,
+    required = false,
+    invalid,
+    autoComplete,
+    prefix,
+    suffix,
+    placeholder,
+    size = 'md',
+    clearable,
+    onClear,
+    icons,
+    inputProps,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    className,
+    children,
+    ...props
+  },
+  ref
+) {
+  const { messages } = usePactConfig()
   const baseId = useId()
   const ids = useMemo(() => createFieldIds(baseId), [baseId])
   const inputRef = useRef<HTMLInputElement>(null)
@@ -139,7 +145,7 @@ export function TextField({
   }
 
   const handleInputInvalid = (event: FormEvent<HTMLInputElement>) => {
-    setNativeError(event.currentTarget.validationMessage || 'Invalid value')
+    setNativeError(event.currentTarget.validationMessage || messages.invalidValue)
   }
 
   const handleClear = () => {
@@ -170,6 +176,7 @@ export function TextField({
       }}
     >
       <div
+        ref={ref}
         {...rootProps}
         className={clsx('pd-field', className)}
         {...props}
@@ -207,6 +214,6 @@ export function TextField({
       </div>
     </FieldContext.Provider>
   )
-}
+})
 
 export default TextField

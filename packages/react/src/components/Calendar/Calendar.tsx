@@ -35,6 +35,7 @@ import {
 } from '@pact-design/core/calendar'
 import { getDirection } from '@pact-design/core/kernel'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { Button } from '../Button/index.ts'
 
 export interface CalendarIcons {
@@ -297,13 +298,15 @@ export function Calendar<T extends DateValue = DateValue>({
   firstDayOfWeek,
   icons,
   className,
-  'aria-label': ariaLabel = 'Calendar',
+  'aria-label': ariaLabel,
   children,
   ...props
 }: CalendarProps<T>) {
+  const { locale: providerLocale, messages } = usePactConfig()
   const headingId = useId()
   const timeZone = useMemo(() => getLocalTimeZone(), [])
-  const resolvedLocale = locale ?? (typeof navigator !== 'undefined' ? navigator.language : 'en-US')
+  const resolvedLocale = locale ?? providerLocale ?? (typeof navigator !== 'undefined' ? navigator.language : 'en-US')
+  const resolvedAriaLabel = ariaLabel ?? messages.calendar
   const gridRef = useRef<HTMLTableElement | null>(null)
 
   const [uncontrolledValue, setUncontrolledValue] = useState<CalendarDate | null>(
@@ -385,7 +388,7 @@ export function Calendar<T extends DateValue = DateValue>({
     >
       <div
         role="application"
-        aria-label={ariaLabel}
+        aria-label={resolvedAriaLabel}
         aria-disabled={disabled ? 'true' : undefined}
         className={clsx('pd-calendar', className)}
         {...props}
@@ -400,7 +403,7 @@ export function Calendar<T extends DateValue = DateValue>({
                 radius="xs"
                 icon
                 disabled={prevMonthDisabled}
-                aria-label="Previous month"
+                aria-label={messages.previousMonth}
                 className="pd-calendar-nav-btn"
                 onClick={() => navigateMonth(-1)}
               >
@@ -414,7 +417,7 @@ export function Calendar<T extends DateValue = DateValue>({
                 radius="xs"
                 icon
                 disabled={nextMonthDisabled}
-                aria-label="Next month"
+                aria-label={messages.nextMonth}
                 className="pd-calendar-nav-btn"
                 onClick={() => navigateMonth(1)}
               >

@@ -27,6 +27,7 @@ import {
 } from '@pact-design/core/tree'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
 import { extractTextFromNode, useCoreStore } from '../../internal/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { Button } from '../Button/index.ts'
 import { Checkbox } from '../Checkbox/index.ts'
 
@@ -101,6 +102,7 @@ export interface TreeItemContentProps extends Omit<HTMLAttributes<HTMLDivElement
 
 export function TreeItemContent({ icons, className, children, ...props }: TreeItemContentProps) {
   const row = useContext(TreeRowContext)
+  const { messages } = usePactConfig()
   const renderProps: TreeItemContentRenderProps = {
     level: row?.level ?? 1,
     hasChildItems: row?.hasChildren ?? false,
@@ -115,7 +117,7 @@ export function TreeItemContent({ icons, className, children, ...props }: TreeIt
       {renderProps.selectionMode === 'multiple' && (
         <span onClick={(e) => e.stopPropagation()}>
           <Checkbox
-            aria-label="Select item"
+            aria-label={messages.selectItem}
             checked={renderProps.isSelected}
             disabled={renderProps.isDisabled}
             onCheckedChange={() => row?.onToggleSelect()}
@@ -131,7 +133,7 @@ export function TreeItemContent({ icons, className, children, ...props }: TreeIt
           radius="2xs"
           icon
           disabled={renderProps.isDisabled}
-          aria-label={renderProps.isExpanded ? 'Collapse' : 'Expand'}
+          aria-label={renderProps.isExpanded ? messages.collapse : messages.expand}
           className="pd-tree-chevron-btn"
           onClick={(event) => {
             event.stopPropagation()

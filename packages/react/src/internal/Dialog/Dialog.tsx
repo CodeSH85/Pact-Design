@@ -34,6 +34,7 @@ import {
   type ButtonVariant
 } from '../../components/Button/index.ts'
 import { renderIcon, type IconSlot } from '../../icons/index.ts'
+import { usePactConfig } from '../../provider/index.ts'
 import { assignRef, getElementRef } from '../refs.ts'
 import { useCoreStore } from '../useCoreStore.ts'
 
@@ -222,7 +223,7 @@ export interface DialogCloseButtonProps
 }
 
 export function DialogCloseButton({
-  'aria-label': ariaLabel = 'Close',
+  'aria-label': ariaLabel,
   variant = 'ghost',
   color = 'neutral',
   size = 'xs',
@@ -236,6 +237,8 @@ export function DialogCloseButton({
 }: DialogCloseButtonProps) {
   const dialogCtx = useContext(DialogContext)
   const overlayCtx = useContext(OverlayTriggerContext)
+  const { messages } = usePactConfig()
+  const resolvedAriaLabel = ariaLabel ?? messages.close
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     onClick?.(event)
@@ -252,7 +255,7 @@ export function DialogCloseButton({
       size={size}
       radius={radius}
       icon={icon}
-      aria-label={ariaLabel}
+      aria-label={resolvedAriaLabel}
       className={clsx('pd-dialog-close', className)}
       onClick={handleClick}
       {...props}

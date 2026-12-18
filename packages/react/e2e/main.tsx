@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { parseDate } from '@internationalized/date'
 import '@pact-design/react/styles.css'
@@ -35,6 +35,7 @@ import {
   ModalContent,
   ModalDialog,
   ModalHeader,
+  PactProvider,
   Panel,
   PanelBody,
   PanelFooter,
@@ -895,6 +896,49 @@ function PanelFixture() {
   )
 }
 
+function ProviderScopeFixture() {
+  const scopeRef = useRef<HTMLDivElement>(null)
+  const [role, setRole] = useState<string | null>(null)
+  const [formErrors] = useState<Record<string, string>>({ role: 'Role is required' })
+
+  return (
+    <main style={{ padding: 32 }}>
+      <h1>Provider Scope Fixture</h1>
+      <div
+        ref={scopeRef}
+        data-testid="scoped-portal-root"
+        data-theme="dark"
+        data-density="compact"
+        style={{ padding: 16 }}
+      >
+        <PactProvider
+          portalContainer={scopeRef}
+          messages={{ close: '關閉' }}
+        >
+          <Modal
+            trigger={<Button data-testid="scoped-modal-trigger">Open Scoped Modal</Button>}
+            title="Scoped Modal"
+          >
+            <Button data-testid="scoped-modal-btn" size="md">Compact Action</Button>
+          </Modal>
+
+          <Form validationErrors={formErrors}>
+            <Select
+              name="role"
+              label="Role"
+              value={role}
+              onValueChange={setRole}
+            >
+              <SelectItem id="admin">Admin</SelectItem>
+              <SelectItem id="viewer">Viewer</SelectItem>
+            </Select>
+          </Form>
+        </PactProvider>
+      </div>
+    </main>
+  )
+}
+
 const FIXTURES: Record<string, () => React.JSX.Element> = {
   button: ButtonFixture,
   separator: SeparatorFixture,
@@ -911,7 +955,8 @@ const FIXTURES: Record<string, () => React.JSX.Element> = {
   'select-combobox': SelectAndComboBoxFixture,
   'dates-tree': DatesAndTreeFixture,
   'table-virtual': TableAndVirtualizerFixture,
-  panel: PanelFixture
+  panel: PanelFixture,
+  'provider-scope': ProviderScopeFixture
 }
 
 function App() {
