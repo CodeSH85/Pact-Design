@@ -8,7 +8,8 @@ import {
   createStore,
   dataAttrs,
   getNextRovingIndex,
-  mergeAriaIds
+  mergeAriaIds,
+  normalizeFloatingPlacement
 } from '../dist/kernel/index.js'
 
 describe('@pact-design/core kernel', () => {
@@ -136,5 +137,13 @@ describe('@pact-design/core kernel', () => {
       'popover:escape',
       'modal:escape'
     ])
+  })
+
+  it('resolves logical start/end floating placements according to LTR/RTL direction', () => {
+    assert.equal(normalizeFloatingPlacement('start', 'ltr'), 'left')
+    assert.equal(normalizeFloatingPlacement('end', 'ltr'), 'right')
+    assert.equal(normalizeFloatingPlacement('start', 'rtl'), 'right')
+    assert.equal(normalizeFloatingPlacement('end', 'rtl'), 'left')
+    assert.equal(normalizeFloatingPlacement('bottom start', 'rtl'), 'bottom-start')
   })
 })

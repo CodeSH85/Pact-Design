@@ -16,7 +16,8 @@ export function lockBodyScroll(): () => void {
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
     document.body.style.overflow = 'hidden'
     if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`
+      const currentPadding = Number.parseFloat(window.getComputedStyle(document.body).paddingRight) || 0
+      document.body.style.paddingRight = `${currentPadding + scrollbarWidth}px`
     }
   }
   scrollLockCount += 1

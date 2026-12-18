@@ -12,12 +12,21 @@ const TABBABLE_SELECTOR = [
   '[tabindex]'
 ].join(',')
 
+function isElementVisible(element: HTMLElement): boolean {
+  if (typeof window === 'undefined') return true
+  const style = window.getComputedStyle(element)
+  if (style.display === 'none' || style.visibility === 'hidden') return false
+  if (style.display !== 'contents' && element.getClientRects().length === 0) return false
+  return true
+}
+
 export function isFocusable(element: Element): element is HTMLElement {
   if (!(element instanceof HTMLElement)) return false
   if (element.hasAttribute('disabled') || element.getAttribute('aria-disabled') === 'true') {
     return false
   }
   if (element.closest('[inert], [hidden]')) return false
+  if (!isElementVisible(element)) return false
   if (element.tabIndex < 0 && !element.hasAttribute('tabindex')) return false
   return true
 }
@@ -31,6 +40,7 @@ export function getTabbableElements(container: ParentNode): HTMLElement[] {
     if (node.tabIndex < 0) continue
     if (node.closest('[inert], [hidden]')) continue
     if (node.hasAttribute('disabled')) continue
+    if (!isElementVisible(node)) continue
     tabbable.push(node)
   }
 
