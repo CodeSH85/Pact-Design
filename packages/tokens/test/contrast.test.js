@@ -182,9 +182,14 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
         }
       })
 
-      it('maintains readable contrast for semantic foregrounds on neutral layers', () => {
-        const baseBg = resolveColorCss('pd.system.color.bg.base.$root', tokenMap)
-        const layer2Bg = resolveColorCss('pd.system.color.bg.layer-2.$root', tokenMap)
+      it('maintains readable contrast for semantic foregrounds across all neutral surfaces', () => {
+        const neutralSurfaces = [
+          { bgId: 'pd.system.color.bg.base.$root', minLc: 60 },
+          { bgId: 'pd.system.color.bg.layer-1.$root', minLc: 60 },
+          { bgId: 'pd.system.color.bg.field.$root', minLc: 60 },
+          { bgId: 'pd.system.color.bg.layer-2.$root', minLc: 45 },
+          { bgId: 'pd.system.color.bg.floating.$root', minLc: 45 }
+        ]
 
         for (const role of SEMANTIC_ROLES) {
           const fgIds = [
@@ -195,19 +200,32 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
 
           for (const fgId of fgIds) {
             const fgColor = resolveColorCss(fgId, tokenMap)
-
-            const onBase = evaluateContrast(fgColor, baseBg, 4.5, 60)
-            assert.ok(
-              onBase.passesTarget && onBase.passesWcag,
-              `[${themeName}] ${fgId} (${fgColor}) on pd.system.color.bg.base.$root (${baseBg}) failed: APCA |Lc|=${onBase.absLc} (min 60), WCAG=${onBase.ratio}:1 (min 4.5:1)`
-            )
-
-            const onLayer2 = evaluateContrast(fgColor, layer2Bg, 4.5, 45)
-            assert.ok(
-              onLayer2.passesTarget && onLayer2.passesWcag,
-              `[${themeName}] ${fgId} (${fgColor}) on pd.system.color.bg.layer-2.$root (${layer2Bg}) failed: APCA |Lc|=${onLayer2.absLc} (min 45), WCAG=${onLayer2.ratio}:1 (min 4.5:1)`
-            )
+            for (const { bgId, minLc } of neutralSurfaces) {
+              const bgColor = resolveColorCss(bgId, tokenMap)
+              const res = evaluateContrast(fgColor, bgColor, 4.5, minLc)
+              assert.ok(
+                res.passesTarget && res.passesWcag,
+                `[${themeName}] ${fgId} (${fgColor}) on ${bgId} (${bgColor}) failed: APCA |Lc|=${res.absLc} (min ${minLc}), WCAG=${res.ratio}:1 (min 4.5:1)`
+              )
+            }
           }
+        }
+      })
+
+      it('maintains non-text contrast for semantic icons (fg.<role>.$root) on bg.<role>.subtle.$root', () => {
+        for (const role of SEMANTIC_ROLES) {
+          const iconId = `pd.system.color.fg.${role}.$root`
+          const subtleBgId = `pd.system.color.bg.${role}.subtle.$root`
+          const res = evaluateContrast(
+            resolveColorCss(iconId, tokenMap),
+            resolveColorCss(subtleBgId, tokenMap),
+            3.0,
+            45
+          )
+          assert.ok(
+            res.passesTarget && res.passesWcag,
+            `[${themeName}] ${iconId} on ${subtleBgId} failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`
+          )
         }
       })
 
@@ -268,28 +286,31 @@ describe('System Semantic Color Contrast Audit (Light & Dark DTCG JSON)', () => 
         }
       })
 
-      it('maintains non-text contrast for strong borders, semantic strong borders, and focus rings on bg.layer-2', () => {
-        const layer2Bg = resolveColorCss('pd.system.color.bg.layer-2.$root', tokenMap)
-        const neutralStrong = resolveColorCss('pd.system.color.border.strong', tokenMap)
-        const neutralRes = evaluateContrast(neutralStrong, layer2Bg, 3.0, 45)
-        assert.ok(
-          neutralRes.passesTarget && neutralRes.passesWcag,
-          `[${themeName}] pd.system.color.border.strong (${neutralStrong}) on pd.system.color.bg.layer-2.$root (${layer2Bg}) failed: APCA |Lc|=${neutralRes.absLc} (min 45), WCAG=${neutralRes.ratio}:1 (min 3.0:1)`
-        )
-
-        const semanticBorderIds = [
+      it('maintains non-text contrast for strong borders, semantic strong borders, and focus rings across neutral surfaces', () => {
+        const surfaceIds = [
+          'pd.system.color.bg.base.$root',
+          'pd.system.color.bg.layer-1.$root',
+          'pd.system.color.bg.layer-2.$root',
+          'pd.system.color.bg.floating.$root',
+          'pd.system.color.bg.field.$root'
+        ]
+        const borderIds = [
+          'pd.system.color.border.strong',
           'pd.system.color.border.focus.$root',
           'pd.system.color.border.focus.danger',
           ...SEMANTIC_ROLES.map((role) => `pd.system.color.border.${role}.strong`)
         ]
 
-        for (const borderId of semanticBorderIds) {
+        for (const borderId of borderIds) {
           const borderColor = resolveColorCss(borderId, tokenMap)
-          const res = evaluateContrast(borderColor, layer2Bg, 3.0, 45)
-          assert.ok(
-            res.passesTarget && res.passesWcag,
-            `[${themeName}] ${borderId} (${borderColor}) on pd.system.color.bg.layer-2.$root (${layer2Bg}) failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`
-          )
+          for (const surfaceId of surfaceIds) {
+            const surfaceColor = resolveColorCss(surfaceId, tokenMap)
+            const res = evaluateContrast(borderColor, surfaceColor, 3.0, 45)
+            assert.ok(
+              res.passesTarget && res.passesWcag,
+              `[${themeName}] ${borderId} (${borderColor}) on ${surfaceId} (${surfaceColor}) failed: APCA |Lc|=${res.absLc} (min 45), WCAG=${res.ratio}:1 (min 3.0:1)`
+            )
+          }
         }
       })
     })
