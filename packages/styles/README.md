@@ -19,6 +19,8 @@
   &nbsp;·&nbsp;
   <a href="../tokens/README.md">@pact-design/tokens</a>
   &nbsp;·&nbsp;
+  <a href="../core/README.md">@pact-design/core</a>
+  &nbsp;·&nbsp;
   <a href="../react/README.md">@pact-design/react</a>
 </p>
 

@@ -85,15 +85,15 @@ Previously, the root `package.json` acted as both the monorepo root and the publ
 Rather than mixing web-specific CSS compilation, theme rules, and UnoCSS presets into the design-token package, responsibilities are strictly decoupled across two foundation packages:
 
 - **`@pact-design/tokens` (`packages/tokens`)**:
-  - Static 3-tier W3C DTCG 2025.10 JSON single source of truth (`src/global/`, `src/system/`, `src/component/`) with Primer-style symmetric `*.light.json` / `*.dark.json` theme files
+  - Static 3-tier W3C DTCG 2025.10 JSON single source of truth (`src/global/`, `src/system/`, `src/component/`) with Primer-style symmetric `*.light.json` / `*.dark.json` theme files and `*.comfortable.json` / `*.compact.json` density files
   - Vendored official W3C DTCG 2025.10 Format JSON Schema (`schemas/dtcg-2025.10-format.json`) and canonical formatter (`scripts/format.js`)
   - Isomorphic utilities (`utils/color.js`, `utils/contrast.js`, `utils/token.js`, `utils/helper.js`)
-  - Automated DTCG schema/contract and APCA/WCAG verification gates (`test/token-contract.test.js`, `test/contrast.test.js`)
+  - Automated DTCG schema/contract and APCA/WCAG verification gates (`test/token-contract.test.js`, `test/contrast.test.js`, `test/web-extension.test.js`)
   - Pure DTCG JSON distribution exported via `@pact-design/tokens/{global,system,component}/*` and `@pact-design/tokens/utils/*`
 - **`@pact-design/styles` (`packages/styles`)**:
-  - Style Dictionary v5 + Lightning CSS build pipeline (`scripts/build.ts`, `scripts/sd.config.ts`, `scripts/transforms/`, `scripts/formats/`) emitting readable, unminified standard CSS (`minify: false`) with internal `@custom-media` resolution
+  - Style Dictionary v5 + Lightning CSS build pipeline (`scripts/build.ts`, `scripts/tokens.ts`, `scripts/expand-color-loops.ts`) emitting readable, unminified standard CSS (`minify: false`) with internal `@custom-media` resolution
   - Web theme/reset/component stylesheets (`src/css/theme.css`, `src/css/reset.css`, 30 `src/components/*.css`) and UnoCSS preset rules (`src/uno/rules.ts`, `src/uno/preset.ts`)
-  - Compiled CSS outputs (`build/css/tokens/{global,system,component,index}.css`, `build/css/tokens/themes/{light,dark}.css`, `build/css/{theme,reset,components,index,layered}.css`) and split UnoCSS preset (`build/uno/{theme,preset}.js`, `preset.d.ts`)
+  - Compiled CSS outputs (`build/css/tokens/{global,system,component,index}.css`, `build/css/tokens/themes/{light,dark}.css`, `build/css/tokens/densities/{comfortable,compact}.css`, `build/css/{theme,reset,components,index,layered}.css`) and split UnoCSS preset (`build/uno/{theme,preset}.js`, `preset.d.ts`)
 
 This ensures `@pact-design/tokens` stays 100% platform-agnostic W3C DTCG JSON while external consumers of `@pact-design/styles` and `@pact-design/react` consume pure standard CSS without needing Lightning CSS, PostCSS, or UnoCSS.
 

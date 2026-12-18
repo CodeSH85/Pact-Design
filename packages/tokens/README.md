@@ -19,6 +19,8 @@
   &nbsp;·&nbsp;
   <a href="../styles/README.md">@pact-design/styles</a>
   &nbsp;·&nbsp;
+  <a href="../core/README.md">@pact-design/core</a>
+  &nbsp;·&nbsp;
   <a href="../react/README.md">@pact-design/react</a>
 </p>
 
@@ -57,7 +59,7 @@ pnpm add @pact-design/tokens
 | :--- | :--- | :--- |
 | `@pact-design/tokens/global/*` | `./src/global/*` | Raw primitive DTCG JSON (`border.json`, `color.json`, `elevation.json`, `layout.json`, `motion.json`, `opacity.json`, `radius.json`, `sizing.json`, `spacing.json`, `typography.json`) |
 | `@pact-design/tokens/system/*` | `./src/system/*` | Semantic DTCG JSON (`color.{json,light.json,dark.json}`, `opacity.{json,light.json,dark.json}`, `border.json`, `elevation.json`, `layout.json`, `motion.json`, `radius.json`, `sizing.{json,comfortable.json,compact.json}`, `spacing.{json,comfortable.json,compact.json}`, `typography.json`) |
-| `@pact-design/tokens/component/*` | `./src/component/*` | Component-scoped DTCG JSON (`alert.json`, `badge.json`, `button.json`, `checkbox.json`, `chip.json`, `disclosure.json`, `field.json`, `modal.json`, `popover.json`, `radio.json`, `switch.json`, `tab.json`, `table.json`, `toast.json`) |
+| `@pact-design/tokens/component/*` | `./src/component/*` | Component-scoped DTCG JSON (`alert.json`, `badge.json`, `button.json`, `checkbox.json`, `chip.json`, `disclosure.json`, `field.json`, `modal.json`, `panel.json`, `popover.json`, `radio.json`, `slider.json`, `switch.json`, `tab.json`, `table.json`, `toast.json`, `tooltip.json`) |
 | `@pact-design/tokens/utils/*` | `./utils/*` | Typed isomorphic ESM utilities (`color`, `contrast`, `token`, `helper` — each with colocated `.d.ts`) |
 
 ### Usage Examples
