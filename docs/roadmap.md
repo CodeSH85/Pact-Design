@@ -80,7 +80,7 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 ### Priority 1 — npm Publishing & Release Automation
 
-- [ ] **Changesets & Coordinated Versioning**: Add `@changesets/cli` to manage semantic versioning and changelogs across `@pact-design/tokens`, `@pact-design/styles`, and `@pact-design/react`.
+- [ ] **Changesets & Coordinated Versioning**: Add `@changesets/cli` to manage semantic versioning and changelogs across `@pact-design/tokens`, `@pact-design/styles`, `@pact-design/core`, and `@pact-design/react`.
 - [ ] **CI Release & Verification Pipeline**: Automate `pnpm build`, `pnpm test`, `pnpm typecheck`, `pnpm lint`, and provenance-backed npm publishing on release tags.
 
 ---
