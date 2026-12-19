@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bundleAsync, Features } from 'lightningcss'
-import { formatUnoPreset, formatUnoTypes } from '../src/uno/preset.ts'
+import { formatUnoPreset, formatUnoThemeTypes, formatUnoTypes } from '../src/uno/preset.ts'
 import { expandColorLoops } from './expand-color-loops.ts'
 import { buildTokens } from './tokens.ts'
 
@@ -69,10 +69,21 @@ export async function buildStyles(): Promise<void> {
 
   const tokens = await buildTokens(tokensDir)
 
-  const [themeCss, resetCss, componentsCss] = await Promise.all([
+  const componentsDir = path.join(PACKAGE_DIR, 'src/components')
+  const componentFiles = fs.readdirSync(componentsDir)
+    .filter((name) => name.endsWith('.css') && name !== 'index.css')
+    .sort()
+
+  const [themeCss, resetCss, componentsCss, perComponentEntries] = await Promise.all([
     compileEntry(path.join(PACKAGE_DIR, 'src/css/theme.css')),
     compileEntry(path.join(PACKAGE_DIR, 'src/css/reset.css')),
-    compileEntry(path.join(PACKAGE_DIR, 'src/components/index.css'), tokens.customMediaCss)
+    compileEntry(path.join(componentsDir, 'index.css'), tokens.customMediaCss),
+    Promise.all(
+      componentFiles.map(async(fileName): Promise<[string, string]> => [
+        `css/components/${fileName}`,
+        await compileEntry(path.join(componentsDir, fileName), tokens.customMediaCss)
+      ])
+    )
   ])
 
   const tokensIndexCss = [
@@ -89,6 +100,7 @@ export async function buildStyles(): Promise<void> {
   const themeLayer = wrapLayer('pact.theme', themeCss)
 
   const indexCss = [
+    '@layer pact.tokens, pact.theme;',
     tokensLayer,
     themeLayer,
     resetCss,
@@ -96,6 +108,7 @@ export async function buildStyles(): Promise<void> {
   ].join('\n\n')
 
   const layeredCss = [
+    '@layer pact.tokens, pact.theme, pact.reset, pact.components;',
     tokensLayer,
     themeLayer,
     wrapLayer('pact.reset', resetCss),
@@ -114,11 +127,14 @@ export async function buildStyles(): Promise<void> {
     'css/theme.css': themeCss,
     'css/reset.css': resetCss,
     'css/components.css': componentsCss,
+    ...Object.fromEntries(perComponentEntries),
     'css/index.css': indexCss,
     'css/layered.css': layeredCss,
     'uno/theme.js': tokens.unoThemeJs,
-    'uno/preset.js': formatUnoPreset(themeCss),
-    'uno/preset.d.ts': formatUnoTypes()
+    'uno/theme.d.ts': formatUnoThemeTypes(),
+    'uno/preset.js': formatUnoPreset(themeCss, tokensIndexCss),
+    'uno/preset.d.ts': formatUnoTypes(),
+    'tailwind/theme.css': tokens.tailwindThemeCss
   })
 }
 

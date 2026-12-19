@@ -28,10 +28,12 @@ const TOKENS_COMPONENT_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/componen
 const THEME_CSS_PATH = path.join(ROOT_DIR, 'build/css/theme.css')
 const RESET_CSS_PATH = path.join(ROOT_DIR, 'build/css/reset.css')
 const COMPONENTS_CSS_PATH = path.join(ROOT_DIR, 'build/css/components.css')
-const LEGACY_COMPONENTS_DIR_PATH = path.join(ROOT_DIR, 'build/css/components')
+const COMPONENTS_DIR_PATH = path.join(ROOT_DIR, 'build/css/components')
 const UNO_THEME_PATH = path.join(ROOT_DIR, 'build/uno/theme.js')
+const UNO_THEME_TYPES_PATH = path.join(ROOT_DIR, 'build/uno/theme.d.ts')
 const UNO_PRESET_PATH = path.join(ROOT_DIR, 'build/uno/preset.js')
 const UNO_TYPES_PATH = path.join(ROOT_DIR, 'build/uno/preset.d.ts')
+const TAILWIND_THEME_PATH = path.join(ROOT_DIR, 'build/tailwind/theme.css')
 
 const EXPECTED_THEME_SLOTS = [
   'breakpoints',
@@ -212,7 +214,7 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.match(tokensLightCss, /^:root,\s*\[data-theme="light"\],\s*\[data-theme="system"\]\s*\{/)
   })
 
-  it('emits compiled theme.css, reset.css, and single components.css without legacy components/ folder', () => {
+  it('emits compiled theme.css, reset.css, and bundled components.css', () => {
     const themeCss = fs.readFileSync(THEME_CSS_PATH, 'utf-8')
     assert.match(themeCss, /:where\(:root,\s*\[dir=["']?ltr["']?\]\)\s*\{\s*--pd-dir:\s*1;?\s*\}/)
     assert.match(themeCss, /:where\(\[dir=["']?rtl["']?\]\)\s*\{\s*--pd-dir:\s*-1;?\s*\}/)
@@ -229,7 +231,6 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.doesNotMatch(resetCss, /&/, 'Expected Lightning CSS to flatten nested selectors in reset.css')
 
     const componentsCss = fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
-    assert.equal(fs.existsSync(LEGACY_COMPONENTS_DIR_PATH), false, 'Expected legacy build/css/components/ dir to be removed')
     assert.match(componentsCss, /\.pd-button\s*\{/)
     assert.match(componentsCss, /\.pd-toggle-button\s*\{/)
     assert.match(componentsCss, /\.pd-toggle-button-group\s*\{/)
@@ -449,6 +450,7 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
 
   it('emits self-contained index.css (unlayered components) and opt-in layered.css', () => {
     const indexCss = fs.readFileSync(INDEX_CSS_PATH, 'utf-8')
+    assert.ok(indexCss.startsWith('@layer pact.tokens, pact.theme;'), 'Expected upfront @layer order declaration in index.css')
     const tokensIdx = indexCss.indexOf('@layer pact.tokens {')
     const themeIdx = indexCss.indexOf('@layer pact.theme {')
     assert.ok(tokensIdx >= 0 && themeIdx > tokensIdx, 'Expected @layer pact.tokens before @layer pact.theme in index.css')
@@ -457,6 +459,10 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.match(indexCss, /\.pd-button\s*\{/)
 
     const layeredCss = fs.readFileSync(LAYERED_CSS_PATH, 'utf-8')
+    assert.ok(
+      layeredCss.startsWith('@layer pact.tokens, pact.theme, pact.reset, pact.components;'),
+      'Expected upfront @layer order declaration in layered.css'
+    )
     const lTokens = layeredCss.indexOf('@layer pact.tokens {')
     const lTheme = layeredCss.indexOf('@layer pact.theme {')
     const lReset = layeredCss.indexOf('@layer pact.reset {')
@@ -466,6 +472,35 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
       'Expected @layer pact.tokens < pact.theme < pact.reset < pact.components in layered.css'
     )
     assert.doesNotMatch(layeredCss, /@custom-media/)
+  })
+
+  it('compiles individual per-component CSS stylesheets under build/css/components/', () => {
+    const sourceDir = path.join(ROOT_DIR, 'src/components')
+    const outputDir = COMPONENTS_DIR_PATH
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf-8'))
+    assert.equal(pkg.exports['./css/components/*.css'], './build/css/components/*.css')
+    assert.equal(pkg.exports['./css/components/*'], './build/css/components/*.css')
+    const sourceFiles = fs.readdirSync(sourceDir)
+      .filter((name) => name.endsWith('.css') && name !== 'index.css')
+      .sort()
+    const outputFiles = fs.readdirSync(outputDir)
+      .filter((name) => name.endsWith('.css'))
+      .sort()
+
+    assert.deepEqual(outputFiles, sourceFiles, 'Expected 1:1 per-component compiled CSS outputs')
+
+    const dangling = []
+    for (const file of outputFiles) {
+      const css = fs.readFileSync(path.join(outputDir, file), 'utf-8')
+      assert.doesNotMatch(css, /@pd-each-color/, `${file} must expand @pd-each-color`)
+      assert.doesNotMatch(css, /@custom-media/, `${file} must compile away @custom-media`)
+      assert.doesNotMatch(css, /&/, `${file} must flatten CSS nesting`)
+      for (const ref of extractCssVarRefs(css)) {
+        if (ref === '--pd-dir' || ref === '--pd-badge-offset-x' || ref === '--pd-badge-offset-y') continue
+        if (!declaredVars.has(ref)) dangling.push(`components/${file} -> ${ref}`)
+      }
+    }
+    assert.deepEqual(dangling, [], `Dangling CSS variable references in per-component CSS:\n${dangling.join('\n')}`)
   })
 
   it('ensures every var(--pd-*) referenced in compiled CSS exists and zero component tokens are orphaned', () => {
@@ -501,6 +536,9 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.ok(themeMod.pactTheme && typeof themeMod.pactTheme === 'object', 'Expected pactTheme export from uno/theme.js')
     assert.deepEqual(presetMod.pactTheme, themeMod.pactTheme, 'Expected preset.js to re-export pactTheme from theme.js')
     assert.equal(typeof presetMod.pactThemeCss, 'string', 'Expected pactThemeCss export')
+    assert.equal(typeof presetMod.pactTokensCss, 'string', 'Expected pactTokensCss export')
+    assert.match(presetMod.pactTokensCss, /--pd-global-color-/)
+    assert.match(presetMod.pactTokensCss, /\[data-theme="dark"\]/)
     assert.equal(typeof presetMod.pactPreset, 'function', 'Expected pactPreset function export')
     assert.equal(presetMod.default, presetMod.pactPreset, 'Expected default export to equal pactPreset')
 
@@ -508,12 +546,26 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.equal(defaultPreset.name, 'pact-design')
     assert.deepEqual(defaultPreset.theme, presetMod.pactTheme)
     assert.equal(defaultPreset.preflights, undefined, 'Expected preflights to be opt-in by default')
+    assert.equal(presetMod.pactPreset({ preflights: false }).preflights, undefined)
 
-    const withPreflights = presetMod.pactPreset({ preflights: true })
-    assert.ok(Array.isArray(withPreflights.preflights) && withPreflights.preflights.length === 1)
-    const preflightCss = withPreflights.preflights[0].getCSS()
+    const withThemeBool = presetMod.pactPreset({ preflights: true })
+    assert.ok(Array.isArray(withThemeBool.preflights) && withThemeBool.preflights.length === 1)
+    const preflightCss = withThemeBool.preflights[0].getCSS()
     assert.match(preflightCss, /color-scheme:\s*light/)
     assert.match(preflightCss, /color-scheme:\s*dark/)
+
+    const withThemeMode = presetMod.pactPreset({ preflights: 'theme' })
+    assert.equal(withThemeMode.preflights.length, 1)
+    assert.equal(withThemeMode.preflights[0].getCSS(), presetMod.pactThemeCss)
+
+    const withTokensMode = presetMod.pactPreset({ preflights: 'tokens' })
+    assert.equal(withTokensMode.preflights.length, 1)
+    assert.equal(withTokensMode.preflights[0].getCSS(), presetMod.pactTokensCss)
+
+    const withAllMode = presetMod.pactPreset({ preflights: 'all' })
+    assert.equal(withAllMode.preflights.length, 2)
+    assert.equal(withAllMode.preflights[0].getCSS(), presetMod.pactTokensCss)
+    assert.equal(withAllMode.preflights[1].getCSS(), presetMod.pactThemeCss)
 
     for (const slot of EXPECTED_THEME_SLOTS) {
       assert.ok(slot in presetMod.pactTheme, `Expected pactTheme.${slot} to exist`)
@@ -556,12 +608,76 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.equal(presetMod.pactTheme.opacity.halo, 'var(--pd-system-opacity-halo)')
   })
 
-  it('generates TypeScript declarations in build/uno/preset.d.ts', () => {
-    const dts = fs.readFileSync(UNO_TYPES_PATH, 'utf-8')
-    assert.ok(dts.includes('export interface PactTheme'), 'Expected PactTheme interface in preset.d.ts')
-    assert.ok(dts.includes('export interface PactPresetOptions'), 'Expected PactPresetOptions interface in preset.d.ts')
-    assert.ok(dts.includes('export declare const pactTheme: PactTheme'), 'Expected pactTheme declaration in preset.d.ts')
-    assert.ok(dts.includes('export declare const pactThemeCss: string'), 'Expected pactThemeCss declaration in preset.d.ts')
-    assert.ok(dts.includes('export declare function pactPreset(options?: PactPresetOptions): PactPreset'), 'Expected pactPreset declaration in preset.d.ts')
+  it('generates TypeScript declarations in build/uno/theme.d.ts and build/uno/preset.d.ts', () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf-8'))
+    assert.deepEqual(pkg.exports['./uno/theme'], {
+      types: './build/uno/theme.d.ts',
+      default: './build/uno/theme.js'
+    })
+
+    const themeDts = fs.readFileSync(UNO_THEME_TYPES_PATH, 'utf-8')
+    assert.ok(themeDts.includes('export type PactFontSizeValue'), 'Expected PactFontSizeValue in theme.d.ts')
+    assert.ok(themeDts.includes('export interface PactTheme'), 'Expected PactTheme interface in theme.d.ts')
+    assert.ok(themeDts.includes('export declare const pactTheme: PactTheme'), 'Expected pactTheme declaration in theme.d.ts')
+
+    const presetDts = fs.readFileSync(UNO_TYPES_PATH, 'utf-8')
+    assert.ok(presetDts.includes('export type { PactFontSizeValue, PactTheme }'), 'Expected PactTheme type re-export in preset.d.ts')
+    assert.ok(presetDts.includes("export { pactTheme } from './theme.js'"), 'Expected pactTheme re-export in preset.d.ts')
+    assert.ok(presetDts.includes("export type PactPreflightsOption = boolean | 'theme' | 'tokens' | 'all'"), 'Expected PactPreflightsOption in preset.d.ts')
+    assert.ok(presetDts.includes('export interface PactPresetOptions'), 'Expected PactPresetOptions interface in preset.d.ts')
+    assert.ok(presetDts.includes('export declare const pactThemeCss: string'), 'Expected pactThemeCss declaration in preset.d.ts')
+    assert.ok(presetDts.includes('export declare const pactTokensCss: string'), 'Expected pactTokensCss declaration in preset.d.ts')
+    assert.ok(presetDts.includes('export declare function pactPreset(options?: PactPresetOptions): PactPreset'), 'Expected pactPreset declaration in preset.d.ts')
+  })
+
+  it('emits Tailwind CSS v4 @theme and @theme inline declarations with zero collisions or dangling refs', async() => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf-8'))
+    assert.equal(pkg.exports['./tailwind'], './build/tailwind/theme.css')
+
+    const twCss = fs.readFileSync(TAILWIND_THEME_PATH, 'utf-8')
+    const staticMatch = twCss.match(/@theme\s*\{([\s\S]*?)\}/)
+    const inlineMatch = twCss.match(/@theme inline\s*\{([\s\S]*?)\}/)
+    assert.ok(staticMatch, 'Expected static @theme block in build/tailwind/theme.css')
+    assert.ok(inlineMatch, 'Expected @theme inline block in build/tailwind/theme.css')
+
+    const expectedLayout = loadExpectedLayoutQueries()
+    for (const [key, val] of Object.entries(expectedLayout.breakpoints)) {
+      assert.ok(staticMatch[1].includes(`--breakpoint-${key}: ${val};`), `Expected --breakpoint-${key} in @theme`)
+    }
+    for (const [key, val] of Object.entries(expectedLayout.containers)) {
+      assert.ok(staticMatch[1].includes(`--container-${key}: ${val};`), `Expected --container-${key} in @theme`)
+    }
+
+    const themeMod = await import(`${pathToFileURL(UNO_THEME_PATH).href}?t=${Date.now()}`)
+    const decls = [...twCss.matchAll(/^\s*(--[a-z0-9-]+):\s*([^;]+);/gm)]
+    assert.ok(decls.length > 0, 'Expected custom property declarations in build/tailwind/theme.css')
+
+    const seenProps = new Set()
+    const duplicates = []
+    for (const [, prop] of decls) {
+      if (seenProps.has(prop)) duplicates.push(prop)
+      seenProps.add(prop)
+    }
+    assert.deepEqual(duplicates, [], `Duplicate Tailwind @theme properties:\n${duplicates.join('\n')}`)
+
+    // Border colors use --color-border-* so keys like field/primary-subtle do not collide with background colors.
+    for (const key of Object.keys(themeMod.pactTheme.borderColor)) {
+      assert.ok(seenProps.has(`--color-border-${key}`), `Expected --color-border-${key} in @theme inline`)
+    }
+    assert.ok(seenProps.has('--color-field'), 'Expected --color-field background color in @theme inline')
+    assert.ok(seenProps.has('--color-border-field'), 'Expected --color-border-field border color in @theme inline')
+    assert.ok(seenProps.has('--text-body-md'), 'Expected --text-body-md in @theme inline')
+    assert.ok(seenProps.has('--text-body-md--line-height'), 'Expected --text-body-md--line-height in @theme inline')
+    assert.ok(seenProps.has('--text-body-md--letter-spacing'), 'Expected --text-body-md--letter-spacing in @theme inline')
+    assert.ok(seenProps.has('--text-body-md--font-weight'), 'Expected --text-body-md--font-weight in @theme inline')
+    assert.equal(seenProps.has('--ease-DEFAULT'), false, 'Expected UnoCSS DEFAULT sentinel to be omitted from @theme inline')
+    assert.ok(seenProps.has('--ease-default'), 'Expected --ease-default in @theme inline')
+    assert.ok(!twCss.includes('--pd-component-'), 'Expected component-tier tokens to be omitted from Tailwind @theme')
+
+    const dangling = []
+    for (const ref of extractCssVarRefs(inlineMatch[1])) {
+      if (!declaredVars.has(ref)) dangling.push(ref)
+    }
+    assert.deepEqual(dangling, [], `Dangling CSS variable references in build/tailwind/theme.css:\n${dangling.join('\n')}`)
   })
 })

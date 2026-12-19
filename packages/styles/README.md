@@ -9,7 +9,7 @@
 <h1 align="center">@pact-design/styles</h1>
 
 <p align="center">
-  <strong>Framework-agnostic Style Dictionary v5 + Lightning CSS styling layer, Primer-style CSS token/theme files, 30 component stylesheets, and an optional UnoCSS preset for Pact Design.</strong>
+  <strong>Framework-agnostic Style Dictionary v5 + Lightning CSS styling layer, Primer-style CSS token/theme files, 30 component stylesheets, and optional UnoCSS / Tailwind CSS v4 theme exports for Pact Design.</strong>
 </p>
 
 <p align="center">
@@ -32,9 +32,10 @@
 
 - **Primer-Style Atomic CSS Token & Theme Files**: `tokens/global.css`, `tokens/system.css`, `tokens/themes/light.css`, `tokens/themes/dark.css`, `tokens/densities/comfortable.css`, `tokens/densities/compact.css`, `tokens/component.css`, and `tokens/index.css` (including dynamic `color-mix()` focus halos and omitting compile-time breakpoints from `:root`).
 - **Shared Theme & Accessibility Layer (`theme.css`)**: Light/Dark `color-scheme`, centralized `--pd-dir` RTL multiplier, `prefers-reduced-motion` overrides, and shared overlay keyframes.
-- **Scoped Reset & 30 Component Stylesheets**: Zero-specificity `:where(.pd-reset)` (`reset.css`) and pre-compiled `.pd-*` component styles (`components.css`) structured around unified `data-variant`, `data-color`, and `data-emphasis` attributes.
-- **All-in-One Standard CSS Bundles (`index.css`, `layered.css`)**: Internal `@custom-media` rules are resolved at build time so external consumers only need standard CSS—no Lightning CSS or PostCSS setup required.
-- **Optional UnoCSS Preset (`./uno`)**: Exposes `pactPreset`, `pactTheme`, and `pactThemeCss` derived directly from Style Dictionary's in-memory token set.
+- **Scoped Reset & 30 Component Stylesheets**: Zero-specificity `:where(.pd-reset)` (`reset.css`) and pre-compiled `.pd-*` component styles available as a single bundle (`components.css`) or per-component subpaths (`./css/components/*`), structured around unified `data-variant`, `data-color`, and `data-emphasis` attributes.
+- **All-in-One Standard CSS Bundles (`index.css`, `layered.css`)**: Explicit upfront `@layer` order declarations and build-time `@custom-media` resolution so external consumers only need standard CSS without Lightning CSS or PostCSS setup.
+- **Optional UnoCSS Preset & Theme (`./uno`, `./uno/theme`)**: Exposes `pactPreset`, `pactTheme`, `pactThemeCss`, and `pactTokensCss` derived directly from Style Dictionary's in-memory token set.
+- **Optional Tailwind CSS v4 Theme (`./tailwind`)**: Emits static `@theme` breakpoints/containers and `@theme inline` CSS variable mappings from the same `UNO_SLOTS` source of truth.
 
 ---
 
@@ -68,28 +69,23 @@ import '@pact-design/styles/css'
 - **`:where(.pd-reset)`** *(specificity `0,0,0`)*: Scoped reset neutralizing browser user-agent styles without polluting unclassed page elements.
 - **`.pd-*` components** *(specificity `0,1,0` via `:where()`)*: Pre-compiled semantic component stylesheets kept **unlayered** in `./css` so unlayered consumer resets (`@unocss/reset/tailwind.css`, Tailwind v3 Preflight, Normalize.css) do not override component styles.
 
-> **Using Tailwind CSS v4 (layered `@layer utilities`)?** Import `@pact-design/styles/css/layered` instead, which wraps all four sections in `@layer pact.tokens`, `@layer pact.theme`, `@layer pact.reset`, and `@layer pact.components`.
+> **Using Tailwind CSS v4?** See [Tailwind CSS v4 Integration](#2-tailwind-css-v4-csslayered--tailwind) below.
 
-### 2. Granular Stylesheet Imports
+### 2. Tailwind CSS v4 (`./css/layered` + `./tailwind`)
 
-Import individual token tiers, theme files, or layers when you want fine-grained control:
+Import Tailwind CSS v4 alongside `@pact-design/styles/css/layered` (which declares `@layer pact.tokens, pact.theme, pact.reset, pact.components;`) and `@pact-design/styles/tailwind` (which maps Pact tokens into Tailwind v4 `@theme` and `@theme inline` namespaces):
 
 ```css
-@import '@pact-design/styles/css/tokens/global';
-@import '@pact-design/styles/css/tokens/system';
-@import '@pact-design/styles/css/tokens/themes/light';
-@import '@pact-design/styles/css/tokens/themes/dark';
-@import '@pact-design/styles/css/tokens/densities/comfortable';
-@import '@pact-design/styles/css/tokens/densities/compact';
-@import '@pact-design/styles/css/tokens/component';
-/* Or combined tokens: @import '@pact-design/styles/css/tokens'; */
-
-@import '@pact-design/styles/css/theme';
-@import '@pact-design/styles/css/reset';
-@import '@pact-design/styles/css/components';
+@import 'tailwindcss';
+@import '@pact-design/styles/css/layered';
+@import '@pact-design/styles/tailwind';
 ```
 
-### 3. Optional UnoCSS / Tailwind Preset (`./uno`)
+- **`@theme`**: Emits static `--breakpoint-*` and `--container-*` values required for media and container queries.
+- **`@theme inline`**: Maps semantic colors (`--color-*`), spacing (`--spacing-*`), radii (`--radius-*`), shadows (`--shadow-*`), fonts (`--font-*`, `--text-*` with `--line-height`, `--letter-spacing`, and `--font-weight` modifiers), weights (`--font-weight-*`), leading (`--leading-*`), tracking (`--tracking-*`), and easing (`--ease-*`) directly to `var(--pd-*)` so runtime Light/Dark and density switches propagate automatically.
+- **Border color namespace**: Semantic border colors are emitted under `--color-border-*` (e.g., `border-border-default`, `border-border-subtle`, `border-border-field`, `ring-border-focus`) so keys such as `field` and `primary-subtle` stay distinct from background colors (`bg-field`, `bg-primary-subtle`).
+
+### 3. UnoCSS (`./uno` & `./uno/theme`)
 
 ```ts
 // uno.config.ts
@@ -104,7 +100,56 @@ export default defineConfig({
 })
 ```
 
-Pass `pactPreset({ preflights: true })` when using UnoCSS **without** importing `@pact-design/styles/css` (or `@pact-design/styles/css/theme`) to inject theme `color-scheme` and `--pd-dir` rules via UnoCSS preflights.
+`pactPreset` supports an opt-in `preflights` option for projects that do not import `@pact-design/styles/css`:
+
+| Option | Injected CSS | Typical Use Case |
+| :--- | :--- | :--- |
+| `false` / omitted *(default)* | None | App already imports `@pact-design/styles/css` or `@pact-design/styles/css/layered` |
+| `true` or `'theme'` | `pactThemeCss` (`color-scheme`, `--pd-dir`, keyframes, reduced-motion) | App imports `@pact-design/styles/css/tokens` separately |
+| `'tokens'` | `pactTokensCss` (all `--pd-*` token declarations) | Utility-only UnoCSS app managing theme rules separately |
+| `'all'` | `pactTokensCss` + `pactThemeCss` | Utility-only UnoCSS app with zero manual CSS imports |
+
+To consume only the `pactTheme` object (for custom UnoCSS setups or Tailwind CSS v3 `tailwind.config.ts` theme extension) without bundling `pactThemeCss` or `pactTokensCss`:
+
+```ts
+import { pactTheme } from '@pact-design/styles/uno/theme'
+```
+
+### 4. Granular & Per-Component Stylesheet Imports
+
+Import individual token tiers, theme layers, or specific component stylesheets when you want fine-grained bundle control:
+
+```css
+@import '@pact-design/styles/css/tokens/global';
+@import '@pact-design/styles/css/tokens/system';
+@import '@pact-design/styles/css/tokens/themes/light';
+@import '@pact-design/styles/css/tokens/themes/dark';
+@import '@pact-design/styles/css/tokens/densities/comfortable';
+@import '@pact-design/styles/css/tokens/densities/compact';
+@import '@pact-design/styles/css/tokens/component';
+/* Or combined tokens: @import '@pact-design/styles/css/tokens'; */
+
+@import '@pact-design/styles/css/theme';
+@import '@pact-design/styles/css/reset';
+
+/* Either all 30 components: */
+@import '@pact-design/styles/css/components';
+
+/* Or individual compiled component stylesheets: */
+@import '@pact-design/styles/css/components/button';
+@import '@pact-design/styles/css/components/selection-control';
+@import '@pact-design/styles/css/components/checkbox';
+```
+
+When importing per-component CSS files individually, include any shared base stylesheet used by that component family:
+
+| Base Stylesheet | Required By |
+| :--- | :--- |
+| `selection-control.css` | `checkbox.css`, `radio.css`, `switch.css` |
+| `field.css` | `form.css`, `select.css`, `slider.css`, `CheckboxGroup`, `RadioGroup`, `TextField`, `NumberField`, `SearchField`, `ComboBox`, `Autocomplete`, `DatePicker`, `TimeField`, `ColorField`, `FileTrigger` |
+| `collection.css` | `menu.css`, `tree.css`, `ListBox`, `Select`, `ComboBox`, `Autocomplete` |
+| `popover.css` | `menu.css`, `select.css`, `ComboBox`, `Autocomplete`, `DatePicker` |
+| `dialog.css` | `modal.css`, `sheet.css` |
 
 ---
 
@@ -125,7 +170,10 @@ Pass `pactPreset({ preflights: true })` when using UnoCSS **without** importing 
 | `@pact-design/styles/css/theme` | `./css/theme` | `./build/css/theme.css` | `color-scheme`, `--pd-dir`, reduced-motion, and shared keyframes |
 | `@pact-design/styles/css/reset` | `./css/reset` | `./build/css/reset.css` | Scoped `:where(.pd-reset)` rules |
 | `@pact-design/styles/css/components` | `./css/components` | `./build/css/components.css` | All 30 compiled component stylesheets |
-| `@pact-design/styles/uno` | `./uno` | `./build/uno/preset.js` (+ `theme.js`, `preset.d.ts`) | `pactPreset`, `pactTheme`, and `pactThemeCss` |
+| `@pact-design/styles/css/components/*` | `./css/components/*` / `./css/components/*.css` | `./build/css/components/*.css` | Individual pre-compiled component stylesheets |
+| `@pact-design/styles/uno` | `./uno` | `./build/uno/preset.js` (+ `preset.d.ts`) | `pactPreset`, `pactTheme`, `pactThemeCss`, and `pactTokensCss` |
+| `@pact-design/styles/uno/theme` | `./uno/theme` | `./build/uno/theme.js` (+ `theme.d.ts`) | Pure `pactTheme` object without embedded CSS strings |
+| `@pact-design/styles/tailwind` | `./tailwind` | `./build/tailwind/theme.css` | Tailwind CSS v4 `@theme` and `@theme inline` declarations |
 
 ---
 
@@ -138,18 +186,20 @@ packages/styles/
 │   │   ├── theme.css          # Source Light/Dark color-scheme, --pd-dir, reduced-motion, keyframes
 │   │   └── reset.css          # Scoped .pd-reset rules
 │   ├── components/            # 30 semantic .pd-* component stylesheets + index.css barrel
+│   ├── tailwind/
+│   │   └── theme.ts           # Tailwind CSS v4 @theme / @theme inline formatter
 │   └── uno/
 │       ├── preset.ts          # UnoCSS theme & preset formatters
-│       └── rules.ts           # Declarative token-path-to-UnoCSS slot rules
+│       └── rules.ts           # Declarative token-path-to-theme slot rules (SSOT)
 ├── scripts/
 │   ├── build.ts               # Single-pass Lightning CSS & output runner
 │   ├── expand-color-loops.ts  # Build-time @pd-each-color expansion for color × variant blocks
-│   ├── tokens.ts              # Style Dictionary v5 preprocessor, transforms, & CSS/Uno formats
+│   ├── tokens.ts              # Style Dictionary v5 preprocessor, transforms, & CSS/Uno/Tailwind formats
 │   └── env.d.ts               # Minimal Node.js builtin declarations for typecheck
 ├── test/
-│   ├── build-contract.test.js # CSS token/theme/component & UnoCSS contract tests
+│   ├── build-contract.test.js # CSS token/theme/component, UnoCSS, & Tailwind contract tests
 │   └── expand-color-loops.test.js
-└── build/                     # Generated CSS & UnoCSS preset (gitignored)
+└── build/                     # Generated CSS, UnoCSS preset, & Tailwind theme (gitignored)
 ```
 
 ---
