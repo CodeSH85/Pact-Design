@@ -37,6 +37,10 @@
     "./uno": {
       "types": "./build/uno/preset.d.ts",
       "default": "./build/uno/preset.js"
+    },
+    "./uno/theme": {
+      "types": "./build/uno/theme.d.ts",
+      "default": "./build/uno/theme.js"
     }
   },
   "sideEffects": [

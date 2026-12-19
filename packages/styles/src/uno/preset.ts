@@ -117,12 +117,13 @@ export function formatUnoTheme(tokens: TokenMetaEntry[]): string {
 `
 }
 
-export function formatUnoPreset(themeCss: string): string {
+export function formatUnoPreset(themeCss: string, tokensCss: string): string {
   return `${FILE_HEADER}import { pactTheme } from './theme.js'
 
 export { pactTheme }
 
 export const pactThemeCss = ${JSON.stringify(themeCss.trim())}
+export const pactTokensCss = ${JSON.stringify(tokensCss.trim())}
 
 export function pactPreset(options = {}) {
   const preset = {
@@ -130,11 +131,19 @@ export function pactPreset(options = {}) {
     theme: pactTheme
   }
 
-  if (options.preflights === true) {
+  const mode = options.preflights
+  if (mode === true || mode === 'theme') {
     preset.preflights = [
-      {
-        getCSS: () => pactThemeCss
-      }
+      { getCSS: () => pactThemeCss }
+    ]
+  } else if (mode === 'tokens') {
+    preset.preflights = [
+      { getCSS: () => pactTokensCss }
+    ]
+  } else if (mode === 'all') {
+    preset.preflights = [
+      { getCSS: () => pactTokensCss },
+      { getCSS: () => pactThemeCss }
     ]
   }
 
@@ -145,7 +154,7 @@ export default pactPreset
 `
 }
 
-export function formatUnoTypes(): string {
+export function formatUnoThemeTypes(): string {
   const themeFields = UNO_SLOTS.map((slot) =>
     `  ${slot}: Record<string, ${slot === 'fontSize' ? 'PactFontSizeValue' : 'string'}>`
   ).join('\n')
@@ -156,8 +165,20 @@ export interface PactTheme {
 ${themeFields}
 }
 
+export declare const pactTheme: PactTheme
+`
+}
+
+export function formatUnoTypes(): string {
+  return `${FILE_HEADER}import type { PactFontSizeValue, PactTheme } from './theme.js'
+
+export type { PactFontSizeValue, PactTheme }
+export { pactTheme } from './theme.js'
+
+export type PactPreflightsOption = boolean | 'theme' | 'tokens' | 'all'
+
 export interface PactPresetOptions {
-  preflights?: boolean
+  preflights?: PactPreflightsOption
 }
 
 export interface PactPreflight {
@@ -170,8 +191,8 @@ export interface PactPreset {
   preflights?: PactPreflight[]
 }
 
-export declare const pactTheme: PactTheme
 export declare const pactThemeCss: string
+export declare const pactTokensCss: string
 export declare function pactPreset(options?: PactPresetOptions): PactPreset
 export default pactPreset
 `

@@ -30,6 +30,7 @@ const RESET_CSS_PATH = path.join(ROOT_DIR, 'build/css/reset.css')
 const COMPONENTS_CSS_PATH = path.join(ROOT_DIR, 'build/css/components.css')
 const COMPONENTS_DIR_PATH = path.join(ROOT_DIR, 'build/css/components')
 const UNO_THEME_PATH = path.join(ROOT_DIR, 'build/uno/theme.js')
+const UNO_THEME_TYPES_PATH = path.join(ROOT_DIR, 'build/uno/theme.d.ts')
 const UNO_PRESET_PATH = path.join(ROOT_DIR, 'build/uno/preset.js')
 const UNO_TYPES_PATH = path.join(ROOT_DIR, 'build/uno/preset.d.ts')
 
@@ -534,6 +535,9 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.ok(themeMod.pactTheme && typeof themeMod.pactTheme === 'object', 'Expected pactTheme export from uno/theme.js')
     assert.deepEqual(presetMod.pactTheme, themeMod.pactTheme, 'Expected preset.js to re-export pactTheme from theme.js')
     assert.equal(typeof presetMod.pactThemeCss, 'string', 'Expected pactThemeCss export')
+    assert.equal(typeof presetMod.pactTokensCss, 'string', 'Expected pactTokensCss export')
+    assert.match(presetMod.pactTokensCss, /--pd-global-color-/)
+    assert.match(presetMod.pactTokensCss, /\[data-theme="dark"\]/)
     assert.equal(typeof presetMod.pactPreset, 'function', 'Expected pactPreset function export')
     assert.equal(presetMod.default, presetMod.pactPreset, 'Expected default export to equal pactPreset')
 
@@ -541,12 +545,26 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.equal(defaultPreset.name, 'pact-design')
     assert.deepEqual(defaultPreset.theme, presetMod.pactTheme)
     assert.equal(defaultPreset.preflights, undefined, 'Expected preflights to be opt-in by default')
+    assert.equal(presetMod.pactPreset({ preflights: false }).preflights, undefined)
 
-    const withPreflights = presetMod.pactPreset({ preflights: true })
-    assert.ok(Array.isArray(withPreflights.preflights) && withPreflights.preflights.length === 1)
-    const preflightCss = withPreflights.preflights[0].getCSS()
+    const withThemeBool = presetMod.pactPreset({ preflights: true })
+    assert.ok(Array.isArray(withThemeBool.preflights) && withThemeBool.preflights.length === 1)
+    const preflightCss = withThemeBool.preflights[0].getCSS()
     assert.match(preflightCss, /color-scheme:\s*light/)
     assert.match(preflightCss, /color-scheme:\s*dark/)
+
+    const withThemeMode = presetMod.pactPreset({ preflights: 'theme' })
+    assert.equal(withThemeMode.preflights.length, 1)
+    assert.equal(withThemeMode.preflights[0].getCSS(), presetMod.pactThemeCss)
+
+    const withTokensMode = presetMod.pactPreset({ preflights: 'tokens' })
+    assert.equal(withTokensMode.preflights.length, 1)
+    assert.equal(withTokensMode.preflights[0].getCSS(), presetMod.pactTokensCss)
+
+    const withAllMode = presetMod.pactPreset({ preflights: 'all' })
+    assert.equal(withAllMode.preflights.length, 2)
+    assert.equal(withAllMode.preflights[0].getCSS(), presetMod.pactTokensCss)
+    assert.equal(withAllMode.preflights[1].getCSS(), presetMod.pactThemeCss)
 
     for (const slot of EXPECTED_THEME_SLOTS) {
       assert.ok(slot in presetMod.pactTheme, `Expected pactTheme.${slot} to exist`)
@@ -589,12 +607,25 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.equal(presetMod.pactTheme.opacity.halo, 'var(--pd-system-opacity-halo)')
   })
 
-  it('generates TypeScript declarations in build/uno/preset.d.ts', () => {
-    const dts = fs.readFileSync(UNO_TYPES_PATH, 'utf-8')
-    assert.ok(dts.includes('export interface PactTheme'), 'Expected PactTheme interface in preset.d.ts')
-    assert.ok(dts.includes('export interface PactPresetOptions'), 'Expected PactPresetOptions interface in preset.d.ts')
-    assert.ok(dts.includes('export declare const pactTheme: PactTheme'), 'Expected pactTheme declaration in preset.d.ts')
-    assert.ok(dts.includes('export declare const pactThemeCss: string'), 'Expected pactThemeCss declaration in preset.d.ts')
-    assert.ok(dts.includes('export declare function pactPreset(options?: PactPresetOptions): PactPreset'), 'Expected pactPreset declaration in preset.d.ts')
+  it('generates TypeScript declarations in build/uno/theme.d.ts and build/uno/preset.d.ts', () => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf-8'))
+    assert.deepEqual(pkg.exports['./uno/theme'], {
+      types: './build/uno/theme.d.ts',
+      default: './build/uno/theme.js'
+    })
+
+    const themeDts = fs.readFileSync(UNO_THEME_TYPES_PATH, 'utf-8')
+    assert.ok(themeDts.includes('export type PactFontSizeValue'), 'Expected PactFontSizeValue in theme.d.ts')
+    assert.ok(themeDts.includes('export interface PactTheme'), 'Expected PactTheme interface in theme.d.ts')
+    assert.ok(themeDts.includes('export declare const pactTheme: PactTheme'), 'Expected pactTheme declaration in theme.d.ts')
+
+    const presetDts = fs.readFileSync(UNO_TYPES_PATH, 'utf-8')
+    assert.ok(presetDts.includes('export type { PactFontSizeValue, PactTheme }'), 'Expected PactTheme type re-export in preset.d.ts')
+    assert.ok(presetDts.includes("export { pactTheme } from './theme.js'"), 'Expected pactTheme re-export in preset.d.ts')
+    assert.ok(presetDts.includes("export type PactPreflightsOption = boolean | 'theme' | 'tokens' | 'all'"), 'Expected PactPreflightsOption in preset.d.ts')
+    assert.ok(presetDts.includes('export interface PactPresetOptions'), 'Expected PactPresetOptions interface in preset.d.ts')
+    assert.ok(presetDts.includes('export declare const pactThemeCss: string'), 'Expected pactThemeCss declaration in preset.d.ts')
+    assert.ok(presetDts.includes('export declare const pactTokensCss: string'), 'Expected pactTokensCss declaration in preset.d.ts')
+    assert.ok(presetDts.includes('export declare function pactPreset(options?: PactPresetOptions): PactPreset'), 'Expected pactPreset declaration in preset.d.ts')
   })
 })
