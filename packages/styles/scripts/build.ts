@@ -3,7 +3,7 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { bundleAsync, Features } from 'lightningcss'
-import { formatUnoPreset, formatUnoTypes } from '../src/uno/preset.ts'
+import { formatUnoPreset, formatUnoThemeTypes, formatUnoTypes } from '../src/uno/preset.ts'
 import { expandColorLoops } from './expand-color-loops.ts'
 import { buildTokens } from './tokens.ts'
 
@@ -131,7 +131,8 @@ export async function buildStyles(): Promise<void> {
     'css/index.css': indexCss,
     'css/layered.css': layeredCss,
     'uno/theme.js': tokens.unoThemeJs,
-    'uno/preset.js': formatUnoPreset(themeCss),
+    'uno/theme.d.ts': formatUnoThemeTypes(),
+    'uno/preset.js': formatUnoPreset(themeCss, tokensIndexCss),
     'uno/preset.d.ts': formatUnoTypes()
   })
 }
