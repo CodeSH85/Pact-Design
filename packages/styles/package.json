@@ -41,7 +41,8 @@
     "./uno/theme": {
       "types": "./build/uno/theme.d.ts",
       "default": "./build/uno/theme.js"
-    }
+    },
+    "./tailwind": "./build/tailwind/theme.css"
   },
   "sideEffects": [
     "*.css"

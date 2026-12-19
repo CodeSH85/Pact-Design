@@ -133,7 +133,8 @@ export async function buildStyles(): Promise<void> {
     'uno/theme.js': tokens.unoThemeJs,
     'uno/theme.d.ts': formatUnoThemeTypes(),
     'uno/preset.js': formatUnoPreset(themeCss, tokensIndexCss),
-    'uno/preset.d.ts': formatUnoTypes()
+    'uno/preset.d.ts': formatUnoTypes(),
+    'tailwind/theme.css': tokens.tailwindThemeCss
   })
 }
 
