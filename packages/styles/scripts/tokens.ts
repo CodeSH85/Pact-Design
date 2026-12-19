@@ -13,8 +13,9 @@ import {
   TYPOGRAPHY_PROPS
 } from '@pact-design/tokens/utils/token.js'
 import type { WebExtension } from '@pact-design/tokens/utils/token.js'
-import { formatUnoTheme } from '../src/uno/preset.ts'
+import { extractUnoTheme, formatUnoTheme } from '../src/uno/preset.ts'
 import type { TokenMetaEntry } from '../src/uno/rules.ts'
+import { formatTailwindThemeCss } from '../src/tailwind/theme.ts'
 
 // Style Dictionary v5's createPropertyFormatter leaves `$` unescaped in RegExp when
 // matching `{...$root}` references; normalizing `$root` -> `__root__` in preprocessing
@@ -196,6 +197,23 @@ const isBreakpoint = (token: TransformedToken): boolean => {
 const isGeneratedSubtoken = (token: TransformedToken): boolean =>
   Boolean((token.$extensions as Record<string, unknown> | undefined)?.['org.pact.generated'])
 
+function extractTokenMeta(tokens: TransformedToken[]): TokenMetaEntry[] {
+  return [...tokens]
+    .filter((token) => !isGeneratedSubtoken(token))
+    .sort(sortNumericScales)
+    .map((token) => {
+      const entry: TokenMetaEntry = {
+        name: token.name,
+        path: token.path.filter((seg) => seg !== ROOT_SEG)
+      }
+      if (token.$type) entry.$type = token.$type
+      if (typeof token.$value === 'string' || typeof token.$value === 'number') {
+        entry.value = String(token.$value)
+      }
+      return entry
+    })
+}
+
 const CSS_TRANSFORMS = [
   'attribute/cti',
   'name/dtcg-kebab',
@@ -282,23 +300,8 @@ const SHARED_HOOKS: Config['hooks'] = {
         ...entries.map(({ key, px }) => `@custom-media --pd-breakpoint-${key}-down (max-width: ${Number((px - 0.02).toFixed(2))}px);`)
       ].join('\n')
     },
-    'uno/theme': ({ dictionary }) => {
-      const entries: TokenMetaEntry[] = [...dictionary.allTokens]
-        .filter((token) => !isGeneratedSubtoken(token))
-        .sort(sortNumericScales)
-        .map((token) => {
-          const entry: TokenMetaEntry = {
-            name: token.name,
-            path: token.path.filter((seg) => seg !== ROOT_SEG)
-          }
-          if (token.$type) entry.$type = token.$type
-          if (typeof token.$value === 'string' || typeof token.$value === 'number') {
-            entry.value = String(token.$value)
-          }
-          return entry
-        })
-      return formatUnoTheme(entries)
-    }
+    'uno/theme': ({ dictionary }) => formatUnoTheme(extractTokenMeta(dictionary.allTokens)),
+    'tailwind/theme': ({ dictionary }) => formatTailwindThemeCss(extractUnoTheme(extractTokenMeta(dictionary.allTokens)))
   }
 }
 
@@ -318,6 +321,7 @@ export interface TokenBuildResult {
   componentCss: string
   customMediaCss: string
   unoThemeJs: string
+  tailwindThemeCss: string
 }
 
 function createSources(
@@ -380,6 +384,10 @@ export async function buildTokens(tokensDir: string): Promise<TokenBuildResult> 
           {
             destination: 'uno-theme.js',
             format: 'uno/theme'
+          },
+          {
+            destination: 'tailwind-theme.css',
+            format: 'tailwind/theme'
           }
         ]
       }
@@ -448,6 +456,7 @@ export async function buildTokens(tokensDir: string): Promise<TokenBuildResult> 
     compactDensityCss: String(compactOutput).trimEnd(),
     componentCss: lightOutputs['component.css'],
     customMediaCss: lightOutputs['custom-media.css'],
-    unoThemeJs: `${lightOutputs['uno-theme.js']}\n`
+    unoThemeJs: `${lightOutputs['uno-theme.js']}\n`,
+    tailwindThemeCss: lightOutputs['tailwind-theme.css']
   }
 }

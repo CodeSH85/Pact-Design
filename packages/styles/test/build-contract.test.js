@@ -33,6 +33,7 @@ const UNO_THEME_PATH = path.join(ROOT_DIR, 'build/uno/theme.js')
 const UNO_THEME_TYPES_PATH = path.join(ROOT_DIR, 'build/uno/theme.d.ts')
 const UNO_PRESET_PATH = path.join(ROOT_DIR, 'build/uno/preset.js')
 const UNO_TYPES_PATH = path.join(ROOT_DIR, 'build/uno/preset.d.ts')
+const TAILWIND_THEME_PATH = path.join(ROOT_DIR, 'build/tailwind/theme.css')
 
 const EXPECTED_THEME_SLOTS = [
   'breakpoints',
@@ -627,5 +628,56 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.ok(presetDts.includes('export declare const pactThemeCss: string'), 'Expected pactThemeCss declaration in preset.d.ts')
     assert.ok(presetDts.includes('export declare const pactTokensCss: string'), 'Expected pactTokensCss declaration in preset.d.ts')
     assert.ok(presetDts.includes('export declare function pactPreset(options?: PactPresetOptions): PactPreset'), 'Expected pactPreset declaration in preset.d.ts')
+  })
+
+  it('emits Tailwind CSS v4 @theme and @theme inline declarations with zero collisions or dangling refs', async() => {
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf-8'))
+    assert.equal(pkg.exports['./tailwind'], './build/tailwind/theme.css')
+
+    const twCss = fs.readFileSync(TAILWIND_THEME_PATH, 'utf-8')
+    const staticMatch = twCss.match(/@theme\s*\{([\s\S]*?)\}/)
+    const inlineMatch = twCss.match(/@theme inline\s*\{([\s\S]*?)\}/)
+    assert.ok(staticMatch, 'Expected static @theme block in build/tailwind/theme.css')
+    assert.ok(inlineMatch, 'Expected @theme inline block in build/tailwind/theme.css')
+
+    const expectedLayout = loadExpectedLayoutQueries()
+    for (const [key, val] of Object.entries(expectedLayout.breakpoints)) {
+      assert.ok(staticMatch[1].includes(`--breakpoint-${key}: ${val};`), `Expected --breakpoint-${key} in @theme`)
+    }
+    for (const [key, val] of Object.entries(expectedLayout.containers)) {
+      assert.ok(staticMatch[1].includes(`--container-${key}: ${val};`), `Expected --container-${key} in @theme`)
+    }
+
+    const themeMod = await import(`${pathToFileURL(UNO_THEME_PATH).href}?t=${Date.now()}`)
+    const decls = [...twCss.matchAll(/^\s*(--[a-z0-9-]+):\s*([^;]+);/gm)]
+    assert.ok(decls.length > 0, 'Expected custom property declarations in build/tailwind/theme.css')
+
+    const seenProps = new Set()
+    const duplicates = []
+    for (const [, prop] of decls) {
+      if (seenProps.has(prop)) duplicates.push(prop)
+      seenProps.add(prop)
+    }
+    assert.deepEqual(duplicates, [], `Duplicate Tailwind @theme properties:\n${duplicates.join('\n')}`)
+
+    // Border colors use --color-border-* so keys like field/primary-subtle do not collide with background colors.
+    for (const key of Object.keys(themeMod.pactTheme.borderColor)) {
+      assert.ok(seenProps.has(`--color-border-${key}`), `Expected --color-border-${key} in @theme inline`)
+    }
+    assert.ok(seenProps.has('--color-field'), 'Expected --color-field background color in @theme inline')
+    assert.ok(seenProps.has('--color-border-field'), 'Expected --color-border-field border color in @theme inline')
+    assert.ok(seenProps.has('--text-body-md'), 'Expected --text-body-md in @theme inline')
+    assert.ok(seenProps.has('--text-body-md--line-height'), 'Expected --text-body-md--line-height in @theme inline')
+    assert.ok(seenProps.has('--text-body-md--letter-spacing'), 'Expected --text-body-md--letter-spacing in @theme inline')
+    assert.ok(seenProps.has('--text-body-md--font-weight'), 'Expected --text-body-md--font-weight in @theme inline')
+    assert.equal(seenProps.has('--ease-DEFAULT'), false, 'Expected UnoCSS DEFAULT sentinel to be omitted from @theme inline')
+    assert.ok(seenProps.has('--ease-default'), 'Expected --ease-default in @theme inline')
+    assert.ok(!twCss.includes('--pd-component-'), 'Expected component-tier tokens to be omitted from Tailwind @theme')
+
+    const dangling = []
+    for (const ref of extractCssVarRefs(inlineMatch[1])) {
+      if (!declaredVars.has(ref)) dangling.push(ref)
+    }
+    assert.deepEqual(dangling, [], `Dangling CSS variable references in build/tailwind/theme.css:\n${dangling.join('\n')}`)
   })
 })
