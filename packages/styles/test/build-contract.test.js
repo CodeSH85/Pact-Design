@@ -28,7 +28,7 @@ const TOKENS_COMPONENT_CSS_PATH = path.join(ROOT_DIR, 'build/css/tokens/componen
 const THEME_CSS_PATH = path.join(ROOT_DIR, 'build/css/theme.css')
 const RESET_CSS_PATH = path.join(ROOT_DIR, 'build/css/reset.css')
 const COMPONENTS_CSS_PATH = path.join(ROOT_DIR, 'build/css/components.css')
-const LEGACY_COMPONENTS_DIR_PATH = path.join(ROOT_DIR, 'build/css/components')
+const COMPONENTS_DIR_PATH = path.join(ROOT_DIR, 'build/css/components')
 const UNO_THEME_PATH = path.join(ROOT_DIR, 'build/uno/theme.js')
 const UNO_PRESET_PATH = path.join(ROOT_DIR, 'build/uno/preset.js')
 const UNO_TYPES_PATH = path.join(ROOT_DIR, 'build/uno/preset.d.ts')
@@ -212,7 +212,7 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.match(tokensLightCss, /^:root,\s*\[data-theme="light"\],\s*\[data-theme="system"\]\s*\{/)
   })
 
-  it('emits compiled theme.css, reset.css, and single components.css without legacy components/ folder', () => {
+  it('emits compiled theme.css, reset.css, and bundled components.css', () => {
     const themeCss = fs.readFileSync(THEME_CSS_PATH, 'utf-8')
     assert.match(themeCss, /:where\(:root,\s*\[dir=["']?ltr["']?\]\)\s*\{\s*--pd-dir:\s*1;?\s*\}/)
     assert.match(themeCss, /:where\(\[dir=["']?rtl["']?\]\)\s*\{\s*--pd-dir:\s*-1;?\s*\}/)
@@ -229,7 +229,6 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.doesNotMatch(resetCss, /&/, 'Expected Lightning CSS to flatten nested selectors in reset.css')
 
     const componentsCss = fs.readFileSync(COMPONENTS_CSS_PATH, 'utf-8')
-    assert.equal(fs.existsSync(LEGACY_COMPONENTS_DIR_PATH), false, 'Expected legacy build/css/components/ dir to be removed')
     assert.match(componentsCss, /\.pd-button\s*\{/)
     assert.match(componentsCss, /\.pd-toggle-button\s*\{/)
     assert.match(componentsCss, /\.pd-toggle-button-group\s*\{/)
@@ -449,6 +448,7 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
 
   it('emits self-contained index.css (unlayered components) and opt-in layered.css', () => {
     const indexCss = fs.readFileSync(INDEX_CSS_PATH, 'utf-8')
+    assert.ok(indexCss.startsWith('@layer pact.tokens, pact.theme;'), 'Expected upfront @layer order declaration in index.css')
     const tokensIdx = indexCss.indexOf('@layer pact.tokens {')
     const themeIdx = indexCss.indexOf('@layer pact.theme {')
     assert.ok(tokensIdx >= 0 && themeIdx > tokensIdx, 'Expected @layer pact.tokens before @layer pact.theme in index.css')
@@ -457,6 +457,10 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.match(indexCss, /\.pd-button\s*\{/)
 
     const layeredCss = fs.readFileSync(LAYERED_CSS_PATH, 'utf-8')
+    assert.ok(
+      layeredCss.startsWith('@layer pact.tokens, pact.theme, pact.reset, pact.components;'),
+      'Expected upfront @layer order declaration in layered.css'
+    )
     const lTokens = layeredCss.indexOf('@layer pact.tokens {')
     const lTheme = layeredCss.indexOf('@layer pact.theme {')
     const lReset = layeredCss.indexOf('@layer pact.reset {')
@@ -466,6 +470,35 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
       'Expected @layer pact.tokens < pact.theme < pact.reset < pact.components in layered.css'
     )
     assert.doesNotMatch(layeredCss, /@custom-media/)
+  })
+
+  it('compiles individual per-component CSS stylesheets under build/css/components/', () => {
+    const sourceDir = path.join(ROOT_DIR, 'src/components')
+    const outputDir = COMPONENTS_DIR_PATH
+    const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf-8'))
+    assert.equal(pkg.exports['./css/components/*.css'], './build/css/components/*.css')
+    assert.equal(pkg.exports['./css/components/*'], './build/css/components/*.css')
+    const sourceFiles = fs.readdirSync(sourceDir)
+      .filter((name) => name.endsWith('.css') && name !== 'index.css')
+      .sort()
+    const outputFiles = fs.readdirSync(outputDir)
+      .filter((name) => name.endsWith('.css'))
+      .sort()
+
+    assert.deepEqual(outputFiles, sourceFiles, 'Expected 1:1 per-component compiled CSS outputs')
+
+    const dangling = []
+    for (const file of outputFiles) {
+      const css = fs.readFileSync(path.join(outputDir, file), 'utf-8')
+      assert.doesNotMatch(css, /@pd-each-color/, `${file} must expand @pd-each-color`)
+      assert.doesNotMatch(css, /@custom-media/, `${file} must compile away @custom-media`)
+      assert.doesNotMatch(css, /&/, `${file} must flatten CSS nesting`)
+      for (const ref of extractCssVarRefs(css)) {
+        if (ref === '--pd-dir' || ref === '--pd-badge-offset-x' || ref === '--pd-badge-offset-y') continue
+        if (!declaredVars.has(ref)) dangling.push(`components/${file} -> ${ref}`)
+      }
+    }
+    assert.deepEqual(dangling, [], `Dangling CSS variable references in per-component CSS:\n${dangling.join('\n')}`)
   })
 
   it('ensures every var(--pd-*) referenced in compiled CSS exists and zero component tokens are orphaned', () => {
