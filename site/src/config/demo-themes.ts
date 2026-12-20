@@ -1,6 +1,6 @@
 import type { PactThemeConfig } from '@pact-design/styles/theme'
 
-export type DemoBrandId = 'default' | 'ocean' | 'forest' | 'amber'
+export type DemoBrandId = 'default' | 'ocean' | 'forest' | 'amber' | 'amethyst' | 'rose'
 
 export interface DemoThemePreset {
   id: DemoBrandId
@@ -64,6 +64,36 @@ export const DEMO_THEMES: ReadonlyArray<DemoThemePreset> = [
         neutral: 'warmGray'
       },
       audit: 'warn'
+    }
+  },
+  {
+    id: 'amethyst',
+    label: 'Amethyst',
+    description: 'Purple · Cyan · Amethyst',
+    swatches: ['var(--pd-global-color-purple-600)', 'var(--pd-global-color-cyan-700)', 'oklch(0.58 0.036 295)'],
+    config: {
+      name: 'amethyst',
+      scope: '[data-brand="amethyst"]',
+      colors: {
+        primary: 'purple',
+        secondary: 'cyan',
+        neutral: { tintHue: 295 }
+      }
+    }
+  },
+  {
+    id: 'rose',
+    label: 'Rose',
+    description: 'Magenta · Cyan · Rose',
+    swatches: ['var(--pd-global-color-magenta-600)', 'var(--pd-global-color-cyan-700)', 'oklch(0.58 0.034 15)'],
+    config: {
+      name: 'rose',
+      scope: '[data-brand="rose"]',
+      colors: {
+        primary: 'magenta',
+        secondary: 'cyan',
+        neutral: { tintHue: 15 }
+      }
     }
   }
 ]
