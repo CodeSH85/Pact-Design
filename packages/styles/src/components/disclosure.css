@@ -128,24 +128,15 @@
   }
 
   &:where([data-indent="sm"]) {
-    padding-inline-start: calc(
-      var(--pd-component-disclosure-panel-padding-x) +
-      var(--pd-component-disclosure-panel-indent-sm)
-    );
+    margin-inline-start: var(--pd-component-disclosure-panel-indent-sm);
   }
 
   &:where([data-indent="md"]) {
-    padding-inline-start: calc(
-      var(--pd-component-disclosure-panel-padding-x) +
-      var(--pd-component-disclosure-panel-indent-md)
-    );
+    margin-inline-start: var(--pd-component-disclosure-panel-indent-md);
   }
 
   &:where([data-indent="lg"]) {
-    padding-inline-start: calc(
-      var(--pd-component-disclosure-panel-padding-x) +
-      var(--pd-component-disclosure-panel-indent-lg)
-    );
+    margin-inline-start: var(--pd-component-disclosure-panel-indent-lg);
   }
 
   &:where([aria-hidden="true"], [hidden]) {

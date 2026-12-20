@@ -3,7 +3,7 @@ export type NavItem =
     id: string
     label: string
     title: string
-    to: '/introduction' | '/principles' | '/tokens' | '/components/playground'
+    to: '/introduction' | '/principles' | '/components/playground'
     params?: undefined
   }
   | {
@@ -37,8 +37,7 @@ export const navSections: NavSection[] = [
       { id: 'layout', label: '版面', title: '版面', to: '/foundations/$id', params: { id: 'layout' } },
       { id: 'elevation', label: '陰影', title: '陰影', to: '/foundations/$id', params: { id: 'elevation' } },
       { id: 'motion', label: '動態', title: '動態', to: '/foundations/$id', params: { id: 'motion' } },
-      { id: 'design-token', label: 'Design Token', title: 'Design Token', to: '/foundations/$id', params: { id: 'design-token' } },
-      { id: 'tokens', label: 'Token Previewer', title: 'Token Previewer', to: '/tokens' }
+      { id: 'design-token', label: 'Design Token', title: 'Design Token', to: '/foundations/$id', params: { id: 'design-token' } }
     ]
   },
   {
