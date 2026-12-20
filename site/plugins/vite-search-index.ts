@@ -181,12 +181,12 @@ function indexMdxFile(filePath: string, category: 'spec' | 'components'): Search
   return entries
 }
 
-function buildSearchIndex(docsDir: string): SearchDocumentEntry[] {
+function buildSearchIndex(contentDir: string): SearchDocumentEntry[] {
   const entries: SearchDocumentEntry[] = []
 
   const categories: Array<'spec' | 'components'> = ['spec', 'components']
   for (const category of categories) {
-    const dir = path.join(docsDir, category)
+    const dir = path.join(contentDir, category)
     if (!fs.existsSync(dir)) continue
     const files = fs
       .readdirSync(dir)
@@ -227,8 +227,8 @@ function buildSearchIndex(docsDir: string): SearchDocumentEntry[] {
   return entries
 }
 
-export function pactSearchIndex(rootDir: string): Plugin {
-  const docsDir = path.join(rootDir, 'docs')
+export function pactSearchIndex(contentDir: string): Plugin {
+  const resolvedContentDir = path.resolve(contentDir)
 
   return {
     name: 'pact-search-index',
@@ -238,16 +238,16 @@ export function pactSearchIndex(rootDir: string): Plugin {
     },
     load(id) {
       if (id !== RESOLVED_VIRTUAL_ID) return null
-      const index = buildSearchIndex(docsDir)
+      const index = buildSearchIndex(resolvedContentDir)
       return `export const searchIndex = ${JSON.stringify(index)};\nexport default searchIndex;`
     },
     configureServer(server) {
-      server.watcher.add(docsDir)
+      server.watcher.add(resolvedContentDir)
 
       const invalidate = (filePath: string) => {
         if (!filePath.endsWith('.mdx')) return
         const resolved = path.resolve(filePath)
-        if (!resolved.startsWith(`${docsDir}${path.sep}`)) return
+        if (!resolved.startsWith(`${resolvedContentDir}${path.sep}`)) return
         const mod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_ID)
         if (mod) {
           server.moduleGraph.invalidateModule(mod)
