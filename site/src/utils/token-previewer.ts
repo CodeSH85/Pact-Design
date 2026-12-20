@@ -320,8 +320,7 @@ const SYSTEM_COLOR_GROUP_ORDER: Record<string, { title: string; subtitle: string
   fg: { title: 'Foreground', subtitle: '主要、次要、弱化、停用與語意前景文字色', order: 3 },
   border: { title: 'Border & Focus', subtitle: '中性邊框、語意邊框與焦點環色彩', order: 4 },
   shadow: { title: 'Shadow Colors', subtitle: '陰影色層定義', order: 5 },
-  palette: { title: 'Theme Palette Aliases', subtitle: '可覆寫的七組語意角色色盤別名（Primary / Secondary / Info / Success / Warning / Danger / Neutral）', order: 6 },
-  util: { title: 'Utility Colors', subtitle: '輔助基礎色', order: 7 }
+  util: { title: 'Utility Colors', subtitle: '輔助基礎色', order: 6 }
 }
 
 const SYSTEM_TYPO_GROUP_ORDER: Record<string, { title: string; order: number }> = {

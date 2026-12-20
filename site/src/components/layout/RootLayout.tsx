@@ -58,7 +58,7 @@ function SideNavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => v
   if (item.to === '/foundations/$id') {
     return (
       <Link to="/foundations/$id" params={item.params} onClick={onNavigate} {...SHARED_NAV_LINK_PROPS}>
-        <span className="ml-md">{item.label}</span>
+        <span>{item.label}</span>
       </Link>
     )
   }
@@ -66,14 +66,14 @@ function SideNavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => v
   if (item.to === '/components/$id') {
     return (
       <Link to="/components/$id" params={item.params} onClick={onNavigate} {...SHARED_NAV_LINK_PROPS}>
-        <span className="ml-md">{item.label}</span>
+        <span>{item.label}</span>
       </Link>
     )
   }
 
   return (
     <Link to={item.to} onClick={onNavigate} {...SHARED_NAV_LINK_PROPS}>
-      <span className="ml-md">{item.label}</span>
+      <span>{item.label}</span>
     </Link>
   )
 }
@@ -91,7 +91,8 @@ function SideNavContent({ onNavigate }: { onNavigate?: () => void }) {
           id={section.title}
           title={section.title}
           variant="ghost"
-          panelProps={{ className: 'p-0' }}
+          panelIndent="md"
+          panelProps={{ className: 'p-none' }}
         >
           <div className="flex flex-col">
             {section.items.map((item) => (
@@ -318,7 +319,7 @@ export function RootLayout() {
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
         {!isFullWidthPage && isDesktopSidebar ? (
-          <div className="flex-1 min-h-0 p-xs bg-layer-2">
+          <div className="flex-1 min-w-0 min-h-0 p-xs bg-layer-2">
             <PanelGroup orientation="horizontal" gap="xs">
               <Panel
                 id="site-nav-panel"
@@ -338,8 +339,8 @@ export function RootLayout() {
               <PanelResizeHandle aria-label="調整側邊導覽面板寬度" />
 
               <Panel id="site-main-panel" layer="base" defaultSize={80} minSize={50}>
-                <main id="main-content" tabIndex={-1} ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-y-auto outline-none">
-                  <div className="flex flex-col py-md px-md sm:px-lg lg:px-xl min-h-full">
+                <main id="main-content" tabIndex={-1} ref={mainRef} className="relative flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden outline-none">
+                  <div className="flex flex-col py-md px-md sm:px-lg lg:px-xl min-h-full min-w-0">
                     <Outlet />
                   </div>
                 </main>
@@ -355,8 +356,8 @@ export function RootLayout() {
             <Outlet />
           </main>
         ) : (
-          <main id="main-content" tabIndex={-1} ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto outline-none">
-            <div className="flex flex-col py-md px-md sm:px-lg min-h-full">
+          <main id="main-content" tabIndex={-1} ref={mainRef} className="relative flex-1 min-w-0 overflow-y-auto overflow-x-hidden outline-none">
+            <div className="flex flex-col py-md px-md sm:px-lg min-h-full min-w-0">
               <Outlet />
             </div>
           </main>
