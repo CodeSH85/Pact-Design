@@ -18,6 +18,9 @@
   "publishConfig": {
     "access": "public"
   },
+  "bin": {
+    "pact-theme": "./build/lib/cli/pact-theme.js"
+  },
   "exports": {
     "./css": "./build/css/index.css",
     "./css/layered": "./build/css/layered.css",
@@ -42,7 +45,15 @@
       "types": "./build/uno/theme.d.ts",
       "default": "./build/uno/theme.js"
     },
-    "./tailwind": "./build/tailwind/theme.css"
+    "./tailwind": "./build/tailwind/theme.css",
+    "./theme": {
+      "types": "./build/lib/theme/index.d.ts",
+      "default": "./build/lib/theme/index.js"
+    },
+    "./vite": {
+      "types": "./build/lib/vite/index.d.ts",
+      "default": "./build/lib/vite/index.js"
+    }
   },
   "sideEffects": [
     "*.css"
@@ -56,10 +67,10 @@
     "test": "node --test 'test/**/*.test.js'"
   },
   "dependencies": {
-    "@pact-design/tokens": "workspace:*"
+    "@pact-design/tokens": "workspace:*",
+    "style-dictionary": "^5.5.0"
   },
   "devDependencies": {
-    "lightningcss": "^1.33.0",
-    "style-dictionary": "^5.5.0"
+    "lightningcss": "^1.33.0"
   }
 }

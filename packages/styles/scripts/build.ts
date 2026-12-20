@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
@@ -136,6 +137,19 @@ export async function buildStyles(): Promise<void> {
     'uno/preset.d.ts': formatUnoTypes(),
     'tailwind/theme.css': tokens.tailwindThemeCss
   })
+
+  const localTsc = path.join(PACKAGE_DIR, 'node_modules/.bin/tsc')
+  const workspaceTsc = path.resolve(PACKAGE_DIR, '../../node_modules/.bin/tsc')
+  const tscBin = fs.existsSync(localTsc) ? localTsc : fs.existsSync(workspaceTsc) ? workspaceTsc : 'tsc'
+  execFileSync(tscBin, ['-p', path.join(PACKAGE_DIR, 'tsconfig.build.json')], {
+    cwd: PACKAGE_DIR,
+    stdio: 'inherit'
+  })
+
+  const cliPath = path.join(BUILD_DIR, 'lib/cli/pact-theme.js')
+  if (fs.existsSync(cliPath)) {
+    fs.chmodSync(cliPath, 0o755)
+  }
 }
 
 await buildStyles()

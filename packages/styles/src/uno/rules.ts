@@ -74,7 +74,6 @@ const GLOBAL_FONT_RULES: Record<string, UnoRuleConfig | false> = {
 }
 
 const SYSTEM_COLOR_RULES: Record<string, UnoRuleConfig | false> = {
-  palette: false,
   shadow: false
 }
 

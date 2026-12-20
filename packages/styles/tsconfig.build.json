@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": "./src",
+    "outDir": "./build/lib",
+    "declaration": true,
+    "declarationMap": false,
+    "sourceMap": false,
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": [
+    "src/env.d.ts",
+    "src/theme/**/*.ts",
+    "src/cli/**/*.ts",
+    "src/vite/**/*.ts",
+    "src/uno/**/*.ts",
+    "src/tailwind/**/*.ts"
+  ]
+}
