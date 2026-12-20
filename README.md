@@ -109,11 +109,12 @@ Pact-Design/
 │       ├── scripts/         # TypeScript + Rolldown build (bundles default SVG icons & styles.css)
 │       └── test/            # SSR, hook & package-integrity tests
 ├── site/                    # pact-site — Interactive Docs, Landing Page & Playgrounds
+│   ├── content/             # MDX documentation rendered by pact-site
+│   │   ├── spec/            # 10 foundation specification MDX documents
+│   │   └── components/      # 37 component reference MDX documents
 │   ├── src/                 # React 19 + Vite 8 + TanStack Router + UnoCSS + MDX
 │   └── public/              # Static assets & Pact Design logos
-└── docs/                    # Design specifications & architecture docs
-    ├── spec/                # 10 foundation specification MDX documents
-    ├── components/          # 37 component reference MDX documents
+└── docs/                    # Repository-level architecture & planning documents
     ├── roadmap.md           # Implementation milestones & roadmap
     └── repo-structure.md    # Monorepo architecture decision record
 ```
@@ -237,6 +238,6 @@ import { calculateAPCA } from '@pact-design/tokens/utils/contrast.js'
 ## Documentation
 
 - [**Documentation & Playground Site**](https://codesh85.github.io/Pact-UI/) — Interactive landing page, foundation specifications (Color, APCA contrast, Typography, Sizing, Spacing, Layout, Elevation, Motion, Design Token), 37 live component demos, and Token & Component Playgrounds.
-- [**Design Token Architecture (`docs/spec/design-token.mdx`)**](./docs/spec/design-token.mdx) — Token tiers, naming conventions, theme and density modes, the `org.pact.*` extensions, and CSS variable output.
+- [**Design Token Architecture (`site/content/spec/design-token.mdx`)**](./site/content/spec/design-token.mdx) — Token tiers, naming conventions, theme and density modes, the `org.pact.*` extensions, and CSS variable output.
 - [**Monorepo Architecture Decision (`docs/repo-structure.md`)**](./docs/repo-structure.md) — Multi-package workspace layout, dependency graph, and migration rationale.
 - [**Improvement Roadmap (`docs/roadmap.md`)**](./docs/roadmap.md) — Completed phases and upcoming milestones.

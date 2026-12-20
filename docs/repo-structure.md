@@ -10,7 +10,7 @@ We adopt the **Standard `packages/*` Monorepo Layout** managed by **`pnpm` works
 
 - **Root directory (`Pact-Design/`)**: Strictly a private workspace orchestrator (`"private": true`) managing repo-wide scripts, linting, commit hooks, and the unified lockfile—never published to npm.
 - **`packages/*`**: Contains all **publishable** npm packages (`@pact-design/tokens`, `@pact-design/styles`, `@pact-design/core`, `@pact-design/react`, and future `@pact-design/vue`).
-- **`site/` & `docs/`**: Contains **internal/non-published** documentation specifications (`docs/`) and the interactive documentation & playground application (`site/`).
+- **`site/` & `docs/`**: Contains **internal/non-published** repository architecture documents (`docs/`) and the interactive documentation & playground application (`site/`, including site MDX content under `site/content/`).
 
 ---
 
@@ -23,15 +23,16 @@ Pact-Design/
 ├── pnpm-lock.yaml               # Unified lockfile for the entire monorepo
 ├── .npmrc                       # Workspace configuration (strict pnpm linking)
 ├── eslint.config.js             # Unified flat ESLint configuration
-├── docs/                        # Shared design system specifications & MDX documentation
-│   ├── spec/                    # 10 foundation specification MDX pages
-│   ├── components/              # 37 component reference MDX pages
+├── docs/                        # Repository-level architecture & planning docs (plain Markdown)
 │   ├── roadmap.md               # Completed phases & future roadmap
 │   └── repo-structure.md        # Monorepo architecture decision record (this file)
 ├── site/                        # pact-site — Docs, Landing Page & Playgrounds ("private": true)
 │   ├── package.json
 │   ├── vite.config.ts
 │   ├── uno.config.ts
+│   ├── content/                 # Site-rendered MDX documentation
+│   │   ├── spec/                # 10 foundation specification MDX pages
+│   │   └── components/          # 37 component reference MDX pages
 │   ├── public/                  # Static assets & Pact Design logos
 │   └── src/                     # React 19 + Vite 8 + TanStack Router + UnoCSS + MDX
 └── packages/                    # All publishable npm packages live here
@@ -101,7 +102,7 @@ This ensures `@pact-design/tokens` stays 100% platform-agnostic W3C DTCG JSON wh
 
 All packages (`site`, `packages/tokens`, `packages/styles`, `packages/react`, and future `packages/vue`) live inside **one Git repository** rather than separate repositories or submodules:
 
-- **Atomic changes**: A single pull request can add or refine a token in `packages/tokens`, update stylesheets or UnoCSS rules in `packages/styles`, consume them in `packages/react`, and update documentation and demos in `docs/` and `site/`.
+- **Atomic changes**: A single pull request can add or refine a token in `packages/tokens`, update stylesheets or UnoCSS rules in `packages/styles`, consume them in `packages/react`, and update documentation and demos in `site/content/` and `site/src/`.
 - **Single lockfile**: One `pnpm-lock.yaml` at the root ensures consistent dependency versions (React, Vite, UnoCSS, TypeScript, ESLint) across the entire workspace.
 - **Zero-publish local linking**: Workspace changes propagate immediately via `"workspace:*"`.
 

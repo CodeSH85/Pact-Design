@@ -18,7 +18,8 @@ import { pactSearchIndex } from './plugins/vite-search-index.ts'
 const require = createRequire(import.meta.url)
 const execFileAsync = promisify(execFile)
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const SITE_DIR = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(SITE_DIR, '..')
 const TOKENS_PACKAGE_DIR = path.join(ROOT, 'packages/tokens')
 const STYLES_PACKAGE_DIR = path.join(ROOT, 'packages/styles')
 const REACT_PACKAGE_DIR = path.join(ROOT, 'packages/react')
@@ -182,7 +183,7 @@ export default defineConfig({
     },
     react({ include: /\.(jsx|js|mdx|md|tsx|ts)$/ }),
     UnoCSS(),
-    pactSearchIndex(ROOT),
+    pactSearchIndex(path.join(SITE_DIR, 'content')),
     pactWatchTokensAndStyles()
   ]
 })

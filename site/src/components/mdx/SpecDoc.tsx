@@ -35,8 +35,8 @@ export interface SpecDocProps {
 
 type MdxLoader = () => Promise<MdxSpecModule>
 
-const specLoaders = import.meta.glob<MdxSpecModule>('../../../../docs/spec/*.mdx')
-const componentLoaders = import.meta.glob<MdxSpecModule>('../../../../docs/components/*.mdx')
+const specLoaders = import.meta.glob<MdxSpecModule>('../../../content/spec/*.mdx')
+const componentLoaders = import.meta.glob<MdxSpecModule>('../../../content/components/*.mdx')
 
 function buildLoaderRegistry(modules: Record<string, MdxLoader>): Record<string, MdxLoader> {
   const registry: Record<string, MdxLoader> = {}
@@ -102,7 +102,7 @@ export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocPro
   if (!loader) {
     return (
       <div className="p-md bg-danger-subtle text-fg-danger-strong border border-danger-subtle rounded-xs text-body-sm">
-        找不到文件「{id}」（<code>docs/{category}/{id}.mdx</code>）。
+        找不到文件「{id}」（<code>site/content/{category}/{id}.mdx</code>）。
       </div>
     )
   }
