@@ -16,7 +16,7 @@ Pact Design 將所有 Design Token 統一宣告於 `pd.<tier>.<domain>.*` 命名
 
 | 層級 | CSS 變數前綴 | 職責說明 | 範例 |
 | :--- | :--- | :--- | :--- |
-| **Global 原始層** | `--pd-global-*` | 儲存不含情境語意的基礎原始值，涵蓋 13 組 OKLCH 色盤、尺寸與間距階梯、字重、透明度與動效刻度。 | `--pd-global-color-indigo-600`、`--pd-global-spacing-8` |
+| **Global 原始層** | `--pd-global-*` | 儲存不含情境語意的基礎原始值，涵蓋 13 組 OKLCH 色盤、尺寸與間距階梯、字重、透明度與動效刻度。 | `--pd-global-color-indigo-700`、`--pd-global-spacing-8` |
 | **System 語意層** | `--pd-system-*` | 賦予設計意圖與主題感知能力，採用屬性優先的 `bg` / `fg` / `border` 色彩架構、分層背景矩陣、焦點環、陰影與複合排版字階。 | `--pd-system-color-bg-layer-1`、`--pd-system-color-fg` |
 | **Component 元件層** | `--pd-component-*` | 針對特定互動元件的屬性插槽（`bg`、`text`、`border`、`icon`）封裝專屬變數，嚴格只參照 System 層。 | `--pd-component-field-border-focus`、`--pd-component-modal-overlay-bg` |
 
@@ -40,12 +40,12 @@ Global 層的間距、尺寸與圓角階梯以 px 數值命名（`spacing.8` = 8
     "global": {
       "color": {
         "indigo": {
-          "600": {
+          "700": {
             "$value": {
               "colorSpace": "oklch",
               "components": [0.55, 0.192, 274.9733],
               "alpha": 1,
-              "hex": "#5157f4"
+              "hex": "#555fdf"
             },
             "$type": "color"
           }
@@ -66,11 +66,11 @@ Global 層的間距、尺寸與圓角階梯以 px 數值命名（`spacing.8` = 8
           "primary": {
             "solid": {
               "$root": {
-                "$value": "{pd.system.color.palette.primary.600}",
+                "$value": "{pd.global.color.indigo.700}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.primary.700}",
+                "$value": "{pd.global.color.indigo.800}",
                 "$type": "color"
               }
             }
@@ -84,8 +84,8 @@ Global 層的間距、尺寸與圓角階梯以 px 數值命名（`spacing.8` = 8
 
 ### 屬性優先語意色彩、透明度與混合式焦點狀態
 
-- **屬性優先與 7 角色一致結構**：參考 GitHub Primer 的設計模式，所有功能色皆採不透明色階以確保編譯期靜態 APCA/WCAG 對比度稽核，並依 CSS 屬性劃分為 `bg`、`fg`、`border` 三大命名空間。7 組語意角色（`neutral`、`primary`、`secondary`、`info`、`success`、`warning`、`danger`）具備完全一致的結構：`bg.<role>.{subtle, solid}.{ $root, hover, active }`、`fg.<role>.{ $root, strong, stronger, on-solid }` 以及 `border.<role>.{ subtle, strong }`。所有角色的 `fg.<role>.on-solid` 都連動至 `palette.<role>.contrast`，搭配高明度品牌色時只需覆寫對比前景色即可維持實心按鈕與標籤的可讀性。
-- **透明度領域與動態 `color-mix()` 焦點光暈**：透過 `pd.global.opacity.*` 與 `pd.system.opacity.{disabled, muted, subtle, halo}` 提供標準化透明度；焦點光暈於 `system/color.json` 標註 `org.pact.alpha` 擴充，由 `@pact-design/styles` 編譯為執行期動態 `color-mix(in oklch, var(--pd-system-color-border-focus[-danger]) calc(var(--pd-system-opacity-halo) * 100%), transparent)`，覆寫品牌色盤（`--pd-system-color-palette-primary-*`）或光暈透明度時會自動連動更新。
+- **屬性優先與 7 角色一致結構**：參考 GitHub Primer 的設計模式，所有功能色皆採不透明色階以確保編譯期靜態 APCA/WCAG 對比度稽核，並依 CSS 屬性劃分為 `bg`、`fg`、`border` 三大命名空間。7 組語意角色（`neutral`、`primary`、`secondary`、`info`、`success`、`warning`、`danger`）具備完全一致的結構：`bg.<role>.{subtle, solid}.{ $root, hover, active }`、`fg.<role>.{ $root, strong, stronger, on-solid }` 以及 `border.<role>.{ subtle, strong }`，直接參照 Global 層色階；客製化品牌色與高明度對比文字則由建置期主題編譯器統一處理。
+- **透明度領域與動態 `color-mix()` 焦點光暈**：透過 `pd.global.opacity.*` 與 `pd.system.opacity.{disabled, muted, subtle, halo}` 提供標準化透明度；焦點光暈於 `system/color.json` 標註 `org.pact.alpha` 擴充，由 `@pact-design/styles` 編譯為動態 `color-mix(in oklch, var(--pd-system-color-border-focus[-danger]) calc(var(--pd-system-opacity-halo) * 100%), transparent)`，隨建置期主題與深淺模式自動連動更新。
 - **Web 專屬輸出提示 `org.pact.web`**：DTCG 無法表達的 Web 單位改以擴充標註，`$value` 保持標準格式。目前用於 `pd.system.font` 群組的 `{ "letterSpacingUnit": "em" }`：Token 存 rem，`@pact-design/styles` 與文件站的 Token 預覽會依各排版樣式的字級換算成 em 輸出。擴充可寫在群組上由子節點繼承，個別 Token 也能覆寫。
 - **混合式焦點規範**：鍵盤 `:focus-visible` 在按鈕、分頁、清單與核取元件上維持高對比 `outline`（並提供 `border.focus.danger` 危險焦點色）；表單輸入框與 `SelectTrigger` 則採用 `--pd-system-elevation-focus` / `focus-danger` 柔和焦點光暈，並搭配 `@media (forced-colors: active)` 高對比模式備援外框。
 
@@ -96,29 +96,50 @@ Global 層的間距、尺寸與圓角階梯以 px 數值命名（`spacing.8` = 8
 Pact Design 將非主題變數與深淺主題覆寫拆分存放，讓淺色與深色設定檔維持清晰邊界：
 
 - **鍵名完全對稱**：主題相關檔案成對維護於 `*.light.json` 與 `*.dark.json`（如 `system/color` 與 `system/opacity`），契約測試會強制檢查雙邊 100% 一致的 Token 鍵名與 `$type`，且所有 `component/*.json` 皆透過 System 層保持主題無關。
-- **CSS 選擇器隔離**：非主題變數（如 `palette.*` 與 `fg.on-solid`）輸出至 `:root`（`system.css` / `component.css`），方便應用程式直接覆寫；淺色主題變數輸出至 `:root, [data-theme="light"]`（`themes/light.css`），深色覆寫變數則輸出至 `[data-theme="dark"]` 與 `@media (prefers-color-scheme: dark)`（`themes/dark.css`）。
+- **CSS 選擇器隔離**：非主題變數（如 `fg.<role>.on-solid` 與 `border.focus.*`）輸出至 `:root`（`system.css` / `component.css`）；淺色主題變數輸出至 `:root, [data-theme="light"]`（`themes/light.css`），深色覆寫變數則輸出至 `[data-theme="dark"]` 與 `@media (prefers-color-scheme: dark)`（`themes/dark.css`）。
 - **可巢狀的範圍**：`data-theme` 可以加在任何元素上，不限於 `<html>`。凡是最終指向主題 Token 的別名（例如元件 Token），都會在 `:root, [data-theme], [data-density]` 上重新宣告，因此深色頁面中的淺色區塊（或反過來）都能正確解析。
 - **密度模式沿用相同機制**：控制項高度、列高與控制項內距成對維護於 `*.comfortable.json` 與 `*.compact.json`（`system/sizing`、`system/spacing`），輸出為 `densities/comfortable.css`（`:root, [data-density="comfortable"]`）與 `densities/compact.css`（`[data-density="compact"]`）。主題與密度彼此獨立，可在同一元素或不同層級上任意組合，詳見「尺寸」規範的「密度模式」一節。
 
 ```css
 /* tokens/system.css */
 :root {
-  --pd-system-color-palette-primary-600: var(--pd-global-color-indigo-600);
-  --pd-system-color-palette-primary-contrast: var(--pd-global-color-white);
-  --pd-system-color-fg-primary-on-solid: var(--pd-system-color-palette-primary-contrast);
+  --pd-system-color-fg-primary-on-solid: var(--pd-global-color-white);
 }
 
 /* tokens/themes/light.css */
 :root, [data-theme="light"] {
-  --pd-system-color-bg-primary-solid: var(--pd-system-color-palette-primary-600);
-  --pd-system-color-fg: var(--pd-system-color-palette-neutral-1100);
+  --pd-system-color-bg-primary-solid: var(--pd-global-color-indigo-700);
+  --pd-system-color-fg: var(--pd-global-color-gray-1200);
 }
 
 /* tokens/themes/dark.css */
 [data-theme="dark"] {
-  --pd-system-color-bg-primary-solid: var(--pd-system-color-palette-primary-700);
-  --pd-system-color-fg: var(--pd-system-color-palette-neutral-200);
+  --pd-system-color-bg-primary-solid: var(--pd-global-color-indigo-800);
+  --pd-system-color-fg: var(--pd-global-color-gray-200);
 }
+```
+
+---
+
+## Build-Time 主題客製化
+
+Pact Design 採用建置期（Build-Time）主題編譯模式，透過 `@pact-design/styles` 提供的 `pact-theme` CLI、`compileTheme` API 與 `pactThemePlugin`（Vite Plugin）在編譯階段替換角色色系、注入自訂色階或覆寫任意 Token，並自動執行 APCA／WCAG 對比度與 30° 色相間距稽核。
+
+```json
+// pact.theme.json
+{
+  "name": "ocean",
+  "colors": {
+    "primary": "blue",
+    "secondary": "purple",
+    "neutral": { "tintHue": 250 }
+  }
+}
+```
+
+```bash
+# 透過 CLI 編譯成獨立主題 CSS
+pnpm exec pact-theme build --config pact.theme.json --out src/styles/pact-theme.css
 ```
 
 ---

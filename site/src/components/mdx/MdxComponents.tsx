@@ -190,12 +190,30 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
   h2: (props: ComponentPropsWithoutRef<'h2'>) => (
     <h2
       data-doc-heading=""
-      className="mb-0 mt-xl sm:mt-2xl text-heading-md text-fg-default scroll-mt-14 xl:scroll-mt-xl break-words"
+      className="my-md sm:my-md text-heading-md text-fg-default scroll-mt-14 xl:scroll-mt-xl wrap-break-word"
       {...props}
     />
   ),
   h3: (props: ComponentPropsWithoutRef<'h3'>) => (
-    <h3 className="mt-sm text-heading-sm font-medium text-fg scroll-mt-14 xl:scroll-mt-xl break-words" {...props} />
+    <h3
+      data-doc-heading=""
+      className="my-sm text-heading-sm font-medium text-fg scroll-mt-14 xl:scroll-mt-xl wrap-break-word"
+      {...props}
+    />
+  ),
+  h4: (props: ComponentPropsWithoutRef<'h4'>) => (
+    <h4
+      data-doc-heading=""
+      className="my-xs text-heading-xs font-medium text-fg scroll-mt-14 xl:scroll-mt-xl wrap-break-word"
+      {...props}
+    />
+  ),
+  h5: (props: ComponentPropsWithoutRef<'h5'>) => (
+    <h5
+      data-doc-heading=""
+      className="my-xs text-label-sm font-medium text-fg-muted scroll-mt-14 xl:scroll-mt-xl wrap-break-word"
+      {...props}
+    />
   ),
   p: (props: ComponentPropsWithoutRef<'p'>) => (
     <p className="text-body-md text-fg-muted" {...props} />
@@ -216,7 +234,7 @@ export const mdxComponents: ReturnType<typeof useMDXComponents> = {
     <li className="leading-07 text-body-md" {...props} />
   ),
   hr: ({ className }: ComponentPropsWithoutRef<'hr'>) => (
-    <Separator className={className ? `my-xs ${className}` : 'my-xs'} />
+    <Separator className={className ? `my-xl ${className}` : 'my-xl'} />
   ),
   blockquote: (props: ComponentPropsWithoutRef<'blockquote'>) => (
     <blockquote

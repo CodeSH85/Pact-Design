@@ -1,9 +1,6 @@
-import { useState } from 'react'
-import { colorValueToHex, colorValueToOklch } from '@pact-design/tokens/utils/color.js'
-import { calculateAPCA, calculateContrast, pickReadableTextColor } from '@pact-design/tokens/utils/contrast.js'
 import { formatTokenValue, parseTokenRef } from '@pact-design/tokens/utils/token.js'
-import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
-import type { ContrastMode, Token } from '../../types/tokens'
+import type { Token } from '../../types/tokens'
+import { ColorPaletteShowcase, groupTokensByParent } from './ColorSwatchPalette'
 import {
   ContrastBadge,
   TokenCodeChip,
@@ -28,13 +25,6 @@ interface SemanticColorPair {
   borderStrong?: Token
 }
 
-const CONTRAST_MODES: ReadonlyArray<readonly [ContrastMode, string]> = [
-  ['lc-white', 'APCA vs #fff'],
-  ['lc-black', 'APCA vs #000'],
-  ['wcag-white', 'WCAG vs #fff'],
-  ['none', '隱藏對比值']
-]
-
 const OPACITY_ROLE_LABELS: Record<string, string> = {
   disabled: '停用元件整體透明度',
   muted: '次要控制項與關閉按鈕透明度',
@@ -42,7 +32,7 @@ const OPACITY_ROLE_LABELS: Record<string, string> = {
   halo: '焦點光暈透明度（依主題自適應）'
 }
 
-/** Short reference label: `{pd.system.color.palette.neutral.1200}` → `palette.neutral.1200`. */
+/** Short reference label: `{pd.global.color.gray.1300}` → `gray.1300`. */
 function refLabel(value: unknown): string | undefined {
   return parseTokenRef(value)?.replace(/^pd\.(system|global)\.color\./, '')
 }
@@ -211,12 +201,6 @@ export function ColorSurfaceDemo() {
   return (
     <div className="flex flex-col gap-md my-xs">
       <div className="flex flex-col gap-xs">
-        <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
-          <h3 className="text-label-md font-medium text-fg m-0">
-            多欄工作區表面階層預覽
-          </h3>
-          <span className="text-caption-md text-fg-subtle">點擊任意區塊可複製對應 CSS 變數</span>
-        </div>
 
         <div className="rounded-sm border-sm border-default shadow-elevation-xs overflow-hidden flex flex-col">
           {/* TopNav */}
@@ -335,7 +319,7 @@ export function ColorSurfaceDemo() {
         </div>
       </div>
 
-      <ColorTokenTable title="背景層級" description="點擊 Token 可複製 CSS 變數。" tokens={bgLayerTokens} />
+      <ColorTokenTable title="背景層級" tokens={bgLayerTokens} />
 
       {bgInteractiveTokens.length > 0 && (
         <div className="flex flex-col gap-xs">
@@ -411,7 +395,6 @@ export function ColorTextBorderDemo() {
       {textTokens.length > 0 && (
         <ColorTokenTable
           title="文字色"
-          description="對比值以 bg.layer-2 為背景計算。點擊 Token 可複製 CSS 變數。"
           tokens={textTokens}
           preview="text"
           contrastOn={bgL2Id}
@@ -424,9 +407,9 @@ export function ColorTextBorderDemo() {
   )
 }
 
-/** Semantic reference label: `{pd.system.color.palette.primary.600}` → `primary.600`. */
+/** Semantic reference label: `{pd.global.color.indigo.700}` → `indigo.700`. */
 function roleRefLabel(token: Token): string {
-  return refLabel(token.node.$value)?.replace(/^palette\./, '') ?? '自訂值'
+  return refLabel(token.node.$value) ?? '自訂值'
 }
 
 function RoleRefCell({ token }: { token?: Token }) {
@@ -454,8 +437,6 @@ export function ColorSemanticDemo() {
   return (
     <div className="flex flex-col gap-md my-xs">
       <TokenSpecTable
-        title="實心底色與互動狀態"
-        description="預覽依序為預設、懸停與按下狀態。對比值為 on-solid 文字色對預設底色。"
         columns={[
           { key: 'role', header: '角色', className: 'w-24' },
           { key: 'preview', header: '預覽', className: 'w-36' },
@@ -498,8 +479,6 @@ export function ColorSemanticDemo() {
 
       {subtlePairs.length > 0 && (
         <TokenSpecTable
-          title="柔和狀態容器"
-          description="bg.<role>.subtle 搭配 fg.<role>.strong 與 border.<role>.subtle。對比值為文字對底色。"
           columns={[
             { key: 'role', header: '角色', className: 'w-24' },
             { key: 'preview', header: '預覽', className: 'w-36' },
@@ -537,8 +516,6 @@ export function ColorSemanticDemo() {
 
       {textPairs.length > 0 && (
         <TokenSpecTable
-          title="語意文字與強調邊框"
-          description="fg.<role> 用於連結與圖示，border.<role>.strong 用於強調外框。對比值以 bg.layer-1 為背景計算。"
           columns={[
             { key: 'role', header: '角色', className: 'w-24' },
             { key: 'preview', header: '預覽', className: 'w-36' },
@@ -574,140 +551,42 @@ export function ColorSemanticDemo() {
   )
 }
 
-export function ColorGlobalPaletteDemo() {
-  const { cleanPath, displayPath, inFile, val, v } = useTokenCatalogData()
-  const [contrastMode, setContrastMode] = useState<ContrastMode>('lc-white')
+const GLOBAL_NEUTRAL_SCALES = new Set(['gray', 'coolGray', 'warmGray'])
+const GLOBAL_EXCLUDED_SCALES = new Set(['shadow', 'scrim'])
 
-  const rawColors = inFile('color').filter((t) => t.type === 'color' && !parseTokenRef(t.node.$value))
-  const colorGroups = new Map<string, Token[]>()
-  for (const t of rawColors) {
-    const key = cleanPath(t).slice(0, -1).join('.')
-    const bucket = colorGroups.get(key)
-    if (bucket) bucket.push(t)
-    else colorGroups.set(key, [t])
-  }
-  const palettes = [...colorGroups].filter(([, list]) => list.length >= 3)
-  const singles = [...colorGroups].filter(([, list]) => list.length < 3).flatMap(([, list]) => list)
+export type GlobalColorGroup = 'all' | 'chromatic' | 'neutral'
+
+export interface ColorGlobalPaletteDemoProps {
+  group?: GlobalColorGroup
+}
+
+export function ColorGlobalPaletteDemo({ group = 'all' }: ColorGlobalPaletteDemoProps) {
+  const { cleanPath, inFile } = useTokenCatalogData()
+
+  const rawColors = inFile('color').filter(
+    (t) => t.path[1] === 'global' && t.type === 'color' && !parseTokenRef(t.node.$value)
+  )
+
+  const scaleTokens = rawColors.filter((t) => {
+    const clean = cleanPath(t)
+    const scaleName = clean[3]
+    if (clean.length < 5 || !scaleName || GLOBAL_EXCLUDED_SCALES.has(scaleName)) return false
+    if (group === 'neutral') return GLOBAL_NEUTRAL_SCALES.has(scaleName)
+    if (group === 'chromatic') return !GLOBAL_NEUTRAL_SCALES.has(scaleName)
+    return true
+  })
+
+  const scales = groupTokensByParent(scaleTokens, cleanPath)
+  const pureColors =
+    group === 'chromatic'
+      ? []
+      : rawColors.filter((t) => cleanPath(t).length === 4)
 
   return (
-    <div className="flex flex-col gap-sm my-xs">
-      <div className="flex flex-wrap items-center justify-between gap-sm">
-        <div className="flex flex-col gap-3xs">
-          <h3 className="text-label-md font-medium text-fg m-0">
-            Global OKLCH 色票
-          </h3>
-          <span className="text-caption-md text-fg-subtle">點擊任一色票複製對應 CSS 變數</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-xs max-w-full">
-          <span className="text-caption-md text-fg-subtle">對比顯示：</span>
-          <div className="max-w-full overflow-x-auto">
-            <ToggleButtonGroup
-              aria-label="色票對比文字顯示"
-              selectionMode="single"
-              disallowEmptySelection
-              value={[contrastMode]}
-              onValueChange={(keys) => {
-                const next = keys[0]
-                if (next === 'lc-white' || next === 'lc-black' || next === 'wcag-white' || next === 'none') {
-                  setContrastMode(next)
-                }
-              }}
-            >
-              {CONTRAST_MODES.map(([mode, label]) => (
-                <ToggleButton key={mode} id={mode} size="xs" variant="solid" color="primary">
-                  {label}
-                </ToggleButton>
-              ))}
-            </ToggleButtonGroup>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-xs">
-        {palettes.map(([key, list]) => {
-          const scaleName = key.split('.').at(-1) ?? key
-          const firstStep = list.at(0)?.path.at(-1) ?? '100'
-          const lastStep = list.at(-1)?.path.at(-1) ?? '1200'
-          return (
-            <div
-              key={key}
-              className="bg-layer-2 border border-default rounded-xs p-sm flex flex-col gap-xs"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
-                <strong className="text-label-sm text-fg">{scaleName}</strong>
-                <code className="text-mono-xs text-fg-subtle break-all">
-                  --pd-global-color-{scaleName.replace(/([A-Z])/g, '-$1').toLowerCase()}-{`{${firstStep}..${lastStep}}`}
-                </code>
-              </div>
-              <div
-                className="grid gap-3xs overflow-x-auto"
-                style={{ gridTemplateColumns: `repeat(${list.length}, minmax(60px, 1fr))` }}
-              >
-                {list.map((t) => {
-                  const value = val(t.id)
-                  const hex = colorValueToHex(value)
-                  const [L, C, H] = colorValueToOklch(value)
-                  const lcWhite = Math.abs(calculateAPCA(value, '#ffffff'))
-                  const lcBlack = Math.abs(calculateAPCA(value, '#000000'))
-                  const ratio = calculateContrast(value, '#ffffff')
-                  const contrastLabel =
-                    contrastMode === 'lc-white'
-                      ? `Lc ${lcWhite.toFixed(0)}`
-                      : contrastMode === 'lc-black'
-                        ? `Lc ${lcBlack.toFixed(0)}`
-                        : contrastMode === 'wcag-white'
-                          ? `${ratio.toFixed(2)}:1`
-                          : null
-
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => void copyTokenText(cssVarExpr(t.id))}
-                      aria-label={`Copy ${cssVarExpr(t.id)}`}
-                      title={`${cssVarExpr(t.id)}\nOKLCH: ${L.toFixed(3)} ${C.toFixed(3)} ${Math.round(H)}\nHEX: ${hex}\nAPCA vs #fff: Lc ${lcWhite.toFixed(1)} (${ratio.toFixed(2)}:1) · vs #000: Lc ${lcBlack.toFixed(1)}`}
-                      style={{
-                        background: v(t.id),
-                        color: pickReadableTextColor(value)
-                      }}
-                      className="flex flex-col justify-between min-h-16 p-2xs rounded-2xs border-sm border-black/10 text-left cursor-pointer transition-transform hover:-translate-y-1px text-mono-xs leading-tight"
-                    >
-                      <span className="font-semibold tabular-nums">{t.path.at(-1)}</span>
-                      <span className="opacity-90 truncate text-11px">{hex}</span>
-                      {contrastLabel && <span className="opacity-75 text-10px tabular-nums">{contrastLabel}</span>}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          )
-        })}
-
-        {singles.length > 0 && (
-          <div className="bg-layer-2 border border-default rounded-xs p-sm flex flex-col gap-xs">
-            <strong className="text-label-sm text-fg">基礎純色</strong>
-            <div className="flex flex-wrap gap-xs">
-              {singles.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => void copyTokenText(cssVarExpr(t.id))}
-                  title={`點擊複製 ${cssVarExpr(t.id)}`}
-                  style={{
-                    background: v(t.id),
-                    color: pickReadableTextColor(val(t.id))
-                  }}
-                  className="flex flex-col items-start px-sm py-xs rounded-2xs border-sm border-default cursor-pointer text-mono-xs transition-transform hover:-translate-y-1px"
-                >
-                  <strong>{displayPath(t)}</strong>
-                  <span className="opacity-85">{formatTokenValue('color', val(t.id))}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
+    <ColorPaletteShowcase
+      scales={scales}
+      singles={pureColors.length > 0 ? { name: '基礎純色', tokens: pureColors } : undefined}
+    />
   )
 }
 
@@ -733,8 +612,6 @@ export function OpacityTokensDemo() {
     <div className="flex flex-col gap-md my-xs">
       {sysOpacity.length > 0 && (
         <TokenSpecTable
-          title="System · 語意透明度"
-          description="用於停用狀態、互動疊加層、焦點光暈與背景遮罩（部分隨深淺主題自適應）。"
           columns={[
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'value', header: '數值', className: 'w-24' },
@@ -780,7 +657,7 @@ export function OpacityTokensDemo() {
 
       {globalOpacity.length > 0 && (
         <TokenSpecTable
-          title="Global · 透明度原始尺度"
+          title="全域透明度原始尺度"
           columns={[
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'value', header: '數值', className: 'w-24' },

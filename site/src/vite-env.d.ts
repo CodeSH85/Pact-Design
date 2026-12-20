@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 declare module 'virtual:uno.css' {}
+declare module 'virtual:pact-theme.css' {}
 
 declare module 'virtual:pact-search-index' {
   export interface SearchDocumentEntry {

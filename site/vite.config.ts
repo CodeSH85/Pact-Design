@@ -12,8 +12,10 @@ import remarkGfm from 'remark-gfm'
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter'
 import UnoCSS from 'unocss/vite'
 import { defineConfig, type Plugin } from 'vite'
+import { pactThemePlugin } from '@pact-design/styles/vite'
 import { rehypeShiki } from './plugins/rehype-shiki.ts'
 import { pactSearchIndex } from './plugins/vite-search-index.ts'
+import { PRECOMPILED_DEMO_THEMES } from './src/config/demo-themes.ts'
 
 const require = createRequire(import.meta.url)
 const execFileAsync = promisify(execFile)
@@ -157,6 +159,8 @@ export default defineConfig({
       '@pact-design/styles/css/components': path.resolve(STYLES_PACKAGE_DIR, 'build/css/components.css'),
       '@pact-design/styles/css': path.resolve(STYLES_PACKAGE_DIR, 'build/css/index.css'),
       '@pact-design/styles/uno': path.resolve(STYLES_PACKAGE_DIR, 'build/uno/preset.js'),
+      '@pact-design/styles/theme': path.resolve(STYLES_PACKAGE_DIR, 'build/lib/theme/index.js'),
+      '@pact-design/styles/vite': path.resolve(STYLES_PACKAGE_DIR, 'build/lib/vite/index.js'),
       '@pact-design/styles': STYLES_PACKAGE_DIR,
       '@pact-design/react/styles.css': path.resolve(REACT_PACKAGE_DIR, 'src/styles.css'),
       '@pact-design/react$': path.resolve(REACT_PACKAGE_DIR, 'src/index.ts'),
@@ -183,6 +187,7 @@ export default defineConfig({
     },
     react({ include: /\.(jsx|js|mdx|md|tsx|ts)$/ }),
     UnoCSS(),
+    pactThemePlugin({ themes: PRECOMPILED_DEMO_THEMES }) as unknown as Plugin,
     pactSearchIndex(path.join(SITE_DIR, 'content')),
     pactWatchTokensAndStyles()
   ]

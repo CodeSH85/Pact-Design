@@ -2,9 +2,38 @@ import { useCallback, useEffect, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { Disclosure } from '@pact-design/react'
 
+export type TocHeadingLevel = 1 | 2 | 3 | 4 | 5
+
 export interface TocHeading {
   id: string
   text: string
+  level: TocHeadingLevel
+}
+
+const HEADING_SELECTOR =
+  'h2[data-doc-heading], h3[data-doc-heading], h4[data-doc-heading], h5[data-doc-heading]'
+
+const TOC_INDENT_CLASS: Record<TocHeadingLevel, string> = {
+  1: 'pl-md',
+  2: 'pl-md',
+  3: 'pl-xl',
+  4: 'pl-3xl',
+  5: 'pl-4xl'
+}
+
+function parseHeadingLevel(tagName: string): TocHeadingLevel {
+  switch (tagName.toUpperCase()) {
+    case 'H2':
+      return 2
+    case 'H3':
+      return 3
+    case 'H4':
+      return 4
+    case 'H5':
+      return 5
+    default:
+      return 2
+  }
 }
 
 export interface DocHeadingsState {
@@ -33,7 +62,7 @@ export function useDocHeadings(pageTitle = '總覽', contentKey = ''): DocHeadin
       const article = document.querySelector('article')
       if (!article) return
 
-      const elements = Array.from(article.querySelectorAll('h2[data-doc-heading]')).filter(
+      const elements = Array.from(article.querySelectorAll(HEADING_SELECTOR)).filter(
         (el) => !el.closest('[data-component-preview]')
       )
       const seen = new Map<string, number>()
@@ -47,12 +76,13 @@ export function useDocHeadings(pageTitle = '總覽', contentKey = ''): DocHeadin
         }
         return {
           id: el.id,
-          text: rawText
+          text: rawText,
+          level: parseHeadingLevel(el.tagName)
         }
       })
 
       const allItems: TocHeading[] = [
-        { id: 'page-overview', text: pageTitle },
+        { id: 'page-overview', text: pageTitle, level: 1 },
         ...extracted
       ]
 
@@ -145,6 +175,44 @@ export interface TableOfContentsProps {
   onNavigate: (id: string) => void
 }
 
+function TocLinks({
+  headings,
+  activeId,
+  onSelect,
+  itemPaddingY
+}: {
+  headings: TocHeading[]
+  activeId: string
+  onSelect: (id: string) => void
+  itemPaddingY: string
+}) {
+  return (
+    <>
+      {headings.map((item) => {
+        const isActive = activeId === item.id
+        const indentClass = TOC_INDENT_CLASS[item.level]
+        return (
+          <a
+            key={item.id}
+            href={`#${item.id}`}
+            onClick={(e) => {
+              e.preventDefault()
+              onSelect(item.id)
+            }}
+            className={`${itemPaddingY} ${indentClass} pr-xs text-label-sm transition-colors block text-left -ml-1px border-l-2 cursor-pointer ${
+              isActive
+                ? 'border-primary-strong text-fg font-medium'
+                : 'border-transparent text-fg-subtle hover:text-fg'
+            }`}
+          >
+            {item.text}
+          </a>
+        )
+      })}
+    </>
+  )
+}
+
 /**
  * Sticky right-hand table of contents for wide desktop viewports (`xl+`).
  */
@@ -156,29 +224,15 @@ export function TableOfContents({ headings, activeId, onNavigate }: TableOfConte
   return (
     <aside
       aria-label="本頁目錄"
-      className="hidden xl:block w-52 2xl:w-56 shrink-0 sticky top-md self-start"
+      className="hidden xl:block w-52 2xl:w-56 shrink-0 sticky top-md self-start max-h-[calc(100dvh-6rem)] overflow-y-auto"
     >
       <nav className="flex flex-col border-l border-default">
-        {headings.map((item) => {
-          const isActive = activeId === item.id
-          return (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault()
-                onNavigate(item.id)
-              }}
-              className={`py-xs pl-md text-label-sm transition-colors block text-left -ml-1px border-l-2 cursor-pointer ${
-                isActive
-                  ? 'border-primary-strong text-fg font-medium'
-                  : 'border-transparent text-fg-subtle hover:text-fg'
-              }`}
-            >
-              {item.text}
-            </a>
-          )
-        })}
+        <TocLinks
+          headings={headings}
+          activeId={activeId}
+          onSelect={onNavigate}
+          itemPaddingY="py-xs"
+        />
       </nav>
     </aside>
   )
@@ -213,27 +267,15 @@ export function MobileTableOfContents({ headings, activeId, onNavigate }: TableO
         panelProps={{ className: 'p-0 pb-xs' }}
       >
         <nav aria-label="本頁目錄" className="flex flex-col max-h-64 overflow-y-auto border-l border-default ml-2xs">
-          {headings.map((item) => {
-            const isActive = activeId === item.id
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault()
-                  setExpanded(false)
-                  onNavigate(item.id)
-                }}
-                className={`py-2xs pl-md pr-xs text-label-sm transition-colors block text-left -ml-1px border-l-2 cursor-pointer ${
-                  isActive
-                    ? 'border-primary-strong text-fg font-medium'
-                    : 'border-transparent text-fg-subtle hover:text-fg'
-                }`}
-              >
-                {item.text}
-              </a>
-            )
-          })}
+          <TocLinks
+            headings={headings}
+            activeId={activeId}
+            onSelect={(id) => {
+              setExpanded(false)
+              onNavigate(id)
+            }}
+            itemPaddingY="py-2xs"
+          />
         </nav>
       </Disclosure>
     </div>

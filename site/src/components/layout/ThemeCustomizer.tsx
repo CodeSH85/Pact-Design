@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useState } from 'react'
 import {
   Button,
   Chip,
@@ -17,137 +17,34 @@ import {
   RiRestartLine
 } from '@remixicon/react'
 import {
-  applySiteTheme,
-  buildSiteThemeCss,
-  DEFAULT_SITE_THEME,
+  applySiteBrand,
+  buildThemeConfigJson,
+  DEFAULT_DEMO_BRAND,
+  DEMO_THEMES,
   EXPOSED_THEME_VARS,
-  isDefaultSiteTheme,
-  ROLE_PRESETS,
-  SURFACE_PRESETS,
-  type SiteThemeSelection
+  type DemoBrandId
 } from '../../utils/site-theme'
 import { setPreviewDensity, usePreviewDensity } from '../../utils/preview-density'
 import { setPreviewDirection, usePreviewDirection } from '../../utils/preview-direction'
 
-interface SwatchOption {
-  id: string
-  label: string
-  swatchColor: string
-  contrastColor?: string
-}
-
-interface SwatchGroupProps {
-  title: string
-  activeLabel: string
-  options: ReadonlyArray<SwatchOption>
-  selectedId: string
-  columns?: 5 | 6
-  onSelect: (id: string) => void
-}
-
-function SwatchGroup({
-  title,
-  activeLabel,
-  options,
-  selectedId,
-  columns = 5,
-  onSelect
-}: SwatchGroupProps) {
-  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([])
-
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const count = options.length
-    if (count === 0) return
-    let nextIndex = -1
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-      nextIndex = (index + 1) % count
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      nextIndex = (index - 1 + count) % count
-    } else if (event.key === 'Home') {
-      nextIndex = 0
-    } else if (event.key === 'End') {
-      nextIndex = count - 1
-    }
-    if (nextIndex < 0) return
-    event.preventDefault()
-    onSelect(options[nextIndex].id)
-    buttonRefs.current[nextIndex]?.focus()
-  }
-
-  return (
-    <div className="flex flex-col gap-xs">
-      <div className="flex items-center justify-between">
-        <span className="text-label-xs font-medium text-fg">{title}</span>
-        <span className="text-caption-sm text-fg-subtle">{activeLabel}</span>
-      </div>
-      <div
-        className={`grid ${columns === 6 ? 'grid-cols-6' : 'grid-cols-5'} gap-xs`}
-        role="radiogroup"
-        aria-label={title}
-      >
-        {options.map((opt, index) => {
-          const isSelected = opt.id === selectedId
-          return (
-            <TooltipTrigger key={opt.id} delay={400}>
-              <button
-                ref={(el) => {
-                  buttonRefs.current[index] = el
-                }}
-                type="button"
-                role="radio"
-                tabIndex={isSelected ? 0 : -1}
-                aria-checked={isSelected}
-                aria-label={`${title}: ${opt.label}`}
-                onClick={() => onSelect(opt.id)}
-                onKeyDown={(event) => handleKeyDown(event, index)}
-                className={[
-                  'w-7 h-7 rounded-full cursor-pointer transition-transform border-sm',
-                  'flex items-center justify-center p-0 mx-auto',
-                  'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-offset-2',
-                  isSelected
-                    ? 'ring-2 ring-focus ring-offset-2 ring-offset-base border-transparent scale-105'
-                    : 'border-default hover:scale-110'
-                ].join(' ')}
-                style={{ backgroundColor: opt.swatchColor }}
-              >
-                {isSelected && (
-                  <RiCheckLine
-                    className="w-3.5 h-3.5 drop-shadow-xs"
-                    style={{ color: opt.contrastColor ?? 'var(--pd-system-color-fg-on-solid)' }}
-                    aria-hidden="true"
-                  />
-                )}
-              </button>
-              <Tooltip>{opt.label}</Tooltip>
-            </TooltipTrigger>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
 export function ThemeCustomizer() {
-  const [selection, setSelection] = useState<SiteThemeSelection>(DEFAULT_SITE_THEME)
+  const [brand, setBrand] = useState<DemoBrandId>(DEFAULT_DEMO_BRAND)
   const [copied, setCopied] = useState(false)
   const density = usePreviewDensity()
   const direction = usePreviewDirection()
 
   useEffect(() => {
-    applySiteTheme(selection)
-  }, [selection])
+    applySiteBrand(brand)
+  }, [brand])
 
-  const isDefault = isDefaultSiteTheme(selection)
-  const primaryLabel = ROLE_PRESETS.find((p) => p.id === selection.primary)?.label ?? selection.primary
-  const secondaryLabel = ROLE_PRESETS.find((p) => p.id === selection.secondary)?.label ?? selection.secondary
-  const surfaceLabel = SURFACE_PRESETS.find((p) => p.id === selection.surface)?.label ?? selection.surface
+  const isDefault = brand === DEFAULT_DEMO_BRAND
 
-  const handleCopyCss = async() => {
-    const css = buildSiteThemeCss(selection) || '/* Using default Pact Design theme tokens */'
+  const handleCopyConfig = async() => {
+    const json = buildThemeConfigJson(brand)
     try {
-      await navigator.clipboard.writeText(css)
+      await navigator.clipboard.writeText(json)
       setCopied(true)
-      toast.success('已複製主題 CSS 變數', undefined, { timeout: 1800 })
+      toast.success('已複製 pact.theme.json', undefined, { timeout: 1800 })
       window.setTimeout(() => setCopied(false), 1600)
     } catch {
       toast.danger('無法寫入剪貼簿', undefined, { timeout: 2000 })
@@ -164,7 +61,7 @@ export function ThemeCustomizer() {
           color="neutral"
           size="sm"
           icon
-          aria-label="預覽主題配色"
+          aria-label="切換預編譯主題"
           className="relative"
         >
           <RiPaletteLine />
@@ -178,7 +75,7 @@ export function ThemeCustomizer() {
       )}
     >
       <div className="flex items-center justify-between gap-xs">
-        <span className="text-label-sm font-semibold text-fg">Theme Preview</span>
+        <span className="text-label-sm font-semibold text-fg">Build-Time Themes</span>
         <div className="flex items-center gap-2xs">
           <TooltipTrigger>
             <Button
@@ -187,12 +84,12 @@ export function ThemeCustomizer() {
               size="xs"
               icon
               disabled={isDefault}
-              aria-label="複製主題 CSS"
-              onClick={handleCopyCss}
+              aria-label="複製 pact.theme.json"
+              onClick={handleCopyConfig}
             >
               {copied ? <RiCheckLine /> : <RiFileCopyLine />}
             </Button>
-            <Tooltip>複製覆寫 CSS</Tooltip>
+            <Tooltip>複製 pact.theme.json</Tooltip>
           </TooltipTrigger>
           <TooltipTrigger>
             <Button
@@ -202,40 +99,53 @@ export function ThemeCustomizer() {
               icon
               disabled={isDefault}
               aria-label="重設預設主題"
-              onClick={() => setSelection(DEFAULT_SITE_THEME)}
+              onClick={() => setBrand(DEFAULT_DEMO_BRAND)}
             >
               <RiRestartLine />
             </Button>
-            <Tooltip>重設預設值</Tooltip>
+            <Tooltip>重設預設主題</Tooltip>
           </TooltipTrigger>
         </div>
       </div>
 
-      <SwatchGroup
-        title="Primary"
-        activeLabel={primaryLabel}
-        options={ROLE_PRESETS}
-        selectedId={selection.primary}
-        columns={6}
-        onSelect={(id) => setSelection((prev) => ({ ...prev, primary: id as SiteThemeSelection['primary'] }))}
-      />
-
-      <SwatchGroup
-        title="Secondary"
-        activeLabel={secondaryLabel}
-        options={ROLE_PRESETS}
-        selectedId={selection.secondary}
-        columns={6}
-        onSelect={(id) => setSelection((prev) => ({ ...prev, secondary: id as SiteThemeSelection['secondary'] }))}
-      />
-
-      <SwatchGroup
-        title="Surface"
-        activeLabel={surfaceLabel}
-        options={SURFACE_PRESETS}
-        selectedId={selection.surface}
-        onSelect={(id) => setSelection((prev) => ({ ...prev, surface: id as SiteThemeSelection['surface'] }))}
-      />
+      <div className="flex flex-col gap-xs" role="radiogroup" aria-label="預編譯主題預設">
+        <div className="grid grid-cols-2 gap-xs">
+          {DEMO_THEMES.map((preset) => {
+            const isSelected = preset.id === brand
+            return (
+              <button
+                key={preset.id}
+                type="button"
+                role="radio"
+                aria-checked={isSelected}
+                onClick={() => setBrand(preset.id)}
+                className={[
+                  'flex flex-col gap-2xs p-xs rounded-xs border-sm text-left cursor-pointer transition-colors',
+                  'focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:outline-offset-2',
+                  isSelected
+                    ? 'bg-layer-1-selected border-primary-strong text-fg'
+                    : 'bg-layer-1 border-default hover:bg-layer-1-hover text-fg'
+                ].join(' ')}
+              >
+                <div className="flex items-center justify-between gap-xs">
+                  <span className="text-label-xs font-medium">{preset.label}</span>
+                  <div className="flex items-center gap-3xs">
+                    {preset.swatches.map((color, idx) => (
+                      <span
+                        key={idx}
+                        className="w-2.5 h-2.5 rounded-full border-sm border-black/15 shrink-0"
+                        style={{ backgroundColor: color }}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                </div>
+                <span className="text-caption-sm text-fg-subtle truncate">{preset.description}</span>
+              </button>
+            )
+          })}
+        </div>
+      </div>
 
       <div className="flex flex-col gap-xs">
         <div className="flex items-center justify-between">

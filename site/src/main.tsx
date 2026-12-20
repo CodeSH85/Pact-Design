@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider } from '@tanstack/react-router'
 import '@unocss/reset/tailwind.css'
 import './styles/global.css'
+import 'virtual:pact-theme.css'
 import 'virtual:uno.css'
 import { router } from './router'
 

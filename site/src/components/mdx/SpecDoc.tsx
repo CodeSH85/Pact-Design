@@ -123,8 +123,8 @@ export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocPro
   const { eyebrow } = frontmatter
 
   return (
-    <div className="flex-1 flex flex-col xl:flex-row gap-lg xl:gap-2xl items-stretch">
-      <div className="flex-1 min-w-0 flex flex-col gap-lg sm:gap-xl">
+    <div className="flex-1 min-w-0 flex flex-col xl:flex-row gap-lg xl:gap-2xl items-stretch py-xl">
+      <div className="flex-1 min-w-0 flex flex-col gap-lg sm:gap-xl px-sm sm:px-2xl">
         <MobileTableOfContents
           key={`${category}-${id}`}
           headings={headings}
@@ -137,7 +137,7 @@ export function SpecDoc({ id, category = 'spec', showHeader = true }: SpecDocPro
             {eyebrow && (
               <span className="text-caption-md text-fg-primary uppercase">{eyebrow}</span>
             )}
-            <h1 className="text-heading-lg sm:text-heading-xl-medium text-fg my-xs sm:my-sm break-words">
+            <h1 className="text-heading-lg sm:text-heading-xl-medium text-fg my-xs sm:my-sm wrap-break-word">
               {title}
             </h1>
           </header>
