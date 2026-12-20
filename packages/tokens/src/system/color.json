@@ -2,359 +2,11 @@
   "pd": {
     "system": {
       "color": {
-        "palette": {
-          "primary": {
-            "100": {
-              "$value": "{pd.global.color.indigo.100}",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "{pd.global.color.indigo.200}",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "{pd.global.color.indigo.300}",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "{pd.global.color.indigo.400}",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "{pd.global.color.indigo.500}",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "{pd.global.color.indigo.600}",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "{pd.global.color.indigo.700}",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "{pd.global.color.indigo.800}",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "{pd.global.color.indigo.900}",
-              "$type": "color"
-            },
-            "1000": {
-              "$value": "{pd.global.color.indigo.1000}",
-              "$type": "color"
-            },
-            "contrast": {
-              "$value": "{pd.global.color.white}",
-              "$type": "color"
-            }
-          },
-          "secondary": {
-            "100": {
-              "$value": "{pd.global.color.cyan.100}",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "{pd.global.color.cyan.200}",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "{pd.global.color.cyan.300}",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "{pd.global.color.cyan.400}",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "{pd.global.color.cyan.500}",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "{pd.global.color.cyan.600}",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "{pd.global.color.cyan.700}",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "{pd.global.color.cyan.800}",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "{pd.global.color.cyan.900}",
-              "$type": "color"
-            },
-            "1000": {
-              "$value": "{pd.global.color.cyan.1000}",
-              "$type": "color"
-            },
-            "contrast": {
-              "$value": "{pd.global.color.white}",
-              "$type": "color"
-            }
-          },
-          "info": {
-            "100": {
-              "$value": "{pd.global.color.blue.100}",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "{pd.global.color.blue.200}",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "{pd.global.color.blue.300}",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "{pd.global.color.blue.400}",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "{pd.global.color.blue.500}",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "{pd.global.color.blue.600}",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "{pd.global.color.blue.700}",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "{pd.global.color.blue.800}",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "{pd.global.color.blue.900}",
-              "$type": "color"
-            },
-            "1000": {
-              "$value": "{pd.global.color.blue.1000}",
-              "$type": "color"
-            },
-            "contrast": {
-              "$value": "{pd.global.color.white}",
-              "$type": "color"
-            }
-          },
-          "success": {
-            "100": {
-              "$value": "{pd.global.color.green.100}",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "{pd.global.color.green.200}",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "{pd.global.color.green.300}",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "{pd.global.color.green.400}",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "{pd.global.color.green.500}",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "{pd.global.color.green.600}",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "{pd.global.color.green.700}",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "{pd.global.color.green.800}",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "{pd.global.color.green.900}",
-              "$type": "color"
-            },
-            "1000": {
-              "$value": "{pd.global.color.green.1000}",
-              "$type": "color"
-            },
-            "contrast": {
-              "$value": "{pd.global.color.white}",
-              "$type": "color"
-            }
-          },
-          "warning": {
-            "100": {
-              "$value": "{pd.global.color.yellow.100}",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "{pd.global.color.yellow.200}",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "{pd.global.color.yellow.300}",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "{pd.global.color.yellow.400}",
-              "$type": "color"
-            },
-            "450": {
-              "$value": "{pd.global.color.yellow.450}",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "{pd.global.color.yellow.500}",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "{pd.global.color.yellow.600}",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "{pd.global.color.yellow.700}",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "{pd.global.color.yellow.800}",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "{pd.global.color.yellow.900}",
-              "$type": "color"
-            },
-            "1000": {
-              "$value": "{pd.global.color.yellow.1000}",
-              "$type": "color"
-            },
-            "contrast": {
-              "$value": "{pd.global.color.gray.1200}",
-              "$type": "color"
-            }
-          },
-          "danger": {
-            "100": {
-              "$value": "{pd.global.color.red.100}",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "{pd.global.color.red.200}",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "{pd.global.color.red.300}",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "{pd.global.color.red.400}",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "{pd.global.color.red.500}",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "{pd.global.color.red.600}",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "{pd.global.color.red.700}",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "{pd.global.color.red.800}",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "{pd.global.color.red.900}",
-              "$type": "color"
-            },
-            "1000": {
-              "$value": "{pd.global.color.red.1000}",
-              "$type": "color"
-            },
-            "contrast": {
-              "$value": "{pd.global.color.white}",
-              "$type": "color"
-            }
-          },
-          "neutral": {
-            "0": {
-              "$value": "{pd.global.color.white}",
-              "$type": "color"
-            },
-            "50": {
-              "$value": "{pd.global.color.gray.50}",
-              "$type": "color"
-            },
-            "100": {
-              "$value": "{pd.global.color.gray.100}",
-              "$type": "color"
-            },
-            "200": {
-              "$value": "{pd.global.color.gray.200}",
-              "$type": "color"
-            },
-            "300": {
-              "$value": "{pd.global.color.gray.300}",
-              "$type": "color"
-            },
-            "400": {
-              "$value": "{pd.global.color.gray.400}",
-              "$type": "color"
-            },
-            "500": {
-              "$value": "{pd.global.color.gray.500}",
-              "$type": "color"
-            },
-            "550": {
-              "$value": "{pd.global.color.gray.550}",
-              "$type": "color"
-            },
-            "600": {
-              "$value": "{pd.global.color.gray.600}",
-              "$type": "color"
-            },
-            "700": {
-              "$value": "{pd.global.color.gray.700}",
-              "$type": "color"
-            },
-            "800": {
-              "$value": "{pd.global.color.gray.800}",
-              "$type": "color"
-            },
-            "900": {
-              "$value": "{pd.global.color.gray.900}",
-              "$type": "color"
-            },
-            "1000": {
-              "$value": "{pd.global.color.gray.1000}",
-              "$type": "color"
-            },
-            "1100": {
-              "$value": "{pd.global.color.gray.1100}",
-              "$type": "color"
-            },
-            "1200": {
-              "$value": "{pd.global.color.gray.1200}",
-              "$type": "color"
-            },
-            "contrast": {
-              "$value": "{pd.global.color.white}",
-              "$type": "color"
-            }
-          }
-        },
         "bg": {
           "neutral": {
             "solid": {
               "$root": {
-                "$value": "{pd.system.color.palette.neutral.700}",
+                "$value": "{pd.global.color.gray.800}",
                 "$type": "color"
               }
             }
@@ -362,7 +14,7 @@
           "primary": {
             "solid": {
               "active": {
-                "$value": "{pd.system.color.palette.primary.800}",
+                "$value": "{pd.global.color.indigo.900}",
                 "$type": "color"
               }
             }
@@ -370,7 +22,7 @@
           "secondary": {
             "solid": {
               "$root": {
-                "$value": "{pd.system.color.palette.secondary.700}",
+                "$value": "{pd.global.color.cyan.800}",
                 "$type": "color"
               }
             }
@@ -378,7 +30,7 @@
           "info": {
             "solid": {
               "active": {
-                "$value": "{pd.system.color.palette.info.800}",
+                "$value": "{pd.global.color.blue.900}",
                 "$type": "color"
               }
             }
@@ -386,7 +38,7 @@
           "success": {
             "solid": {
               "active": {
-                "$value": "{pd.system.color.palette.success.800}",
+                "$value": "{pd.global.color.green.900}",
                 "$type": "color"
               }
             }
@@ -394,7 +46,7 @@
           "warning": {
             "solid": {
               "active": {
-                "$value": "{pd.system.color.palette.warning.500}",
+                "$value": "{pd.global.color.yellow.600}",
                 "$type": "color"
               }
             }
@@ -402,7 +54,7 @@
           "danger": {
             "solid": {
               "active": {
-                "$value": "{pd.system.color.palette.danger.800}",
+                "$value": "{pd.global.color.red.900}",
                 "$type": "color"
               }
             }
@@ -415,43 +67,43 @@
           },
           "neutral": {
             "on-solid": {
-              "$value": "{pd.system.color.palette.neutral.contrast}",
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             }
           },
           "primary": {
             "on-solid": {
-              "$value": "{pd.system.color.palette.primary.contrast}",
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             }
           },
           "secondary": {
             "on-solid": {
-              "$value": "{pd.system.color.palette.secondary.contrast}",
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             }
           },
           "info": {
             "on-solid": {
-              "$value": "{pd.system.color.palette.info.contrast}",
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             }
           },
           "success": {
             "on-solid": {
-              "$value": "{pd.system.color.palette.success.contrast}",
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             }
           },
           "warning": {
             "on-solid": {
-              "$value": "{pd.system.color.palette.warning.contrast}",
+              "$value": "{pd.global.color.gray.1300}",
               "$type": "color"
             }
           },
           "danger": {
             "on-solid": {
-              "$value": "{pd.system.color.palette.danger.contrast}",
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             }
           }

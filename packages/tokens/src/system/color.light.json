@@ -5,116 +5,116 @@
         "bg": {
           "base": {
             "$root": {
-              "$value": "{pd.system.color.palette.neutral.50}",
+              "$value": "{pd.global.color.gray.50}",
               "$type": "color"
             },
             "hover": {
-              "$value": "{pd.system.color.palette.neutral.100}",
+              "$value": "{pd.global.color.gray.100}",
               "$type": "color"
             },
             "active": {
-              "$value": "{pd.system.color.palette.neutral.200}",
+              "$value": "{pd.global.color.gray.200}",
               "$type": "color"
             },
             "selected": {
-              "$value": "{pd.system.color.palette.neutral.200}",
+              "$value": "{pd.global.color.gray.200}",
               "$type": "color"
             },
             "selected-hover": {
-              "$value": "{pd.system.color.palette.neutral.300}",
+              "$value": "{pd.global.color.gray.300}",
               "$type": "color"
             },
             "disabled": {
-              "$value": "{pd.system.color.palette.neutral.100}",
+              "$value": "{pd.global.color.gray.100}",
               "$type": "color"
             }
           },
           "layer-1": {
             "$root": {
-              "$value": "{pd.system.color.palette.neutral.100}",
+              "$value": "{pd.global.color.gray.100}",
               "$type": "color"
             },
             "hover": {
-              "$value": "{pd.system.color.palette.neutral.200}",
+              "$value": "{pd.global.color.gray.200}",
               "$type": "color"
             },
             "active": {
-              "$value": "{pd.system.color.palette.neutral.300}",
+              "$value": "{pd.global.color.gray.300}",
               "$type": "color"
             },
             "selected": {
-              "$value": "{pd.system.color.palette.neutral.200}",
+              "$value": "{pd.global.color.gray.200}",
               "$type": "color"
             },
             "selected-hover": {
-              "$value": "{pd.system.color.palette.neutral.300}",
+              "$value": "{pd.global.color.gray.300}",
               "$type": "color"
             },
             "disabled": {
-              "$value": "{pd.system.color.palette.neutral.200}",
+              "$value": "{pd.global.color.gray.200}",
               "$type": "color"
             }
           },
           "layer-2": {
             "$root": {
-              "$value": "{pd.system.color.palette.neutral.200}",
+              "$value": "{pd.global.color.gray.200}",
               "$type": "color"
             },
             "hover": {
-              "$value": "{pd.system.color.palette.neutral.100}",
+              "$value": "{pd.global.color.gray.100}",
               "$type": "color"
             },
             "active": {
-              "$value": "{pd.system.color.palette.neutral.50}",
+              "$value": "{pd.global.color.gray.50}",
               "$type": "color"
             },
             "selected": {
-              "$value": "{pd.system.color.palette.neutral.100}",
+              "$value": "{pd.global.color.gray.100}",
               "$type": "color"
             },
             "selected-hover": {
-              "$value": "{pd.system.color.palette.neutral.50}",
+              "$value": "{pd.global.color.gray.50}",
               "$type": "color"
             },
             "disabled": {
-              "$value": "{pd.system.color.palette.neutral.100}",
+              "$value": "{pd.global.color.gray.100}",
               "$type": "color"
             }
           },
           "floating": {
             "$root": {
-              "$value": "{pd.system.color.palette.neutral.0}",
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             },
             "hover": {
-              "$value": "{pd.system.color.palette.neutral.100}",
+              "$value": "{pd.global.color.gray.100}",
               "$type": "color"
             },
             "active": {
-              "$value": "{pd.system.color.palette.neutral.200}",
+              "$value": "{pd.global.color.gray.200}",
               "$type": "color"
             },
             "selected": {
-              "$value": "{pd.system.color.palette.neutral.100}",
+              "$value": "{pd.global.color.gray.100}",
               "$type": "color"
             },
             "selected-hover": {
-              "$value": "{pd.system.color.palette.neutral.200}",
+              "$value": "{pd.global.color.gray.200}",
               "$type": "color"
             }
           },
           "field": {
             "$root": {
-              "$value": "{pd.system.color.palette.neutral.0}",
+              "$value": "{pd.global.color.white}",
               "$type": "color"
             },
             "disabled": {
-              "$value": "{pd.system.color.palette.neutral.100}",
+              "$value": "{pd.global.color.gray.100}",
               "$type": "color"
             }
           },
           "track": {
-            "$value": "{pd.system.color.palette.neutral.300}",
+            "$value": "{pd.global.color.gray.300}",
             "$type": "color"
           },
           "overlay": {
@@ -124,25 +124,25 @@
           "neutral": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.neutral.100}",
+                "$value": "{pd.global.color.gray.100}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.neutral.200}",
+                "$value": "{pd.global.color.gray.200}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.system.color.palette.neutral.300}",
+                "$value": "{pd.global.color.gray.300}",
                 "$type": "color"
               }
             },
             "solid": {
               "hover": {
-                "$value": "{pd.system.color.palette.neutral.800}",
+                "$value": "{pd.global.color.gray.900}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.system.color.palette.neutral.900}",
+                "$value": "{pd.global.color.gray.1000}",
                 "$type": "color"
               }
             }
@@ -150,25 +150,25 @@
           "primary": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.primary.100}",
+                "$value": "{pd.global.color.indigo.100}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.primary.200}",
+                "$value": "{pd.global.color.indigo.200}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.system.color.palette.primary.300}",
+                "$value": "{pd.global.color.indigo.300}",
                 "$type": "color"
               }
             },
             "solid": {
               "$root": {
-                "$value": "{pd.system.color.palette.primary.600}",
+                "$value": "{pd.global.color.indigo.700}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.primary.700}",
+                "$value": "{pd.global.color.indigo.800}",
                 "$type": "color"
               }
             }
@@ -176,25 +176,25 @@
           "secondary": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.secondary.100}",
+                "$value": "{pd.global.color.cyan.100}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.secondary.200}",
+                "$value": "{pd.global.color.cyan.200}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.system.color.palette.secondary.300}",
+                "$value": "{pd.global.color.cyan.300}",
                 "$type": "color"
               }
             },
             "solid": {
               "hover": {
-                "$value": "{pd.system.color.palette.secondary.800}",
+                "$value": "{pd.global.color.cyan.900}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.system.color.palette.secondary.900}",
+                "$value": "{pd.global.color.cyan.1000}",
                 "$type": "color"
               }
             }
@@ -202,25 +202,25 @@
           "info": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.info.100}",
+                "$value": "{pd.global.color.blue.100}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.info.200}",
+                "$value": "{pd.global.color.blue.200}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.system.color.palette.info.300}",
+                "$value": "{pd.global.color.blue.300}",
                 "$type": "color"
               }
             },
             "solid": {
               "$root": {
-                "$value": "{pd.system.color.palette.info.600}",
+                "$value": "{pd.global.color.blue.700}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.info.700}",
+                "$value": "{pd.global.color.blue.800}",
                 "$type": "color"
               }
             }
@@ -228,25 +228,25 @@
           "success": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.success.100}",
+                "$value": "{pd.global.color.green.100}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.success.200}",
+                "$value": "{pd.global.color.green.200}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.system.color.palette.success.300}",
+                "$value": "{pd.global.color.green.300}",
                 "$type": "color"
               }
             },
             "solid": {
               "$root": {
-                "$value": "{pd.system.color.palette.success.600}",
+                "$value": "{pd.global.color.green.700}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.success.700}",
+                "$value": "{pd.global.color.green.800}",
                 "$type": "color"
               }
             }
@@ -254,25 +254,25 @@
           "warning": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.warning.100}",
+                "$value": "{pd.global.color.yellow.100}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.warning.200}",
+                "$value": "{pd.global.color.yellow.200}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.system.color.palette.warning.300}",
+                "$value": "{pd.global.color.yellow.300}",
                 "$type": "color"
               }
             },
             "solid": {
               "$root": {
-                "$value": "{pd.system.color.palette.warning.400}",
+                "$value": "{pd.global.color.yellow.400}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.warning.450}",
+                "$value": "{pd.global.color.yellow.500}",
                 "$type": "color"
               }
             }
@@ -280,25 +280,25 @@
           "danger": {
             "subtle": {
               "$root": {
-                "$value": "{pd.system.color.palette.danger.100}",
+                "$value": "{pd.global.color.red.100}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.danger.200}",
+                "$value": "{pd.global.color.red.200}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.system.color.palette.danger.300}",
+                "$value": "{pd.global.color.red.300}",
                 "$type": "color"
               }
             },
             "solid": {
               "$root": {
-                "$value": "{pd.system.color.palette.danger.600}",
+                "$value": "{pd.global.color.red.700}",
                 "$type": "color"
               },
               "hover": {
-                "$value": "{pd.system.color.palette.danger.700}",
+                "$value": "{pd.global.color.red.800}",
                 "$type": "color"
               }
             }
@@ -306,214 +306,214 @@
         },
         "fg": {
           "$root": {
-            "$value": "{pd.system.color.palette.neutral.1100}",
+            "$value": "{pd.global.color.gray.1200}",
             "$type": "color"
           },
           "muted": {
-            "$value": "{pd.system.color.palette.neutral.900}",
+            "$value": "{pd.global.color.gray.1000}",
             "$type": "color"
           },
           "subtle": {
-            "$value": "{pd.system.color.palette.neutral.700}",
+            "$value": "{pd.global.color.gray.800}",
             "$type": "color"
           },
           "disabled": {
-            "$value": "{pd.system.color.palette.neutral.500}",
+            "$value": "{pd.global.color.gray.500}",
             "$type": "color"
           },
           "neutral": {
             "$root": {
-              "$value": "{pd.system.color.palette.neutral.1100}",
+              "$value": "{pd.global.color.gray.1200}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.neutral.1100}",
+              "$value": "{pd.global.color.gray.1200}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.system.color.palette.neutral.1200}",
+              "$value": "{pd.global.color.gray.1300}",
               "$type": "color"
             }
           },
           "primary": {
             "$root": {
-              "$value": "{pd.system.color.palette.primary.700}",
+              "$value": "{pd.global.color.indigo.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.primary.800}",
+              "$value": "{pd.global.color.indigo.900}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.system.color.palette.primary.900}",
+              "$value": "{pd.global.color.indigo.1000}",
               "$type": "color"
             }
           },
           "secondary": {
             "$root": {
-              "$value": "{pd.system.color.palette.secondary.700}",
+              "$value": "{pd.global.color.cyan.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.secondary.800}",
+              "$value": "{pd.global.color.cyan.900}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.system.color.palette.secondary.900}",
+              "$value": "{pd.global.color.cyan.1000}",
               "$type": "color"
             }
           },
           "info": {
             "$root": {
-              "$value": "{pd.system.color.palette.info.700}",
+              "$value": "{pd.global.color.blue.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.info.800}",
+              "$value": "{pd.global.color.blue.900}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.system.color.palette.info.900}",
+              "$value": "{pd.global.color.blue.1000}",
               "$type": "color"
             }
           },
           "success": {
             "$root": {
-              "$value": "{pd.system.color.palette.success.700}",
+              "$value": "{pd.global.color.green.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.success.800}",
+              "$value": "{pd.global.color.green.900}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.system.color.palette.success.900}",
+              "$value": "{pd.global.color.green.1000}",
               "$type": "color"
             }
           },
           "warning": {
             "$root": {
-              "$value": "{pd.system.color.palette.warning.700}",
+              "$value": "{pd.global.color.yellow.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.warning.800}",
+              "$value": "{pd.global.color.yellow.900}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.system.color.palette.warning.900}",
+              "$value": "{pd.global.color.yellow.1000}",
               "$type": "color"
             }
           },
           "danger": {
             "$root": {
-              "$value": "{pd.system.color.palette.danger.700}",
+              "$value": "{pd.global.color.red.800}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.danger.800}",
+              "$value": "{pd.global.color.red.900}",
               "$type": "color"
             },
             "stronger": {
-              "$value": "{pd.system.color.palette.danger.900}",
+              "$value": "{pd.global.color.red.1000}",
               "$type": "color"
             }
           }
         },
         "border": {
           "$root": {
-            "$value": "{pd.system.color.palette.neutral.300}",
+            "$value": "{pd.global.color.gray.300}",
             "$type": "color"
           },
           "subtle": {
-            "$value": "{pd.system.color.palette.neutral.200}",
+            "$value": "{pd.global.color.gray.200}",
             "$type": "color"
           },
           "field": {
             "$root": {
-              "$value": "{pd.system.color.palette.neutral.550}",
+              "$value": "{pd.global.color.gray.600}",
               "$type": "color"
             },
             "hover": {
-              "$value": "{pd.system.color.palette.neutral.700}",
+              "$value": "{pd.global.color.gray.800}",
               "$type": "color"
             }
           },
           "strong": {
-            "$value": "{pd.system.color.palette.neutral.600}",
+            "$value": "{pd.global.color.gray.700}",
             "$type": "color"
           },
           "disabled": {
-            "$value": "{pd.system.color.palette.neutral.300}",
+            "$value": "{pd.global.color.gray.300}",
             "$type": "color"
           },
           "neutral": {
             "subtle": {
-              "$value": "{pd.system.color.palette.neutral.300}",
+              "$value": "{pd.global.color.gray.300}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.neutral.600}",
+              "$value": "{pd.global.color.gray.700}",
               "$type": "color"
             }
           },
           "primary": {
             "subtle": {
-              "$value": "{pd.system.color.palette.primary.300}",
+              "$value": "{pd.global.color.indigo.300}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.primary.600}",
+              "$value": "{pd.global.color.indigo.700}",
               "$type": "color"
             }
           },
           "secondary": {
             "subtle": {
-              "$value": "{pd.system.color.palette.secondary.300}",
+              "$value": "{pd.global.color.cyan.300}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.secondary.600}",
+              "$value": "{pd.global.color.cyan.700}",
               "$type": "color"
             }
           },
           "info": {
             "subtle": {
-              "$value": "{pd.system.color.palette.info.300}",
+              "$value": "{pd.global.color.blue.300}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.info.600}",
+              "$value": "{pd.global.color.blue.700}",
               "$type": "color"
             }
           },
           "success": {
             "subtle": {
-              "$value": "{pd.system.color.palette.success.300}",
+              "$value": "{pd.global.color.green.300}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.success.600}",
+              "$value": "{pd.global.color.green.700}",
               "$type": "color"
             }
           },
           "warning": {
             "subtle": {
-              "$value": "{pd.system.color.palette.warning.300}",
+              "$value": "{pd.global.color.yellow.300}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.warning.600}",
+              "$value": "{pd.global.color.yellow.700}",
               "$type": "color"
             }
           },
           "danger": {
             "subtle": {
-              "$value": "{pd.system.color.palette.danger.300}",
+              "$value": "{pd.global.color.red.300}",
               "$type": "color"
             },
             "strong": {
-              "$value": "{pd.system.color.palette.danger.600}",
+              "$value": "{pd.global.color.red.700}",
               "$type": "color"
             }
           }
