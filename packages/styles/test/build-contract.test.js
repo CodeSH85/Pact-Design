@@ -239,6 +239,12 @@ describe('@pact-design/styles Build Contract (Style Dictionary + Lightning CSS +
     assert.match(componentsCss, /\.pd-badge-anchor\s*\{[^}]*isolation:\s*isolate/)
     assert.match(componentsCss, /\.pd-disclosure-icon\s*\{[^}]*--pd-component-disclosure-chevron-size/)
     assert.match(componentsCss, /\.pd-disclosure-chevron\s*\{[^}]*--pd-component-disclosure-chevron-size/)
+    for (const size of ['sm', 'md', 'lg']) {
+      assert.match(
+        componentsCss,
+        new RegExp(`\\.pd-disclosure-panel:where\\(\\[data-indent="${size}"\\]\\)\\s*\\{[^}]*margin-inline-start:\\s*var\\(--pd-component-disclosure-panel-indent-${size}\\)`)
+      )
+    }
     assert.match(componentsCss, /scaleX\(var\(--pd-dir,\s*1\)\)/)
     assert.match(componentsCss, /\.pd-field-button\s*\{[^}]*--pd-component-field-height-md/)
     assert.match(componentsCss, /\.pd-table-cell\s*\{[^}]*--pd-component-table-row-height-md/)
