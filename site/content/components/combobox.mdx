@@ -1,7 +1,7 @@
 ---
 title: "ComboBox 組合方塊"
 eyebrow: "元件"
-description: "結合文字輸入篩選與下拉選單的複合選擇控制項，讓使用者能快速從大量選項中找到並挑選目標。"
+description: "可輸入文字篩選的下拉選單，用於從大量選項中挑選。"
 ---
 
 <ComponentPreview>
@@ -40,13 +40,13 @@ import { ComboBox, ComboBoxItem } from '@pact-design/react'
 
 ## 何時使用
 
-- 當可選清單項目較多，例如國家地區、時區、成員名單或專案分類，讓使用者直接打字篩選能大幅縮短尋找時間。
-- 若選項數量不多且不需輸入篩選，建議使用結構更單純的 **Select 下拉選單**。
-- 若清單本身需要常駐展開於頁面或面板內並即時過濾，建議改用 **Autocomplete 自動完成**。
+- 選項較多時使用，例如國家、時區、成員或專案分類，使用者可以輸入文字篩選。
+- 選項不多、不需要篩選時，改用 **Select 下拉選單**。
+- 清單需要持續顯示在頁面或面板中時，改用 **Autocomplete 自動完成**。
 
 ## 尺寸
 
-支援五階高度比例，可配合工具列或表單整體密度彈性調整。
+提供五種高度。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -75,7 +75,7 @@ import { ComboBox, ComboBoxItem } from '@pact-design/react'
 
 ## 選項分組與停用狀態
 
-可搭配 `ComboBoxSection` 與 `ListBoxHeader` 將候選清單分門別類，或透過 `disabled` 鎖定欄位。
+以 `ComboBoxSection` 與 `ListBoxHeader` 將選項分組；`disabled` 停用欄位。
 
 <ComponentPreview>
   <div className="w-full max-w-72 flex flex-col gap-md">
@@ -120,7 +120,7 @@ import { ComboBox, ComboBoxItem, ComboBoxSection, ListBoxHeader } from '@pact-de
 
 ## 多選與可清除
 
-點擊整個輸入欄位即可展開選單；搭配 `selectionMode="multiple"` 可於欄位內顯示可個別移除的標籤，搭配 `clearable` 則可一鍵清空輸入與已選項目。
+點擊輸入欄位任一處即可展開選單。設定 `selectionMode="multiple"` 時，已選項目會以可移除的標籤顯示在欄位內；設定 `clearable` 會顯示清除按鈕，清空輸入與已選項目。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -196,7 +196,7 @@ import { ComboBox, ComboBoxItem, ComboBoxSection, ListBoxHeader } from '@pact-de
 | `onInputValueChange` | `(value: string) => void` | `—` | 輸入框文字內容變更時觸發的回呼函式。 |
 | `menuTrigger` | `'focus' \| 'input' \| 'manual'` | `'focus'` | 觸發展開下拉選單的時機。 |
 | `items` | `Iterable<T>` | `—` | 動態選項資料集合，可搭配渲染函式使用。 |
-| `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否顯示快速清除按鈕，可傳入物件自訂圖示與標籤。 |
+| `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否顯示清除按鈕，可傳入物件自訂圖示與標籤。 |
 | `onClear` | `() => void` | `—` | 點擊清除按鈕時觸發的回呼函式。 |
 | `icons` | `{ chevron?: IconSlot; clear?: IconSlot; removeTag?: IconSlot }` | `—` | 自訂展開箭頭、清除與標籤移除圖示。 |
 | `disabled` | `boolean` | `false` | 是否停用輸入與下拉展開。 |
@@ -210,7 +210,7 @@ import { ComboBox, ComboBoxItem, ComboBoxSection, ListBoxHeader } from '@pact-de
 
 ### 子元件
 
-- **`ComboBoxItem`**：清單中的單一候選項目。
-- **`ComboBoxSection`**：將相關選項歸類的分組容器。
-- **`ComboBoxPopover`**：承載下拉清單的浮動容器。
-- **`ComboBoxListBox`**：內層可鍵盤導覽的選項清單。
+- **`ComboBoxItem`**：清單中的單一選項。
+- **`ComboBoxSection`**：選項分組。
+- **`ComboBoxPopover`**：包含下拉清單的浮動容器。
+- **`ComboBoxListBox`**：可用鍵盤操作的選項清單。

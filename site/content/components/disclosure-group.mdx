@@ -1,7 +1,7 @@
 ---
 title: "DisclosureGroup 折疊面板群組"
 eyebrow: "元件"
-description: "管理多個折疊面板的手風琴容器，支援單項或同時展開多項，並提供分離式與整合式兩種排版外觀。"
+description: "管理多個折疊面板的容器，可設定一次展開一項或多項。"
 ---
 
 <ComponentPreview align="stretch">
@@ -36,12 +36,12 @@ import { Disclosure, DisclosureGroup } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合常見問題清單、多段屬性檢視器、側邊篩選條件群組等由多個折疊項目構成的區塊。
-- 預設為手風琴模式，展開某一項時會自動收合其他項目；若使用者需要同時對照多個面板內容，亦可切換為允許同時展開多項的模式。
+- 用於常見問題、分段的屬性面板、側邊篩選條件等由多個折疊面板組成的區塊。
+- 預設一次只展開一項，展開某一項時其他項目會收合。需要同時查看多個面板時，可改為允許同時展開。
 
 ## 整合外觀與同時展開多項
 
-設定 `variant="grouped"` 將多個面板收整進單一外框內以細線區隔，搭配 `multiple` 讓多個面板能同時維持展開。亦可於群組層級統一設定 `iconPosition`、`panelIndent` 與 `size` 套用至所有子面板。
+`variant="grouped"` 將面板放在同一個外框內，以分隔線區隔；`multiple` 允許同時展開多個面板。在群組上設定 `iconPosition`、`panelIndent` 與 `size` 會套用到所有面板。
 
 <ComponentPreview align="stretch">
   <DisclosureGroup
@@ -83,9 +83,9 @@ import { Disclosure, DisclosureGroup } from '@pact-design/react'
 </DisclosureGroup>
 ```
 
-## 資料陣列快速生成
+## 以資料陣列產生
 
-當每個折疊項目結構一致時，可直接傳入 `items` 陣列省去重複撰寫子元件標籤。
+每個面板結構相同時，可以直接傳入 `items` 陣列。
 
 <ComponentPreview align="stretch">
   <DisclosureGroup

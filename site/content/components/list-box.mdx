@@ -1,7 +1,7 @@
 ---
 title: "ListBox 選項清單"
 eyebrow: "元件"
-description: "常駐展開的垂直選項清單元件，支援單選、複選、鍵盤快速導覽與分組標題。"
+description: "持續顯示的選項清單，支援單選、複選、鍵盤操作與分組。"
 ---
 
 <ComponentPreview>
@@ -38,13 +38,13 @@ import { ListBox, ListBoxItem } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合置於側邊面板、浮動視窗或雙欄穿梭選取器中，直接呈現可供單選或複選的項目清單。
-- 選取項目右側會自動顯示勾選標記，並完整支援鍵盤上下鍵瀏覽與字首快速定位。
-- 若希望清單平時收合為單一按鈕、點擊時才展開，請改用 **Select 下拉選單**；若點擊項目是為了立即觸發動作指令而非維護選取狀態，請改用 **Menu 選單**。
+- 用於側邊面板、浮動視窗或雙欄選取器中，顯示可單選或複選的項目。
+- 已選取的項目右側會顯示勾選標記。可用上下鍵移動，或輸入字首跳到對應項目。
+- 清單需要平時收合、點擊才展開時，改用 **Select 下拉選單**；點擊項目是要執行動作而不是選取時，改用 **Menu 選單**。
 
 ## 複選與分組結構
 
-開啟 `selectionMode="multiple"` 允許同時選取多項，並透過 `ListBoxSection`、`ListBoxHeader` 與 `ListBoxSeparator` 整理分類。
+`selectionMode="multiple"` 允許選取多項；`ListBoxSection`、`ListBoxHeader` 與 `ListBoxSeparator` 用於分組。
 
 <ComponentPreview>
   <div className="w-full max-w-64">
@@ -130,6 +130,6 @@ import {
 
 ### 子元件
 
-- **`ListBoxSection`**：將關聯選項歸納為同一分組。
-- **`ListBoxHeader`**：分組頂部的分類標題。
-- **`ListBoxSeparator`**：分隔不同分組的水平細線。
+- **`ListBoxSection`**：選項分組。
+- **`ListBoxHeader`**：分組標題。
+- **`ListBoxSeparator`**：分組之間的分隔線。

@@ -1,7 +1,7 @@
 ---
 title: "Autocomplete 自動完成"
 eyebrow: "元件"
-description: "結合即時搜尋輸入框與常駐選項清單，讓使用者透過輸入關鍵字快速過濾並以鍵盤選取項目。"
+description: "搜尋輸入框加上常駐的選項清單，輸入關鍵字即可過濾並選取項目。"
 ---
 
 <ComponentPreview>
@@ -38,12 +38,12 @@ import { Autocomplete, AutocompleteItem } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合指令面板、側邊快速跳轉面板、篩選清單或抽屜內的搜尋選取情境，清單直接呈現於搜尋欄下方並隨輸入即時過濾。
-- 若希望清單平時收合、僅於點擊輸入框時以浮動視窗展開，建議改用 **ComboBox 組合方塊**。
+- 用於指令面板、快速跳轉面板、篩選清單或抽屜內的搜尋選取。清單顯示在搜尋欄下方，隨輸入過濾。
+- 清單需要平時收合、點擊輸入框才展開時，改用 **ComboBox 組合方塊**。
 
 ## 尺寸
 
-透過 `size` 調整內嵌搜尋欄的高度，配合緊湊工具面板或標準表單版面。
+`size` 設定搜尋欄的高度。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -72,7 +72,7 @@ import { Autocomplete, AutocompleteItem } from '@pact-design/react'
 
 ## 自訂組合結構
 
-不傳入簡寫屬性時，可直接組合 `AutocompleteSearchField` 與 `AutocompleteListBox`，自由設定選取模式與清單行為。
+不使用簡寫屬性時，可組合 `AutocompleteSearchField` 與 `AutocompleteListBox`，自行設定選取模式與清單行為。
 
 <ComponentPreview>
   <div className="w-full max-w-80">
@@ -102,7 +102,7 @@ import { Autocomplete, AutocompleteItem } from '@pact-design/react'
 
 ### Autocomplete
 
-傳入 `label`、`placeholder` 或 `searchFieldProps` 時會自動組合搜尋欄位與帶框選項清單；省略時可自行傳入子元件。
+傳入 `label`、`placeholder` 或 `searchFieldProps` 時，會自動組合搜尋欄位與選項清單；省略時需自行傳入子元件。
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
@@ -132,5 +132,5 @@ import { Autocomplete, AutocompleteItem } from '@pact-design/react'
 ### 子元件
 
 - **`AutocompleteItem`**：清單中的單一可篩選項目。
-- **`AutocompleteSearchField`**：與自動完成狀態連動的搜尋輸入欄位。
-- **`AutocompleteListBox`**：即時呈現過濾結果的帶框選項清單。
+- **`AutocompleteSearchField`**：與 Autocomplete 狀態連動的搜尋欄位。
+- **`AutocompleteListBox`**：顯示過濾結果的選項清單。

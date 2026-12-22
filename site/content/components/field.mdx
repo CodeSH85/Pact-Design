@@ -1,7 +1,7 @@
 ---
 title: "Field 表單欄位"
 eyebrow: "元件"
-description: "構成輸入框、搜尋欄與日期選擇器的基礎表單元件，提供一致的標籤、群組外框、輔助說明與錯誤提示。"
+description: "組成輸入框、搜尋欄與日期選擇器的基礎元件，包含標籤、外框、說明與錯誤訊息。"
 ---
 
 <ComponentPreview>
@@ -42,12 +42,12 @@ import {
 
 ## 何時使用
 
-- 一般表單情境優先使用已封裝好的 **TextField 文字輸入框**、**SearchField 搜尋欄位** 或 **DateField 日期欄位**。
-- 當介面需要客製化欄位結構時，例如在輸入框右側放置複製按鈕、密碼顯示切換或複合式操作控制項，可直接組合 `Label`、`FieldGroup`、`Input`、`FieldButton`、`FieldDescription` 與 `FieldError` 來保持一致的視覺與無障礙行為。
+- 一般表單請優先使用 **TextField 文字輸入框**、**SearchField 搜尋欄位** 或 **DateField 日期欄位**。
+- 需要自訂欄位結構時，例如在輸入框右側加入複製按鈕或密碼顯示切換，可以組合 `Label`、`FieldGroup`、`Input`、`FieldButton`、`FieldDescription` 與 `FieldError`。
 
 ## 尺寸
 
-`FieldGroup` 提供從 `xs`（24px）到 `xl`（40px）的高度等級，內部的輸入框與行內按鈕會自動保持對齊。
+`FieldGroup` 提供 `xs`（24px）到 `xl`（40px）的高度，內部的輸入框與按鈕會對齊。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
@@ -102,7 +102,7 @@ import {
 
 ## 驗證錯誤狀態
 
-當外層表單欄位進入無效狀態時，外框會自動呈現警示樣式並顯示 `FieldError` 錯誤訊息。
+欄位驗證失敗時，外框會改為錯誤樣式，並顯示 `FieldError` 的錯誤訊息。
 
 <ComponentPreview>
   <div className="w-full max-w-80">
@@ -130,12 +130,12 @@ import {
 
 ### 組成元件
 
-- **`Label`**：與輸入控制項自動關聯的表單欄位標籤。
-- **`FieldGroup`**：包覆輸入框、圖示與行內按鈕的外框容器，管理聚焦、停用與錯誤狀態。
-- **`Input`**：置於 `FieldGroup` 內部的單行文字輸入元件。
-- **`FieldButton`**：專為輸入框內緣設計的精簡操作按鈕。
-- **`FieldDescription`**：顯示於欄位下方的輔助說明文字。
-- **`FieldError`**：欄位驗證失敗時自動顯示的錯誤提示文字。
+- **`Label`**：欄位標籤，會自動與輸入框關聯。
+- **`FieldGroup`**：包住輸入框、圖示與按鈕的外框，管理聚焦、停用與錯誤狀態。
+- **`Input`**：放在 `FieldGroup` 中的單行輸入框。
+- **`FieldButton`**：放在輸入框內的小按鈕。
+- **`FieldDescription`**：欄位下方的說明文字。
+- **`FieldError`**：驗證失敗時顯示的錯誤訊息。
 
 ### FieldGroup
 

@@ -1,7 +1,7 @@
 ---
 title: "Popover 浮動視窗"
 eyebrow: "元件"
-description: "依附於觸發按鈕周圍展開的輕量浮動容器，適合承載補充資訊、篩選面板或快速設定控制項。"
+description: "在觸發按鈕旁展開的浮動容器，用於補充資訊、篩選條件或簡單設定。"
 ---
 
 <ComponentPreview>
@@ -28,13 +28,13 @@ import { Button, Popover } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合呈現與特定按鈕或項目直接相關的補充資訊、小型表單、篩選條件或快速檢視面板，無須遮擋整個畫面。
-- 浮動視窗會自動偵測螢幕邊界並調整展開位置，避免內容被視窗邊緣裁切。
-- 若內容僅為一組純文字操作命令，建議改用 **Menu 選單**；若需要使用者暫停當前工作並完成重要確認或複雜表單，請改用 **Modal 互動視窗** 或 **Sheet 側邊抽屜**。
+- 用於顯示與某個按鈕或項目相關的補充資訊、小型表單或篩選條件，不會遮住整個畫面。
+- 靠近螢幕邊緣時會自動調整展開方向，避免被切掉。
+- 內容只是一組操作時，改用 **Menu 選單**；需要使用者先完成確認或較複雜的表單時，改用 **Modal 互動視窗** 或 **Sheet 側邊抽屜**。
 
 ## 指向箭頭與展開方向
 
-透過 `contentProps` 設定 `placement`、`offset` 與 `showArrow`，讓浮動視窗明確指向其觸發來源。
+透過 `contentProps` 設定 `placement`、`offset` 與 `showArrow`，控制展開方向、距離與箭頭。
 
 <ComponentPreview>
   <Popover
@@ -96,6 +96,6 @@ import { Button, Popover } from '@pact-design/react'
 
 ### 子元件
 
-- **`PopoverTrigger`**：串聯觸發按鈕與浮動視窗的控制器。
-- **`PopoverContent`**：負責定位、邊界翻轉與外部點擊關閉的浮動容器。
-- **`PopoverDialog`**：提供對話框無障礙語意的內容區容器。
+- **`PopoverTrigger`**：連結觸發按鈕與浮動視窗的開關狀態。
+- **`PopoverContent`**：浮動容器，處理定位、靠邊翻轉與點擊外部關閉。
+- **`PopoverDialog`**：具有對話框無障礙語意的內容區。

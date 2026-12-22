@@ -1,7 +1,7 @@
 ---
 title: "Breadcrumbs 麵包屑"
 eyebrow: "元件"
-description: "顯示目前頁面在整體網站或資料夾階層中的所在位置，並讓使用者一鍵返回任意上層路徑。"
+description: "顯示目前頁面在階層中的位置，並可返回任一上層。"
 ---
 
 <ComponentPreview>
@@ -28,13 +28,13 @@ import { Breadcrumbs } from '@pact-design/react'
 
 ## 何時使用
 
-- 當系統具有兩層以上的頁面結構、檔案目錄或分類層級，需要幫助使用者快速確認目前所處位置時使用。
-- 讓使用者能直接跳回任意上層目錄，而不必多次點擊瀏覽器的上一頁。
-- 麵包屑應作為輔助導覽使用，不應取代主導覽列；最後一項代表目前所在頁面，預設不作為可點擊連結。
+- 頁面、檔案目錄或分類有兩層以上時，用來顯示目前位置。
+- 使用者可以直接回到任一上層，不必多次按上一頁。
+- 麵包屑是輔助導覽，不取代主導覽列。最後一項代表目前頁面，預設不可點擊。
 
 ## 尺寸
 
-透過 `size` 調整文字大小與項目間距，配合緊湊工具列或一般頁面標頭。
+`size` 設定文字大小與項目間距。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md items-center">
@@ -96,7 +96,7 @@ import { Breadcrumbs } from '@pact-design/react'
 
 ## 自訂分隔符號與停用節點
 
-除了直接傳入 `items` 陣列，也可組合 `Breadcrumb` 與 `BreadcrumbLink` 自訂斜線等分隔符號，或將特定中繼層級設為停用。
+除了傳入 `items` 陣列，也可以組合 `Breadcrumb` 與 `BreadcrumbLink`，自訂分隔符號或停用特定層級。
 
 <ComponentPreview>
   <Breadcrumbs>

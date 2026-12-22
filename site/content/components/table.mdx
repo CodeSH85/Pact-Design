@@ -1,7 +1,7 @@
 ---
 title: "Table 資料表"
 eyebrow: "元件"
-description: "以結構化行列呈現多維度資料的表格元件，支援排序、批次選取、欄寬調整與大規模資料虛擬捲動。"
+description: "以行列顯示資料，支援排序、多選、調整欄寬與虛擬捲動。"
 ---
 
 <ComponentPreview align="stretch">
@@ -48,14 +48,14 @@ const items = [
 
 ## 何時使用
 
-- 適合呈現結構化清單、報表數據、系統記錄與管理後台資源，讓使用者快速橫向比對同一欄位的數值與狀態。
-- 同時支援直接傳入欄位與資料的速寫模式，以及逐層組合表頭、主體、資料列與儲存格的結構寫法，兼顧快速開發與高度版面客製化。
-- 面對數百筆以上的大規模記錄時，可啟用內建虛擬捲動維持流暢操作，或搭配 **Pagination 分頁** 進行分段瀏覽。
-- 若資料僅為單一維度的選項清單，建議改用 **ListBox 選項清單**；若具有多層父子隸屬關係，請使用 **Tree 樹狀列表**。
+- 用於顯示清單、報表、系統紀錄與後台資料，方便比較同一欄的數值與狀態。
+- 可以直接傳入欄位與資料，也可以逐一組合表頭、資料列與儲存格來自訂內容。
+- 資料超過數百筆時，啟用虛擬捲動，或搭配 **Pagination 分頁**。
+- 資料只有一欄的選項清單時，改用 **ListBox 選項清單**；有多層父子關係時，改用 **Tree 樹狀列表**。
 
 ## 密度與視覺樣式
 
-透過 `size` 在精實的 `sm`、標準的 `md` 與寬鬆的 `lg` 三種列高密度間切換，並可視版面需求開啟 `striped` 斑馬紋或 `bordered` 格線外框。
+`size` 設定列高，可設為 `sm`、`md` 或 `lg`。`striped` 顯示斑馬紋，`bordered` 顯示格線。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
@@ -91,7 +91,7 @@ const items = [
 
 ## 排序與多選
 
-透過組合式結構搭配 `allowsSorting`、`sortDescriptor` 與 `onSortChange` 可實現欄位排序；開啟 `selectionMode="multiple"` 時，表頭與每一列會自動配置選取核取方塊與全選功能。
+使用 `allowsSorting`、`sortDescriptor` 與 `onSortChange` 排序欄位。設定 `selectionMode="multiple"` 時，每一列會出現核取方塊，表頭會出現全選框。
 
 <ComponentPreview align="stretch">
   <TableSortableDemo />
@@ -156,7 +156,7 @@ function SortableTable({ rows }) {
 
 ## 可調整欄寬
 
-設定 `resizable` 會自動包覆橫向捲動容器，並在各欄標題右側加上拖曳把手，使用者可用滑鼠拖曳或鍵盤方向鍵微調欄寬。
+設定 `resizable` 時，表格會放入可水平捲動的容器，欄位標題右側會出現拖曳把手，可用滑鼠或方向鍵調整欄寬。
 
 <ComponentPreview align="stretch">
   <TableResizableDemo />
@@ -179,7 +179,7 @@ function SortableTable({ rows }) {
 
 ## 虛擬捲動
 
-設定 `virtual` 為 `true` 或傳入設定物件即可啟用內建虛擬捲動，僅渲染可視範圍內的資料列，同時依 `size` 自動套用對應列高，適合數百至數萬筆資料的流暢瀏覽。
+將 `virtual` 設為 `true` 或傳入設定物件即可啟用虛擬捲動，只渲染可見範圍內的列，列高依 `size` 決定。適用於數百到數萬筆資料。
 
 <ComponentPreview align="stretch">
   <TableVirtualDemo />
@@ -198,7 +198,7 @@ function SortableTable({ rows }) {
 
 ## 搭配分頁瀏覽
 
-當需要讓使用者以固定每頁筆數檢視資料並自由跳頁時，可將 `Table` 與 **Pagination 分頁** 組合使用。
+需要固定每頁筆數並可跳頁時，將 `Table` 與 **Pagination 分頁** 搭配使用。
 
 <ComponentPreview align="stretch">
   <TablePaginatedDemo />
@@ -310,10 +310,10 @@ function PaginatedTable({ allRows, columns }) {
 
 ### 子元件
 
-- **`TableHeader`**：表頭容器，於選取模式開啟時會自動插入全選欄位，可透過 `showSelectionColumn={false}` 隱藏。
-- **`TableBody`**：資料列主體容器，支援傳入 `items` 渲染函式與 `renderEmptyState`。
-- **`TableRow`**：單一資料列，支援 `disabled` 停用整列互動，並可透過 `showSelectionCell={false}` 隱藏核取方塊。
-- **`TableFooter`**：表尾摘要列容器。
-- **`TableColumnResizer`**：獨立欄寬拖曳把手，供完全自訂表頭內容時使用。
-- **`TableLoadMoreItem`**：捲動至底部時觸發分批載入更多資料的輔助項目。
-- **`ResizableTableContainer`**：可調整欄寬的表格外層容器，在未直接使用 `Table` 的 `resizable` 屬性時可手動包覆。
+- **`TableHeader`**：表頭。開啟選取模式時會加入全選欄，`showSelectionColumn={false}` 可隱藏。
+- **`TableBody`**：資料列區域，支援 `items` 渲染函式與 `renderEmptyState`。
+- **`TableRow`**：單一資料列。`disabled` 停用整列，`showSelectionCell={false}` 隱藏核取方塊。
+- **`TableFooter`**：表尾摘要列。
+- **`TableColumnResizer`**：欄寬拖曳把手，自訂表頭內容時使用。
+- **`TableLoadMoreItem`**：捲動到底部時觸發載入更多資料。
+- **`ResizableTableContainer`**：可調整欄寬的外層容器，不使用 `Table` 的 `resizable` 屬性時可手動加入。

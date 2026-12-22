@@ -1,7 +1,7 @@
 ---
 title: "Menu 選單"
 eyebrow: "元件"
-description: "點擊觸發按鈕後展開的指令清單，支援操作分組、項目圖示、單複選勾選狀態與快捷鍵提示。"
+description: "點擊按鈕後展開的操作清單，支援分組、圖示、勾選狀態與快捷鍵。"
 ---
 
 import { RiComputerLine, RiMoonLine, RiSunLine } from '@remixicon/react'
@@ -50,13 +50,13 @@ import { Menu } from '@pact-design/react'
 
 ## 何時使用
 
-- 當工具列、表格列或卡片右上角有超過三個操作按鈕時，將次要操作收納進下拉選單，保持畫面清爽。
-- 適合承載「立即執行的命令」，例如複製、匯出、重新命名、刪除等，並可顯示鍵盤快捷鍵提升熟練使用者的效率。
-- 若操作目的是讓使用者在表單中挑選並保留某個值，請改用 **Select 下拉選單**。
+- 工具列、表格列或卡片上的操作超過三個時，將次要操作收進選單。
+- 選單項目是點擊後立即執行的操作，例如複製、匯出、重新命名、刪除，並可顯示快捷鍵。
+- 要在表單中選取一個值時，改用 **Select 下拉選單**。
 
 ## 組合式子元件
 
-透過組合 `Menu`、`MenuPopover`、`MenuList`、`MenuSection`、`MenuHeader`、`MenuItem` 與 `MenuSeparator`，可自由搭配任意觸發按鈕並控制展開對齊位置。
+組合 `Menu`、`MenuPopover`、`MenuList`、`MenuSection`、`MenuHeader`、`MenuItem` 與 `MenuSeparator`，可使用任意觸發按鈕並設定展開位置。
 
 <ComponentPreview>
   <Menu trigger={<Button color="primary">Custom Trigger</Button>}>
@@ -103,7 +103,7 @@ import {
 
 ## 圖示與單選勾選狀態
 
-透過 `MenuItem` 的 `icon` 屬性加入前置圖示，並在 `MenuList` 設定 `selectionMode="single"` 與 `defaultValue` 或 `value`，即可自動於已選取項目右側顯示勾選圖示。
+`MenuItem` 的 `icon` 在項目前加入圖示。在 `MenuList` 設定 `selectionMode="single"` 與 `defaultValue` 或 `value` 時，已選取的項目右側會顯示勾選標記。
 
 <ComponentPreview>
   <Menu

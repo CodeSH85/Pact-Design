@@ -1,7 +1,7 @@
 ---
 title: "DatePicker 日期選擇器"
 eyebrow: "元件"
-description: "結合分段日期輸入與浮動月曆視窗，同時支援鍵盤快速輸入與視覺化點選日期。"
+description: "日期輸入欄位加上彈出月曆，可以輸入或點選日期。"
 ---
 
 import { parseDate } from '@internationalized/date'
@@ -29,13 +29,13 @@ import { DatePicker } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合需要對照星期、瀏覽當月或近期排程的表單情境，例如專案截止日、預約排程或報表查詢日期。
-- 同時保留鍵盤分段輸入與滑鼠點選月曆兩種操作路徑，兼顧高頻操作效率與視覺直覺。
-- 若只需純鍵盤快速輸入已知歷史日期，可使用更輕量的 **DateField 日期欄位**；若需將月曆直接常駐於畫面中，請改用 **Calendar 行事曆**。
+- 用於需要對照星期或查看月份的表單，例如專案截止日、預約日期或報表查詢日期。
+- 可以用鍵盤輸入，也可以在月曆中點選。
+- 只需要用鍵盤輸入已知日期時，改用 **DateField 日期欄位**；月曆需要持續顯示在畫面上時，改用 **Calendar 行事曆**。
 
 ## 尺寸
 
-支援五階高度比例，可與工具列或表單內其他輸入控制項保持齊平。
+提供五種高度，與工具列或表單中的其他控制項對齊。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -51,7 +51,7 @@ import { DatePicker } from '@pact-design/react'
 
 ## 可選範圍與停用狀態
 
-透過 `minValue` 與 `maxValue` 限制可點選的日期區間，超出範圍的日期會自動呈現不可選取狀態；透過 `disabled` 可停用整個選擇器。
+`minValue` 與 `maxValue` 設定可選的日期範圍，範圍外的日期無法選取；`disabled` 停用整個選擇器。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -102,7 +102,7 @@ import { DatePicker } from '@pact-design/react'
 | `minValue` / `maxValue` | `DateValue \| null` | `—` | 限制可選取的最早與最晚日期。 |
 | `isDateUnavailable` | `(date: DateValue) => boolean` | `—` | 自訂不可選取日期的判斷函式。 |
 | `locale` | `string` | 瀏覽器語系 | 決定日期輸入格式與月曆顯示語系。 |
-| `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否在已選日期時顯示快速清除按鈕，可傳入物件自訂圖示。 |
+| `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否在已選日期時顯示清除按鈕，可傳入物件自訂圖示。 |
 | `onClear` | `() => void` | `—` | 點擊清除按鈕清空日期時觸發。 |
 | `icons` | `{ calendar?: IconSlot; clear?: IconSlot }` | `—` | 自訂月曆與清除圖示。 |
 | `disabled` | `boolean` | `false` | 是否停用輸入與展開月曆。 |

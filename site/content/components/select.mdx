@@ -1,7 +1,7 @@
 ---
 title: "Select 下拉選單"
 eyebrow: "元件"
-description: "點擊後展開浮動清單的單選控制項，適合在精簡版面中提供多個預設選項。"
+description: "點擊後展開選項清單的選擇器。"
 ---
 
 <ComponentPreview>
@@ -34,13 +34,13 @@ import { Select, SelectItem } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合用於 5 個以上固定選項的單選情境，或版面空間有限、不適合將所有選項攤開顯示的篩選列與表單。
-- 若選項數量很少且希望讓使用者一眼看清全部選擇，建議改用 **Radio 單選按鈕**。
-- 若選項清單非常長、需要讓使用者直接輸入文字過濾，建議改用 **ComboBox 組合方塊**。
+- 用於 5 個以上的固定選項，或空間不足以顯示所有選項的篩選列與表單。
+- 選項很少、需要全部顯示時，改用 **Radio 單選按鈕**。
+- 選項很多、需要輸入文字篩選時，改用 **ComboBox 組合方塊**。
 
 ## 尺寸
 
-提供與表單輸入框一致的五種控制項高度，方便在篩選列與設定表單中整齊並排。
+提供與輸入框相同的五種高度。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
@@ -84,7 +84,7 @@ import { Select, SelectItem } from '@pact-design/react'
 
 ## 選項分組與停用狀態
 
-當選項具有明確分類時，可使用 `SelectSection`、`SelectHeader` 與 `SelectSeparator` 建立清晰的階層結構。
+選項有分類時，使用 `SelectSection`、`SelectHeader` 與 `SelectSeparator` 分組。
 
 <ComponentPreview>
   <div className="w-full max-w-64 flex flex-col gap-md">
@@ -137,7 +137,7 @@ import {
 
 ## 多選與可清除
 
-透過 `selectionMode="multiple"` 啟用多選模式，並透過 `clearable` 顯示一鍵清除按鈕。
+`selectionMode="multiple"` 允許多選；`clearable` 顯示清除按鈕。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -210,7 +210,7 @@ import {
 | `open` | `boolean` | `—` | 受控模式下的清單展開狀態。 |
 | `defaultOpen` | `boolean` | `false` | 非受控模式下的初始展開狀態。 |
 | `onOpenChange` | `(open: boolean) => void` | `—` | 清單展開或收合時觸發的回呼函式。 |
-| `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否顯示快速清除按鈕，可傳入物件自訂圖示與標籤。 |
+| `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否顯示清除按鈕，可傳入物件自訂圖示與標籤。 |
 | `onClear` | `() => void` | `—` | 點擊清除按鈕時觸發的回呼函式。 |
 | `icons` | `{ chevron?: IconSlot; clear?: IconSlot }` | `—` | 自訂展開箭頭與清除圖示。 |
 | `renderValue` | `(selectedItems: { id: string; textValue: string; label: ReactNode; disabled?: boolean }[]) => ReactNode` | `—` | 自訂已選值的顯示內容。 |
@@ -225,6 +225,6 @@ import {
 ### 子元件
 
 - **`SelectItem`**：下拉清單中的單一選項，支援 `id`、`textValue`、`disabled` 與 `icons`。
-- **`SelectSection`**：將相關選項歸納為同一群組。
-- **`SelectHeader`**：群組頂部的分類標題。
-- **`SelectSeparator`**：分隔不同群組的細線。
+- **`SelectSection`**：選項分組。
+- **`SelectHeader`**：分組標題。
+- **`SelectSeparator`**：分組之間的分隔線。

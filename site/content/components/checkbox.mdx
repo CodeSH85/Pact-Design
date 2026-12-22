@@ -1,7 +1,7 @@
 ---
 title: "Checkbox 核取方塊"
 eyebrow: "元件"
-description: "讓使用者在一組選項中複選零至多個項目，或確認單一獨立條件的切換控制項。"
+description: "從一組選項中選取零到多個項目，或勾選單一條件。"
 ---
 
 <ComponentPreview>
@@ -24,15 +24,15 @@ import { Checkbox } from '@pact-design/react'
 
 ## 何時使用
 
-- **多選清單**：搭配核取方塊群組讓使用者從多個並列選項中同時勾選零個、一個或多個項目。
-- **單一確認條件**：用於勾選同意條款、記住偏好設定，或在表單送出前確認特定選項。
-- **部分選取狀態**：在資料表全選框或樹狀結構中，以部分選取樣式表達子項目僅有部分被勾選。
+- **多選**：搭配 `CheckboxGroup`，從多個選項中勾選零到多個。
+- **單一條件**：同意條款、記住偏好，或在表單送出前確認某個選項。
+- **部分選取**：在資料表的全選框或樹狀結構中，表示子項目只有部分被勾選。
 
-若變更後需要立即生效而不經由表單送出，建議改用 **Switch 開關**；若選項之間互斥且僅能擇一，請改用 **Radio 單選按鈕**。
+變更需要立即生效、不經過表單送出時，改用 **Switch 開關**；選項只能擇一時，改用 **Radio 單選按鈕**。
 
 ## 群組複選
 
-透過 `CheckboxGroup` 統整多個關聯選項，集中管理群組標題、輔助說明與已選取的值。
+`CheckboxGroup` 將多個選項組成群組，並管理群組標題、說明與已選取的值。
 
 <ComponentPreview align="start">
   <CheckboxGroup
@@ -62,7 +62,7 @@ import { Checkbox, CheckboxGroup } from '@pact-design/react'
 
 ## 部分選取與停用狀態
 
-支援以橫線顯示部分選取狀態，並可將特定選項鎖定為停用。
+部分選取以橫線表示。個別選項可以設為停用。
 
 <ComponentPreview align="start">
   <div className="flex flex-col gap-sm">

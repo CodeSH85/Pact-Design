@@ -1,7 +1,7 @@
 ---
 title: "ToggleButton 切換按鈕"
 eyebrow: "元件"
-description: "具備開啟與關閉雙狀態的按鈕元件，可單獨切換功能狀態，或組合成精簡的分段選擇器。"
+description: "有開啟與關閉兩種狀態的按鈕，可單獨使用或組成分段選擇器。"
 ---
 
 import { RiBookmarkLine, RiCodeSSlashLine, RiLayoutGridLine, RiListCheck } from '@remixicon/react'
@@ -18,14 +18,14 @@ import { ToggleButton } from '@pact-design/react'
 
 ## 何時使用
 
-- **單一狀態切換**：適合工具列中的釘選、靜音、收藏、顯示網格等可反覆開關的功能。
-- **分段檢視切換**：搭配切換按鈕群組使用，適合在清單、網格、表格等檢視模式之間切換，或作為文字粗體、斜體等複選格式工具列。
+- **單一切換**：工具列中的釘選、靜音、收藏、顯示格線等可開關的功能。
+- **分段切換**：搭配 `ToggleButtonGroup`，在清單、格狀、表格等檢視模式之間切換，或作為粗體、斜體等可複選的格式工具列。
 
-若操作對象屬於表單設定項目且需要搭配說明文字，建議改用 **Switch 開關**。
+表單中需要搭配說明文字的設定，改用 **Switch 開關**。
 
 ## 視覺樣式與語意色彩
 
-透過 `variant` 切換 `outline`、`subtle`、`ghost` 與 `solid` 四種外觀，並透過 `color` 設定選取狀態啟用的語意色彩。
+`variant` 可設為 `outline`、`subtle`、`ghost` 或 `solid`；`color` 設定選取時的顏色。
 
 <ComponentPreview>
   <ToggleButton variant="outline" defaultPressed>Outline</ToggleButton>
@@ -47,7 +47,7 @@ import { ToggleButton } from '@pact-design/react'
 
 ## 分段單選與多選
 
-透過 `ToggleButtonGroup` 將多個切換按鈕緊密組合。設定 `selectionMode="single"` 並加上 `disallowEmptySelection` 時，非常適合用於檢視模式或主題切換；設定 `selectionMode="multiple"` 則可同時啟用多項條件。
+`ToggleButtonGroup` 將多個切換按鈕組成一組。`selectionMode="single"` 加上 `disallowEmptySelection` 用於檢視模式或主題切換；`selectionMode="multiple"` 允許同時開啟多項。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-wrap items-center justify-center gap-lg">
@@ -101,7 +101,7 @@ import { ToggleButton, ToggleButtonGroup } from '@pact-design/react'
 
 ## 純圖示切換
 
-設定 `icon` 屬性可建立等寬高的工具列圖示切換按鈕，內嵌圖示會依 `size` 自動縮放；搭配 `TooltipTrigger` 使用即可提供明確的功能提示。
+設定 `icon` 會變成正方形的純圖示按鈕，圖示大小依 `size` 調整。建議搭配 `TooltipTrigger` 顯示功能名稱。
 
 <ComponentPreview>
   <ToggleButton variant="ghost" size="sm" icon defaultPressed aria-label="Bookmark">

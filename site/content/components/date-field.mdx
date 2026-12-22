@@ -1,7 +1,7 @@
 ---
 title: "DateField 日期欄位"
 eyebrow: "元件"
-description: "讓使用者直接透過鍵盤分段輸入與調整年、月、日的精準日期輸入欄位。"
+description: "以鍵盤分段輸入年、月、日的日期欄位。"
 ---
 
 import { parseDate } from '@internationalized/date'
@@ -29,13 +29,13 @@ import { DateField } from '@pact-design/react'
 
 ## 何時使用
 
-- 當使用者已經明確知道目標日期，例如出生年月日、發票日期或歷史紀錄時間，直接透過鍵盤逐段輸入比翻找月曆更快速。
-- 每個日期區段皆可獨立聚焦並以方向鍵增減數值，避免格式輸入錯誤。
-- 若使用者需要對照星期幾或瀏覽整月排程，建議改用搭配月曆彈窗的 **DatePicker 日期選擇器**。
+- 使用者已知道日期時使用，例如生日、發票日期或紀錄時間。直接輸入比從月曆中找日期快。
+- 年、月、日可分別聚焦，並以方向鍵調整數值，不會輸入錯誤的格式。
+- 需要對照星期或查看整個月份時，改用 **DatePicker 日期選擇器**。
 
 ## 尺寸
 
-提供五種高度規格，方便與周圍表單控制項對齊。
+提供五種高度，與其他表單控制項對齊。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -49,9 +49,9 @@ import { DateField } from '@pact-design/react'
 <DateField label="Size LG" size="lg" defaultValue={parseDate('2026-11-18')} />
 ```
 
-## 狀態與快速清除
+## 狀態與清除
 
-透過 `clearable` 在欄位有值時顯示快速清除按鈕；透過 `readOnly` 保留聚焦檢視但禁止修改，或以 `disabled` 停用欄位編輯。
+`clearable` 在欄位有值時顯示清除按鈕；`readOnly` 可聚焦但不可修改；`disabled` 停用欄位。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
@@ -81,7 +81,7 @@ import { DateField } from '@pact-design/react'
 | `value` / `defaultValue` | `DateValue \| null` | `null` | 受控或預設的日期值。 |
 | `onValueChange` | `(value: CalendarDate \| null) => void` | `—` | 日期值改變時觸發的回呼函式。 |
 | `locale` | `string` | 瀏覽器語系 | 決定日期區段順序與分隔符號的語系代碼。 |
-| `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否在已輸入日期時顯示快速清除按鈕，可傳入物件自訂圖示。 |
+| `clearable` | `boolean \| { icon?: IconSlot; label?: string; onClear?: () => void }` | `false` | 是否在已輸入日期時顯示清除按鈕，可傳入物件自訂圖示。 |
 | `onClear` | `() => void` | `—` | 點擊清除按鈕清空日期時觸發。 |
 | `icons` | `{ clear?: IconSlot }` | `—` | 自訂清除圖示。 |
 | `disabled` | `boolean` | `false` | 是否停用欄位編輯。 |
@@ -93,5 +93,5 @@ import { DateField } from '@pact-design/react'
 
 ### 子元件
 
-- **`DateInput`**：承載各日期區段的外層輸入列容器。
-- **`DateSegment`**：單一可聚焦與編輯的年、月、日或分隔符號區段。
+- **`DateInput`**：包含各日期區段的輸入列。
+- **`DateSegment`**：單一區段，可以是年、月、日或分隔符號。

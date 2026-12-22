@@ -92,8 +92,7 @@ export function MotionDurationDemo() {
     <div className="flex flex-col gap-md my-xs">
       {sysDurations.length > 0 && (
         <TokenSpecTable
-          title="System · 轉場時間（pd.system.motion.duration.*）"
-          description="將滑鼠移至或點擊任一列，或點擊「同步預覽」同時比較各級轉場速度。"
+          title="時長"
           action={(
             <Button
               variant="subtle"
@@ -102,14 +101,14 @@ export function MotionDurationDemo() {
               onClick={() => setPlayingSys((prev) => !prev)}
             >
               {playingSys ? <RiRestartLine /> : <RiPlayLine />}
-              {playingSys ? '重置位置' : '同步預覽'}
+              {playingSys ? '重設' : '全部播放'}
             </Button>
           )}
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'ref', header: '參照', className: 'w-40' },
             { key: 'value', header: '數值', className: 'w-24' },
-            { key: 'example', header: '動態預覽（Hover / 點擊）' }
+            { key: 'example', header: '預覽（懸停或點擊）' }
           ]}
         >
           {sysDurations.map((t) => (
@@ -128,7 +127,7 @@ export function MotionDurationDemo() {
 
       {globalDurations.length > 0 && (
         <TokenSpecTable
-          title="Global · 時間刻度原始尺度（pd.global.motion.duration.*）"
+          title="全域時長"
           action={(
             <Button
               variant="subtle"
@@ -137,13 +136,13 @@ export function MotionDurationDemo() {
               onClick={() => setPlayingGlobal((prev) => !prev)}
             >
               {playingGlobal ? <RiRestartLine /> : <RiPlayLine />}
-              {playingGlobal ? '重置位置' : '同步預覽'}
+              {playingGlobal ? '重設' : '全部播放'}
             </Button>
           )}
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'value', header: '數值', className: 'w-24' },
-            { key: 'example', header: '動態預覽（Hover / 點擊）' }
+            { key: 'example', header: '預覽（懸停或點擊）' }
           ]}
         >
           {globalDurations.map((t) => (
@@ -177,8 +176,7 @@ export function MotionEasingDemo() {
     <div className="flex flex-col gap-md my-xs">
       {sysEasings.length > 0 && (
         <TokenSpecTable
-          title="System · 緩動曲線（pd.system.motion.easing.*）"
-          description="以 320ms 統一時長比較各曲線的加減速體感（Hover 或點擊同步預覽）。"
+          title="曲線"
           action={(
             <Button
               variant="subtle"
@@ -187,14 +185,14 @@ export function MotionEasingDemo() {
               onClick={() => setPlayingSys((prev) => !prev)}
             >
               {playingSys ? <RiRestartLine /> : <RiPlayLine />}
-              {playingSys ? '重置位置' : '同步預覽'}
+              {playingSys ? '重設' : '全部播放'}
             </Button>
           )}
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'ref', header: '參照', className: 'w-40' },
             { key: 'value', header: '曲線參數', className: 'w-56' },
-            { key: 'example', header: '動態預覽（Hover / 點擊）' }
+            { key: 'example', header: '預覽（懸停或點擊）' }
           ]}
         >
           {sysEasings.map((t) => (
@@ -213,7 +211,7 @@ export function MotionEasingDemo() {
 
       {globalEasings.length > 0 && (
         <TokenSpecTable
-          title="Global · 緩動曲線原始尺度（pd.global.motion.easing.*）"
+          title="全域曲線"
           action={(
             <Button
               variant="subtle"
@@ -222,13 +220,13 @@ export function MotionEasingDemo() {
               onClick={() => setPlayingGlobal((prev) => !prev)}
             >
               {playingGlobal ? <RiRestartLine /> : <RiPlayLine />}
-              {playingGlobal ? '重置位置' : '同步預覽'}
+              {playingGlobal ? '重設' : '全部播放'}
             </Button>
           )}
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'value', header: '曲線參數', className: 'w-56' },
-            { key: 'example', header: '動態預覽（Hover / 點擊）' }
+            { key: 'example', header: '預覽（懸停或點擊）' }
           ]}
         >
           {globalEasings.map((t) => (

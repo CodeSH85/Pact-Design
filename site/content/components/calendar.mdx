@@ -1,7 +1,7 @@
 ---
 title: "Calendar 行事曆"
 eyebrow: "元件"
-description: "直接內嵌於頁面或面板中的月曆檢視元件，支援月份切換、鍵盤方向鍵導覽與日期範圍限制。"
+description: "顯示在頁面或面板中的月曆，支援切換月份、方向鍵移動與限制日期範圍。"
 ---
 
 import { parseDate } from '@internationalized/date'
@@ -19,13 +19,13 @@ import { Calendar } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合需要在側邊欄、排程介面或儀表板中常駐展示完整月曆，讓使用者一覽整月日期分佈並直接點選時使用。
-- 內建「今日」與「已選取」的清晰視覺標記，並支援使用方向鍵在日期格之間快速移動。
-- 若只需於表單中佔用單行欄位空間，建議改用 **DatePicker 日期選擇器**。
+- 用於側邊欄、排程介面或儀表板中需要持續顯示整個月份的情境。
+- 會標示今天與已選取的日期，可用方向鍵在日期之間移動。
+- 在表單中只需要一個日期欄位時，改用 **DatePicker 日期選擇器**。
 
 ## 限定可選範圍
 
-透過 `minValue` 與 `maxValue` 劃定有效日期區間，範圍外的日期會自動顯示為不可選取狀態。
+`minValue` 與 `maxValue` 設定可選的日期範圍，範圍外的日期無法選取。
 
 <ComponentPreview>
   <Calendar
@@ -49,7 +49,7 @@ import { Calendar } from '@pact-design/react'
 
 ### Calendar
 
-省略子元件時，會自動渲染上下月切換標頭、`CalendarHeading` 與 `CalendarGrid`。
+省略子元件時，會渲染月份切換按鈕、`CalendarHeading` 與 `CalendarGrid`。
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
@@ -73,8 +73,8 @@ import { Calendar } from '@pact-design/react'
 ### 子元件
 
 - **`CalendarHeading`**：顯示目前瀏覽的年份與月份標題。
-- **`CalendarGrid`**：月曆表格容器，預設包含星期表頭與日期格主體。
-- **`CalendarGridHeader`**：月曆星期表頭容器，提供星期名稱給子渲染函式。
+- **`CalendarGrid`**：月曆表格，預設包含星期表頭與日期格。
+- **`CalendarGridHeader`**：星期表頭，將星期名稱傳給子元素的渲染函式。
 - **`CalendarHeaderCell`**：單一星期欄標題儲存格。
-- **`CalendarGridBody`**：月曆日期主體容器，提供各日期格的 `CalendarDate` 給子渲染函式。
-- **`CalendarCell`**：單一日期按鈕，自動呈現今日、已選取、非當月與停用狀態。
+- **`CalendarGridBody`**：日期格區域，將每格的 `CalendarDate` 傳給子元素的渲染函式。
+- **`CalendarCell`**：單一日期按鈕，會顯示今天、已選取、非當月與停用狀態。
