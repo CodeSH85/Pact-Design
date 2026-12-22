@@ -9,7 +9,7 @@
 <h1 align="center">@pact-design/styles</h1>
 
 <p align="center">
-  <strong>Framework-agnostic Style Dictionary v5 + Lightning CSS styling layer, Primer-style CSS token/theme files, 30 component stylesheets, and optional UnoCSS / Tailwind CSS v4 theme exports for Pact Design.</strong>
+  <strong>Framework-agnostic Style Dictionary v5 + Lightning CSS styling layer, CSS token/theme files, 30 component stylesheets, optional UnoCSS / Tailwind CSS v4 theme exports, and a build-time theme compiler for Pact Design.</strong>
 </p>
 
 <p align="center">
@@ -36,6 +36,7 @@
 - **All-in-One Standard CSS Bundles (`index.css`, `layered.css`)**: Explicit upfront `@layer` order declarations and build-time `@custom-media` resolution so external consumers only need standard CSS without Lightning CSS or PostCSS setup.
 - **Optional UnoCSS Preset & Theme (`./uno`, `./uno/theme`)**: Exposes `pactPreset`, `pactTheme`, `pactThemeCss`, and `pactTokensCss` derived directly from Style Dictionary's in-memory token set.
 - **Optional Tailwind CSS v4 Theme (`./tailwind`)**: Emits static `@theme` breakpoints/containers and `@theme inline` CSS variable mappings from the same `UNO_SLOTS` source of truth.
+- **Build-Time Theme Compiler (`./theme`, `./vite`, `pact-theme` CLI)**: Compiles a `PactThemeConfig` into CSS variables that override the default palette assignments, with the same contrast and hue-separation audit that the token tests use.
 
 ---
 
@@ -151,6 +152,67 @@ When importing per-component CSS files individually, include any shared base sty
 | `popover.css` | `menu.css`, `select.css`, `ComboBox`, `Autocomplete`, `DatePicker` |
 | `dialog.css` | `modal.css`, `sheet.css` |
 
+### 5. Custom Themes (`./theme`, `./vite`, `pact-theme`)
+
+A theme config chooses which palette each semantic role uses (`primary`, `secondary`, `info`, `success`, `warning`, `danger`, `neutral`). The compiler resolves the tokens, runs the contrast audit, and emits CSS variables for the global, system, light and dark tiers. Import the result after `@pact-design/styles/css`.
+
+```json
+// pact.theme.json
+{
+  "name": "ocean",
+  "scope": "[data-brand=\"ocean\"]",
+  "colors": {
+    "primary": "blue",
+    "secondary": "purple",
+    "neutral": { "tintHue": 250 }
+  }
+}
+```
+
+| Field | Description |
+| :--- | :--- |
+| `colors` | Per-role palette. A built-in scale name (`blue`, `coolGray`, …), a custom chromatic scale (`{ steps: { 100 … 1300 } }`), a custom neutral scale (`{ steps: { 50 … 1300 } }`), or a tinted neutral (`{ tintHue, chromaScale? }`) |
+| `overrides` | Token trees merged into the `global`, `system`, `light`, `dark` or `component` tier |
+| `scope` | Selector the variables are scoped to, for several themes in one bundle (default `:root`) |
+| `layered` | Wrap the output in `@layer pact.tokens` (default `false`) |
+| `audit` | `error` (default) fails the build on contrast or hue issues, `warn` reports them, `off` skips the audit |
+
+**CLI**
+
+```bash
+pnpm exec pact-theme build --config pact.theme.json --out src/styles/pact-theme.css
+# Options: --scope <selector>, --layered / --no-layered, --audit <error|warn|off>
+```
+
+**Vite plugin**
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite'
+import { pactThemePlugin } from '@pact-design/styles/vite'
+
+export default defineConfig({
+  plugins: [
+    // configPath is watched in dev; use `config` for one inline theme or `themes` for several
+    pactThemePlugin({ configPath: './pact.theme.json' })
+  ]
+})
+```
+
+```ts
+// main.ts
+import '@pact-design/styles/css'
+import 'virtual:pact-theme.css'
+```
+
+**Node API**
+
+```ts
+import { compileTheme } from '@pact-design/styles/theme'
+
+const { css, audit } = await compileTheme({ colors: { primary: 'blue' }, audit: 'warn' })
+```
+
 ---
 
 ## Package Exports
@@ -174,6 +236,9 @@ When importing per-component CSS files individually, include any shared base sty
 | `@pact-design/styles/uno` | `./uno` | `./build/uno/preset.js` (+ `preset.d.ts`) | `pactPreset`, `pactTheme`, `pactThemeCss`, and `pactTokensCss` |
 | `@pact-design/styles/uno/theme` | `./uno/theme` | `./build/uno/theme.js` (+ `theme.d.ts`) | Pure `pactTheme` object without embedded CSS strings |
 | `@pact-design/styles/tailwind` | `./tailwind` | `./build/tailwind/theme.css` | Tailwind CSS v4 `@theme` and `@theme inline` declarations |
+| `@pact-design/styles/theme` | `./theme` | `./build/lib/theme/index.js` (+ `.d.ts`) | `compileTheme`, `resolveThemeTokens`, and `PactThemeConfig` types |
+| `@pact-design/styles/vite` | `./vite` | `./build/lib/vite/index.js` (+ `.d.ts`) | `pactThemePlugin` (virtual module `virtual:pact-theme.css`) |
+| `pact-theme` *(bin)* | — | `./build/lib/cli/pact-theme.js` | Theme compiler CLI |
 
 ---
 
@@ -186,20 +251,29 @@ packages/styles/
 │   │   ├── theme.css          # Source Light/Dark color-scheme, --pd-dir, reduced-motion, keyframes
 │   │   └── reset.css          # Scoped .pd-reset rules
 │   ├── components/            # 30 semantic .pd-* component stylesheets + index.css barrel
+│   ├── theme/
+│   │   ├── compile.ts         # compileTheme & buildTokensFromFiles (Style Dictionary → CSS)
+│   │   ├── resolve.ts         # PactThemeConfig → token files, contrast audit
+│   │   └── types.ts           # PactThemeConfig & related types
+│   ├── cli/
+│   │   └── pact-theme.ts      # `pact-theme build` CLI
+│   ├── vite/
+│   │   └── index.ts           # pactThemePlugin (virtual:pact-theme.css)
 │   ├── tailwind/
 │   │   └── theme.ts           # Tailwind CSS v4 @theme / @theme inline formatter
-│   └── uno/
-│       ├── preset.ts          # UnoCSS theme & preset formatters
-│       └── rules.ts           # Declarative token-path-to-theme slot rules (SSOT)
-├── scripts/
-│   ├── build.ts               # Single-pass Lightning CSS & output runner
-│   ├── expand-color-loops.ts  # Build-time @pd-each-color expansion for color × variant blocks
-│   ├── tokens.ts              # Style Dictionary v5 preprocessor, transforms, & CSS/Uno/Tailwind formats
+│   ├── uno/
+│   │   ├── preset.ts          # UnoCSS theme & preset formatters
+│   │   └── rules.ts           # Declarative token-path-to-theme slot rules (SSOT)
 │   └── env.d.ts               # Minimal Node.js builtin declarations for typecheck
+├── scripts/
+│   ├── build.ts               # Single-pass Lightning CSS & output runner; compiles src/ to build/lib
+│   ├── expand-color-loops.ts  # Build-time @pd-each-color expansion for color × variant blocks
+│   └── tokens.ts              # Style Dictionary v5 preprocessor, transforms, & CSS/Uno/Tailwind formats
 ├── test/
 │   ├── build-contract.test.js # CSS token/theme/component, UnoCSS, & Tailwind contract tests
-│   └── expand-color-loops.test.js
-└── build/                     # Generated CSS, UnoCSS preset, & Tailwind theme (gitignored)
+│   ├── expand-color-loops.test.js
+│   └── theme-compiler.test.js # compileTheme, CLI & Vite plugin tests
+└── build/                     # Generated CSS, UnoCSS preset, Tailwind theme & lib/ (gitignored)
 ```
 
 ---
@@ -236,7 +310,7 @@ Unitless values such as `line-height: 1`, `scale: 1.08` and `z-index: 1` are not
 ### Commands
 
 ```bash
-# Compile DTCG JSON -> CSS + UnoCSS preset and run contract tests
+# Compile DTCG JSON -> CSS, UnoCSS preset & theme compiler, then run tests
 pnpm --filter @pact-design/styles build
 
 # Run tests only

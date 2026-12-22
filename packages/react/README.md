@@ -59,6 +59,8 @@ import '@pact-design/react/styles.css'
 | `@pact-design/react/styles.css` | `./dist/styles.css` | Compiled Pact Design CSS bundle |
 | `@pact-design/react/components` | `./dist/components/index.js` | All 37 UI component modules |
 | `@pact-design/react/hooks` | `./dist/hooks/index.js` | Responsive hooks (`useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`) and breakpoint helpers |
+| `@pact-design/react/provider` | `./dist/provider/index.js` | `PactProvider`, `usePactConfig`, `usePortalContainer`, and `DEFAULT_PACT_MESSAGES` |
+| `@pact-design/react/icons` | `./dist/icons/index.js` | `renderIcon` slot helper and icon types |
 | `@pact-design/react/utils` | `./dist/utils/index.js` | Shared prop types (`PactColor`, `PactVariant`, `ControlSize`) and normalization helpers |
 | `@pact-design/react/<Component>` | `./dist/components/<Component>/index.js` | Direct per-component subpath imports (e.g., `@pact-design/react/Button`, `@pact-design/react/Table`) |
 
@@ -73,6 +75,32 @@ import { useBreakpoint, useCurrentBreakpoint } from '@pact-design/react/hooks'
 import { Select, SelectItem } from '@pact-design/react/Select'
 import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 ```
+
+---
+
+## Provider (`@pact-design/react/provider`)
+
+`PactProvider` is optional. Without it, components use the document body as the portal container and English labels.
+
+```tsx
+import { PactProvider } from '@pact-design/react/provider'
+
+<PactProvider
+  locale="zh-TW"
+  portalContainer={() => document.getElementById('overlay-root')}
+  messages={{ close: '關閉', clear: '清除', searchPlaceholder: '搜尋…' }}
+>
+  <App />
+</PactProvider>
+```
+
+| Prop | Description |
+| :--- | :--- |
+| `locale` | BCP 47 locale for date and calendar components |
+| `portalContainer` | Element, ref, or function returning the element that overlays (`Modal`, `Sheet`, `Popover`, `Menu`, `Select`, `Tooltip`, `Toast`, …) render into |
+| `messages` | Partial override of the built-in accessible labels (`close`, `clear`, `previousMonth`, `removeItem(label)`, `selectRow(id)`, …); see `DEFAULT_PACT_MESSAGES` |
+
+Providers can be nested. An inner provider inherits unset values from the outer one and merges `messages`.
 
 ---
 
@@ -116,7 +144,7 @@ import { Modal, ModalContent, ModalDialog } from '@pact-design/react/Modal'
 - **`DatePicker`**: Combines `DateField` with an interactive `Calendar` popover for date selection.
 - **`Field` Primitives**: Shared form primitives (`Label`, `FieldDescription`, `FieldError`, `FieldGroup`, `Input`, `FieldButton`).
 - **`FileTrigger`**: Native file upload activator wrapping any clickable trigger element (`accept`, `multiple`, `onFilesChange`).
-- **`Form`**: Form container with `FormSection`, `FormActions`, and server `validationErrors` propagation.
+- **`Form`**: Form container with `FormSection` and `FormActions`. Server `validationErrors` reach `TextField`, `SearchField`, `Select`, `ComboBox`, `Checkbox`, `Radio`, `DateField`, and `DatePicker` by field `name` through `FormContext`; custom fields can use `useFormFieldValidation`.
 - **`ListBox`**: Standalone selectable list primitive (`ListBox`, `ListBoxItem`, `ListBoxSection`, `ListBoxHeader`, `ListBoxSeparator`) with `plain` and `bordered` surfaces and optional `<Virtualizer>` windowing.
 - **`SearchField`**: Standalone search input with leading search icon, `Escape` clear, and `Enter` submit.
 - **`Select`**: Collapsible single- and multi-select picker (`Select`, `SelectItem`, `SelectSection`) positioned via `@floating-ui/dom` with check indicators and clearable support.
@@ -147,10 +175,11 @@ packages/react/
 │   ├── components/          # 37 core-powered React component directories + barrel index.ts
 │   ├── hooks/               # useMediaQuery, useBreakpoint, useCurrentBreakpoint & breakpoints
 │   ├── icons/               # Built-in SVG icon defaults & renderIcon slot helper
+│   ├── provider/            # PactProvider (locale, portal container, messages)
 │   ├── utils/               # Shared PactColor, PactVariant, ControlSize & prop resolvers
 │   ├── internal/            # Internal Dialog, FieldChrome, store adapter & collection helpers
 │   └── index.ts             # Package root entrypoint
-├── e2e/                     # Playwright + axe-core real-browser accessibility tests
+├── e2e/                     # Playwright + axe-core accessibility, theme-scope & density-scope tests
 ├── scripts/
 │   └── build.ts             # TypeScript + Rolldown build (bundles default SVG icons & styles.css)
 ├── test/
