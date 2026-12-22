@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import {
   Button,
   Checkbox,
-  Chip,
   Menu,
   MenuItem,
   MenuList,
@@ -17,7 +16,6 @@ import {
   RadioGroup,
   Select,
   SelectItem,
-  Separator,
   Slider,
   Switch,
   Tab,
@@ -38,6 +36,7 @@ import {
 } from '@remixicon/react'
 import type { ThemeMode } from '../../types/tokens'
 import { BomDashboard } from './bom/BomDashboard'
+import { StatusText } from './bom/BomStatus'
 
 type SortDescriptor = NonNullable<TableProps['sortDescriptor']>
 
@@ -74,10 +73,26 @@ const SERVICES_DATA: ServiceItem[] = [
   { id: 's9', service: 'Metrics Ingest', latencyMs: 53, status: 'Degraded' }
 ]
 
-const STATUS_COLOR: Record<ServiceItem['status'], 'success' | 'warning' | 'neutral'> = {
+const STATUS_TONE: Record<ServiceItem['status'], 'success' | 'warning' | 'neutral'> = {
   Active: 'success',
   Degraded: 'warning',
   Paused: 'neutral'
+}
+
+function DemoHeader({ title, description, aside }: { title: string; description: string; aside?: ReactNode }) {
+  return (
+    <PanelHeader>
+      <div className="flex flex-col gap-3xs min-w-0">
+        <h2 className="text-label-md font-medium text-fg m-none">{title}</h2>
+        <p className="text-caption-sm text-fg-subtle m-none">{description}</p>
+      </div>
+      {aside}
+    </PanelHeader>
+  )
+}
+
+function initials(name: string) {
+  return name.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase()
 }
 
 function TeamMembersCard() {
@@ -119,16 +134,12 @@ function TeamMembersCard() {
   }
 
   return (
-    <Panel layer="layer-1" aria-label="Workspace members demo">
-      <PanelHeader>
-        <div className="flex flex-col gap-3xs min-w-0">
-          <h2 className="text-heading-xs text-fg m-none">Workspace Members</h2>
-          <p className="text-caption-md text-fg-subtle m-none">
-            Invite collaborators and manage workspace roles.
-          </p>
-        </div>
-        <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">{members.length}</span>
-      </PanelHeader>
+    <Panel layer="layer-1" aria-label="Members demo">
+      <DemoHeader
+        title="Members"
+        description="Invite people and manage their roles."
+        aside={<span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">{members.length}</span>}
+      />
 
       <PanelBody padding="md" className="flex flex-col gap-md">
         <div className="flex items-start gap-xs">
@@ -149,15 +160,18 @@ function TeamMembersCard() {
         <ul className="flex flex-col list-none m-none p-none divide-y divide-subtle">
           {members.slice(0, 4).map((member) => (
             <li key={member.id} className="flex items-center justify-between gap-sm py-xs first:pt-none last:pb-none">
-              <div className="flex flex-col min-w-0">
-                <span className="text-label-sm font-medium text-fg truncate">{member.name}</span>
-                <span className="text-mono-xs text-fg-subtle truncate">{member.email}</span>
+              <div className="flex items-center gap-xs min-w-0">
+                <span aria-hidden="true" className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-layer-2 text-caption-sm font-medium text-fg-muted shrink-0">
+                  {initials(member.name)}
+                </span>
+                <div className="flex flex-col min-w-0">
+                  <span className="text-label-sm font-medium text-fg truncate">{member.name}</span>
+                  <span className="text-caption-sm text-fg-subtle truncate">{member.email}</span>
+                </div>
               </div>
 
-              <div className="flex items-center gap-xs shrink-0">
-                <Chip size="xs" color="neutral">
-                  {member.role}
-                </Chip>
+              <div className="flex items-center gap-2xs shrink-0">
+                <span className="text-caption-md text-fg-muted">{member.role}</span>
                 <Menu
                   trigger={(
                     <Button variant="ghost" color="neutral" size="xs" icon aria-label={`Actions for ${member.name}`}>
@@ -176,9 +190,9 @@ function TeamMembersCard() {
                         }
                       }}
                     >
-                      <MenuItem id="Admin">Set as Admin</MenuItem>
-                      <MenuItem id="Editor">Set as Editor</MenuItem>
-                      <MenuItem id="Viewer">Set as Viewer</MenuItem>
+                      <MenuItem id="Admin">Admin</MenuItem>
+                      <MenuItem id="Editor">Editor</MenuItem>
+                      <MenuItem id="Viewer">Viewer</MenuItem>
                       <MenuItem id="remove" color="danger">Remove</MenuItem>
                     </MenuList>
                   </MenuPopover>
@@ -216,7 +230,7 @@ function NotificationsCard() {
     },
     {
       title: 'Security alerts',
-      desc: 'Token revocations and access changes.',
+      desc: 'Access changes and revoked tokens.',
       inAppKey: 'securityInApp',
       emailKey: 'securityEmail'
     },
@@ -230,47 +244,46 @@ function NotificationsCard() {
 
   return (
     <Panel layer="layer-1" aria-label="Notifications demo">
-      <PanelHeader>
-        <div className="flex flex-col gap-3xs">
-          <h2 className="text-heading-xs text-fg m-none">Notifications</h2>
-          <p className="text-caption-md text-fg-subtle m-none">
-            Configure alert delivery per event category.
-          </p>
-        </div>
-      </PanelHeader>
+      <DemoHeader title="Notifications" description="Choose where each type of alert is sent." />
 
-      <PanelBody padding="md" className="flex flex-col gap-sm">
-        {rows.map((row, idx) => (
-          <div key={row.title} className="flex flex-col gap-sm">
-            {idx > 0 && <Separator />}
-            <div className="flex items-start justify-between gap-md">
-              <div className="flex flex-col gap-3xs min-w-0">
+      <PanelBody padding="md">
+        <div role="table" aria-label="Notification channels" className="grid grid-cols-[1fr_auto_auto] items-center gap-x-md">
+          <div role="row" className="contents">
+            <span role="columnheader" className="text-caption-sm text-fg-subtle pb-xs">Event</span>
+            <span role="columnheader" className="text-caption-sm text-fg-subtle pb-xs text-center">App</span>
+            <span role="columnheader" className="text-caption-sm text-fg-subtle pb-xs text-center">Email</span>
+          </div>
+          {rows.map((row) => (
+            <div role="row" key={row.title} className="contents">
+              <div role="cell" className="flex flex-col gap-3xs min-w-0 py-xs border-t border-subtle">
                 <span className="text-label-sm font-medium text-fg">{row.title}</span>
                 <span className="text-caption-sm text-fg-subtle">{row.desc}</span>
               </div>
-              <div className="flex flex-col gap-2xs shrink-0">
+              <div role="cell" className="flex justify-center py-xs border-t border-subtle h-full items-center">
                 <Switch
                   size="sm"
-                  label="In-app"
+                  aria-label={`${row.title} in app`}
                   checked={channels[row.inAppKey]}
                   onCheckedChange={(val) => setChannels((prev) => ({ ...prev, [row.inAppKey]: val }))}
                 />
+              </div>
+              <div role="cell" className="flex justify-center py-xs border-t border-subtle h-full items-center">
                 <Switch
                   size="sm"
-                  label="Email"
+                  aria-label={`${row.title} by email`}
                   checked={channels[row.emailKey]}
                   onCheckedChange={(val) => setChannels((prev) => ({ ...prev, [row.emailKey]: val }))}
                 />
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </PanelBody>
     </Panel>
   )
 }
 
-function ServicesTableCard() {
+function ServicesTableCard({ className }: { className?: string }) {
   const pageSize = 3
   const [page, setPage] = useState(1)
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
@@ -312,28 +325,22 @@ function ServicesTableCard() {
       id: 'status',
       header: 'Status',
       align: 'end',
-      renderCell: (row) => <Chip size="xs" color={STATUS_COLOR[row.status]}>{row.status}</Chip>
+      renderCell: (row) => <StatusText tone={STATUS_TONE[row.status]}>{row.status}</StatusText>
     }
   ], [])
 
   return (
-    <Panel layer="layer-1" aria-label="Services table demo">
-      <PanelHeader>
-        <div className="flex flex-col gap-3xs">
-          <h2 className="text-heading-xs text-fg m-none">Active Services</h2>
-          <p className="text-caption-sm text-fg-subtle m-none">
-            Sortable density table paired with compact pagination.
-          </p>
-        </div>
-        <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">{SERVICES_DATA.length} nodes</span>
-      </PanelHeader>
+    <Panel layer="layer-1" aria-label="Services table demo" className={className}>
+      <DemoHeader
+        title="Services"
+        description="Sort by name or latency."
+        aside={<span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">{SERVICES_DATA.length}</span>}
+      />
 
-      <PanelBody padding="sm">
+      <PanelBody>
         <Table
-          aria-label="Active services"
+          aria-label="Services"
           size="sm"
-          bordered
-          striped
           sortDescriptor={sortDescriptor}
           onSortChange={(next) => {
             setSortDescriptor(next)
@@ -370,19 +377,12 @@ function SignInCard() {
       toast.danger('Email required', 'Enter your workspace email to continue.')
       return
     }
-    toast.success('Signed in', `Session initialized for ${email.trim()}.`)
+    toast.success('Signed in', email.trim())
   }
 
   return (
     <Panel layer="layer-1" aria-label="Sign in demo">
-      <PanelHeader>
-        <div className="flex flex-col gap-3xs">
-          <h2 className="text-heading-xs text-fg m-none">Sign in</h2>
-          <p className="text-caption-md text-fg-subtle m-none">
-            Access your workspace environment.
-          </p>
-        </div>
-      </PanelHeader>
+      <DemoHeader title="Sign in" description="Use your workspace account." />
 
       <PanelBody padding="md" className="flex flex-col gap-sm">
         <TextField
@@ -400,23 +400,15 @@ function SignInCard() {
           onValueChange={setPassword}
         />
         <Checkbox
-          label="Keep session active for 30 days"
+          label="Remember me"
           checked={remember}
           onCheckedChange={setRemember}
         />
       </PanelBody>
 
-      <PanelFooter className="justify-end">
-        <Button
-          variant="subtle" color="neutral"
-          size="sm"
-          onClick={() => {
-            setEmail('')
-            setPassword('')
-            setRemember(false)
-          }}
-        >
-          Reset
+      <PanelFooter>
+        <Button variant="link" color="neutral" size="sm" onClick={() => toast.info('Reset link sent', email.trim() || 'Check your inbox.')}>
+          Forgot password?
         </Button>
         <Button variant="solid" color="primary" size="sm" onClick={handleSubmit}>
           Sign in
@@ -434,15 +426,11 @@ function ClusterConfigCard() {
 
   return (
     <Panel layer="layer-1" aria-label="Cluster configuration demo">
-      <PanelHeader>
-        <div className="flex flex-col gap-3xs">
-          <h2 className="text-heading-xs text-fg m-none">Cluster Config</h2>
-          <p className="text-caption-sm text-fg-subtle m-none">
-            Runtime routing and concurrency thresholds.
-          </p>
-        </div>
-        <Chip size="xs" color="success">Healthy</Chip>
-      </PanelHeader>
+      <DemoHeader
+        title="Cluster"
+        description="Region, compute tier and limits."
+        aside={<StatusText tone="success">Healthy</StatusText>}
+      />
 
       <PanelBody padding="md">
         <Tabs variant="segmented" defaultValue="runtime">
@@ -497,7 +485,7 @@ function ClusterConfigCard() {
               />
               <Switch
                 size="sm"
-                label="Automatic horizontal scaling"
+                label="Autoscaling"
                 checked={autoScale}
                 onCheckedChange={setAutoScale}
               />
@@ -509,19 +497,12 @@ function ClusterConfigCard() {
   )
 }
 
-function ReleasePolicyCard() {
+function ReleasePolicyCard({ className }: { className?: string }) {
   const [strategy, setStrategy] = useState('canary')
 
   return (
-    <Panel layer="layer-1" aria-label="Release policy demo">
-      <PanelHeader>
-        <div className="flex flex-col gap-3xs">
-          <h2 className="text-heading-xs text-fg m-none">Release Policy</h2>
-          <p className="text-caption-md text-fg-subtle m-none">
-            Select rollout behavior for production deployments.
-          </p>
-        </div>
-      </PanelHeader>
+    <Panel layer="layer-1" aria-label="Release policy demo" className={className}>
+      <DemoHeader title="Release policy" description="How new versions reach production." />
 
       <PanelBody padding="md">
         <RadioGroup
@@ -532,31 +513,28 @@ function ReleasePolicyCard() {
           <Radio
             value="canary"
             label="Canary (10% traffic)"
-            description="Verify error rates before full promotion."
+            description="Check error rates before a full rollout."
           />
           <Radio
             value="rolling"
             label="Rolling update"
-            description="Replace instances sequentially with zero downtime."
+            description="Replace instances one at a time."
           />
           <Radio
             value="immediate"
             label="Immediate cutover"
-            description="Route all traffic to the new revision at once."
+            description="Send all traffic to the new version at once."
           />
         </RadioGroup>
       </PanelBody>
 
-      <PanelFooter>
-        <span className="text-mono-xs text-fg-subtle">
-          Mode: <span className="text-fg">{strategy}</span>
-        </span>
+      <PanelFooter className="justify-end">
         <Button
           variant="subtle" color="neutral"
           size="sm"
-          onClick={() => toast.info('Policy applied', `Deployment strategy set to ${strategy}.`)}
+          onClick={() => toast.success('Policy saved', strategy)}
         >
-          Apply policy
+          Save
         </Button>
       </PanelFooter>
     </Panel>
@@ -591,10 +569,9 @@ export function LandingPage() {
   const wordmarkLogoSrc = `${import.meta.env.BASE_URL}${theme === 'dark' ? 'PD_Logo_text_dark.png' : 'PD_Logo_text_light.png'}`
 
   return (
-    <div className="w-full flex flex-col gap-3xl px-md sm:px-lg lg:px-xl py-xl lg:py-2xl">
+    <div className="w-full flex flex-col gap-2xl px-md sm:px-lg lg:px-xl py-xl lg:py-2xl">
       <div className="w-full max-w-[84rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
-        {/* Left: Restrained, functional Hero */}
-        <div className="lg:col-span-5 flex flex-col items-start gap-lg max-w-[28rem]">
+        <div className="lg:col-span-5 flex flex-col items-start gap-lg max-w-[30rem]">
           <div className="flex flex-col items-start gap-md">
             <img
               src={wordmarkLogoSrc}
@@ -604,10 +581,10 @@ export function LandingPage() {
               alt="Pact Design"
             />
             <h1 className="text-display-sm sm:text-display-md text-fg m-none">
-              為高密度介面與資訊打造的設計系統
+              用於高資訊密度介面的設計系統
             </h1>
             <p className="text-body-md text-fg-subtle m-none">
-              Pact Design 是專為專業工具與資料密集型工作區設計的領域中立系統。透過精準感知對比、緊湊控制項比例與無障礙互動基礎，移除多餘裝飾，讓介面回歸效率與秩序。
+              Pact Design 提供緊湊的元件尺寸、深淺兩種主題，以及支援鍵盤操作的 React 元件，用來建立資料表、管理後台與專業工具。
             </p>
           </div>
 
@@ -621,33 +598,44 @@ export function LandingPage() {
               開始使用
               <RiArrowRightLine />
             </Button>
+            <Button
+              variant="subtle"
+              color="neutral"
+              size="md"
+              onClick={() => void navigate({ to: '/components' })}
+            >
+              瀏覽元件
+            </Button>
           </div>
         </div>
 
-        {/* Right: Interactive live component showcase */}
         <div
-          aria-label="互動元件展示"
-          className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-sm items-start"
+          aria-label="元件範例"
+          className="lg:col-span-7 rounded-sm bg-layer-2 p-xs shadow-elevation-sm grid grid-cols-1 md:grid-cols-2 gap-xs"
         >
-          <div className="flex flex-col gap-sm min-w-0">
+          <div className="flex flex-col gap-xs min-w-0">
             <TeamMembersCard />
             <NotificationsCard />
-            <ServicesTableCard />
+            <ServicesTableCard className="flex-1" />
           </div>
 
-          <div className="flex flex-col gap-sm min-w-0">
+          <div className="flex flex-col gap-xs min-w-0">
             <SignInCard />
             <ClusterConfigCard />
-            <ReleasePolicyCard />
+            <ReleasePolicyCard className="flex-1" />
           </div>
         </div>
       </div>
 
-      <Separator />
-
-      <div className="w-full mx-auto flex flex-col gap-2xl pb-2xl">
+      <section className="w-full flex flex-col gap-md pb-2xl" aria-labelledby="bom-demo-heading">
+        <div className="flex flex-col gap-3xs">
+          <h2 id="bom-demo-heading" className="text-heading-md text-fg m-none">範例：BOM 管理</h2>
+          <p className="text-body-sm text-fg-subtle m-none">
+            以 Pact Design 元件組成的料件清單管理介面，可以直接操作。
+          </p>
+        </div>
         <BomDashboard />
-      </div>
+      </section>
     </div>
   )
 }

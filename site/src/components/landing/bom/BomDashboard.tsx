@@ -7,7 +7,6 @@ import {
   Breadcrumbs,
   Button,
   Checkbox,
-  Chip,
   Menu,
   MenuItem,
   MenuList,
@@ -44,7 +43,6 @@ import {
 } from '@pact-design/react'
 import {
   RiAddLine,
-  RiCheckDoubleLine,
   RiCpuLine,
   RiDownloadLine,
   RiFileList2Line,
@@ -58,7 +56,8 @@ import {
   RiSwapLine
 } from '@remixicon/react'
 import { AddPartModal } from './AddPartModal'
-import { LifecycleDonutChart, PartTrendChart, SubsystemCostChart } from './BomCharts'
+import { LifecycleSummary, PartTrendChart, SubsystemCostChart } from './BomCharts'
+import { StatusDot, StatusText, toneTextClass } from './BomStatus'
 import { BomInspectorPanel } from './BomInspectorPanel'
 import {
   BOM_REVISIONS,
@@ -66,7 +65,6 @@ import {
   INITIAL_COMPLIANCE_RULES,
   LIFECYCLE_LABEL,
   LIFECYCLE_TONE,
-  RISK_LABEL,
   RISK_TONE,
   SUBSYSTEM_MAP,
   SUBSYSTEM_NODES,
@@ -84,7 +82,7 @@ import {
 
 type SortDescriptor = NonNullable<TableProps['sortDescriptor']>
 
-const PAGE_SIZE = 7
+const PAGE_SIZE = 10
 const SUBSYSTEM_IDS = new Set<string>(['all', ...SUBSYSTEM_NODES.map((n) => n.id)])
 
 export function BomDashboard() {
@@ -233,8 +231,8 @@ export function BomDashboard() {
           status: pass ? 'pass' : 'fail',
           affectedRefDes: missingRoHS,
           detail: pass
-            ? `全部 ${parts.length} 項料件皆已提供原廠 RoHS-3 無鉛聲明書。`
-            : `尚有 ${missingRoHS.length} 項料件缺少 RoHS-3 合規聲明。`,
+            ? `${parts.length} 項料件都有 RoHS 聲明。`
+            : `${missingRoHS.length} 項料件缺少 RoHS 聲明。`,
           verified: complianceSignOff[rule.id] ?? pass
         }
       }
@@ -245,8 +243,8 @@ export function BomDashboard() {
           status: pass ? 'pass' : 'warning',
           affectedRefDes: missingReach,
           detail: pass
-            ? '所有料件皆已完成 EU REACH (241 SVHC) 聲明稽核。'
-            : `尚有 ${missingReach.length} 項料件缺少最新版 REACH SVHC 聲明（${missingReach.join('、')}）。`,
+            ? '所有料件都有 REACH 聲明。'
+            : `${missingReach.length} 項料件缺少 REACH 聲明。`,
           verified: complianceSignOff[rule.id] ?? pass
         }
       }
@@ -257,8 +255,8 @@ export function BomDashboard() {
           status: pass ? 'pass' : 'fail',
           affectedRefDes: obsoleteOrEol,
           detail: pass
-            ? 'BOM 清單已無停產 (Obsolete) 或 EOL 料件，符合量產凍結門檻。'
-            : `偵測到 ${obsoleteOrEol.length} 項停產或即將停產料件（${obsoleteOrEol.join('、')}），請至替代料件比對分頁完成替換。`,
+            ? '沒有停產或即將停產的料件。'
+            : `${obsoleteOrEol.length} 項料件停產或即將停產，需在量產前替換。`,
           verified: complianceSignOff[rule.id] ?? pass
         }
       }
@@ -294,15 +292,12 @@ export function BomDashboard() {
     const mm = String(now.getMinutes()).padStart(2, '0')
     const ss = String(now.getSeconds()).padStart(2, '0')
     setLastSyncedAt(`${hh}:${mm}:${ss}`)
-    toast.success(
-      '供應鏈即時掃描完成',
-      `已同步 ${parts.length} 項料件之 DigiKey、Mouser、Arrow 庫存與生命週期狀態。`
-    )
+    toast.success('已同步', `${parts.length} 項料件的庫存與生命週期已更新。`)
   }
 
   const handleSubstituteAlternate = (targetPart: BomPart, alt: AlternatePart) => {
     if (targetPart.locked) {
-      toast.warning('料號已鎖定', `${targetPart.refDes} (${targetPart.mpn}) 目前為工程鎖定狀態，請先於右側檢視器解除鎖定。`)
+      toast.warning('料號已鎖定', `${targetPart.refDes} 已鎖定，請先解除鎖定再替換。`)
       return
     }
 
@@ -313,7 +308,7 @@ export function BomDashboard() {
           id: `alt-prev-${Date.now()}`,
           mpn: item.mpn,
           manufacturer: item.manufacturer,
-          description: `原選用料件：${item.description}`,
+          description: `原料件：${item.description}`,
           compatibility: alt.compatibility,
           lifecycle: item.lifecycle,
           risk: item.risk,
@@ -338,7 +333,7 @@ export function BomDashboard() {
           rohs: alt.rohs,
           reach: alt.reach,
           matched: true,
-          note: `已於即時 BOM 替換自 ${item.mpn}（${alt.compatibility}）。`,
+          note: `替換自 ${item.mpn}。`,
           trend: item.trend.map((pt, idx) => ({
             ...pt,
             unitPrice: Number((alt.unitPrice * (1.02 - idx * 0.002)).toFixed(4)),
@@ -357,10 +352,7 @@ export function BomDashboard() {
       })
     )
 
-    toast.success(
-      '已完成替代料件切換',
-      `${targetPart.refDes} 已由 ${targetPart.mpn} 更新為 ${alt.mpn}，成本與風險指標已重新計算。`
-    )
+    toast.success('已替換', `${targetPart.refDes}：${targetPart.mpn} → ${alt.mpn}`)
   }
 
   const handleToggleLock = (partId: string) => {
@@ -369,7 +361,7 @@ export function BomDashboard() {
         if (item.id !== partId) return item
         const nextLocked = !item.locked
         toast.info(
-          nextLocked ? '已鎖定工程料號' : '已解除料號鎖定',
+          nextLocked ? '已鎖定' : '已解除鎖定',
           `${item.refDes} · ${item.mpn}`
         )
         return { ...item, locked: nextLocked }
@@ -414,7 +406,7 @@ export function BomDashboard() {
     },
     {
       id: 'mpn',
-      header: '製造商料號 (MPN)',
+      header: '料號',
       isRowHeader: true,
       allowsSorting: true,
       renderCell: (row) => (
@@ -425,7 +417,7 @@ export function BomDashboard() {
               <RiLockLine className="w-icon-xs h-icon-xs text-fg-subtle shrink-0" aria-label="已鎖定" />
             )}
             {!row.matched && (
-              <Chip size="xs" color="info">待配對</Chip>
+              <span className="text-caption-sm text-fg-info shrink-0">未配對</span>
             )}
           </div>
           <span className="text-caption-sm text-fg-subtle truncate">{row.valueSpec}</span>
@@ -454,27 +446,23 @@ export function BomDashboard() {
       header: '生命週期',
       allowsSorting: true,
       renderCell: (row) => (
-        <Chip size="xs" color={LIFECYCLE_TONE[row.lifecycle]}>
-          {LIFECYCLE_LABEL[row.lifecycle]}
-        </Chip>
+        <StatusText tone={LIFECYCLE_TONE[row.lifecycle]}>{LIFECYCLE_LABEL[row.lifecycle]}</StatusText>
       )
     },
     {
       id: 'riskScore',
-      header: '供應風險',
+      header: '風險',
+      align: 'end',
       allowsSorting: true,
       renderCell: (row) => (
-        <div className="inline-flex items-center gap-2xs whitespace-nowrap">
-          <Chip size="xs" color={RISK_TONE[row.risk]}>
-            {RISK_LABEL[row.risk]}
-          </Chip>
-          <span className="text-mono-xs text-fg-subtle tabular-nums">{row.riskScore}</span>
-        </div>
+        <span className={`text-mono-xs tabular-nums ${row.risk === 'low' ? 'text-fg-subtle' : toneTextClass(RISK_TONE[row.risk])}`}>
+          {row.riskScore}
+        </span>
       )
     },
     {
       id: 'stock',
-      header: '通路現貨',
+      header: '庫存',
       align: 'end',
       allowsSorting: true,
       renderCell: (row) => (
@@ -485,7 +473,7 @@ export function BomDashboard() {
     },
     {
       id: 'unitPrice',
-      header: '預估單價',
+      header: '單價',
       align: 'end',
       allowsSorting: true,
       renderCell: (row) => {
@@ -502,7 +490,7 @@ export function BomDashboard() {
   const alternateColumns: TableColumnDef<AlternatePart>[] = useMemo(() => [
     {
       id: 'mpn',
-      header: '替代料號 / 製造商',
+      header: '料號',
       isRowHeader: true,
       renderCell: (alt) => (
         <div className="flex flex-col gap-3xs min-w-[10rem]">
@@ -513,35 +501,31 @@ export function BomDashboard() {
     },
     {
       id: 'compatibility',
-      header: '相容等級',
+      header: '相容性',
       renderCell: (alt) => (
-        <Chip size="xs" color="neutral">
-          {alt.compatibility}
-        </Chip>
+        <span className="text-caption-md text-fg-muted whitespace-nowrap">{alt.compatibility}</span>
       )
     },
     {
       id: 'lifecycle',
       header: '生命週期',
       renderCell: (alt) => (
-        <Chip size="xs" color={LIFECYCLE_TONE[alt.lifecycle]}>
-          {LIFECYCLE_LABEL[alt.lifecycle]}
-        </Chip>
+        <StatusText tone={LIFECYCLE_TONE[alt.lifecycle]}>{LIFECYCLE_LABEL[alt.lifecycle]}</StatusText>
       )
     },
     {
       id: 'stock',
-      header: '現貨 / 交期',
+      header: '庫存 / 交期',
       align: 'end',
       renderCell: (alt) => (
         <span className="text-mono-xs text-fg tabular-nums whitespace-nowrap">
-          {alt.stock.toLocaleString()} · {alt.leadTimeWeeks}w
+          {alt.stock.toLocaleString()} · {alt.leadTimeWeeks} 週
         </span>
       )
     },
     {
       id: 'unitPrice',
-      header: '單價與價差',
+      header: '單價',
       align: 'end',
       renderCell: (alt) => {
         const currentPrice = (selectedPart?.unitPrice ?? alt.unitPrice) * effectivePriceFactor
@@ -561,12 +545,12 @@ export function BomDashboard() {
     },
     {
       id: 'action',
-      header: '操作',
+      header: '',
       align: 'end',
       renderCell: (alt) => (
         <Button
-          variant="subtle"
-          color="primary"
+          variant="outline"
+          color="neutral"
           size="xs"
           onClick={() => {
             if (selectedPart) {
@@ -575,7 +559,7 @@ export function BomDashboard() {
           }}
         >
           <RiSwapLine />
-          套用替換
+          替換
         </Button>
       )
     }
@@ -584,52 +568,15 @@ export function BomDashboard() {
   const kpiCards: Array<{
     id: KpiFilterId
     label: string
-    value: string
+    value: number
     sub: string
-    stateChip?: { color: 'danger' | 'warning' | 'info' | 'success'; label: string }
+    tone?: 'danger' | 'warning' | 'info'
   }> = [
-    {
-      id: 'all',
-      label: '總料件項目',
-      value: `${metrics.totalItems}`,
-      sub: `共 ${metrics.totalPlacementQty} 顆元件`
-    },
-    {
-      id: 'risk',
-      label: '高風險料件',
-      value: `${metrics.highRiskCount}`,
-      sub: metrics.highRiskCount > 0 ? '需評估第二來源' : '供應鏈穩定',
-      stateChip: metrics.highRiskCount > 0
-        ? { color: 'danger', label: '異常' }
-        : { color: 'success', label: '正常' }
-    },
-    {
-      id: 'eol',
-      label: 'EOL / 已停產',
-      value: `${metrics.eolCount}`,
-      sub: metrics.eolCount > 0 ? '建議立即替換' : '無停產風險',
-      stateChip: metrics.eolCount > 0
-        ? { color: 'danger', label: '阻斷' }
-        : { color: 'success', label: '正常' }
-    },
-    {
-      id: 'low-stock',
-      label: '低庫存警示',
-      value: `${metrics.lowStockCount}`,
-      sub: '授權通路 < 500 pcs',
-      stateChip: metrics.lowStockCount > 0
-        ? { color: 'warning', label: '警戒' }
-        : { color: 'success', label: '充足' }
-    },
-    {
-      id: 'unmatched',
-      label: '待配對料號',
-      value: `${metrics.unmatchedCount}`,
-      sub: metrics.unmatchedCount > 0 ? '尚未綁定 ERP 料號' : '全部配對完成',
-      stateChip: metrics.unmatchedCount > 0
-        ? { color: 'info', label: '待確認' }
-        : { color: 'success', label: '完成' }
-    }
+    { id: 'all', label: '料件', value: metrics.totalItems, sub: `${metrics.totalPlacementQty} 顆元件` },
+    { id: 'risk', label: '高風險', value: metrics.highRiskCount, sub: '風險分數 70 以上', tone: 'danger' },
+    { id: 'eol', label: '停產 / EOL', value: metrics.eolCount, sub: '需在量產前替換', tone: 'danger' },
+    { id: 'low-stock', label: '低庫存', value: metrics.lowStockCount, sub: '庫存少於 500', tone: 'warning' },
+    { id: 'unmatched', label: '未配對', value: metrics.unmatchedCount, sub: '尚未對應 ERP 料號', tone: 'info' }
   ]
 
   const batchTierKey = batchQty >= 5000 ? '5000' : batchQty >= 1000 ? '1000' : batchQty >= 500 ? '500' : '100'
@@ -665,17 +612,17 @@ export function BomDashboard() {
       minSize={15}
       maxSize={32}
       collapsible
-      aria-label="BOM 結構樹"
+      aria-label="結構"
     >
       <PanelHeader>
-        <span className="text-label-xs text-fg font-medium">BOM 結構樹</span>
-        <span className="text-mono-xs text-fg-subtle tabular-nums">{parts.length} 料件</span>
+        <span className="text-label-xs text-fg font-medium">結構</span>
+        <span className="text-mono-xs text-fg-subtle tabular-nums">{parts.length}</span>
       </PanelHeader>
 
       <PanelBody padding="sm" className="flex flex-col justify-between gap-sm">
         <div className="flex flex-col gap-2xs min-h-0 flex-1">
           <Tree
-            aria-label="NX-480 BOM 階層結構"
+            aria-label="NX-480 結構"
             selectionMode="single"
             disallowEmptySelection
             defaultExpandedKeys={['all', 'io', 'mcu']}
@@ -706,18 +653,12 @@ export function BomDashboard() {
                     <TreeItemContent>
                       <span className="flex items-center justify-between gap-2xs w-full text-caption-md">
                         <span className="inline-flex items-center gap-xs truncate">
-                          <Badge
-                            color="danger"
-                            size="xs"
-                            dot
-                            invisible={group.alertCount === 0}
-                          >
-                            <RiCpuLine className="w-icon-xs h-icon-xs shrink-0 text-fg-subtle" />
-                          </Badge>
+                          <RiCpuLine className="w-icon-xs h-icon-xs shrink-0 text-fg-subtle" />
                           <span className="truncate">{node.code} · {node.name}</span>
                         </span>
-                        <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">
-                          {group.items.length}
+                        <span className="inline-flex items-center gap-2xs text-mono-xs tabular-nums shrink-0">
+                          {group.alertCount > 0 && <StatusDot tone="danger" />}
+                          <span className="text-fg-subtle">{group.items.length}</span>
                         </span>
                       </span>
                     </TreeItemContent>
@@ -756,19 +697,17 @@ export function BomDashboard() {
           </Tree>
         </div>
 
-        <Panel layer="base" radius="xs" className="shrink-0">
-          <PanelHeader>
-            <span className="text-label-xs text-fg font-medium">生命週期分佈</span>
-            <span className="text-mono-xs text-fg-subtle tabular-nums">
-              {subsystem === 'all' ? '全板' : SUBSYSTEM_MAP[subsystem].code}
+        <div className="shrink-0 flex flex-col gap-xs pt-sm border-t border-subtle">
+          <div className="flex items-center justify-between">
+            <span className="text-label-xs text-fg font-medium">生命週期</span>
+            <span className="text-mono-xs text-fg-subtle">
+              {subsystem === 'all' ? '全部' : SUBSYSTEM_MAP[subsystem].code}
             </span>
-          </PanelHeader>
-          <PanelBody padding="sm">
-            <LifecycleDonutChart
-              parts={subsystem === 'all' ? parts : parts.filter((p) => p.subsystem === subsystem)}
-            />
-          </PanelBody>
-        </Panel>
+          </div>
+          <LifecycleSummary
+            parts={subsystem === 'all' ? parts : parts.filter((p) => p.subsystem === subsystem)}
+          />
+        </div>
       </PanelBody>
     </Panel>
   )
@@ -779,9 +718,9 @@ export function BomDashboard() {
         <div className="flex flex-wrap items-center gap-xs flex-1 min-w-0">
           <div className="w-full sm:w-[13.5rem]">
             <SearchField
-              aria-label="搜尋 BOM 料件"
+              aria-label="搜尋料件"
               size="xs"
-              placeholder="搜尋 MPN、位號、製造商..."
+              placeholder="搜尋料號、位號、製造商"
               value={searchQuery}
               onValueChange={(val) => {
                 setSearchQuery(val)
@@ -790,7 +729,6 @@ export function BomDashboard() {
             />
           </div>
 
-          {/* Mobile/Tablet Subsystem selector when Tree rail is hidden */}
           <Select
             aria-label="篩選子系統"
             size="xs"
@@ -849,7 +787,7 @@ export function BomDashboard() {
 
           <Switch
             size="sm"
-            label="僅看異常"
+            label="只顯示問題"
             checked={issuesOnly}
             onCheckedChange={(checked) => {
               setIssuesOnly(checked)
@@ -872,9 +810,9 @@ export function BomDashboard() {
 
         <div className="flex items-center gap-xs shrink-0">
           <div className="hidden md:flex items-center gap-2xs">
-            <span className="text-caption-sm text-fg-subtle">投產量</span>
+            <span className="text-caption-sm text-fg-subtle">數量</span>
             <ToggleButtonGroup
-              aria-label="選擇投產批量"
+              aria-label="生產數量"
               selectionMode="single"
               disallowEmptySelection
               value={[batchTierKey]}
@@ -912,14 +850,14 @@ export function BomDashboard() {
             className="xl:hidden"
           >
             <RiLayoutRightLine />
-            檢視料件
+            詳細資訊
           </Button>
         </div>
       </PanelHeader>
 
       <PanelBody>
         <Table
-          aria-label="即時 BOM 物料清單"
+          aria-label="BOM 清單"
           size={tableDensity}
           striped
           stickyHeader
@@ -942,12 +880,9 @@ export function BomDashboard() {
           items={pageRows}
           renderEmptyState={() => (
             <div className="flex flex-col items-center justify-center py-xl gap-xs text-center">
-              <span className="text-label-sm text-fg">找不到符合條件的料件</span>
-              <span className="text-caption-md text-fg-subtle">
-                請調整搜尋關鍵字或清除篩選條件。
-              </span>
+              <span className="text-label-sm text-fg">沒有符合條件的料件</span>
               <Button variant="subtle" color="neutral" size="xs" onClick={resetFilters}>
-                重設所有篩選
+                清除篩選
               </Button>
             </div>
           )}
@@ -957,11 +892,11 @@ export function BomDashboard() {
       <PanelFooter className="flex-wrap">
         <div className="flex items-center gap-sm text-caption-sm text-fg-subtle tabular-nums">
           <span>
-            顯示 {sortedParts.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, sortedParts.length)} / 共 {sortedParts.length} 筆
+            {sortedParts.length === 0 ? 0 : (safePage - 1) * PAGE_SIZE + 1}–{Math.min(safePage * PAGE_SIZE, sortedParts.length)}，共 {sortedParts.length} 筆
           </span>
           <Separator orientation="vertical" className="h-3" />
           <span>
-            篩選小計：<strong className="text-mono-xs text-fg">{formatUsd(filteredSubtotalCost, 2)}</strong> / 板
+            小計 <span className="text-mono-xs text-fg">{formatUsd(filteredSubtotalCost, 2)}</span> / 片
           </span>
         </div>
 
@@ -984,23 +919,19 @@ export function BomDashboard() {
           value={bottomTab}
           onValueChange={(k) => setBottomTab(k as 'analytics' | 'alternates' | 'compliance')}
         >
-          <TabList aria-label="BOM 深度分析分頁">
-            <Tab id="analytics">成本與趨勢分析</Tab>
+          <TabList aria-label="分析">
+            <Tab id="analytics">成本</Tab>
             <Tab id="alternates">
               <span className="inline-flex items-center gap-2xs">
-                替代料件比對
-                <Chip size="xs" color="neutral">
-                  {selectedPart?.alternates.length ?? 0}
-                </Chip>
+                替代料件
+                <span className="text-mono-xs text-fg-subtle tabular-nums">{selectedPart?.alternates.length ?? 0}</span>
               </span>
             </Tab>
             <Tab id="compliance">
               <span className="inline-flex items-center gap-2xs">
-                法規與量產稽核
-                {failedComplianceCount > 0 ? (
-                  <Chip size="xs" color="danger">{failedComplianceCount} 項未過</Chip>
-                ) : (
-                  <Chip size="xs" color="success">全數通過</Chip>
+                合規檢查
+                {failedComplianceCount > 0 && (
+                  <span className="text-mono-xs text-fg-danger tabular-nums">{failedComplianceCount}</span>
                 )}
               </span>
             </Tab>
@@ -1010,12 +941,7 @@ export function BomDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-sm pt-sm">
               <Panel layer="base" radius="xs">
                 <PanelHeader>
-                  <div className="flex flex-col gap-3xs">
-                    <span className="text-label-xs text-fg font-medium">子系統單板成本與風險分佈</span>
-                    <span className="text-caption-sm text-fg-subtle">
-                      主色為單板成本 (USD)，輔色為該模組平均風險指數
-                    </span>
-                  </div>
+                  <span className="text-label-xs text-fg font-medium">各模組單板成本</span>
                   <span className="text-mono-xs text-fg-subtle tabular-nums shrink-0">
                     {formatUsd(metrics.boardUnitCost, 2)}
                   </span>
@@ -1028,18 +954,11 @@ export function BomDashboard() {
               <Panel layer="base" radius="xs">
                 <PanelHeader>
                   <div className="flex flex-col gap-3xs min-w-0">
-                    <span className="text-label-xs text-fg font-medium truncate">
-                      單價波動軌跡：{selectedPart ? `${selectedPart.refDes} · ${selectedPart.mpn}` : '—'}
-                    </span>
-                    <span className="text-caption-sm text-fg-subtle">
-                      近 12 個月授權通路加權平均單價（含批量折扣）
-                    </span>
+                    <span className="text-label-xs text-fg font-medium truncate">單價走勢</span>
                   </div>
-                  {selectedPart && (
-                    <Chip size="xs" color={RISK_TONE[selectedPart.risk]}>
-                      {RISK_LABEL[selectedPart.risk]}
-                    </Chip>
-                  )}
+                  <span className="text-mono-xs text-fg-subtle truncate">
+                    {selectedPart ? `${selectedPart.refDes} · ${selectedPart.mpn}` : '—'}
+                  </span>
                 </PanelHeader>
                 <PanelBody padding="sm">
                   {selectedPart && (
@@ -1059,22 +978,20 @@ export function BomDashboard() {
             <div className="flex flex-col gap-xs pt-sm">
               <div className="flex flex-wrap items-center justify-between gap-xs">
                 <div className="flex items-center gap-xs text-caption-md">
-                  <span className="text-fg-subtle">目前比對基準：</span>
+                  <span className="text-fg-subtle">目前料件</span>
                   {selectedPart ? (
                     <span className="inline-flex items-center gap-2xs">
                       <span className="text-mono-xs text-fg font-medium">
                         {selectedPart.refDes} · {selectedPart.mpn}
                       </span>
-                      <Chip size="xs" color={LIFECYCLE_TONE[selectedPart.lifecycle]}>
-                        {LIFECYCLE_LABEL[selectedPart.lifecycle]}
-                      </Chip>
+                      <StatusText tone={LIFECYCLE_TONE[selectedPart.lifecycle]}>{LIFECYCLE_LABEL[selectedPart.lifecycle]}</StatusText>
                     </span>
                   ) : (
                     <span>—</span>
                   )}
                 </div>
                 <span className="text-caption-sm text-fg-subtle">
-                  點擊「套用替換」可即時更新主 BOM 表、單板成本與法規稽核結果
+                  替換後，清單、成本與合規檢查會一起更新。
                 </span>
               </div>
 
@@ -1088,7 +1005,7 @@ export function BomDashboard() {
                   items={selectedPart?.alternates ?? []}
                   renderEmptyState={() => (
                     <div className="py-md text-center text-caption-md text-fg-subtle">
-                      此料件尚無已建檔的建議替代料件。
+                      沒有替代料件。
                     </div>
                   )}
                 />
@@ -1104,13 +1021,13 @@ export function BomDashboard() {
                 icon={failedComplianceCount > 0 ? undefined : <RiShieldCheckLine />}
                 title={
                   failedComplianceCount > 0
-                    ? `量產凍結稽核未通過（${failedComplianceCount} 項阻斷條件）`
-                    : '所有量產門檻與法規檢核項目均已通過'
+                    ? `${failedComplianceCount} 項檢查未通過`
+                    : '所有檢查都已通過'
                 }
               >
                 {failedComplianceCount > 0
-                  ? '請選取標記為 EOL 或已停產之料件，並於「替代料件比對」分頁套用推薦替代料以解除阻斷。'
-                  : '現行 BOM 版本的環境法規與料件生命週期皆符合量產標準，可進行發包作業。'}
+                  ? '點擊下方的位號，到「替代料件」分頁替換。'
+                  : '目前版本可以進入量產。'}
               </Alert>
 
               <Panel layer="base" radius="xs">
@@ -1120,7 +1037,7 @@ export function BomDashboard() {
                       <div className="flex items-start gap-xs min-w-0 flex-1">
                         <div className="pt-3xs">
                           <Checkbox
-                            aria-label={`簽核確認 ${rule.title}`}
+                            aria-label={`確認 ${rule.title}`}
                             checked={rule.verified}
                             onCheckedChange={(checked) => {
                               setComplianceSignOff((prev) => ({ ...prev, [rule.id]: checked }))
@@ -1136,14 +1053,14 @@ export function BomDashboard() {
                           <p className="text-caption-sm text-fg-subtle m-none">{rule.detail}</p>
                           {rule.affectedRefDes.length > 0 && (
                             <div className="flex flex-wrap items-center gap-2xs pt-3xs">
-                              <span className="text-caption-sm text-fg-subtle">影響位號：</span>
+                              <span className="text-caption-sm text-fg-subtle">位號</span>
                               {rule.affectedRefDes.map((ref) => {
                                 const matchedPart = parts.find((p) => p.refDes === ref)
                                 return (
                                   <Button
                                     key={ref}
                                     variant="outline"
-                                    color="danger"
+                                    color="neutral"
                                     size="xs"
                                     onClick={() => {
                                       if (matchedPart) {
@@ -1162,13 +1079,9 @@ export function BomDashboard() {
                         </div>
                       </div>
 
-                      <Chip
-                        size="xs"
-                        color={rule.status === 'pass' ? 'success' : rule.status === 'warning' ? 'warning' : 'danger'}
-                        icon={rule.status === 'pass' ? <RiCheckDoubleLine /> : undefined}
-                      >
-                        {rule.status === 'pass' ? '通過' : rule.status === 'warning' ? '待補件' : '阻斷'}
-                      </Chip>
+                      <StatusText tone={rule.status === 'pass' ? 'success' : rule.status === 'warning' ? 'warning' : 'danger'}>
+                        {rule.status === 'pass' ? '通過' : rule.status === 'warning' ? '缺少文件' : '未通過'}
+                      </StatusText>
                     </div>
                   ))}
                 </div>
@@ -1183,12 +1096,10 @@ export function BomDashboard() {
   return (
     <section
       id="bom-dashboard-demo"
-      aria-label="互動示範"
+      aria-label="BOM 管理範例"
       className="w-full flex flex-col gap-md"
     >
-      {/* Main Dashboard Workbench Shell (Recessed gutter framing tiled Panels) */}
       <div className="rounded-sm bg-layer-2 p-xs flex flex-col gap-xs shadow-elevation-sm">
-        {/* 1. Workspace Command Header + KPI Strip Panel */}
         <Panel layer="layer-1">
           <PanelHeader className="flex-wrap">
             <div className="flex flex-wrap items-center gap-xs min-w-0">
@@ -1198,16 +1109,16 @@ export function BomDashboard() {
                   color="neutral"
                   size="xs"
                   icon
-                  aria-label={showTree ? '收合 BOM 結構樹面板' : '展開 BOM 結構樹面板'}
+                  aria-label={showTree ? '收合結構' : '展開結構'}
                   onClick={handleToggleTree}
                   className="hidden lg:inline-flex"
                 >
                   <RiLayoutLeftLine />
                 </Button>
-                <Tooltip>{showTree ? '收合 BOM 結構樹面板' : '展開 BOM 結構樹面板'}</Tooltip>
+                <Tooltip>{showTree ? '收合結構' : '展開結構'}</Tooltip>
               </TooltipTrigger>
 
-              <Breadcrumbs size="sm" aria-label="BOM 工作區路徑">
+              <Breadcrumbs size="sm" aria-label="路徑">
                 <Breadcrumb>
                   <BreadcrumbLink onClick={() => resetFilters()}>硬體專案</BreadcrumbLink>
                 </Breadcrumb>
@@ -1215,14 +1126,14 @@ export function BomDashboard() {
                   <BreadcrumbLink onClick={() => resetFilters()}>NX-480 感測模組</BreadcrumbLink>
                 </Breadcrumb>
                 <Breadcrumb>
-                  <BreadcrumbLink>即時 BOM</BreadcrumbLink>
+                  <BreadcrumbLink>BOM</BreadcrumbLink>
                 </Breadcrumb>
               </Breadcrumbs>
 
               <Separator orientation="vertical" className="hidden sm:block h-4" />
 
               <Select
-                aria-label="選擇 BOM 版本"
+                aria-label="版本"
                 size="xs"
                 value={revisionId}
                 onValueChange={(k) => {
@@ -1247,7 +1158,7 @@ export function BomDashboard() {
             <div className="flex items-center gap-2xs shrink-0">
               <span className="hidden md:inline-flex items-center gap-2xs text-mono-xs text-fg-subtle mr-2xs">
                 <span className="w-2 h-2 rounded-full bg-success-solid" />
-                同步於 {lastSyncedAt}
+                上次同步 {lastSyncedAt}
               </span>
 
               <TooltipTrigger>
@@ -1258,9 +1169,9 @@ export function BomDashboard() {
                   onClick={handleScanSupplyChain}
                 >
                   <RiRefreshLine />
-                  <span className="hidden sm:inline">掃描供應鏈</span>
+                  <span className="hidden sm:inline">同步庫存</span>
                 </Button>
-                <Tooltip>重新同步授權通路庫存與生命週期</Tooltip>
+                <Tooltip>從通路更新庫存與生命週期</Tooltip>
               </TooltipTrigger>
 
               <Menu
@@ -1273,19 +1184,15 @@ export function BomDashboard() {
               >
                 <MenuPopover placement="bottom end">
                   <MenuList
-                    aria-label="匯出 BOM 報表"
+                    aria-label="匯出"
                     onAction={(key) => {
-                      const labels: Record<string, string> = {
-                        csv: 'CSV 採購清單',
-                        erp: 'ERP 成本核對表',
-                        json: 'JSON 結構化料表'
-                      }
-                      toast.success('報表匯出完成', `已產生 ${revision.id.toUpperCase()} ${labels[String(key)] ?? '檔案'}（共 ${filteredParts.length} 筆）。`)
+                      const labels: Record<string, string> = { csv: 'CSV', erp: 'ERP 成本表', json: 'JSON' }
+                      toast.success('已匯出', `${labels[String(key)] ?? '檔案'}，${filteredParts.length} 筆`)
                     }}
                   >
-                    <MenuItem id="csv">匯出 CSV 採購明細</MenuItem>
-                    <MenuItem id="erp">匯出 ERP 批量成本表</MenuItem>
-                    <MenuItem id="json">匯出 JSON 資料交換檔</MenuItem>
+                    <MenuItem id="csv">CSV</MenuItem>
+                    <MenuItem id="erp">ERP 成本表</MenuItem>
+                    <MenuItem id="json">JSON</MenuItem>
                   </MenuList>
                 </MenuPopover>
               </Menu>
@@ -1302,10 +1209,9 @@ export function BomDashboard() {
             </div>
           </PanelHeader>
 
-          {/* 2. Interactive KPI Telemetry Strip */}
           <div
             role="group"
-            aria-label="BOM 健康度摘要指標"
+            aria-label="摘要"
             className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
           >
             {kpiCards.map((card) => {
@@ -1321,15 +1227,8 @@ export function BomDashboard() {
                   }}
                   className={`flex flex-col items-start gap-3xs px-sm py-xs text-left border-r border-b lg:border-b-0 border-subtle cursor-pointer transition-colors duration-fast hover:bg-layer-1-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-focus focus-visible:-outline-offset-2 ${isActive ? 'bg-layer-1-selected ring-sm ring-inset ring-strong' : 'bg-transparent'}`}
                 >
-                  <div className="flex items-center justify-between gap-2xs w-full">
-                    <span className="text-caption-sm text-fg-subtle truncate">{card.label}</span>
-                    {card.stateChip && (
-                      <Chip size="xs" color={card.stateChip.color}>
-                        {card.stateChip.label}
-                      </Chip>
-                    )}
-                  </div>
-                  <span className="text-heading-md text-fg font-mono tabular-nums leading-none">
+                  <span className="text-caption-sm text-fg-subtle truncate">{card.label}</span>
+                  <span className={`text-heading-md font-mono tabular-nums leading-none ${card.tone && card.value > 0 ? toneTextClass(card.tone) : 'text-fg'}`}>
                     {card.value}
                   </span>
                   <span className="text-caption-sm text-fg-muted truncate w-full">{card.sub}</span>
@@ -1337,20 +1236,18 @@ export function BomDashboard() {
               )
             })}
 
-            {/* 6th Tile: Live Unit & Batch Cost Readout (Neutral) */}
             <div className="flex flex-col items-start justify-between gap-3xs px-sm py-xs bg-base">
-              <span className="text-caption-sm text-fg-subtle">預估單板 BOM 成本</span>
+              <span className="text-caption-sm text-fg-subtle">單板成本</span>
               <span className="text-heading-md text-fg font-mono tabular-nums leading-none">
                 {formatUsd(metrics.boardUnitCost, 2)}
               </span>
               <span className="text-caption-sm text-fg-muted tabular-nums truncate w-full">
-                {batchQty.toLocaleString()} 板合計 {formatUsd(metrics.boardUnitCost * batchQty, 0)}
+                {batchQty.toLocaleString()} 片：{formatUsd(metrics.boardUnitCost * batchQty, 0)}
               </span>
             </div>
           </div>
         </Panel>
 
-        {/* 3. Main Split Workbench Body */}
         {isDesktopWorkbench ? (
           <div className="h-[54rem] min-h-0">
             <PanelGroup
@@ -1365,7 +1262,7 @@ export function BomDashboard() {
               }}
             >
               {treePanelNode}
-              <PanelResizeHandle aria-label="調整 BOM 結構樹寬度" />
+              <PanelResizeHandle aria-label="調整結構寬度" />
 
               <PanelGroup
                 id="bom-center-group"
@@ -1375,11 +1272,11 @@ export function BomDashboard() {
                 minSize={38}
               >
                 {bomTablePanelNode}
-                <PanelResizeHandle aria-label="調整主清單與分析區域高度" />
+                <PanelResizeHandle aria-label="調整清單高度" />
                 {bottomDockPanelNode}
               </PanelGroup>
 
-              {isWideInspector && <PanelResizeHandle aria-label="調整料件檢視面板寬度" />}
+              {isWideInspector && <PanelResizeHandle aria-label="調整詳細資訊寬度" />}
               {isWideInspector && (
                 <Panel
                   id="bom-inspector-panel"
@@ -1388,13 +1285,10 @@ export function BomDashboard() {
                   minSize={18}
                   maxSize={36}
                   collapsible
-                  aria-label="料件詳細檢視面板"
+                  aria-label="詳細資訊"
                 >
                   <PanelHeader>
-                    <span className="text-label-xs text-fg font-medium">料件詳細檢視</span>
-                    {selectedPart && (
-                      <span className="text-mono-xs text-fg-subtle">{selectedPart.refDes}</span>
-                    )}
+                    <span className="text-label-xs text-fg font-medium">詳細資訊</span>
                   </PanelHeader>
                   <PanelBody padding="sm">
                     <BomInspectorPanel
@@ -1419,11 +1313,10 @@ export function BomDashboard() {
         )}
       </div>
 
-      {/* Responsive Inspector Sheet for < xl screens */}
       <Sheet
         position="right"
         size="md"
-        title="料件風險與報價檢視"
+        title="詳細資訊"
         description={selectedPart ? `${selectedPart.refDes} · ${selectedPart.mpn}` : undefined}
         open={mobileInspectorOpen}
         onOpenChange={setMobileInspectorOpen}
@@ -1443,7 +1336,6 @@ export function BomDashboard() {
         />
       </Sheet>
 
-      {/* Add Custom Part Modal */}
       <AddPartModal
         isOpen={addModalOpen}
         onOpenChange={setAddModalOpen}

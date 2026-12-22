@@ -40,7 +40,7 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
     const trimmedMpn = mpn.trim()
     const trimmedRef = refDes.trim()
     if (!trimmedMpn || !trimmedRef) {
-      toast.warning('欄位尚未填妥', '請輸入位號 (RefDes) 與製造商料號 (MPN)。')
+      toast.warning('缺少必填欄位', '請輸入位號與料號。')
       return
     }
 
@@ -53,12 +53,12 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
       id: `p-custom-${Date.now()}`,
       refDes: trimmedRef,
       mpn: trimmedMpn,
-      manufacturer: manufacturer.trim() || '自訂供應商',
+      manufacturer: manufacturer.trim() || '未指定',
       subsystem,
-      category: '新增自訂元件',
+      category: '自訂料件',
       packageType: 'SMD',
-      valueSpec: valueSpec.trim() || '標準規格',
-      description: `${valueSpec.trim() || '自訂新增料件'}（由即時 BOM 工作區手動加入）`,
+      valueSpec: valueSpec.trim() || '—',
+      description: valueSpec.trim() || '手動新增的料件',
       qty,
       lifecycle,
       risk,
@@ -70,7 +70,7 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
       rohs,
       reach: rohs,
       matched: true,
-      note: '手動新增之工程評估料件。',
+      note: '',
       trend: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'].map((month, i) => ({
         month,
         unitPrice: Number((unitPrice * (1.03 - i * 0.002)).toFixed(3)),
@@ -86,31 +86,31 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
 
     onAddPart(newPart)
     onOpenChange(false)
-    toast.success('已新增 BOM 料件', `${trimmedRef} · ${trimmedMpn} 已加入清單並更新成本。`)
+    toast.success('已新增料件', `${trimmedRef} · ${trimmedMpn}`)
   }
 
   return (
     <ModalContent open={isOpen} onOpenChange={onOpenChange} size="md">
       <ModalDialog>
         <ModalHeader
-          title="新增 BOM 料件"
-          description="新增自訂元件至現行版本清單，系統將即時重新計算單板成本與風險指標。"
+          title="新增料件"
+          description="料件會加入目前版本，成本會重新計算。"
         />
         <ModalBody>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-sm">
             <TextField
-              label="位號 (RefDes)"
+              label="位號"
               size="sm"
               value={refDes}
               onValueChange={setRefDes}
-              placeholder="例如 U9, R24"
+              placeholder="U9"
             />
             <TextField
-              label="製造商料號 (MPN)"
+              label="料號"
               size="sm"
               value={mpn}
               onValueChange={setMpn}
-              placeholder="例如 INA240A2PWR"
+              placeholder="INA240A2PWR"
             />
             <TextField
               label="製造商"
@@ -119,7 +119,7 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
               onValueChange={setManufacturer}
             />
             <Select
-              label="所屬子系統"
+              label="模組"
               size="sm"
               value={subsystem}
               onValueChange={(k) => {
@@ -133,41 +133,41 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
               ))}
             </Select>
             <TextField
-              label="單板用量 (Qty)"
+              label="用量"
               size="sm"
               value={qtyStr}
               onValueChange={setQtyStr}
             />
             <TextField
-              label="預估單價 (USD)"
+              label="單價 (USD)"
               size="sm"
               value={priceStr}
               onValueChange={setPriceStr}
             />
             <div className="sm:col-span-2">
               <TextField
-                label="規格摘要"
+                label="規格"
                 size="sm"
                 value={valueSpec}
                 onValueChange={setValueSpec}
               />
             </div>
             <Select
-              label="生命週期狀態"
+              label="生命週期"
               size="sm"
               value={lifecycle}
               onValueChange={(k) => {
                 if (k) setLifecycle(k as LifecycleStatus)
               }}
             >
-              <SelectItem id="active">量產中 (Active)</SelectItem>
-              <SelectItem id="nrnd">不建議新設計 (NRND)</SelectItem>
-              <SelectItem id="eol">即將停產 (EOL)</SelectItem>
-              <SelectItem id="obsolete">已停產 (Obsolete)</SelectItem>
+              <SelectItem id="active">量產中</SelectItem>
+              <SelectItem id="nrnd">NRND</SelectItem>
+              <SelectItem id="eol">即將停產</SelectItem>
+              <SelectItem id="obsolete">已停產</SelectItem>
             </Select>
             <div className="flex items-end pb-2xs">
               <Checkbox
-                label="符合 EU RoHS-3 / REACH"
+                label="符合 RoHS / REACH"
                 checked={rohs}
                 onCheckedChange={setRohs}
               />
@@ -179,7 +179,7 @@ export function AddPartModal({ isOpen, onOpenChange, onAddPart }: AddPartModalPr
             取消
           </Button>
           <Button variant="solid" color="primary" size="sm" onClick={handleSubmit}>
-            加入 BOM 清單
+            新增
           </Button>
         </ModalFooter>
       </ModalDialog>
