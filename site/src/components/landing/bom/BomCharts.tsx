@@ -5,9 +5,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
   ResponsiveContainer,
   Tooltip as RechartsTooltip,
   XAxis,
@@ -71,85 +68,34 @@ function PactChartTooltip({ active, label, payload, formatValue }: ChartTooltipP
   )
 }
 
-export function LifecycleDonutChart({ parts }: { parts: BomPart[] }) {
-  const counts: Record<LifecycleStatus, number> = {
-    active: 0,
-    nrnd: 0,
-    eol: 0,
-    obsolete: 0
-  }
-
-  for (const part of parts) {
-    counts[part.lifecycle] += 1
-  }
-
+export function LifecycleSummary({ parts }: { parts: BomPart[] }) {
+  const counts: Record<LifecycleStatus, number> = { active: 0, nrnd: 0, eol: 0, obsolete: 0 }
+  for (const part of parts) counts[part.lifecycle] += 1
   const total = parts.length
-  const activePct = total > 0 ? Math.round((counts.active / total) * 100) : 0
-
-  const data = (Object.keys(counts) as LifecycleStatus[])
-    .filter((key) => counts[key] > 0)
-    .map((key) => ({
-      key,
-      name: LIFECYCLE_LABEL[key],
-      value: counts[key],
-      fill: LIFECYCLE_COLORS[key]
-    }))
-
-  const safeData = data.length > 0
-    ? data
-    : [{ key: 'empty', name: '無資料', value: 1, fill: 'var(--pd-system-color-bg-layer-2)' }]
+  const order: LifecycleStatus[] = ['active', 'nrnd', 'eol', 'obsolete']
 
   return (
     <div className="flex flex-col gap-xs">
-      <div className="relative h-[132px] w-full min-w-0">
-        <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
-            <Pie
-              data={safeData}
-              dataKey="value"
-              nameKey="name"
-              cx="50%"
-              cy="50%"
-              innerRadius={40}
-              outerRadius={56}
-              paddingAngle={data.length > 1 ? 2 : 0}
-              stroke="none"
-              isAnimationActive={false}
-            >
-              {safeData.map((entry) => (
-                <Cell key={entry.key} fill={entry.fill} />
-              ))}
-            </Pie>
-            <RechartsTooltip
-              content={
-                <PactChartTooltip
-                  formatValue={(val) => `${val} 項`}
-                />
-              }
-            />
-          </PieChart>
-        </ResponsiveContainer>
-
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-heading-sm text-fg tabular-nums">{activePct}%</span>
-          <span className="text-caption-sm text-fg-subtle">量產健康度</span>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 gap-x-xs gap-y-3xs">
-        {(['active', 'nrnd', 'eol', 'obsolete'] as LifecycleStatus[]).map((status) => (
-          <div key={status} className="flex items-center justify-between gap-2xs text-caption-sm">
-            <span className="inline-flex items-center gap-2xs text-fg-muted truncate">
-              <span
-                className="w-2 h-2 rounded-2xs shrink-0"
-                style={{ backgroundColor: LIFECYCLE_COLORS[status] }}
-              />
-              {LIFECYCLE_LABEL[status]}
-            </span>
-            <span className="text-mono-xs text-fg tabular-nums">{counts[status]}</span>
-          </div>
+      <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-layer-2" aria-hidden="true">
+        {order.filter((s) => counts[s] > 0).map((status) => (
+          <span
+            key={status}
+            className="h-full"
+            style={{ width: `${(counts[status] / Math.max(total, 1)) * 100}%`, backgroundColor: LIFECYCLE_COLORS[status] }}
+          />
         ))}
       </div>
+      <dl className="grid grid-cols-2 gap-x-sm gap-y-3xs m-none">
+        {order.map((status) => (
+          <div key={status} className="flex items-center justify-between gap-2xs text-caption-sm">
+            <dt className="inline-flex items-center gap-2xs text-fg-subtle">
+              <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: LIFECYCLE_COLORS[status] }} />
+              {LIFECYCLE_LABEL[status]}
+            </dt>
+            <dd className="m-none text-mono-xs text-fg tabular-nums">{counts[status]}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }
@@ -164,21 +110,17 @@ export function SubsystemCostChart({
   const chartData = SUBSYSTEM_NODES.map((node) => {
     const group = parts.filter((p) => p.subsystem === node.id)
     const cost = group.reduce((sum, p) => sum + p.unitPrice * p.qty * priceFactor, 0)
-    const avgRisk = group.length > 0
-      ? Math.round(group.reduce((sum, p) => sum + p.riskScore, 0) / group.length)
-      : 0
     return {
       code: node.code,
       label: `${node.code} ${node.name}`,
-      cost: Number(cost.toFixed(2)),
-      avgRisk
+      cost: Number(cost.toFixed(2))
     }
   })
 
   return (
     <div className="h-[188px] w-full min-w-0">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={chartData} margin={{ top: 8, right: 8, left: -14, bottom: 0 }} barGap={4}>
+        <BarChart data={chartData} margin={{ top: 8, right: 8, left: -14, bottom: 0 }} >
           <CartesianGrid
             strokeDasharray="2 3"
             vertical={false}
@@ -197,36 +139,21 @@ export function SubsystemCostChart({
             tickLine={false}
             tickFormatter={(v) => `$${v}`}
           />
-          <YAxis
-            yAxisId="risk"
-            orientation="right"
-            domain={[0, 100]}
-            hide
-          />
           <RechartsTooltip
             cursor={{ fill: 'var(--pd-system-color-bg-base-hover)' }}
             content={(
               <PactChartTooltip
-                formatValue={(val, key) => (key === 'cost' ? `$${Number(val).toFixed(2)}` : `${val} / 100`)}
+                formatValue={(val) => `$${Number(val).toFixed(2)}`}
               />
             )}
           />
           <Bar
             yAxisId="cost"
             dataKey="cost"
-            name="子系統成本"
+            name="單板成本"
             fill="var(--pd-system-color-bg-primary-solid)"
             radius={[2, 2, 0, 0]}
-            maxBarSize={24}
-            isAnimationActive={false}
-          />
-          <Bar
-            yAxisId="risk"
-            dataKey="avgRisk"
-            name="平均風險指標"
-            fill="var(--pd-system-color-bg-secondary-solid)"
-            radius={[2, 2, 0, 0]}
-            maxBarSize={24}
+            maxBarSize={28}
             isAnimationActive={false}
           />
         </BarChart>
@@ -325,37 +252,6 @@ export function PartTrendChart({
           />
         </AreaChart>
       </ResponsiveContainer>
-    </div>
-  )
-}
-
-export function RiskMeterBar({ score }: { score: number }) {
-  const clamped = Math.max(0, Math.min(100, score))
-  const barColor = clamped >= 70
-    ? 'var(--pd-system-color-bg-danger-solid)'
-    : clamped >= 40
-      ? 'var(--pd-system-color-bg-warning-solid)'
-      : 'var(--pd-system-color-bg-success-solid)'
-
-  return (
-    <div className="flex flex-col gap-3xs">
-      <div className="flex items-center justify-between text-caption-sm">
-        <span className="text-fg-subtle">綜合供應風險指數</span>
-        <span className="text-mono-xs text-fg tabular-nums font-medium">{clamped} / 100</span>
-      </div>
-      <div
-        role="progressbar"
-        aria-label="綜合供應風險指數"
-        aria-valuenow={clamped}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        className="h-2 w-full rounded-full bg-layer-2 overflow-hidden border border-subtle"
-      >
-        <div
-          className="h-full rounded-full transition-all duration-normal"
-          style={{ width: `${clamped}%`, backgroundColor: barColor }}
-        />
-      </div>
     </div>
   )
 }
