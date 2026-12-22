@@ -30,10 +30,10 @@ Pact Design is actively developed as a `pnpm` monorepo with four publishable pac
 | Package | Version | Status | Summary |
 | :--- | :---: | :---: | :--- |
 | [`@pact-design/tokens`](./packages/tokens/README.md) | `1.0.0` | Stable | Pure W3C DTCG 2025.10 JSON across 3 tiers (`global`, `system`, `component`) + isomorphic OKLCH & APCA/WCAG contrast utilities |
-| [`@pact-design/styles`](./packages/styles/README.md) | `0.1.0` | Active | Style Dictionary v5 + Lightning CSS compiler emitting Primer-style CSS token/theme/density files, 30 component stylesheets, layered/unlayered bundles, and a UnoCSS preset |
+| [`@pact-design/styles`](./packages/styles/README.md) | `0.1.0` | Active | Style Dictionary v5 + Lightning CSS compiler emitting CSS token/theme/density files, 30 component stylesheets, layered/unlayered bundles, UnoCSS and Tailwind v4 theme exports, and a build-time theme compiler (`pact-theme` CLI and Vite plugin) |
 | [`@pact-design/core`](./packages/core/README.md) | `0.1.0` | Active | Framework-agnostic state machines, DOM/focus/overlay/collection kernels, WAI-ARIA prop-getters, and facades over `@floating-ui/dom`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core` |
-| [`@pact-design/react`](./packages/react/README.md) | `0.1.0` | Active | 37 accessible React UI components powered by `@pact-design/core`, responsive breakpoint hooks, and zero-config static CSS |
-| [`pact-site`](./site) | `0.1.0` | Private | Interactive landing page, 10 foundation specs, 37 component MDX guides with live demos, and Token & Component Playgrounds |
+| [`@pact-design/react`](./packages/react/README.md) | `0.1.0` | Active | 37 accessible React UI components powered by `@pact-design/core`, `PactProvider` for locale, portal and message configuration, responsive breakpoint hooks, and static CSS |
+| [`pact-site`](./site) | `0.1.0` | Private | Landing page with a BOM management example, 10 foundation docs, 37 component docs with live demos, a component playground, a token previewer, and a theme switcher using precompiled themes |
 
 ---
 
@@ -51,10 +51,11 @@ Pact Design is actively developed as a `pnpm` monorepo with four publishable pac
 ### W3C DTCG 2025.10 Token System (`@pact-design/tokens`)
 - **Static W3C DTCG 2025.10 JSON SSOT (`src/`)**: Pure, design-tool-interoperable JSON files across 10 foundation categories (`color`, `typography`, `spacing`, `sizing`, `layout`, `radius`, `border`, `elevation`, `opacity`, `motion`) and core DTCG `$type` schemas (`color`, `dimension`, `duration`, `fontFamily`, `fontWeight`, `number`, `strokeStyle`, `cubicBezier`, `typography`, `shadow`)—validated offline via `Ajv` against the official DTCG 2025.10 Format Schema (`schemas/dtcg-2025.10-format.json`) and linted with `@eslint/json`.
 - **Strict 3-Tier Token Architecture**:
-  - **`global`**: 13 perceptually uniform **OKLCH** color palettes (`gray`, `coolGray`, and `warmGray` `50`–`1200`; 10 chromatic hues `100`–`1200`, step `600` anchored at `L = 0.55`, 100% sRGB in-gamut), scrims, shadow alphas, modular spacing/sizing/layout/radius/border/elevation/opacity/motion scales, and typography primitives.
+  - **`global`**: 13 **OKLCH** color palettes (`gray`, `coolGray`, and `warmGray` with 14 steps `50`–`1300`; 10 chromatic hues with 13 steps `100`–`1300`, all within the sRGB gamut), scrims, shadow alphas, modular spacing/sizing/layout/radius/border/elevation/opacity/motion scales, and typography primitives.
   - **`system`**: Semantic and theme-aware tokens split into base `*.json`, symmetric `*.light.json` / `*.dark.json` theme files, and symmetric `*.comfortable.json` / `*.compact.json` density files (surfaces, foregrounds, borders, overlay scrims, dynamic `color-mix()` focus halos, semantic roles, control and row sizes, elevation, typography, and layout breakpoints).
   - **`component`**: 17 theme-agnostic component token modules (`alert`, `badge`, `button`, `checkbox`, `chip`, `disclosure`, `field`, `modal`, `panel`, `popover`, `radio`, `slider`, `switch`, `tab`, `table`, `toast`, `tooltip`) referencing `pd.system.*` exclusively.
-- **Automated Schema, Contract & APCA/WCAG Contrast Gates**: Validates DTCG 2025.10 schema conformance, alias `$type` compatibility, strict 3-tier dependency flow, OKLCH ↔ Hex sync, Light/Dark parity, canonical formatting, and APCA/WCAG contrast directly against source JSON.
+  - Semantic roles reference global palettes directly; there is no intermediate palette layer.
+- **Automated Schema, Contract & APCA/WCAG Contrast Gates**: Validates DTCG 2025.10 schema conformance, alias `$type` compatibility, strict 3-tier dependency flow, OKLCH ↔ Hex sync, Light/Dark parity, canonical formatting, and APCA/WCAG contrast directly against source JSON. The same contrast and hue-separation audit (`utils/audit.js`) runs when a custom theme is compiled.
 - **Precision Typography**: Pairs proportional sans-serif scales (`tabular-nums` ready) with dedicated monospace tokens (`system.font.mono.*`) for IDs, version strings, hashes, and numerical columns.
 
 ### Decoupled Web Styling Pipeline (`@pact-design/styles`)
@@ -65,7 +66,8 @@ Pact Design is actively developed as a `pnpm` monorepo with four publishable pac
   - Scoped `:where(.pd-reset)` (`reset`) and 30 compiled `.pd-*` component stylesheets (`components`)
   - Theme and density scoping on any element (`data-theme="dark"`, `data-density="compact"`); nested subtrees re-resolve every alias, so the two can be mixed and nested freely
   - Self-contained default bundle (`./css`) and Tailwind v4–compatible fully layered bundle (`./css/layered`)
-- **Optional UnoCSS Preset (`./uno`)**: Exposes `pactPreset`, `pactTheme`, and `pactThemeCss` generated directly from the token dictionary without locking components into utility CSS.
+- **Optional UnoCSS Preset (`./uno`) & Tailwind v4 Theme (`./tailwind`)**: Exposes `pactPreset`, `pactTheme`, `pactThemeCss`, and a Tailwind v4 `@theme` file generated from the token dictionary, without locking components into utility CSS.
+- **Build-Time Theme Compiler (`./theme`, `./vite`, `pact-theme` CLI)**: Compiles a `PactThemeConfig` (choose a built-in palette for each semantic role, add a custom or tinted scale, or override individual tokens) into CSS variables, optionally scoped to a selector such as `[data-brand="ocean"]`. Compilation fails when the result does not pass the contrast audit, unless `audit` is set to `warn` or `off`.
 
 ### Framework-Agnostic Behavior Core (`@pact-design/core`)
 - **Zero-Framework State & Accessibility Layer**: Provides shared state stores (`createStore`), DOM/focus/roving-tabindex/overlay/collection kernels, inlined breakpoint utilities, and WAI-ARIA prop-getters usable across React, Vue, and vanilla TypeScript adapters.
@@ -79,6 +81,8 @@ Pact Design is actively developed as a `pnpm` monorepo with four publishable pac
   - **Overlays & Menus**: `Menu`, `Modal`, `Popover`, `Sheet`
   - **Data Entry & Forms**: `Autocomplete`, `Calendar`, `ComboBox`, `DateField`, `DatePicker`, `Field`, `FileTrigger`, `Form`, `ListBox`, `SearchField`, `Select`, `TextField`
   - **Data Display & Performance**: `Table`, `Virtualizer`
+- **`PactProvider` (`./provider`)**: Sets `locale`, the overlay `portalContainer`, and the built-in accessible labels (`messages`) for every component below it. Providers can be nested; inner values override outer ones.
+- **Form Validation Context**: `Form` passes `validationErrors` to `TextField`, `SearchField`, `Select`, `ComboBox`, `Checkbox`, `Radio`, `DateField`, and `DatePicker` through `FormContext`.
 - **Responsive Breakpoint Hooks (`./hooks`)**: `useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`, and `breakpoints` / `containers` helpers re-exported from `@pact-design/core` (zero runtime token dependency).
 
 ---
@@ -92,27 +96,31 @@ Pact-Design/
 │   │   ├── src/             # Static W3C DTCG 2025.10 JSON SSOT (global/*, system/*, component/*)
 │   │   ├── schemas/         # Vendored official W3C DTCG 2025.10 Format JSON Schema
 │   │   ├── scripts/         # Canonical token JSON formatter (`format.js`)
-│   │   ├── utils/           # Isomorphic color, APCA/WCAG contrast, token & string utilities
-│   │   └── test/            # DTCG schema/contract (`token-contract.test.js`) & APCA/WCAG contrast tests
+│   │   ├── utils/           # Isomorphic color, APCA/WCAG contrast, color audit, token & string utilities
+│   │   └── test/            # DTCG schema/contract, APCA/WCAG contrast & `org.pact.web` extension tests
 │   ├── styles/              # @pact-design/styles — Style Dictionary v5 + Lightning CSS compiler
-│   │   ├── src/             # Theme/reset CSS, 30 component stylesheets & UnoCSS rules (uno/)
+│   │   ├── src/             # Theme/reset CSS, 30 component stylesheets, UnoCSS & Tailwind formatters,
+│   │   │                    # theme compiler (theme/), `pact-theme` CLI (cli/) & Vite plugin (vite/)
 │   │   ├── scripts/         # Style Dictionary v5 formats/transforms & Lightning CSS build runner
-│   │   ├── test/            # CSS token/theme/component & UnoCSS build-contract tests
-│   │   └── build/           # Compiled CSS layers (css/tokens/*, css/{index,layered}.css) & UnoCSS (uno/)
+│   │   ├── test/            # CSS build-contract, color-loop & theme-compiler tests
+│   │   └── build/           # Compiled CSS, UnoCSS preset, Tailwind theme & theme compiler (lib/)
 │   ├── core/                # @pact-design/core — framework-agnostic kernel, utils & component cores
 │   │   ├── src/             # kernel/, utils/ (breakpoints, pagination, badge), components/*
 │   │   ├── scripts/         # TypeScript + Rolldown build (inlines breakpoints)
 │   │   └── test/            # Kernel, utility & component-core unit tests
 │   └── react/               # @pact-design/react — 37 core-powered React components & responsive hooks
-│       ├── src/             # Accessible components, hooks, icons & prop utilities
+│       ├── src/             # Accessible components, hooks, PactProvider, icons & prop utilities
 │       ├── e2e/             # Playwright + axe-core real-browser accessibility tests
 │       ├── scripts/         # TypeScript + Rolldown build (bundles default SVG icons & styles.css)
 │       └── test/            # SSR, hook & package-integrity tests
-├── site/                    # pact-site — Interactive Docs, Landing Page & Playgrounds
-│   ├── content/             # MDX documentation rendered by pact-site
-│   │   ├── spec/            # 10 foundation specification MDX documents
-│   │   └── components/      # 37 component reference MDX documents
+├── site/                    # pact-site — Documentation site & landing page
+│   ├── content/             # MDX documentation (Traditional Chinese)
+│   │   ├── spec/            # Introduction, principles & 8 foundation documents
+│   │   └── components/      # 37 component documents
 │   ├── src/                 # React 19 + Vite 8 + TanStack Router + UnoCSS + MDX
+│   │   ├── components/      # landing/ (incl. BOM example), demos/, playground/, tokens/, layout/, mdx/
+│   │   └── config/          # Navigation & precompiled demo themes
+│   ├── plugins/             # Shiki code highlighting & search index Vite plugins
 │   └── public/              # Static assets & Pact Design logos
 └── docs/                    # Repository-level architecture & planning documents
     ├── roadmap.md           # Implementation milestones & roadmap
@@ -220,6 +228,39 @@ export default defineConfig({
 })
 ```
 
+### Custom Themes (`@pact-design/styles/theme`)
+
+```json
+// pact.theme.json
+{
+  "name": "ocean",
+  "scope": "[data-brand=\"ocean\"]",
+  "colors": {
+    "primary": "blue",
+    "secondary": "purple",
+    "neutral": { "tintHue": 250 }
+  }
+}
+```
+
+```bash
+pnpm exec pact-theme build --config pact.theme.json --out src/styles/pact-theme.css
+```
+
+Or compile it inside Vite and import the virtual module:
+
+```ts
+// vite.config.ts
+import { pactThemePlugin } from '@pact-design/styles/vite'
+
+export default defineConfig({
+  plugins: [pactThemePlugin({ configPath: './pact.theme.json' })]
+})
+
+// main.ts
+import 'virtual:pact-theme.css'
+```
+
 ### Design Tokens & Utilities (`@pact-design/tokens`)
 
 ```bash
@@ -237,7 +278,7 @@ import { calculateAPCA } from '@pact-design/tokens/utils/contrast.js'
 
 ## Documentation
 
-- [**Documentation & Playground Site**](https://codesh85.github.io/Pact-UI/) — Interactive landing page, foundation specifications (Color, APCA contrast, Typography, Sizing, Spacing, Layout, Elevation, Motion, Design Token), 37 live component demos, and Token & Component Playgrounds.
-- [**Design Token Architecture (`site/content/spec/design-token.mdx`)**](./site/content/spec/design-token.mdx) — Token tiers, naming conventions, theme and density modes, the `org.pact.*` extensions, and CSS variable output.
+- [**Documentation Site**](https://codesh85.github.io/Pact-UI/) — Landing page, introduction and principles, foundation docs (Color, Typography, Spacing, Sizing, Layout, Elevation, Motion, Design Token), 37 component docs with live demos, and the component playground.
+- [**Design Token (`site/content/spec/design-token.mdx`)**](./site/content/spec/design-token.mdx) — Token tiers, the DTCG JSON format, light and dark themes, theme customization, and package imports.
 - [**Monorepo Architecture Decision (`docs/repo-structure.md`)**](./docs/repo-structure.md) — Multi-package workspace layout, dependency graph, and migration rationale.
 - [**Improvement Roadmap (`docs/roadmap.md`)**](./docs/roadmap.md) — Completed phases and upcoming milestones.

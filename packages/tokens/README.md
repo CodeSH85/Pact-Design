@@ -36,12 +36,12 @@ For compiled CSS custom properties, `@custom-media` breakpoints, component style
 
 ## Key Features
 
-- **Static W3C DTCG 2025.10 JSON as SSOT**: Platform-agnostic JSON files in `src/{global,system,component}/` using `$value`, `$type`, `$root`, and `org.pact.*` `$extensions` (`org.pact.alpha` for dynamic `color-mix()` focus halos) with zero CSS- or framework-specific leakage.
+- **Static W3C DTCG 2025.10 JSON as SSOT**: Platform-agnostic JSON files in `src/{global,system,component}/` using `$value`, `$type`, `$root`, and `org.pact.*` `$extensions` (`org.pact.alpha` for dynamic `color-mix()` focus halos, `org.pact.web` for emitting letter-spacing in `em`) with zero CSS- or framework-specific leakage.
 - **Official Schema & Contract Validation**: Every token file is validated offline via `Ajv` against the vendored W3C DTCG 2025.10 Format Schema (`schemas/dtcg-2025.10-format.json`), linted with `@eslint/json`, and verified by `test/token-contract.test.js` for alias `$type` safety, strict unidirectional 3-tier references (`global` → `system` → `component`), OKLCH ↔ Hex sync, key naming hygiene, and canonical formatting.
-- **Perceptually Uniform OKLCH Palettes & Primer-Aligned Semantics**: 13 OKLCH color scales (`gray`, `coolGray`, and `warmGray` `50`–`1200`; 10 chromatic hues `100`–`1200` with step `600` anchored at `L = 0.55`, 100% within the sRGB gamut) mapped into opaque, property-first `pd.system.color.{bg, fg, border}.*` roles.
+- **OKLCH Palettes & Semantic Color Roles**: 13 OKLCH color scales (`gray`, `coolGray`, and `warmGray` with 14 steps `50`–`1300`; 10 chromatic hues with 13 steps `100`–`1300`, all within the sRGB gamut). Property-first `pd.system.color.{bg, fg, border}.*` roles reference these scales directly; there is no intermediate palette layer.
 - **Split Base & Light/Dark Theme JSON**: Non-themed tokens live in base `*.json` (`:root`), while themed tokens live in symmetric `*.light.json` / `*.dark.json` pairs (`system/color`, `system/opacity`) with verified 100% key and `$type` parity. Density works the same way: `*.comfortable.json` / `*.compact.json` pairs (`system/sizing`, `system/spacing`) hold the control heights, row heights and control padding that the compact mode shrinks.
 - **17 Scoped Component Token Modules**: Dedicated, theme-agnostic component tokens (`alert`, `badge`, `button`, `checkbox`, `chip`, `disclosure`, `field`, `modal`, `panel`, `popover`, `radio`, `slider`, `switch`, `tab`, `table`, `toast`, `tooltip`) referencing `pd.system.*` exclusively.
-- **Typed Isomorphic Utilities (`./utils/*`)**: Runtime ESM modules with colocated `.d.ts` declarations for OKLCH/sRGB color conversion, APCA-W3 & WCAG 2.1 contrast calculation, DTCG token traversal, and string helpers—usable in both Node and browsers.
+- **Typed Isomorphic Utilities (`./utils/*`)**: Runtime ESM modules with colocated `.d.ts` declarations for OKLCH/sRGB color conversion, APCA-W3 & WCAG 2.1 contrast calculation, the color token audit (`auditColorTokens`: contrast and semantic hue separation across light and dark), DTCG token traversal, and string helpers—usable in both Node and browsers. `@pact-design/styles` uses the audit when compiling custom themes.
 
 ---
 
@@ -60,7 +60,7 @@ pnpm add @pact-design/tokens
 | `@pact-design/tokens/global/*` | `./src/global/*` | Raw primitive DTCG JSON (`border.json`, `color.json`, `elevation.json`, `layout.json`, `motion.json`, `opacity.json`, `radius.json`, `sizing.json`, `spacing.json`, `typography.json`) |
 | `@pact-design/tokens/system/*` | `./src/system/*` | Semantic DTCG JSON (`color.{json,light.json,dark.json}`, `opacity.{json,light.json,dark.json}`, `border.json`, `elevation.json`, `layout.json`, `motion.json`, `radius.json`, `sizing.{json,comfortable.json,compact.json}`, `spacing.{json,comfortable.json,compact.json}`, `typography.json`) |
 | `@pact-design/tokens/component/*` | `./src/component/*` | Component-scoped DTCG JSON (`alert.json`, `badge.json`, `button.json`, `checkbox.json`, `chip.json`, `disclosure.json`, `field.json`, `modal.json`, `panel.json`, `popover.json`, `radio.json`, `slider.json`, `switch.json`, `tab.json`, `table.json`, `toast.json`, `tooltip.json`) |
-| `@pact-design/tokens/utils/*` | `./utils/*` | Typed isomorphic ESM utilities (`color`, `contrast`, `token`, `helper` — each with colocated `.d.ts`) |
+| `@pact-design/tokens/utils/*` | `./utils/*` | Typed isomorphic ESM utilities (`color`, `contrast`, `audit`, `token`, `helper` — each with colocated `.d.ts`) |
 
 ### Usage Examples
 
@@ -69,6 +69,7 @@ import systemLayout from '@pact-design/tokens/system/layout.json' with { type: '
 import lightColor from '@pact-design/tokens/system/color.light.json' with { type: 'json' }
 import { colorValueToCss, oklchToRgb } from '@pact-design/tokens/utils/color.js'
 import { calculateAPCA } from '@pact-design/tokens/utils/contrast.js'
+import { auditColorTokens } from '@pact-design/tokens/utils/audit.js'
 ```
 
 ---
@@ -85,10 +86,11 @@ packages/tokens/
 │   └── dtcg-2025.10-format.json # Vendored official W3C DTCG 2025.10 Format JSON Schema
 ├── scripts/
 │   └── format.js            # Canonical JSON formatter (`format` / `format:check`)
-├── utils/                   # Typed isomorphic color, contrast, token, and helper modules
+├── utils/                   # Typed isomorphic color, contrast, audit, token, and helper modules
 └── test/
     ├── token-contract.test.js # DTCG schema, alias $type, 3-tier boundary, parity & OKLCH/hex checks
-    └── contrast.test.js       # Automated APCA & WCAG contrast checks (Light & Dark)
+    ├── contrast.test.js       # Automated APCA & WCAG contrast checks (Light & Dark)
+    └── web-extension.test.js  # org.pact.web letter-spacing and token formatting checks
 ```
 
 ---

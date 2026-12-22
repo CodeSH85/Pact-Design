@@ -26,29 +26,30 @@ Pact-Design/
 ├── docs/                        # Repository-level architecture & planning docs (plain Markdown)
 │   ├── roadmap.md               # Completed phases & future roadmap
 │   └── repo-structure.md        # Monorepo architecture decision record (this file)
-├── site/                        # pact-site — Docs, Landing Page & Playgrounds ("private": true)
+├── site/                        # pact-site — Docs, Landing Page & Playground ("private": true)
 │   ├── package.json
 │   ├── vite.config.ts
 │   ├── uno.config.ts
 │   ├── content/                 # Site-rendered MDX documentation
-│   │   ├── spec/                # 10 foundation specification MDX pages
+│   │   ├── spec/                # Introduction, principles & 8 foundation MDX pages
 │   │   └── components/          # 37 component reference MDX pages
+│   ├── plugins/                 # Shiki highlighting & search index Vite plugins
 │   ├── public/                  # Static assets & Pact Design logos
-│   └── src/                     # React 19 + Vite 8 + TanStack Router + UnoCSS + MDX
+│   └── src/                     # React 19 + Vite 8 + TanStack Router + UnoCSS + MDX (precompiled themes via pactThemePlugin)
 └── packages/                    # All publishable npm packages live here
     ├── tokens/                  # @pact-design/tokens (v1.0.0)
     │   ├── package.json         # exports: "./global/*", "./system/*", "./component/*", "./utils/*"
     │   ├── src/                 # Static W3C DTCG 2025.10 JSON SSOT (global/*, system/*, component/*)
     │   ├── schemas/             # Vendored official W3C DTCG 2025.10 Format JSON Schema
     │   ├── scripts/             # Canonical token JSON formatter (`format.js`)
-    │   ├── utils/               # Isomorphic color, APCA/WCAG contrast, token & string utils
-    │   └── test/                # DTCG schema/contract & APCA/WCAG contrast tests
+    │   ├── utils/               # Isomorphic color, APCA/WCAG contrast, color audit, token & string utils
+    │   └── test/                # DTCG schema/contract, APCA/WCAG contrast & web-extension tests
     ├── styles/                  # @pact-design/styles (v0.1.0) — Web styling layer
-    │   ├── package.json         # exports: "./css", "./css/layered", "./css/tokens*", "./css/{theme,reset,components}", "./uno"
-    │   ├── src/                 # Theme/reset CSS, 30 component stylesheets & UnoCSS rules (`uno/`)
+    │   ├── package.json         # exports: "./css*", "./uno", "./uno/theme", "./tailwind", "./theme", "./vite"; bin: pact-theme
+    │   ├── src/                 # Theme/reset CSS, 30 component stylesheets, UnoCSS/Tailwind formatters, theme compiler, CLI & Vite plugin
     │   ├── scripts/             # Style Dictionary v5 + Lightning CSS build pipeline
-    │   ├── test/                # CSS token/theme/component & UnoCSS contract tests
-    │   └── build/               # Compiled CSS (`css/tokens/*`, `css/{theme,reset,components,index,layered}.css`) & UnoCSS (`uno/`)
+    │   ├── test/                # CSS/UnoCSS/Tailwind contract, color-loop & theme-compiler tests
+    │   └── build/               # Compiled CSS (`css/`), UnoCSS (`uno/`), Tailwind (`tailwind/`) & theme compiler (`lib/`)
     ├── core/                    # @pact-design/core (v0.1.0) — Framework-agnostic behavior core
     │   ├── package.json         # exports: ".", "./kernel", "./utils", "./components", "./*"
     │   ├── src/                 # kernel/, utils/ (inlined breakpoints), components/*
@@ -56,8 +57,8 @@ Pact-Design/
     │   ├── test/                # Kernel, utility & component-core tests
     │   └── dist/                # Compiled ESM JS & .d.ts declarations
     ├── react/                   # @pact-design/react (v0.1.0) — React component library
-    │   ├── package.json         # exports: ".", "./styles.css", "./components", "./hooks", "./utils", "./*"
-    │   ├── src/                 # 37 core-powered React components, responsive hooks, icons & utils
+    │   ├── package.json         # exports: ".", "./styles.css", "./components", "./hooks", "./icons", "./provider", "./utils", "./*"
+    │   ├── src/                 # 37 core-powered React components, responsive hooks, PactProvider, icons & utils
     │   ├── e2e/                 # Playwright + axe-core browser accessibility tests
     │   ├── scripts/             # TypeScript + Rolldown build (bundles default SVG icons & styles.css)
     │   ├── test/                # SSR, hook & package-integrity tests
@@ -88,13 +89,14 @@ Rather than mixing web-specific CSS compilation, theme rules, and UnoCSS presets
 - **`@pact-design/tokens` (`packages/tokens`)**:
   - Static 3-tier W3C DTCG 2025.10 JSON single source of truth (`src/global/`, `src/system/`, `src/component/`) with Primer-style symmetric `*.light.json` / `*.dark.json` theme files and `*.comfortable.json` / `*.compact.json` density files
   - Vendored official W3C DTCG 2025.10 Format JSON Schema (`schemas/dtcg-2025.10-format.json`) and canonical formatter (`scripts/format.js`)
-  - Isomorphic utilities (`utils/color.js`, `utils/contrast.js`, `utils/token.js`, `utils/helper.js`)
+  - Isomorphic utilities (`utils/color.js`, `utils/contrast.js`, `utils/audit.js`, `utils/token.js`, `utils/helper.js`)
   - Automated DTCG schema/contract and APCA/WCAG verification gates (`test/token-contract.test.js`, `test/contrast.test.js`, `test/web-extension.test.js`)
   - Pure DTCG JSON distribution exported via `@pact-design/tokens/{global,system,component}/*` and `@pact-design/tokens/utils/*`
 - **`@pact-design/styles` (`packages/styles`)**:
   - Style Dictionary v5 + Lightning CSS build pipeline (`scripts/build.ts`, `scripts/tokens.ts`, `scripts/expand-color-loops.ts`) emitting readable, unminified standard CSS (`minify: false`) with internal `@custom-media` resolution
   - Web theme/reset/component stylesheets (`src/css/theme.css`, `src/css/reset.css`, 30 `src/components/*.css`) and UnoCSS preset rules (`src/uno/rules.ts`, `src/uno/preset.ts`)
-  - Compiled CSS outputs (`build/css/tokens/{global,system,component,index}.css`, `build/css/tokens/themes/{light,dark}.css`, `build/css/tokens/densities/{comfortable,compact}.css`, `build/css/{theme,reset,components,index,layered}.css`) and split UnoCSS preset (`build/uno/{theme,preset}.js`, `preset.d.ts`)
+  - Compiled CSS outputs (`build/css/tokens/{global,system,component,index}.css`, `build/css/tokens/themes/{light,dark}.css`, `build/css/tokens/densities/{comfortable,compact}.css`, `build/css/{theme,reset,components,index,layered}.css`), split UnoCSS preset (`build/uno/{theme,preset}.js`, `preset.d.ts`), and Tailwind v4 theme (`build/tailwind/theme.css`)
+  - Build-time theme compiler (`src/theme/`) exposed as `./theme`, the `pact-theme` CLI (`src/cli/`), and `pactThemePlugin` (`src/vite/`), compiled to `build/lib/`. It reads `@pact-design/tokens` at runtime, which is why `@pact-design/tokens` is a regular dependency
 
 This ensures `@pact-design/tokens` stays 100% platform-agnostic W3C DTCG JSON while external consumers of `@pact-design/styles` and `@pact-design/react` consume pure standard CSS without needing Lightning CSS, PostCSS, or UnoCSS.
 
@@ -119,11 +121,11 @@ All publishable packages share the `@pact-design/*` scope:
 ```mermaid
 flowchart TD
     Tokens["@pact-design/tokens<br/>(Pure W3C DTCG JSON & Utils)"]
-    Styles["@pact-design/styles<br/>(Style Dictionary v5 + Lightning CSS,<br/>CSS Layers & UnoCSS Preset)"]
+    Styles["@pact-design/styles<br/>(Style Dictionary v5 + Lightning CSS,<br/>CSS Layers, UnoCSS Preset & Theme Compiler)"]
     Core["@pact-design/core<br/>(Framework-Agnostic Kernel, Utils & Cores)"]
     React["@pact-design/react<br/>(37 Core-Powered React Components & Hooks)"]
     Vue["@pact-design/vue<br/>(Planned Vue Components)"]
-    Site["pact-site<br/>(Docs, Landing Page & Playgrounds)"]
+    Site["pact-site<br/>(Docs, Landing Page & Playground)"]
 
     Tokens --> Styles
     Tokens -. "devDependency<br/>(inlined breakpoints)" .-> Core
@@ -222,5 +224,6 @@ We intentionally avoid heavy monorepo orchestrators like **Nx** at this stage:
 - [x] Create `packages/styles/` (`@pact-design/styles`) compiling `@pact-design/tokens` DTCG JSON via Style Dictionary v5 + Lightning CSS into Primer-style CSS token/theme files, 30 component stylesheets, `./css` & `./css/layered` bundles, and the `./uno` preset.
 - [x] Create `packages/core/` (`@pact-design/core`) with framework-agnostic kernel, build-time inlined breakpoint utilities, 33 component cores, and facades over `@floating-ui/dom`, `@internationalized/date`, `@tanstack/table-core`, and `@tanstack/virtual-core`.
 - [x] Build `packages/react/` (`@pact-design/react`) with 37 core-powered React components, responsive breakpoint hooks, SSR/hook/package-integrity tests, and Playwright + `axe-core` E2E tests (zero `react-aria-components` dependency).
-- [x] Build `site/` (`pact-site`) with landing page, 10 foundation specs, 37 component MDX docs with live demos, and Token & Component Playgrounds.
+- [x] Build `site/` (`pact-site`) with landing page, 10 foundation specs, 37 component MDX docs with live demos, and a component playground.
+- [x] Add the build-time theme compiler (`./theme`, `./vite`, `pact-theme` CLI) to `packages/styles/` and use it for the site's precompiled themes.
 - [ ] Scaffold `packages/vue/` (`@pact-design/vue`) consuming `@pact-design/core` and `@pact-design/styles` when Vue component library implementation begins.

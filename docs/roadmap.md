@@ -21,7 +21,7 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 ### Phase 1 — W3C DTCG 2025.10 Token Foundation & APCA Contrast Gates ✅ Completed
 
 - [x] **Static W3C DTCG 2025.10 JSON SSOT (`packages/tokens/src/`)**: Standardized `$value`, `$type`, `$root`, and `$extensions` directly in static, design-tool-interoperable JSON files across 10 foundation domains, validated offline with `Ajv` against the vendored official DTCG 2025.10 Format Schema (`schemas/dtcg-2025.10-format.json`), linted with `@eslint/json`, and formatted via `scripts/format.js`.
-- [x] **13 Perceptually Uniform OKLCH Color Palettes**: Authored 3 neutral scales (`gray`, `coolGray`, `warmGray`, `50`–`1200`) plus 10 chromatic scales (`100`–`1200`) with step `600` anchored at `L = 0.55`, 100% within the sRGB gamut.
+- [x] **13 Perceptually Uniform OKLCH Color Palettes**: Authored 3 neutral scales (`gray`, `coolGray`, `warmGray`) plus 10 chromatic scales, 100% within the sRGB gamut. *(Extended to `50`–`1300` / `100`–`1300` in Phase 8.)*
 - [x] **Isomorphic Utility Layer (`packages/tokens/utils/`)**: Consolidated OKLCH/sRGB color conversion (`color.js`), official APCA-W3 + WCAG 2.1 contrast math (`contrast.js`), DTCG traversal (`token.js`), and string helpers (`helper.js`).
 - [x] **Automated Contrast & Contract Tests (`packages/tokens/test/`)**: Enforced `token-contract.test.js` (official DTCG 2025.10 JSON Schema, alias `$type` safety, strict 3-tier dependency flow, key hygiene, OKLCH/hex sync, canonical formatting, and 100% Light/Dark key parity) and `contrast.test.js` (APCA & WCAG gates across Light and Dark themes).
 
@@ -30,7 +30,7 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 ### Phase 2 — Semantic Scales, Compact Density, Elevation, Motion & Layout ✅ Completed
 
 - [x] **Typography & Numeric Precision**: Established semantic font families (`sans`, `mono`), orthogonal weights, composite typography scales (`display`, `heading`, `body`, `label`, `caption`, `mono`), and `.tabular-nums` alignment.
-- [x] **7 Semantic Role Tonal Scales & Runtime Palette Indirection**: Implemented `primary`, `secondary`, `success`, `danger`, `warning`, `info`, and `neutral` solid, vivid, subtle/muted/soft container, foreground text, and border stops backed by `pd.system.color.palette.{primary, secondary, info, success, warning, danger, neutral}.*` (`secondary` defaults to `cyan` and `warning` to bright `yellow` with dark ink, so every chromatic role stays at least 30° of hue apart).
+- [x] **7 Semantic Role Tonal Scales & Runtime Palette Indirection**: Implemented `primary`, `secondary`, `success`, `danger`, `warning`, `info`, and `neutral` solid, vivid, subtle/muted/soft container, foreground text, and border stops backed by `pd.system.color.palette.{primary, secondary, info, success, warning, danger, neutral}.*` *(palette layer removed in Phase 8)* (`secondary` defaults to `cyan` and `warning` to bright `yellow` with dark ink, so every chromatic role stays at least 30° of hue apart).
 - [x] **Surface Hierarchy, Focus Rings & Dynamic Focus Halos**: Refined `surface.{base, layer-1, layer-2, elevated, control, disabled, backdrop}`, unified border/focus geometry (`default`, `flush`, `inset`), and derived translucent focus halos via `org.pact.alpha` → `color-mix(in oklch, …)`.
 - [x] **Dark-Mode Elevation, Z-Index, Functional Motion & Layout**: Added themed shadow alphas (`xs`–`xl`), focus halo shadows, z-index scale (`base`–`toast`), functional durations (`0ms`–`200ms`) and easing curves, plus viewport breakpoints (`sm`–`2xl`) and container widths (`xs`–`3xl`).
 
@@ -54,7 +54,7 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 - [x] **37 Accessible UI Components (`@pact-design/react`)**: Shipped full accessible component suite (`Alert`, `Autocomplete`, `Badge`, `Breadcrumbs`, `Button`, `Calendar`, `Checkbox`, `Chip`, `ComboBox`, `DateField`, `DatePicker`, `Disclosure`, `DisclosureGroup`, `Field`, `FileTrigger`, `Form`, `ListBox`, `Menu`, `Modal`, `Pagination`, `Panel`/`PanelGroup`, `Popover`, `Radio`, `SearchField`, `Select`, `Separator`, `Sheet`, `Slider`, `Switch`, `Tab`/`Tabs`, `Table`, `TextField`, `Toast`, `ToggleButton`, `Tooltip`, `Tree`, `Virtualizer`) with unified `variant`, `color`, and `emphasis` props and zero utility-CSS lock-in.
 - [x] **Responsive Breakpoint Hooks (`@pact-design/react/hooks`)**: Implemented `useMediaQuery`, `useBreakpoint`, `useCurrentBreakpoint`, and `breakpoints`/`containers` helpers derived from `@pact-design/tokens` and inlined at build time via Rolldown.
-- [x] **Interactive Documentation & Playgrounds (`pact-site`)**: Built the landing page with interactive component showcase, 10 foundation specification pages, 37 component MDX guides with live demos, and Token & Component Playgrounds.
+- [x] **Interactive Documentation & Playgrounds (`pact-site`)**: Built the landing page with interactive component showcase, 10 foundation specification pages, 37 component MDX guides with live demos, and Token & Component Playgrounds. *(Token Previewer later removed from the side navigation; still reachable at `/tokens`.)*
 
 ---
 
@@ -69,10 +69,21 @@ Pact Design is a **domain-neutral** design system engineered around a **dense, c
 
 - [x] **Scoped Theme Modes**: `data-theme` works on any element, not only `<html>`; aliases that reach a themed token are re-declared on every `[data-theme]` element so nested light/dark subtrees resolve correctly.
 - [x] **Comfortable & Compact Density Modes**: `*.comfortable.json` / `*.compact.json` pairs for control heights, row heights and control padding, scoped with `data-density` the same way as themes. Compact stops at the 24px WCAG 2.2 SC 2.5.8 minimum target size.
-- [x] **Contrast-Driven Color Roles**: Field and switch boundaries meet WCAG SC 1.4.11; `secondary` moved to cyan, `info` gained its own palette slot, and `warning` uses dark ink on yellow, all routed through `pd.system.color.palette.*`.
+- [x] **Contrast-Driven Color Roles**: Field and switch boundaries meet WCAG SC 1.4.11; `secondary` moved to cyan, `info` gained its own palette slot, and `warning` uses dark ink on yellow.
 - [x] **Letter-Spacing in `em`**: An `org.pact.web` extension tells the CSS build to emit typography letter-spacing in `em` while the DTCG source stays in `rem`; heading tracking tightens with size on a named `0.01rem` grid.
 - [x] **Value-Named Global Scales**: Global spacing, size and radius steps are named by their px value (`spacing.8`, `size.32`, `radius.4`); system tokens keep T-shirt names.
 - [x] **Token-Only Component CSS**: Color × variant blocks are written once with the build-time `@pd-each-color` loop, and a contract test rejects literal lengths, durations and colors in component CSS.
+
+---
+
+### Phase 8 — Color Scales, Theme Compiler & React Provider ✅ Completed
+
+- [x] **Unified Color Scales**: Chromatic scales use 13 steps (`100`–`1300`) and neutral scales 14 steps (`50`–`1300`). Semantic roles reference global scales directly; the `pd.system.color.palette.*` layer was removed.
+- [x] **Shared Color Audit (`@pact-design/tokens/utils/audit.js`)**: `auditColorTokens` checks APCA/WCAG contrast and semantic hue separation across light and dark. The token tests and the theme compiler both use it.
+- [x] **Build-Time Theme Compiler (`@pact-design/styles`)**: `compileTheme` (`./theme`), the `pact-theme` CLI, and `pactThemePlugin` (`./vite`) compile a `PactThemeConfig` (per-role built-in, custom or tinted scales, token overrides, optional scope selector) into CSS and fail on audit issues by default.
+- [x] **Precompiled Site Themes**: The documentation site precompiles its brand themes with `pactThemePlugin`, switches them with `data-brand`, and lets visitors copy the matching `pact.theme.json`.
+- [x] **`PactProvider` & Form Validation Context (`@pact-design/react`)**: `PactProvider` sets locale, overlay portal container and accessible labels; `Form` passes `validationErrors` to fields through `FormContext`; components forward refs.
+- [x] **Documentation Rewrite**: Rewrote the foundation and component docs in plain language, simplified demo labels, and rebuilt the landing page with a BOM management example.
 
 ---
 
@@ -113,4 +124,4 @@ Expand system-level tokens to cover specialized high-density UI patterns while s
 ### Priority 4 — Documentation, Testing & Playground DX
 
 - [ ] **Visual Regression Testing**: Add automated screenshot/visual regression checks across Light, Dark, and RTL modes for component states.
-- [ ] **Playground Enhancements**: Add reverse token lookup by CSS variable or OKLCH/hex value, an interactive APCA contrast matrix across surface and foreground pairs, and DTCG/CSS theme export for custom brand palettes.
+- [ ] **Playground Enhancements**: Add reverse token lookup by CSS variable or OKLCH/hex value, an interactive APCA contrast matrix across surface and foreground pairs, and an in-browser editor for custom theme configs (the site currently exports `pact.theme.json` only for its preset themes).
