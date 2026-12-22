@@ -1,7 +1,7 @@
 ---
 title: "Modal 互動視窗"
 eyebrow: "元件"
-description: "置中浮現於工作區之上的遮罩式對話視窗，讓使用者專注處理重要確認、警示或獨立表單任務。"
+description: "顯示在畫面中央、帶有背景遮罩的對話視窗，用於確認、警示或獨立的表單。"
 ---
 
 <ComponentPreview>
@@ -42,13 +42,13 @@ import { Button, Modal, ModalCloseButton } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合高重要性確認、無法復原的刪除警告，或需要使用者暫停當前頁面流程專心填寫的精簡表單。
-- 開啟時會自動加上半透明背景遮罩並限制焦點在視窗範圍內，避免背景頁面被誤觸。
-- 若內容篇幅較長或希望保留部分主畫面脈絡以便對照，建議改用 **Sheet 側邊抽屜**；若僅為輕量補充說明，建議改用 **Popover 浮動視窗**。
+- 用於重要的確認、無法復原的刪除警告，或需要使用者先完成的簡短表單。
+- 開啟時會加上背景遮罩，焦點限制在視窗內，背景頁面無法操作。
+- 內容較長，或需要同時看到主畫面時，改用 **Sheet 側邊抽屜**；只是簡短的補充說明時，改用 **Popover 浮動視窗**。
 
 ## 寬度尺寸
 
-提供從精簡 `sm` 到全螢幕 `full` 五種寬度預設，依內容複雜度自由選擇。
+提供 `sm` 到 `full`（全螢幕）五種寬度。
 
 <ComponentPreview>
   <Modal
@@ -95,7 +95,7 @@ import { Button, Modal, ModalCloseButton } from '@pact-design/react'
 
 ## 禁止點擊背景關閉
 
-面對必須明確表態的操作流程，可透過 `ModalTrigger` 與 `ModalContent` 搭配 `dismissable={false}`，防止使用者誤觸遮罩或按下 Escape 鍵關閉視窗。
+使用者必須做出選擇時，在 `ModalContent` 設定 `dismissable={false}`，點擊遮罩或按 Escape 鍵都不會關閉視窗。
 
 <ComponentPreview>
   <ModalTrigger>
@@ -149,7 +149,7 @@ import {
 
 ### Modal
 
-傳入 `trigger` 時會自動組合觸發按鈕、背景遮罩、標題區與底部操作列。
+傳入 `trigger` 時，會自動組合觸發按鈕、背景遮罩、標題與底部操作列。
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
@@ -177,10 +177,10 @@ import {
 
 ### 子元件
 
-- **`ModalTrigger`**：串聯觸發按鈕與互動視窗的控制器。
-- **`ModalContent`**：全螢幕遮罩與置中視窗外框容器。
-- **`ModalDialog`**：負責焦點管理與無障礙標題關聯的內部對話框容器。
-- **`ModalHeader`**：呈現標題、副標與關閉按鈕的標頭區。
-- **`ModalBody`**：可獨立垂直捲動的主體內容區。
-- **`ModalFooter`**：靠右對齊的底部操作按鈕區。
-- **`ModalCloseButton`**：觸發關閉互動視窗的按鈕，支援 `icons`、`icon` 與 `disabled` 屬性。
+- **`ModalTrigger`**：連結觸發按鈕與視窗的開關狀態。
+- **`ModalContent`**：背景遮罩與置中的視窗外框。
+- **`ModalDialog`**：對話框本體，處理焦點與無障礙標題。
+- **`ModalHeader`**：標題、副標與關閉按鈕。
+- **`ModalBody`**：可捲動的內容區。
+- **`ModalFooter`**：靠右對齊的底部按鈕區。
+- **`ModalCloseButton`**：關閉視窗的按鈕，支援 `icons`、`icon` 與 `disabled`。

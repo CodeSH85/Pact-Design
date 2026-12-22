@@ -1,7 +1,7 @@
 ---
 title: "Separator 分隔線"
 eyebrow: "元件"
-description: "以細緻線條劃分相鄰內容區塊或工具列項目，在緊湊版面中建立清楚的結構邊界。"
+description: "分隔相鄰內容或工具列項目的線條。"
 ---
 
 <ComponentPreview align="stretch">
@@ -26,14 +26,14 @@ import { Separator } from '@pact-design/react'
 
 ## 何時使用
 
-- **水平區塊分隔**：用於劃分設定頁段落、側邊欄選單群組或卡片上下區域。
-- **垂直項目分隔**：用於工具列或狀態列中，區隔不同性質的功能按鈕與資訊項目。
+- **水平分隔**：分隔設定頁的段落、側邊欄選單的群組或卡片的上下區域。
+- **垂直分隔**：在工具列或狀態列中分隔不同類型的按鈕與資訊。
 
-當兩段內容已經能透過留白距離清楚分組時，不需強加分隔線，避免讓畫面充滿過多線條。
+內容已經能用間距區分時，不需要再加分隔線。
 
 ## 對比層級
 
-透過 `emphasis` 調整線條深淺，依區塊重要程度選擇柔和 `subtle`、標準 `default` 或強調 `strong`。
+`emphasis` 設定線條深淺，可設為 `subtle`、`default` 或 `strong`。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
@@ -60,7 +60,7 @@ import { Separator } from '@pact-design/react'
 
 ## 垂直工具列分隔
 
-將 `orientation` 設為 `vertical`，即可在水平排列的工具列或導覽列中插入垂直分隔線。
+`orientation="vertical"` 用於在工具列或導覽列中加入垂直分隔線。
 
 <ComponentPreview>
   <div className="inline-flex items-center gap-sm h-control-md px-sm rounded-xs bg-layer-1 border border-subtle">

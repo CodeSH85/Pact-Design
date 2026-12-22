@@ -11,14 +11,14 @@ import {
 } from './token-showcase-shared'
 
 const Z_ROLES: Record<string, string> = {
-  base: '預設文件流',
-  docked: '固定表頭 / 凍結欄位',
-  dropdown: '下拉選單 / 自動完成',
-  sticky: '浮動工具列 / Sticky Header',
-  drawer: '側邊屬性面板 Drawer',
-  modal: '對話框視窗 Modal',
-  popover: '情境彈出面板 Popover',
-  toast: '全域通知 Toast'
+  base: '一般內容',
+  docked: '停駐面板、凍結欄位',
+  dropdown: '下拉選單、自動完成',
+  sticky: '固定表頭與導覽',
+  drawer: '側邊抽屜',
+  modal: '互動視窗',
+  popover: '浮動視窗',
+  toast: '訊息通知'
 }
 
 export function BorderTokensDemo() {
@@ -34,12 +34,12 @@ export function BorderTokensDemo() {
     <div className="flex flex-col gap-md my-xs">
       {sysRadii.length > 0 && (
         <TokenSpecTable
-          title="System · 語意圓角（pd.system.radius.*）"
+          title="圓角"
           columns={[
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'ref', header: '參照', className: 'w-36' },
             { key: 'value', header: '數值', className: 'w-40' },
-            { key: 'example', header: '視覺預覽', className: 'w-36' }
+            { key: 'example', header: '預覽', className: 'w-36' }
           ]}
         >
           {sysRadii.map((t) => (
@@ -66,11 +66,11 @@ export function BorderTokensDemo() {
 
       {globalRadii.length > 0 && (
         <TokenSpecTable
-          title="Global · 圓角原始尺度（pd.global.radius.*）"
+          title="全域圓角"
           columns={[
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'value', header: '數值', className: 'w-40' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {globalRadii.map((t) => (
@@ -94,12 +94,12 @@ export function BorderTokensDemo() {
 
       {(sysWidths.length > 0 || globalWidths.length > 0) && (
         <TokenSpecTable
-          title="邊框寬度（Border Width · System & Global）"
+          title="邊框寬度"
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'tier', header: '層級', className: 'w-24' },
             { key: 'value', header: '數值', className: 'w-28' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {[...sysWidths, ...globalWidths].map((t) => {
@@ -133,11 +133,11 @@ export function BorderTokensDemo() {
 
       {styles.length > 0 && (
         <TokenSpecTable
-          title="Global · 邊框線條樣式（Border Style）"
+          title="邊框樣式"
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'value', header: '數值', className: 'w-28' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {styles.map((t) => (
@@ -180,15 +180,15 @@ export function FocusRingDemo() {
         <div className="flex flex-col gap-xs">
           <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
             <h3 className="text-label-md font-medium text-fg m-0">
-              System · 焦點環幾何偏移預覽（pd.system.border.focus.*）
+              焦點外框位置
             </h3>
-            <span className="text-caption-md text-fg-subtle">點擊卡片複製對應 Offset 變數</span>
+            <span className="text-caption-md text-fg-subtle">點擊卡片複製 CSS 變數</span>
           </div>
           <div className="flex flex-wrap gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-layer-2 border border-default">
             {([
-              ['pd.system.border.focus.offset.$root', 'offset (+2px)', '獨立按鈕與控制項外擴焦點環', '2px'],
-              ['pd.system.border.focus.offset.flush', 'offset.flush (0px)', '輸入框與停靠面板齊平焦點環', '0px'],
-              ['pd.system.border.focus.offset.inset', 'offset.inset (-2px)', '表格儲存格與清單內縮焦點環', '-2px']
+              ['pd.system.border.focus.offset.$root', 'offset (+2px)', '外擴：按鈕與獨立控制項', '2px'],
+              ['pd.system.border.focus.offset.flush', 'offset.flush (0px)', '齊平：輸入框與停駐面板', '0px'],
+              ['pd.system.border.focus.offset.inset', 'offset.inset (-2px)', '內縮：表格儲存格與清單', '-2px']
             ] as const).map(([id, label, desc, fb]) => (
               <button
                 key={id}
@@ -210,11 +210,11 @@ export function FocusRingDemo() {
 
       {offsets.length > 0 && (
         <TokenSpecTable
-          title="Global · Outline Offset 尺度"
+          title="全域焦點外框偏移"
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'value', header: '數值', className: 'w-28' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {offsets.map((t) => (
@@ -255,9 +255,9 @@ export function ElevationShadowDemo() {
         <div className="flex flex-col gap-xs">
           <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
             <h3 className="text-label-md font-medium text-fg m-0">
-              System · 複合陰影與焦點光暈（亮暗主題自適應）
+              陰影與焦點光暈
             </h3>
-            <span className="text-caption-md text-fg-subtle">點擊卡片複製對應 CSS 變數</span>
+            <span className="text-caption-md text-fg-subtle">點擊卡片複製 CSS 變數</span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-base border border-default">
             {shadows.map((t) => (
@@ -283,11 +283,11 @@ export function ElevationShadowDemo() {
 
       {elevationDims.length > 0 && (
         <TokenSpecTable
-          title="Global · 陰影偏移、模糊與擴散尺度（Offset / Blur / Spread）"
+          title="全域陰影偏移、模糊與擴散"
           columns={[
             { key: 'token', header: 'Token', className: 'w-52' },
             { key: 'value', header: '數值', className: 'w-40' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {elevationDims.map((t) => {
@@ -344,12 +344,12 @@ export function ElevationZIndexDemo() {
     <div className="flex flex-col gap-md my-xs">
       {sysZIndex.length > 0 && (
         <TokenSpecTable
-          title="System · 圖層堆疊階層（pd.system.elevation.z.*）"
+          title="疊加順序"
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'value', header: 'Z-Index', className: 'w-24' },
             { key: 'ref', header: '參照', className: 'w-44' },
-            { key: 'role', header: '圖層用途' },
+            { key: 'role', header: '用途' },
             { key: 'level', header: '相對高度', className: 'w-40' }
           ]}
         >
@@ -387,7 +387,7 @@ export function ElevationZIndexDemo() {
 
       {globalZIndex.length > 0 && (
         <TokenSpecTable
-          title="Global · Z-Index 原始尺度"
+          title="全域 Z-Index"
           columns={[
             { key: 'token', header: 'Token', className: 'w-52' },
             { key: 'value', header: '數值', className: 'w-24' },

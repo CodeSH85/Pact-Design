@@ -1,7 +1,7 @@
 ---
 title: "Chip 標籤"
 eyebrow: "元件"
-description: "緊湊的實色內嵌狀態與分類標籤元件，以高對比實色背景搭配淺色文字呈現狀態、屬性與可移除的篩選條件。"
+description: "顯示狀態、分類或篩選條件的小型標籤，可設為可移除。"
 ---
 
 import {
@@ -36,13 +36,13 @@ import { Chip } from '@pact-design/react'
 
 ## 何時使用
 
-- 在表格儲存格、清單列、標題旁或檢視器面板中，以緊湊高對比的實色標籤呈現生命週期、運作狀態、風險等級或分類資訊。
-- 在篩選工具列中作為可逐項移除的已套用條件標籤。
-- 若需將數字計數或圓點**疊掛於按鈕或圖示角落**，請改用 **Badge 徽章**。
+- 在表格儲存格、清單列、標題旁或檢視面板中，顯示狀態、風險等級或分類。
+- 在篩選工具列中顯示已套用、可逐一移除的條件。
+- 需要在按鈕或圖示角落顯示數字或圓點時，改用 **Badge 徽章**。
 
 ## 尺寸與圓角
 
-提供 `xs`、預設的 `sm` 與 `md` 三種緊湊高度比例，並可透過 `radius` 調整邊角半徑；預設為 `2xs`，亦可設為 `full` 呈現膠囊形狀或 `none` 呈現直角外觀。
+`size` 提供 `xs`、`sm`（預設）與 `md`。`radius` 預設為 `2xs`，可設為 `full`（膠囊形）或 `none`（直角）。
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-sm">
@@ -64,7 +64,7 @@ import { Chip } from '@pact-design/react'
 
 ## 圖示與狀態圓點
 
-透過 `icon` 加入前置圖示，或啟用 `dot` 顯示與文字同色的前置狀態圓點，強化資訊掃描效率。
+`icon` 在文字前加入圖示；`dot` 在文字前加入與文字同色的圓點。
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-xs">
@@ -91,7 +91,7 @@ import { Chip } from '@pact-design/react'
 
 ## 可移除標籤
 
-傳入 `onClose` 或啟用 `closable` 會自動顯示移除按鈕，適合呈現可逐項清除的篩選條件。
+傳入 `onClose` 或設定 `closable` 時會顯示移除按鈕，用於可逐一清除的篩選條件。
 
 <ComponentPreview>
   <ChipClosableDemo />
@@ -121,7 +121,7 @@ const [tags, setTags] = useState(['Active', 'High Risk', 'Rev 2.4'])
 
 | 屬性 | 型別 | 預設值 | 說明 |
 | :--- | :--- | :--- | :--- |
-| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 標籤的實色背景語意色彩角色，文字統一採用高對比淺色前景色。 |
+| `color` | `'neutral' \| 'primary' \| 'secondary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | 標籤的背景色彩，文字一律使用淺色。 |
 | `size` | `'xs' \| 'sm' \| 'md'` | `'sm'` | 標籤的高度、水平內距、字級與圖示尺寸比例。 |
 | `radius` | `'none' \| '2xs' \| 'xs' \| 'sm' \| 'full'` | `'2xs'` | 標籤容器的邊角圓弧度。 |
 | `icon` | `ReactNode` | `—` | 顯示於標籤文字前方的前置圖示。 |

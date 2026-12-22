@@ -1,7 +1,7 @@
 ---
 title: "Badge 徽章"
 eyebrow: "元件"
-description: "掛載於按鈕、圖示或其他控制項上的狀態與數量標記元件，透過語意色彩、圓點與方位配置傳達未讀數或即時狀態。"
+description: "附加在按鈕、圖示或其他元件角落的標記，用於顯示數量或狀態。"
 ---
 
 import {
@@ -58,12 +58,12 @@ import { Badge, Button } from '@pact-design/react'
 
 ## 何時使用
 
-- 掛載於按鈕、圖示按鈕或導覽項目角落，用來呈現未讀數量、待處理件數、新功能標記或即時狀態點。
-- 需要僅以極小視覺面積提醒有更新事件，而不必顯示具體數字時，可切換為圓點模式。
+- 放在按鈕、圖示按鈕或導覽項目的角落，顯示未讀數量、待處理件數、新功能標記或狀態。
+- 只需提示有更新、不需要顯示數字時，使用圓點。
 
 ## 數值上限與零值顯示
 
-透過 `content` 傳入計數或精簡文字，並以 `max` 限制最大顯示數值。數值為 `0` 時預設自動隱藏，可開啟 `showZero` 強制顯示。
+`content` 設定數字或短文字，`max` 設定顯示上限。數值為 `0` 時預設隱藏，設定 `showZero` 可改為顯示。
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-x-4xl gap-y-2xl py-xs">
@@ -106,7 +106,7 @@ import { Badge, Button } from '@pact-design/react'
 
 ## 圓點提示
 
-啟用 `dot` 可顯示不含文字的精簡圓點，適合在不需呈現具體數量的情境下提示有新通知或在線狀態。
+設定 `dot` 顯示不含文字的圓點，用於提示有新通知或在線狀態。
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-x-3xl gap-y-2xl py-xs">
@@ -147,7 +147,7 @@ import { Badge, Button } from '@pact-design/react'
 
 ## 位置與形狀重疊
 
-透過 `placement` 調整掛載徽章的角落或邊緣位置，支援邏輯方向 `top-end`、`top-start`、`bottom-end`、`bottom-start`、`top`、`bottom`、`start`、`end` 與對應的實體別名 `top-right`、`top-left`、`bottom-right`、`bottom-left`、`right`、`left`。掛載於圓形按鈕或頭像時，可搭配 `overlap="circular"` 讓徽章貼齊圓周。
+`placement` 設定徽章的位置，可用 `top-end`、`top-start`、`bottom-end`、`bottom-start`、`top`、`bottom`、`start`、`end`，以及對應的 `top-right`、`top-left`、`bottom-right`、`bottom-left`、`right`、`left`。放在圓形按鈕或頭像上時，設定 `overlap="circular"` 讓徽章對齊圓周。
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-x-4xl gap-y-2xl py-xs">
@@ -193,7 +193,7 @@ import { Badge, Button } from '@pact-design/react'
 
 ## 動態顯示控制
 
-透過 `invisible` 屬性可平滑隱藏或顯示已掛載的徽章，搭配即時數值變動即可建構動態未讀提示。
+`invisible` 控制徽章的顯示與隱藏。
 
 <ComponentPreview>
   <BadgeVisibilityDemo />
@@ -222,7 +222,7 @@ const [visible, setVisible] = useState(true)
 
 ## 外觀變體與尺寸
 
-透過 `variant` 切換預設的實心高對比 `solid`、柔和底色 `subtle` 與細邊框 `outline` 三種層級，並以 `size` 調整 `xs`、`sm` 與 `md` 尺寸比例。
+`variant` 提供 `solid`（預設）、`subtle` 與 `outline` 三種外觀；`size` 提供 `xs`、`sm` 與 `md`。
 
 <ComponentPreview>
   <div className="flex flex-wrap items-center gap-x-4xl gap-y-2xl py-xs">
@@ -278,7 +278,7 @@ const [visible, setVisible] = useState(true)
 | `variant` | `'solid' \| 'subtle' \| 'outline'` | `'solid'` | 徽章的填充與邊框視覺層級。 |
 | `size` | `'xs' \| 'sm' \| 'md'` | `'sm'` | 徽章與圓點的尺寸比例。 |
 | `content` | `ReactNode` | `—` | 徽章顯示的數值或簡短標籤文字。 |
-| `dot` | `boolean` | `false` | 以精簡圓點取代文字與數字顯示。 |
+| `dot` | `boolean` | `false` | 以圓點取代文字與數字。 |
 | `max` | `number` | `99` | 當 `content` 為大於此值的數字時，自動格式化為 `max+`。 |
 | `showZero` | `boolean` | `false` | 當 `content` 為 `0` 時是否仍顯示徽章。 |
 | `invisible` | `boolean` | `false` | 強制隱藏徽章，並以縮放動態平滑收合。 |

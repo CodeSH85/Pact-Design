@@ -1,7 +1,7 @@
 ---
 title: "Sheet 側邊抽屜"
 eyebrow: "元件"
-description: "從螢幕邊緣滑出的抽屜式覆蓋面板，適合呈現詳細屬性檢視、長篇表單或次要操作清單。"
+description: "從畫面邊緣滑出的面板，用於顯示詳細資訊、較長的表單或次要操作。"
 ---
 
 <ComponentPreview>
@@ -46,13 +46,13 @@ import { Button, Sheet, SheetCloseButton } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合在不離開主清單或資料表的情況下，從右側滑出詳細檢視器、進階篩選器或較長的新增與編輯表單。
-- 亦可用於左側滑出的行動版導覽選單，或底部滑出的快速操作面板。
-- 若任務屬於高度聚焦的簡短二次確認，請改用 **Modal 互動視窗**。
+- 在不離開清單或資料表的情況下，從右側顯示詳細資訊、進階篩選或較長的新增、編輯表單。
+- 也可以從左側滑出作為行動版導覽，或從底部滑出作為操作面板。
+- 簡短的確認對話改用 **Modal 互動視窗**。
 
 ## 展開位置
 
-透過 `position` 指定面板從左側、右側、頂部、底部或畫面中央滑出。
+`position` 設定面板從左、右、上、下或畫面中央出現。
 
 <ComponentPreview>
   <Sheet
@@ -114,7 +114,7 @@ import { Button, Sheet, SheetCloseButton } from '@pact-design/react'
 
 ## 組合式子元件
 
-若需要更細緻的結構控制，可直接組合 `SheetTrigger`、`SheetOverlay`、`SheetPanel`、`SheetContent`、`SheetHeader`、`SheetBody` 與 `SheetFooter`。
+需要自訂結構時，可以組合 `SheetTrigger`、`SheetOverlay`、`SheetPanel`、`SheetContent`、`SheetHeader`、`SheetBody` 與 `SheetFooter`。
 
 <ComponentPreview>
   <SheetTrigger>
@@ -191,12 +191,12 @@ import {
 
 ### 子元件
 
-- **`SheetTrigger`**：串聯觸發按鈕與側邊抽屜的控制器。
-- **`SheetOverlay`**：全螢幕定位容器與背景遮罩，支援 `open`、`onOpenChange`、`position`、`dismissable` 與 `backdropClassName`。
-- **`SheetBackdrop`**：覆蓋背景畫面的半透明遮罩層。
-- **`SheetPanel`**：依 `position` 與 `size` 控制展開方向與尺寸的抽屜面板。
-- **`SheetContent`**：提供對話框無障礙語意與焦點管理的內部容器。
-- **`SheetHeader`**：呈現標題、副標與關閉按鈕的標頭區。
-- **`SheetBody`**：可獨立垂直捲動的主體內容區。
-- **`SheetFooter`**：靠右對齊的底部操作按鈕區。
-- **`SheetCloseButton`**：觸發關閉抽屜的按鈕，支援 `icons`、`icon` 與 `disabled` 屬性。
+- **`SheetTrigger`**：連結觸發按鈕與抽屜的開關狀態。
+- **`SheetOverlay`**：全螢幕容器與背景遮罩，支援 `open`、`onOpenChange`、`position`、`dismissable` 與 `backdropClassName`。
+- **`SheetBackdrop`**：半透明的背景遮罩。
+- **`SheetPanel`**：抽屜面板，以 `position` 與 `size` 設定方向與尺寸。
+- **`SheetContent`**：具有對話框無障礙語意的內容容器，處理焦點。
+- **`SheetHeader`**：標題、副標與關閉按鈕。
+- **`SheetBody`**：可捲動的內容區。
+- **`SheetFooter`**：靠右對齊的底部按鈕區。
+- **`SheetCloseButton`**：關閉抽屜的按鈕，支援 `icons`、`icon` 與 `disabled`。

@@ -1,7 +1,7 @@
 ---
 title: "TextField 文字輸入框"
 eyebrow: "元件"
-description: "讓使用者輸入與編輯單行文字的基礎表單控制項，支援標籤、前後綴附加元素、說明文字與驗證回饋。"
+description: "輸入單行文字的欄位，支援標籤、前後綴、說明文字與錯誤訊息。"
 ---
 
 <ComponentPreview>
@@ -28,13 +28,13 @@ import { TextField } from '@pact-design/react'
 
 ## 何時使用
 
-- 需要使用者填寫姓名、電子郵件、網址、名稱或簡短數值等單行資料時使用。
-- 若輸入內容帶有固定前綴或單位，例如網域名稱、貨幣符號或百分比，可直接搭配前後綴附加元素提示格式，減少使用者重複輸入。
-- 若情境專用於搜尋與篩選清單，建議改用內建放大鏡與快速清除按鈕的 **SearchField 搜尋欄位**。
+- 用於輸入姓名、電子郵件、網址或簡短數值等單行資料。
+- 內容有固定的前綴或單位時，例如網域、貨幣符號或百分比，可以用前後綴顯示，使用者不必自行輸入。
+- 用於搜尋或篩選時，改用 **SearchField 搜尋欄位**。
 
 ## 前後綴與尺寸
 
-可透過 `prefix` 與 `suffix` 放入固定字首、圖示或計量單位，並依版面密度選擇合適的高度。
+`prefix` 與 `suffix` 可放入固定文字、圖示或單位。`size` 設定高度。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
@@ -70,7 +70,7 @@ import { TextField } from '@pact-design/react'
 
 ## 驗證錯誤與停用狀態
 
-當輸入內容不符合規範時，搭配 `invalid` 與 `errorMessage` 提供明確修正指引；若欄位目前不可修改，可使用 `disabled` 或 `readOnly`。
+輸入內容有誤時，以 `invalid` 與 `errorMessage` 顯示錯誤與修正方式。欄位不可修改時，使用 `disabled` 或 `readOnly`。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">

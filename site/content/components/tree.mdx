@@ -1,7 +1,7 @@
 ---
 title: "Tree 樹狀列表"
 eyebrow: "元件"
-description: "呈現多層次父子結構的階層列表元件，支援節點展開收合、階層縮排、鍵盤方向鍵導覽與複選功能。"
+description: "顯示多層父子結構的列表，支援展開收合、縮排、鍵盤操作與複選。"
 ---
 
 <ComponentPreview align="stretch">
@@ -70,13 +70,13 @@ import { Tree, TreeItem, TreeItemContent } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合呈現資料夾目錄、組織架構、分類樹、圖層面板等具有明確父子隸屬關係的資訊結構。
-- 使用者可透過滑鼠點擊箭頭或鍵盤左右方向鍵展開與收合分支，上下方向鍵快速移動焦點。
-- 當介面需要一次批次選取多個階層項目，例如選擇要匯出的檔案或設定權限範圍，可啟用複選模式自動顯示核取方塊。
+- 用於資料夾、組織架構、分類或圖層面板等有父子關係的資料。
+- 點擊箭頭或按左右方向鍵展開與收合，上下方向鍵移動焦點。
+- 需要一次選取多個項目時，例如選擇要匯出的檔案或設定權限範圍，啟用複選模式會顯示核取方塊。
 
 ## 單選目錄瀏覽
 
-用於檔案瀏覽器或側邊階層導覽時，可使用 `selectionMode="single"` 標示目前聚焦檢視的節點。
+用於檔案瀏覽器或側邊導覽時，以 `selectionMode="single"` 標示目前選取的節點。
 
 <ComponentPreview align="stretch">
   <Tree aria-label="Component source folders" selectionMode="single" defaultExpandedKeys={['components']}>
@@ -135,6 +135,6 @@ import { Tree, TreeItem, TreeItemContent } from '@pact-design/react'
 
 ### 子元件
 
-- **`TreeItem`**：單一樹狀節點，需設定 `id`，支援 `disabled` 停用個別節點，並會依巢狀深度自動計算縮排及包覆子 `TreeItem`。提供 `textValue` 可指定輔助工具與鍵盤操作所使用的純文字名稱。
-- **`TreeItemContent`**：負責渲染節點列的核取方塊、展開收合箭頭與文字標籤，支援透過 `icons` 自訂箭頭圖示，或傳入函式依節點狀態動態渲染內容。
-- **`TreeSection`**、**`TreeHeader`** 與 **`TreeCollection`**：選用的分組容器、分組標題與資料驅動節點集合輔助元件。
+- **`TreeItem`**：單一節點，需設定 `id`。可包含子 `TreeItem`，縮排依層級計算。`disabled` 停用節點；`textValue` 設定輔助工具與鍵盤搜尋使用的文字。
+- **`TreeItemContent`**：節點列的內容，包含核取方塊、箭頭與文字。`icons` 自訂箭頭圖示；也可以傳入函式，依節點狀態渲染內容。
+- **`TreeSection`**、**`TreeHeader`** 與 **`TreeCollection`**：分組、分組標題，以及從資料產生節點的輔助元件。

@@ -1,7 +1,7 @@
 ---
 title: "Form 表單"
 eyebrow: "元件"
-description: "組織表單欄位、分區標題與底部操作列容器，提供一致的垂直節奏與驗證流程。"
+description: "排列表單欄位、分區與操作按鈕的容器，並處理驗證。"
 ---
 
 <ComponentPreview align="stretch">
@@ -42,13 +42,13 @@ import { Button, Form, FormActions, FormSection, TextField } from '@pact-design/
 
 ## 何時使用
 
-- 需要收集、驗證並送出多組使用者輸入資料時使用。
-- 當表單內容較長時，使用 `FormSection` 將相關欄位歸納為具標題與說明的邏輯分區，減輕填寫壓力。
-- 使用 `FormActions` 統一排列送出、取消或重設按鈕，保持跨頁面一致的操作位置。
+- 用於收集、驗證並送出使用者輸入的資料。
+- 表單較長時，用 `FormSection` 將相關欄位分組，並加上標題與說明。
+- 用 `FormActions` 排列送出、取消或重設按鈕，讓按鈕在各頁面的位置一致。
 
 ## 緊湊間距與左右對齊操作列
 
-在側邊屬性面板或對話框內，可將 `Form` 的 `gap` 設為 `sm` 並搭配 `FormActions` 的 `align="between"`，將輔助測試按鈕與主要套用按鈕分置兩側。
+在側邊面板或對話框中，可將 `Form` 的 `gap` 設為 `sm`，並以 `FormActions` 的 `align="between"` 把次要按鈕與主要按鈕分別放在兩側。
 
 <ComponentPreview align="stretch">
   <Form gap="sm" onSubmit={(e) => e.preventDefault()}>

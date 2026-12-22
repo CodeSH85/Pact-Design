@@ -1,7 +1,7 @@
 ---
 title: "Disclosure 折疊面板"
 eyebrow: "元件"
-description: "可展開與收合的內容區塊，協助隱藏次要細節或進階選項，讓主畫面維持清爽俐落。"
+description: "可展開與收合的內容區塊，用於收納次要內容或進階選項。"
 ---
 
 import { RiAddLine, RiFolderLine, RiSubtractLine } from '@remixicon/react'
@@ -22,13 +22,13 @@ import { Disclosure } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合收納補充說明、常見問題解答、進階表單設定或側邊導覽分組，讓使用者在需要時再展開檢視。
-- 提供外框卡片與輕量底線兩種外觀樣式，前者適合獨立呈現於內容區，後者適合側邊欄或高密度屬性面板。
-- 若有多組折疊面板需要成群排列並協調展開行為，建議搭配 **DisclosureGroup 折疊面板群組**。
+- 用於收納補充說明、常見問題、進階設定或側邊導覽分組，需要時再展開。
+- 提供外框與底線兩種樣式。外框用於內容區，底線用於側邊欄或屬性面板。
+- 多個折疊面板需要一起排列並管理展開狀態時，搭配 **DisclosureGroup 折疊面板群組**。
 
 ## 視覺樣式
 
-比較帶外框的 `bordered` 卡片樣式與輕量底線的 `ghost` 樣式。
+`variant` 可設為 `bordered`（外框）或 `ghost`（底線）。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
@@ -52,7 +52,7 @@ import { Disclosure } from '@pact-design/react'
 
 ## 圖示位置與面板縮排
 
-透過 `iconPosition="start"` 將展開箭頭移至標題起始端，並搭配 `panelIndent` 讓展開內容與標題文字對齊，或傳入 `'sm'`、`'md'`、`'lg'` 指定固定縮排層級。若不需要箭頭指示器，可設定 `hideIcon`。
+`iconPosition="start"` 將箭頭移到標題前方。`panelIndent` 讓內容與標題文字對齊，也可以傳入 `'sm'`、`'md'`、`'lg'` 指定縮排。`hideIcon` 隱藏箭頭。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
@@ -110,7 +110,7 @@ import { Disclosure } from '@pact-design/react'
 
 ## 尺寸
 
-支援 `sm`、`md` 與 `lg` 三種高度與圖示密度，對應側邊屬性面板、標準表單與強調型區塊。
+提供 `sm`、`md` 與 `lg` 三種尺寸。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
@@ -140,7 +140,7 @@ import { Disclosure } from '@pact-design/react'
 
 ## 自訂標頭與圖示插槽
 
-省略 `title` 屬性即可自行組合 `DisclosureHeader`、`DisclosureIcon` 與 `DisclosurePanel`。在 `DisclosureHeader` 內放入 `DisclosureIcon` 插槽時，可自由決定圖示位置、放置靜態裝飾圖示並透過 `rotate={false}` 關閉旋轉，或傳入狀態函式依展開狀態切換不同圖示。
+省略 `title` 時，可以自行組合 `DisclosureHeader`、`DisclosureIcon` 與 `DisclosurePanel`。在 `DisclosureHeader` 中放入 `DisclosureIcon` 可以自訂圖示的位置；`rotate={false}` 關閉旋轉；傳入函式可依展開狀態顯示不同圖示。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md">
@@ -229,6 +229,6 @@ import {
 
 ### 子元件
 
-- **`DisclosureHeader`**：觸發折疊面板的標頭按鈕容器，支援 `level` 設定標題層級，可直接放入 `DisclosureIcon` 插槽自訂圖示區域，亦支援 `iconPosition`、`hideIcon`、`size` 與 `icons` 覆寫。
-- **`DisclosureIcon`**：用於 `DisclosureHeader` 內的圖示插槽元件；省略子元素時渲染預設旋轉箭頭，支援 `rotate` 控制展開旋轉，並可傳入 `({ open }) => ReactNode` 依展開狀態切換圖示。
-- **`DisclosurePanel`**：可收合的內容面板區域，支援透過 `indent` 單獨覆寫縮排設定。
+- **`DisclosureHeader`**：展開與收合的標頭按鈕。`level` 設定標題層級，可放入 `DisclosureIcon` 自訂圖示，並支援 `iconPosition`、`hideIcon`、`size` 與 `icons`。
+- **`DisclosureIcon`**：放在 `DisclosureHeader` 中的圖示。省略子元素時顯示預設箭頭；`rotate` 控制展開時是否旋轉；傳入 `({ open }) => ReactNode` 可依展開狀態切換圖示。
+- **`DisclosurePanel`**：可收合的內容區域，`indent` 可單獨設定縮排。

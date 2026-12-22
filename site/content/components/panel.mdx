@@ -1,7 +1,7 @@
 ---
 title: "Panel 面板"
 eyebrow: "元件"
-description: "工作區與多區塊介面的基礎容器，提供層次分明的表面、圓角與邊框設定，並可搭配群組進行巢狀比例調整。"
+description: "工作區的基礎容器，可設定背景層級、圓角與邊框，並可組成可調整大小的版面。"
 ---
 
 <ComponentPreview align="stretch">
@@ -46,14 +46,14 @@ import { Panel, PanelGroup, PanelResizeHandle } from '@pact-design/react'
 
 ## 何時使用
 
-- 作為資料密集型應用、編輯器與工具型工作區的基本結構區塊，清楚劃分導覽大綱、主檢視區與屬性檢閱區。
-- 當畫面需要多層巢狀區塊時，可透過自動表面遞進呈現柔和而清晰的空間層級，無須仰賴厚重陰影。
-- 當多個並排或上下堆疊的區塊需要由使用者即時拖曳調整比例時，搭配 `PanelGroup` 與 `PanelResizeHandle` 組成支援鍵盤導覽與邊界收合的彈性版面。
-- 若只需單一可展開與收合的內容項目，請改用 **Disclosure 折疊面板**。
+- 用於劃分應用程式、編輯器與工作區的區塊，例如導覽、主要內容與屬性面板。
+- 巢狀的面板會自動使用不同的背景層級，不需要陰影就能區分層次。
+- 使用者需要拖曳調整區塊大小時，搭配 `PanelGroup` 與 `PanelResizeHandle`，也支援鍵盤操作與收合。
+- 只需要單一可展開收合的內容時，改用 **Disclosure 折疊面板**。
 
 ## 表面層級
 
-`layer` 預設為 `auto`，會依外層面板自動遞進表面層級：最外層從 `base` 開始，依序進入 `layer-1` 與 `layer-2`，第三層起於 `layer-1` 與 `layer-2` 間交替，確保每一層巢狀容器都能與父層保持清晰對比。也可透過 `base`、`layer-1` 或 `layer-2` 明確指定固定表面。
+`layer` 預設為 `auto`，依巢狀深度決定背景：最外層為 `base`，接著是 `layer-1`、`layer-2`，第三層起在 `layer-1` 與 `layer-2` 之間交替，讓每一層都與外層有區別。也可以指定為 `base`、`layer-1` 或 `layer-2`。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md w-full">
@@ -101,7 +101,7 @@ import { Panel, PanelGroup, PanelResizeHandle } from '@pact-design/react'
 
 ## 圓角與邊框寬度
 
-`radius` 提供從 `none` 到 `lg` 的圓角階梯並預設為 `sm`，`borderWidth` 支援 `none`、`sm` 與 `md` 並預設為 `sm`，可依畫面密度與區塊角色自由調整。
+`radius` 可設為 `none` 到 `lg`，預設為 `sm`。`borderWidth` 可設為 `none`、`sm` 或 `md`，預設為 `sm`。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md w-full">
@@ -134,7 +134,7 @@ import { Panel, PanelGroup, PanelResizeHandle } from '@pact-design/react'
 
 ## 標頭、內容與頁尾插槽
 
-除使用 `header` 簡寫屬性外，亦可組合 `PanelHeader`、`PanelBody` 與 `PanelFooter` 建構工具列、捲動內容區與狀態頁尾。面板預設不加上內距以便容納滿版畫布或資料表，需要表單與文字留白時可透過 `padding` 設定 `sm` 或 `md`。
+除了 `header` 屬性，也可以組合 `PanelHeader`、`PanelBody` 與 `PanelFooter`，分別作為工具列、可捲動內容與頁尾。面板預設沒有內距，方便放入畫布或資料表；放表單或文字時，將 `padding` 設為 `sm` 或 `md`。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 sm:grid-cols-2 gap-sm w-full">
@@ -187,7 +187,7 @@ import { Button, Panel, PanelBody, PanelFooter, PanelHeader } from '@pact-design
 
 ## 可調整尺寸的巢狀工作區
 
-將多個 `Panel` 或子層 `PanelGroup` 直接放入 `PanelGroup`，並在可調整邊界加入 `PanelResizeHandle`，即可建構多欄多列的可調整工作區。拖曳超出相鄰面板的最小比例時會自動向後方相鄰區塊順延分配空間；雙擊分隔把可將相鄰兩塊重設回預設比例；聚焦分隔把後亦可使用方向鍵、`Shift` 加方向鍵、`Home`、`End` 與 `Enter` 進行無障礙操作。
+將多個 `Panel` 或 `PanelGroup` 放入 `PanelGroup`，並在需要調整的邊界加入 `PanelResizeHandle`。拖曳超過相鄰面板的最小尺寸時，會繼續壓縮下一個面板；雙擊分隔把會將兩側重設為預設比例；聚焦分隔把後，可用方向鍵、`Shift` + 方向鍵、`Home`、`End` 與 `Enter` 操作。
 
 <ComponentPreview align="stretch">
   <div className="h-[320px] w-full p-xs rounded-sm bg-layer-2">
@@ -318,6 +318,6 @@ import { Panel, PanelBody, PanelGroup, PanelHeader, PanelResizeHandle } from '@p
 
 ### 子元件
 
-- **`PanelHeader`**：面板頂部標頭列，預設為透明底色搭配底部細線，可透過 `divided={false}` 隱藏底線。
-- **`PanelBody`**：可獨立捲動的彈性內容區域，預設繼承外層 `Panel` 的 `padding` 設定，亦可單獨覆寫。
-- **`PanelFooter`**：面板底部狀態或操作列，預設帶有頂部細線，可透過 `divided={false}` 隱藏頂線。
+- **`PanelHeader`**：面板頂部的標頭列，預設有底部分隔線，`divided={false}` 可隱藏。
+- **`PanelBody`**：可捲動的內容區域，預設沿用 `Panel` 的 `padding`，也可以單獨設定。
+- **`PanelFooter`**：面板底部的狀態或操作列，預設有頂部分隔線，`divided={false}` 可隱藏。

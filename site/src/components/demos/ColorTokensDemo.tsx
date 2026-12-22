@@ -26,10 +26,10 @@ interface SemanticColorPair {
 }
 
 const OPACITY_ROLE_LABELS: Record<string, string> = {
-  disabled: '停用元件整體透明度',
-  muted: '次要控制項與關閉按鈕透明度',
-  subtle: '輔助內文與次要說明透明度',
-  halo: '焦點光暈透明度（依主題自適應）'
+  disabled: '停用的元件',
+  muted: '次要控制項、關閉按鈕',
+  subtle: '輔助文字、次要說明',
+  halo: '焦點光暈（依主題調整）'
 }
 
 /** Short reference label: `{pd.global.color.gray.1300}` → `gray.1300`. */
@@ -262,7 +262,7 @@ export function ColorSurfaceDemo() {
             >
               <div className="flex flex-wrap items-center justify-between gap-xs">
                 <strong className="text-label-xs text-fg-subtle">
-                  底層畫布 Workspace Base
+                  畫布 Base
                 </strong>
                 <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg-subtle border-sm border-subtle truncate max-w-full">
                   bg.base ({formatTokenValue('color', val(bgBaseId))})
@@ -281,10 +281,10 @@ export function ColorSurfaceDemo() {
                 <div className="flex flex-wrap items-center justify-between gap-xs pb-2xs border-b border-default">
                   <div>
                     <strong className="text-label-sm text-fg">
-                      主要內容面板 Primary Content Panel
+                      內容面板 Content Panel
                     </strong>
                     <div className="text-caption-md text-fg-subtle">
-                      放置於 bg.base 之上，採用清晰的 bg.layer-1 承載密集資訊。
+                      位於 bg.base 之上，使用 bg.layer-1。
                     </div>
                   </div>
                   <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-2 text-fg-subtle border-sm border-subtle">
@@ -303,14 +303,14 @@ export function ColorSurfaceDemo() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-xs">
                     <strong className="text-label-sm text-fg">
-                      浮動操作面板 Contextual Popover
+                      浮動視窗 Popover
                     </strong>
                     <code className="text-mono-xs px-2xs py-3xs rounded-2xs bg-layer-1 text-fg-subtle border-sm border-subtle">
                       bg.floating + elevation.md
                     </code>
                   </div>
                   <div className="text-caption-md text-fg-subtle">
-                    表面亮度為 {formatTokenValue('color', val(bgFloatingId))}，透過陰影與邊框拉開空間層次。
+                    背景亮度為 {formatTokenValue('color', val(bgFloatingId))}，以陰影與邊框區隔。
                   </div>
                 </div>
               </div>
@@ -323,17 +323,17 @@ export function ColorSurfaceDemo() {
 
       {bgInteractiveTokens.length > 0 && (
         <div className="flex flex-col gap-xs">
-          <ColorTokenTable title="互動表面狀態" tokens={bgInteractiveTokens} />
+          <ColorTokenTable title="互動狀態背景" tokens={bgInteractiveTokens} />
 
           {pairs.length > 0 && (
             <div className="rounded-xs border-sm border-default bg-base overflow-x-auto">
               <div className="min-w-36rem">
                 <div className="grid grid-cols-[8rem_1fr_7rem_6rem_8rem] items-center gap-sm px-sm py-2xs bg-layer-1 border-b border-default text-label-xs text-fg-subtle">
                   <span>識別碼</span>
-                  <span>項目名稱（Hover / 點按檢視表面狀態）</span>
-                  <span className="text-right">延遲數值</span>
+                  <span>項目名稱（懸停或點擊查看狀態）</span>
+                  <span className="text-right">延遲</span>
                   <span>狀態</span>
-                  <span>表面 Token</span>
+                  <span>Token</span>
                 </div>
                 <div
                   onClick={() => copyId(bgHoverId)}
@@ -585,7 +585,7 @@ export function ColorGlobalPaletteDemo({ group = 'all' }: ColorGlobalPaletteDemo
   return (
     <ColorPaletteShowcase
       scales={scales}
-      singles={pureColors.length > 0 ? { name: '基礎純色', tokens: pureColors } : undefined}
+      singles={pureColors.length > 0 ? { name: '黑與白', tokens: pureColors } : undefined}
     />
   )
 }
@@ -616,8 +616,8 @@ export function OpacityTokensDemo() {
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'value', header: '數值', className: 'w-24' },
             { key: 'ref', header: '參照', className: 'w-48' },
-            { key: 'role', header: '用途說明' },
-            { key: 'example', header: '視覺預覽', className: 'w-44' }
+            { key: 'role', header: '用途' },
+            { key: 'example', header: '預覽', className: 'w-44' }
           ]}
         >
           {sysOpacity.map((t) => {
@@ -657,12 +657,12 @@ export function OpacityTokensDemo() {
 
       {globalOpacity.length > 0 && (
         <TokenSpecTable
-          title="全域透明度原始尺度"
+          title="全域透明度"
           columns={[
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'value', header: '數值', className: 'w-24' },
             { key: 'percent', header: '百分比', className: 'w-24' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {globalOpacity.map((t) => {

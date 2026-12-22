@@ -18,12 +18,12 @@ export function TypographyStylesDemo() {
 
   return (
     <TokenSpecTable
-      title="System · 複合字體樣式"
-      description="點擊 Token 名稱可複製對應 CSS 變數（含字體家族、字級、行高、字重與字距）。"
+      title="字體樣式"
+      description="點擊 Token 名稱複製 CSS 變數。"
       columns={[
         { key: 'token', header: 'Token', className: 'w-48' },
         { key: 'spec', header: '規格', className: 'w-56' },
-        { key: 'example', header: '視覺預覽' }
+        { key: 'example', header: '預覽' }
       ]}
     >
       {typos.map((t) => {
@@ -64,7 +64,7 @@ export function TypographyTabularDemo() {
   return (
     <div className="flex flex-col gap-xs my-xs">
       <h3 className="text-label-md font-medium text-fg m-0">
-        等寬字體與對齊數字排版對照（mono vs .tabular-nums）
+        等寬字體與等寬數字
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-xs">
         <button
@@ -90,7 +90,7 @@ export function TypographyTabularDemo() {
           className="flex flex-col items-start gap-xs p-sm rounded-xs bg-layer-2 border-sm border-subtle hover:border-strong text-left cursor-pointer"
         >
           <span className="text-label-xs font-medium text-fg">
-            2. 無襯線 + <code className="text-mono-xs">.tabular-nums</code>（垂直對齊）
+            2. 無襯線 + <code className="text-mono-xs">.tabular-nums</code>
           </span>
           <div style={fontStyle(bodySmId)} className="flex flex-col tabular-nums text-fg">
             <span>11,111.10 · 12.05 ms (99.1%)</span>
@@ -106,7 +106,7 @@ export function TypographyTabularDemo() {
           className="flex flex-col items-start gap-xs p-sm rounded-xs bg-layer-2 border-sm border-subtle hover:border-strong text-left cursor-pointer"
         >
           <span className="text-label-xs font-medium text-fg">
-            3. 一般比例數字（未加 <code className="text-mono-xs">.tabular-nums</code>）
+            3. 無襯線（未加 <code className="text-mono-xs">.tabular-nums</code>）
           </span>
           <div style={fontStyle(bodySmId)} className="flex flex-col text-fg-subtle">
             <span>11,111.10 · 12.05 ms (99.1%)</span>
@@ -128,12 +128,12 @@ export function TypographyWeightsDemo() {
     <div className="flex flex-col gap-md my-xs">
       {systemWeights.length > 0 && (
         <TokenSpecTable
-          title="System · 語意字重"
+          title="字重"
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'ref', header: '參照', className: 'w-44' },
             { key: 'value', header: '數值', className: 'w-24' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {systemWeights.map((t) => (
@@ -159,11 +159,11 @@ export function TypographyWeightsDemo() {
 
       {globalWeights.length > 0 && (
         <TokenSpecTable
-          title="Global · 字重原始尺度"
+          title="全域字重"
           columns={[
             { key: 'token', header: 'Token', className: 'w-48' },
             { key: 'value', header: '數值', className: 'w-24' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {globalWeights.map((t) => (
@@ -195,11 +195,11 @@ export function TypographySizesDemo() {
 
   return (
     <TokenSpecTable
-      title="Global · 字級原始尺度"
+      title="全域字級"
       columns={[
         { key: 'token', header: 'Token', className: 'w-48' },
         { key: 'value', header: '數值', className: 'w-40' },
-        { key: 'example', header: '視覺預覽' }
+        { key: 'example', header: '預覽' }
       ]}
     >
       {fontSizes.map((t) => (

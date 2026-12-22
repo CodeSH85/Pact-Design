@@ -1,7 +1,7 @@
 ---
 title: "Radio 單選按鈕"
 eyebrow: "元件"
-description: "讓使用者在一組互斥選項中擇一選取，支援垂直與水平排列，以及每個選項的補充說明。"
+description: "從一組選項中選擇一項，可垂直或水平排列，每個選項可加上說明。"
 ---
 
 <ComponentPreview align="start">
@@ -56,13 +56,13 @@ import { Radio, RadioGroup } from '@pact-design/react'
 
 ## 何時使用
 
-- 當所有選項彼此互斥、僅能選擇其中一項，且選項數量約在 2 至 5 個之間時，使用單選按鈕能讓使用者一次看清全部選擇並直接比較。
-- 若選項超過 5 個或版面空間有限，建議改用 **Select 下拉選單**。
-- 若選項之間可同時複選，請改用 **Checkbox 核取方塊**。
+- 選項只能擇一，且約有 2 到 5 個時使用。所有選項會同時顯示，方便比較。
+- 選項超過 5 個或空間不足時，改用 **Select 下拉選單**。
+- 可以複選時，改用 **Checkbox 核取方塊**。
 
 ## 水平排列與停用選項
 
-透過 `orientation="horizontal"` 將選項橫向展開，並可針對單一選項設定 `disabled` 表示暫時不可選取。
+`orientation="horizontal"` 將選項水平排列。個別選項可設定 `disabled`。
 
 <ComponentPreview align="start">
   <div className="flex flex-col gap-lg">

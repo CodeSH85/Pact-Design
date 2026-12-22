@@ -1,7 +1,7 @@
 ---
 title: "Tooltip 工具提示"
 eyebrow: "元件"
-description: "當游標懸停或鍵盤聚焦於操作元件時，簡短顯示功能說明或快捷鍵提示的輕量浮動標籤。"
+description: "滑鼠懸停或鍵盤聚焦時顯示的簡短說明或快捷鍵。"
 ---
 
 import { RiDeleteBinLine, RiFileCopyLine, RiSettings3Line } from '@remixicon/react'
@@ -29,13 +29,13 @@ import { RiFileCopyLine } from '@remixicon/react'
 
 ## 何時使用
 
-- 適合為「純圖示按鈕」補充簡短的文字名稱或鍵盤快捷鍵，避免使用者在只見圖示時猜測功能。
-- 支援滑鼠懸停與鍵盤聚焦觸發，並浮動顯示於介面最上層，不會遭到外層容器裁切。
-- 提示內容應簡短且不包含可點擊的按鈕或連結；若需要放置互動表單或較長說明，請改用 **Popover 浮動視窗**。
+- 用於為純圖示按鈕加上文字名稱或快捷鍵，讓使用者不必猜測圖示的意思。
+- 滑鼠懸停與鍵盤聚焦都會顯示，並顯示在最上層，不會被容器切掉。
+- 內容要簡短，不放按鈕或連結。需要放表單或較長說明時，改用 **Popover 浮動視窗**。
 
 ## 展開方向與指向箭頭
 
-透過 `placement` 指定提示出現的方位，並可開啟 `showArrow` 顯示指向觸發按鈕的小箭頭。
+`placement` 設定顯示位置；`showArrow` 顯示指向觸發元素的箭頭。
 
 <ComponentPreview>
   <TooltipTrigger delay={0}>

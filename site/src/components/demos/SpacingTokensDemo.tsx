@@ -21,9 +21,9 @@ export function SpacingPaddingDemo() {
     <div className="flex flex-col gap-xs my-xs">
       <div className="flex flex-wrap items-center justify-between gap-xs sm:gap-sm">
         <h3 className="text-label-md font-medium text-fg m-0">
-          常用容器內距視覺對照（Padding Preview）
+          常用內距
         </h3>
-        <span className="text-caption-md text-fg-subtle">點擊複製對應 CSS 變數</span>
+        <span className="text-caption-md text-fg-subtle">點擊複製 CSS 變數</span>
       </div>
       <div className="flex flex-wrap items-end gap-sm sm:gap-md p-sm sm:p-md rounded-xs bg-layer-2 border border-default">
         {sizes.map((s) => {
@@ -81,14 +81,14 @@ export function SpacingScaleDemo() {
     <div className="flex flex-col gap-md my-xs">
       {sysSpacing.length > 0 && (
         <TokenSpecTable
-          title="System · 語意間距尺度"
-          description="點擊 Token 複製對應 CSS 變數；右側色條高度代表實際間距大小。"
+          title="間距"
+          description="點擊 Token 複製 CSS 變數。色條高度即實際間距。"
           columns={[
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'ref', header: '參照', className: 'w-36' },
             { key: 'multiple', header: '倍數 (8px)', className: 'w-24' },
             { key: 'value', header: '數值', className: 'w-36' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {sysSpacing.map((t) => {
@@ -118,12 +118,12 @@ export function SpacingScaleDemo() {
 
       {globalSpacing.length > 0 && (
         <TokenSpecTable
-          title="Global · 間距原始尺度"
+          title="全域間距"
           columns={[
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'multiple', header: '倍數 (8px)', className: 'w-24' },
             { key: 'value', header: '數值', className: 'w-36' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {globalSpacing.map((t) => {

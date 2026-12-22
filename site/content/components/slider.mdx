@@ -1,7 +1,7 @@
 ---
 title: "Slider 滑桿"
 eyebrow: "元件"
-description: "讓使用者透過拖曳或鍵盤微調，在連續或分段的數值範圍內選取單一數值或雙端區間。"
+description: "以拖曳或鍵盤在範圍內選取一個數值或一段區間。"
 ---
 
 <ComponentPreview align="stretch">
@@ -30,13 +30,13 @@ import { Slider } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合調整需要即時視覺回饋的連續數值，例如透明度、色相角度、縮放倍率或音量大小。
-- 支援鍵盤方向鍵、`Home` / `End` 與螢幕報讀器無障礙宣告。
-- 若使用者必須輸入精確的數字且不常依賴滑動微調，建議搭配文字輸入框或直接使用 **TextField 文字輸入框**。
+- 用於調整連續的數值，並在調整時看到結果，例如透明度、色相、縮放比例或音量。
+- 支援方向鍵、`Home` / `End` 與螢幕閱讀器。
+- 需要輸入精確數字時，搭配或改用 **TextField 文字輸入框**。
 
 ## 區間選擇與基準偏移
 
-將 `defaultValue` 或 `value` 設為雙元素陣列即可啟用雙滑塊區間選取；若為正負偏移滑桿，可設定 `fillOffset={0}` 讓填充條自零點向兩側延伸。
+將 `defaultValue` 或 `value` 設為兩個數值的陣列，即可選取區間。數值有正有負時，設定 `fillOffset={0}` 讓填色從 0 開始向兩側延伸。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-lg w-full max-w-sm mx-auto">
@@ -79,7 +79,7 @@ import { Slider } from '@pact-design/react'
 
 ## 尺寸、自訂軌道樣式與停用狀態
 
-提供精簡 `sm` 與標準 `md` 兩種尺寸，並支援透過 `showFill={false}` 與 `trackStyle` 自訂漸層軌道背景。
+提供 `sm` 與 `md` 兩種尺寸。`showFill={false}` 搭配 `trackStyle` 可自訂軌道背景，例如漸層。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col gap-md w-full max-w-sm mx-auto">
@@ -138,7 +138,7 @@ import { Slider } from '@pact-design/react'
 | `label` | `ReactNode` | `—` | 顯示於軌道上方的標籤文字。 |
 | `description` | `ReactNode` | `—` | 顯示於軌道下方的輔助說明。 |
 | `name` | `string` | `—` | 原生表單送出時使用的輸入欄位名稱。 |
-| `size` | `'sm' \| 'md'` | `'md'` | 滑塊與軌道的精簡或標準尺寸。 |
+| `size` | `'sm' \| 'md'` | `'md'` | 滑塊與軌道的尺寸。 |
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | 滑桿軌道的排列方向。 |
 | `value` | `number \| number[]` | `—` | 受控模式下的目前數值，傳入兩項陣列即渲染雙滑塊區間。 |
 | `defaultValue` | `number \| number[]` | `min` | 非受控模式下的初始數值，傳入兩項陣列即渲染雙滑塊區間。 |
@@ -158,7 +158,7 @@ import { Slider } from '@pact-design/react'
 
 ### 子元件
 
-- **`SliderTrack`**：處理指標拖曳與點擊定位的滑桿軌道容器。
-- **`SliderFill`**：呈現目前進度或選取區間的填充條，支援 `offset`。
-- **`SliderThumb`**：可聚焦與鍵盤操作的滑塊控制點，支援 `index` 與 `name`。
-- **`SliderOutput`**：顯示格式化數值的輸出元素，支援傳入函式自訂呈現內容。
+- **`SliderTrack`**：滑桿軌道，處理拖曳與點擊。
+- **`SliderFill`**：顯示目前數值或區間的填色，支援 `offset`。
+- **`SliderThumb`**：可聚焦並以鍵盤操作的滑塊，支援 `index` 與 `name`。
+- **`SliderOutput`**：顯示目前數值，可傳入函式自訂內容。

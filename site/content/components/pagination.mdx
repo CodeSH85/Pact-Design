@@ -1,7 +1,7 @@
 ---
 title: "Pagination 分頁"
 eyebrow: "元件"
-description: "將大量資料切分為多頁瀏覽的導覽控制項，協助使用者掌握總頁數並精準切換至目標頁面。"
+description: "將資料分成多頁瀏覽，顯示總頁數並切換頁面。"
 ---
 
 <ComponentPreview>
@@ -16,13 +16,13 @@ import { Pagination } from '@pact-design/react'
 
 ## 何時使用
 
-- 當資料表、搜尋結果或內容清單筆數龐大，一次載入會影響畫面閱讀與載入效率時，使用分頁讓使用者分段檢視。
-- 需要讓使用者清楚知道資料總共有幾頁，並能直接跳轉至特定頁碼或回訪先前位置時，分頁比無限捲動更具可預期性。
-- 若資料以連續瀏覽為主且不需跳頁定位，可改以 **Virtualizer 虛擬捲動** 搭配清單或 **Table 資料表** 呈現。
+- 資料表、搜尋結果或清單的筆數太多，不適合一次載入時，分頁顯示。
+- 使用者需要知道總頁數、跳到特定頁，或回到先前的位置時，分頁比無限捲動合適。
+- 資料以連續瀏覽為主、不需要跳頁時，改用 **Virtualizer 虛擬捲動** 搭配清單或 **Table 資料表**。
 
 ## 顯示模式
 
-預設模式會顯示可點擊的數字頁碼與省略符號；當版面寬度受限於側邊欄或行動裝置時，可改用 `variant="compact"` 呈現精簡的目前頁數與總頁數。
+預設顯示頁碼與省略符號。在側邊欄或行動裝置等較窄的空間，使用 `variant="compact"` 只顯示目前頁數與總頁數。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col items-center gap-md">
@@ -38,7 +38,7 @@ import { Pagination } from '@pact-design/react'
 
 ## 尺寸
 
-提供 `xs`、`sm`、`md`、`lg` 四種尺寸，可依介面密度與工具列高度自由搭配，預設採用精實的 `sm` 尺寸。
+提供 `xs`、`sm`、`md`、`lg` 四種尺寸，預設為 `sm`。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col items-center gap-md">
@@ -58,7 +58,7 @@ import { Pagination } from '@pact-design/react'
 
 ## 首末頁與受控狀態
 
-開啟 `showFirstLast` 會在兩側補上跳至第一頁與最後一頁的按鈕；透過 `page` 與 `onChange` 即可將頁碼同步至資料查詢、網址參數或表格狀態。
+`showFirstLast` 在兩側加入第一頁與最後一頁按鈕。以 `page` 與 `onChange` 控制頁碼，可與資料查詢、網址參數或表格狀態同步。
 
 <ComponentPreview>
   <PaginationControlledDemo />
@@ -84,7 +84,7 @@ function ControlledPagination() {
 
 ## 頁碼展開範圍
 
-透過 `siblingCount` 控制目前頁左右相鄰顯示的頁碼數量，並以 `boundaryCount` 指定起點與終點固定保留的頁碼數。
+`siblingCount` 設定目前頁左右各顯示幾個頁碼；`boundaryCount` 設定開頭與結尾固定顯示幾個頁碼。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col items-center gap-md">
@@ -102,7 +102,7 @@ function ControlledPagination() {
 
 ## 連結導覽與停用狀態
 
-傳入 `getPageHref` 時，每個可用頁碼會以超連結方式呈現，方便使用者透過右鍵開啟新分頁或讓搜尋引擎索引；設為 `disabled` 則可鎖定所有切換操作。
+傳入 `getPageHref` 時，頁碼會渲染為連結，可在新分頁開啟，也能被搜尋引擎索引。`disabled` 停用所有頁碼。
 
 <ComponentPreview align="stretch">
   <div className="flex flex-col items-center gap-md">
@@ -170,5 +170,5 @@ function ControlledPagination() {
 
 ### 工具函式
 
-- **`getPaginationRange({ page, total, siblingCount, boundaryCount })`**：計算穩定的頁碼與省略節點陣列，可用於自訂分頁介面時維持一致的頁碼槽位數量。
-- **`clampPage(page, total)`**：將輸入頁碼安全收斂於 `1` 至 `total` 的整數範圍內。
+- **`getPaginationRange({ page, total, siblingCount, boundaryCount })`**：回傳頁碼與省略符號的陣列，陣列長度固定，用於自訂分頁介面。
+- **`clampPage(page, total)`**：將頁碼限制在 `1` 到 `total` 之間的整數。

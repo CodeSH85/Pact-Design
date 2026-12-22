@@ -10,19 +10,19 @@ import {
 } from './token-showcase-shared'
 
 const DENSITY_LABELS: Record<string, string> = {
-  xs: 'Ultra-Compact · 內嵌動作 / 樹狀節點',
-  sm: 'Compact · 高密度資料列 / 緊湊工具列',
-  md: 'Default · 標準控制項 / 資料表格列',
-  lg: 'Comfortable · 表單對話框控制項',
-  xl: 'Spacious · 頂部主要操作列'
+  xs: '資料列內的操作、樹狀節點',
+  sm: '密集的資料列與工具列',
+  md: '一般控制項、表格列（預設）',
+  lg: '對話框中的表單控制項',
+  xl: '頂部主要操作列'
 }
 
 const ICON_ROLE_LABELS: Record<string, string> = {
-  xs: '展開箭頭 / 狀態徽章內嵌圖示',
-  sm: '高密度工具列 / 表格列動作（配 control.xs–sm）',
-  md: '標準按鈕與側欄導覽圖示（配 control.md–lg）',
-  lg: '頂部主工具列 / 對話框標題圖示（配 control.xl）',
-  xl: '空白狀態 / 區塊引導圖示'
+  xs: '展開箭頭、狀態標籤內的圖示',
+  sm: '工具列、表格列操作',
+  md: '按鈕、側欄導覽',
+  lg: '頂部工具列、對話框標題',
+  xl: '空狀態、引導區塊'
 }
 
 export function SizingControlDemo() {
@@ -33,12 +33,12 @@ export function SizingControlDemo() {
 
   return (
     <TokenSpecTable
-      title="System · 控制項高度（pd.system.size.control.*）"
+      title="控制項高度"
       columns={[
         { key: 'token', header: 'Token', className: 'w-44' },
         { key: 'value', header: '數值', className: 'w-36' },
-        { key: 'role', header: '密度定位' },
-        { key: 'example', header: '視覺預覽', className: 'w-52' }
+        { key: 'role', header: '使用情境' },
+        { key: 'example', header: '預覽', className: 'w-52' }
       ]}
     >
       {controlHeights.map((t) => {
@@ -78,12 +78,12 @@ export function SizingIconDemo() {
 
   return (
     <TokenSpecTable
-      title="System · 圖示尺寸（pd.system.size.icon.*）"
+      title="圖示尺寸"
       columns={[
         { key: 'token', header: 'Token', className: 'w-44' },
         { key: 'value', header: '數值', className: 'w-36' },
-        { key: 'role', header: '應用場景' },
-        { key: 'example', header: '視覺預覽', className: 'w-28' }
+        { key: 'role', header: '使用情境' },
+        { key: 'example', header: '預覽', className: 'w-28' }
       ]}
     >
       {iconSizes.map((t) => {
@@ -153,12 +153,12 @@ export function SizingScaleDemo() {
     <div className="flex flex-col gap-md my-xs">
       {systemSizes.length > 0 && (
         <TokenSpecTable
-          title="System · 基礎尺寸（pd.system.size.*）"
+          title="結構尺寸"
           columns={[
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'ref', header: '參照', className: 'w-36' },
             { key: 'value', header: '數值', className: 'w-36' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {systemSizes.map((t) => {
@@ -185,13 +185,13 @@ export function SizingScaleDemo() {
 
       {globalSizes.length > 0 && (
         <TokenSpecTable
-          title="Global · 尺寸原始尺度（pd.global.size.*）"
-          description="80px 以下以實際等比例方塊呈現，超過 80px 的容器寬度尺度以水平長條示意。"
+          title="全域尺寸"
+          description="80px 以下以實際大小的方塊顯示，超過 80px 以長條顯示。"
           columns={[
             { key: 'token', header: 'Token', className: 'w-44' },
             { key: 'multiple', header: '倍數 (8px)', className: 'w-24' },
             { key: 'value', header: '數值', className: 'w-40' },
-            { key: 'example', header: '視覺預覽' }
+            { key: 'example', header: '預覽' }
           ]}
         >
           {globalSizes.map((t) => {

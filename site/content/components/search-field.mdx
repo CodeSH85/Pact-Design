@@ -1,7 +1,7 @@
 ---
 title: "SearchField 搜尋欄位"
 eyebrow: "元件"
-description: "專為搜尋與即時篩選設計的輸入欄位，內建搜尋圖示與快速清除按鈕。"
+description: "用於搜尋與篩選的輸入欄位，包含搜尋圖示與清除按鈕。"
 ---
 
 <ComponentPreview>
@@ -26,13 +26,13 @@ import { SearchField } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合置於資料表上方、側邊欄頂部或工具列中，協助使用者快速查找與篩選大量內容。
-- 使用者開始輸入文字後，欄位右側會自動出現清除按鈕，也可直接按下 `Escape` 鍵一鍵清空搜尋條件。
-- 若需要邊輸入邊從下拉清單挑選特定項目，建議改用 **Autocomplete 自動完成** 或 **ComboBox 組合方塊**。
+- 放在資料表上方、側邊欄頂部或工具列中，用於搜尋與篩選內容。
+- 輸入文字後，右側會出現清除按鈕；也可以按 `Escape` 清空。
+- 需要邊輸入邊從清單中選取項目時，改用 **Autocomplete 自動完成** 或 **ComboBox 組合方塊**。
 
 ## 尺寸
 
-支援五種高度規格，可從工具列專用的 `xs` 調整至頁面篩選列適用的 `lg`。
+提供 `xs` 到 `xl` 五種高度。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
@@ -50,7 +50,7 @@ import { SearchField } from '@pact-design/react'
 
 ## 預設值與停用狀態
 
-當搜尋欄位已有內容時會自動顯示右側清除按鈕；設為 `disabled` 時則鎖定編輯與清除操作。
+欄位有內容時會顯示清除按鈕。設為 `disabled` 時無法編輯或清除。
 
 <ComponentPreview align="stretch">
   <div className="grid grid-cols-1 md:grid-cols-2 gap-md">

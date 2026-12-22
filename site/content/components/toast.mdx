@@ -1,7 +1,7 @@
 ---
 title: "Toast 訊息通知"
 eyebrow: "元件"
-description: "於畫面角落短暫浮現的非侵入式通知訊息，用於即時回報操作結果或系統狀態提醒。"
+description: "在畫面角落短暫顯示的通知，用於回報操作結果或系統狀態。"
 ---
 
 import { toast } from '@pact-design/react'
@@ -29,13 +29,13 @@ import { Button, ToastRegion, toast } from '@pact-design/react'
 
 ## 何時使用
 
-- 適合提供輕量、不中斷目前操作流程的即時回饋，例如「已儲存變更」、「已複製到剪貼簿」、「匯出失敗請重試」。
-- 提供中性、資訊、成功、警告與危險五種語意色彩與柔和、實心、框線三種外觀樣式，並自動搭配對應狀態圖示與關閉按鈕。
-- 由於通知會在短時間後自動消失，請勿將需要使用者反覆查閱的重要資訊或必須立刻決策的警示僅放於通知中；重要決策應改用 **Modal 互動視窗**。
+- 用於不需要中斷操作的回饋，例如「已儲存變更」、「已複製到剪貼簿」、「匯出失敗，請重試」。
+- 提供中性、資訊、成功、警告與危險五種色彩，以及柔和、實心、框線三種外觀，並帶有對應的圖示與關閉按鈕。
+- 通知會自動消失，不要只用通知顯示需要反覆查看的資訊或需要立即決定的警示。需要使用者做決定時，改用 **Modal 互動視窗**。
 
 ## 語意色彩與外觀變體
 
-可透過 `toast.info`、`toast.success`、`toast.warning`、`toast.danger` 或預設的 `toast` 函式送出不同語意與視覺層級的通知。
+使用 `toast`、`toast.info`、`toast.success`、`toast.warning` 或 `toast.danger` 送出不同類型的通知。
 
 <ComponentPreview>
   <Button variant="subtle" color="neutral" size="sm" onClick={() => toast({ title: 'Neutral', description: 'Copied item to clipboard.' }, { timeout: 2500 })}>
@@ -71,7 +71,7 @@ toast({ title: 'Solid Info', description: 'High-contrast solid toast.', color: '
 
 ### toast 呼叫函式
 
-透過全域佇列觸發通知，同時最多顯示 5 則訊息：
+通知依序排入佇列，同時最多顯示 5 則：
 
 - `toast(content: ToastData | string, options?: ToastOptions)`
 - `toast.info(title: string, description?: string, options?: ToastOptions)`
