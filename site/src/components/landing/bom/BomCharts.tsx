@@ -22,7 +22,7 @@ const LIFECYCLE_COLORS: Record<LifecycleStatus, string> = {
   active: 'var(--pd-system-color-bg-success-solid)',
   nrnd: 'var(--pd-system-color-bg-warning-solid)',
   eol: 'var(--pd-system-color-bg-danger-solid)',
-  obsolete: 'var(--pd-system-color-bg-neutral-solid)'
+  obsolete: 'var(--pd-system-color-fg-subtle)'
 }
 
 interface TooltipPayloadEntry {

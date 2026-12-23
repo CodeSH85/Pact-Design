@@ -8,7 +8,7 @@
   white-space: nowrap;
   user-select: none;
   border-radius: var(--pd-component-chip-radius);
-  border: var(--pd-system-border-width-sm) solid transparent;
+  border: var(--pd-system-border-width-sm) solid var(--pd-system-color-border-neutral-subtle);
   background-color: var(--pd-system-color-bg-neutral-solid);
   color: var(--pd-system-color-fg-neutral-on-solid);
   font-variant-numeric: tabular-nums;
@@ -25,6 +25,7 @@
   &:where([data-color="neutral"], :not([data-color])) {
     background-color: var(--pd-system-color-bg-neutral-solid);
     color: var(--pd-system-color-fg-neutral-on-solid);
+    border-color: var(--pd-system-color-border-neutral-subtle);
 
     & .pd-chip-close:hover {
       background-color: var(--pd-system-color-bg-neutral-solid-hover);
@@ -40,6 +41,7 @@
     &:where([data-color="__color__"]) {
       background-color: var(--pd-system-color-bg-__color__-solid);
       color: var(--pd-system-color-fg-__color__-on-solid);
+      border-color: transparent;
 
       & .pd-chip-close:hover {
         background-color: var(--pd-system-color-bg-__color__-solid-hover);

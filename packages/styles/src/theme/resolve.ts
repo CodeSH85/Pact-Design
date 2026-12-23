@@ -218,7 +218,7 @@ function applyNeutralRole(files: TokenFileMap, input: RoleColorInput): void {
   const globalColor = ((files['global/color.json'].pd as TokenTree).global as TokenTree).color as TokenTree
   let targetScale: string
   let surface0Ref = '{pd.global.color.white}'
-  let contrastRef = '{pd.global.color.white}'
+  let customContrastRef: string | undefined
 
   if (typeof input === 'string') {
     if (!BUILTIN_SCALES.has(input)) {
@@ -259,7 +259,7 @@ function applyNeutralRole(files: TokenFileMap, input: RoleColorInput): void {
     }
     if (input.contrast) {
       globalColor['custom-neutral-contrast'] = makeColorToken(input.contrast)
-      contrastRef = '{pd.global.color.custom-neutral-contrast}'
+      customContrastRef = '{pd.global.color.custom-neutral-contrast}'
     }
   } else {
     throw new Error('Role "neutral" requires a neutral scale, TintedNeutralScale, or CustomNeutralScale (including step "50")')
@@ -288,8 +288,9 @@ function applyNeutralRole(files: TokenFileMap, input: RoleColorInput): void {
     replaceGlobalScaleInSubtree((lightColor.fg as TokenTree)[key], 'gray', targetScale)
     replaceGlobalScaleInSubtree((darkColor.fg as TokenTree)[key], 'gray', targetScale)
   }
-  if (contrastRef !== '{pd.global.color.white}') {
-    ;((sysColor.fg as TokenTree).neutral as TokenTree)['on-solid'] = makeColorAlias(contrastRef)
+  if (customContrastRef) {
+    ;((lightColor.fg as TokenTree).neutral as TokenTree)['on-solid'] = makeColorAlias(customContrastRef)
+    ;((darkColor.fg as TokenTree).neutral as TokenTree)['on-solid'] = makeColorAlias(customContrastRef)
   }
 
   for (const key of ['$root', 'subtle', 'field', 'strong', 'disabled', 'neutral']) {

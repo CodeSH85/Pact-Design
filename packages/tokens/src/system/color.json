@@ -3,14 +3,6 @@
     "system": {
       "color": {
         "bg": {
-          "neutral": {
-            "solid": {
-              "$root": {
-                "$value": "{pd.global.color.gray.800}",
-                "$type": "color"
-              }
-            }
-          },
           "primary": {
             "solid": {
               "active": {
@@ -64,12 +56,6 @@
           "on-solid": {
             "$value": "{pd.global.color.white}",
             "$type": "color"
-          },
-          "neutral": {
-            "on-solid": {
-              "$value": "{pd.global.color.white}",
-              "$type": "color"
-            }
           },
           "primary": {
             "on-solid": {

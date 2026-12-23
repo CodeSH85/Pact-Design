@@ -137,12 +137,16 @@
               }
             },
             "solid": {
+              "$root": {
+                "$value": "{pd.global.color.gray.200}",
+                "$type": "color"
+              },
               "hover": {
-                "$value": "{pd.global.color.gray.900}",
+                "$value": "{pd.global.color.gray.300}",
                 "$type": "color"
               },
               "active": {
-                "$value": "{pd.global.color.gray.1000}",
+                "$value": "{pd.global.color.gray.400}",
                 "$type": "color"
               }
             }
@@ -331,6 +335,10 @@
               "$type": "color"
             },
             "stronger": {
+              "$value": "{pd.global.color.gray.1300}",
+              "$type": "color"
+            },
+            "on-solid": {
               "$value": "{pd.global.color.gray.1300}",
               "$type": "color"
             }
