@@ -37,6 +37,10 @@ describe('@pact-design/styles Build-Time Theme Compiler', () => {
     assert.match(res.lightCss, /--pd-system-color-bg-secondary-solid:\s*var\(--pd-global-color-purple-700\)/)
     assert.match(res.lightCss, /--pd-system-color-bg-base:\s*var\(--pd-global-color-cool-gray-50\)/)
     assert.match(res.darkCss, /--pd-system-color-bg-base:\s*var\(--pd-global-color-cool-gray-1300\)/)
+    assert.match(res.lightCss, /--pd-system-color-bg-neutral-solid:\s*var\(--pd-global-color-cool-gray-200\)/)
+    assert.match(res.lightCss, /--pd-system-color-fg-neutral-on-solid:\s*var\(--pd-global-color-cool-gray-1300\)/)
+    assert.match(res.darkCss, /--pd-system-color-bg-neutral-solid:\s*var\(--pd-global-color-cool-gray-800\)/)
+    assert.match(res.darkCss, /--pd-system-color-fg-neutral-on-solid:\s*var\(--pd-global-color-white\)/)
   })
 
   it('emits minimal diff-only scoped CSS for multi-theme builds', async() => {

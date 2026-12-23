@@ -63,6 +63,7 @@
     &:where([data-variant="solid"], :not([data-variant])) {
       background-color: var(--pd-system-color-bg-neutral-solid);
       color: var(--pd-system-color-fg-neutral-on-solid);
+      border-color: var(--pd-system-color-border-neutral-subtle);
 
       &:where(:hover) {
         background-color: var(--pd-system-color-bg-neutral-solid-hover);

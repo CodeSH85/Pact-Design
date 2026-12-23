@@ -7,7 +7,7 @@ const DOT_CLASS: Record<StatusTone, string> = {
   warning: 'bg-warning-solid',
   danger: 'bg-danger-solid',
   info: 'bg-info-solid',
-  neutral: 'bg-neutral-solid'
+  neutral: 'bg-fg-subtle'
 }
 
 const TEXT_CLASS: Record<StatusTone, string> = {
