@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react'
 
 /**
- * Density applied to component previews only. The site chrome keeps the default density,
- * so the header and navigation do not shift when a reader compares densities.
+ * Density applied to the landing page and component previews. The site chrome keeps the default
+ * density so the header and navigation do not shift when a reader compares densities.
  */
 export type PreviewDensity = 'comfortable' | 'compact'
 
