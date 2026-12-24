@@ -7,6 +7,7 @@ import {
   MenuItem,
   MenuList,
   MenuPopover,
+  PactProvider,
   Pagination,
   Panel,
   PanelBody,
@@ -35,6 +36,7 @@ import {
   RiMoreLine
 } from '@remixicon/react'
 import type { ThemeMode } from '../../types/tokens'
+import { usePreviewDensity } from '../../utils/preview-density'
 import { BomDashboard } from './bom/BomDashboard'
 import { StatusText } from './bom/BomStatus'
 
@@ -548,11 +550,27 @@ function getDocumentTheme(): ThemeMode {
 
 export function LandingPage() {
   const navigate = useNavigate()
+  const density = usePreviewDensity()
   const [theme, setTheme] = useState<ThemeMode>(getDocumentTheme)
+  const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null)
 
   useEffect(() => {
     document.title = 'Pact Design — 高資訊密度設計系統'
   }, [])
+
+  useEffect(() => {
+    const host = document.createElement('div')
+    document.body.appendChild(host)
+    setPortalContainer(host)
+    return () => {
+      host.remove()
+      setPortalContainer(null)
+    }
+  }, [])
+
+  useEffect(() => {
+    portalContainer?.setAttribute('data-density', density)
+  }, [portalContainer, density])
 
   useEffect(() => {
     setTheme(getDocumentTheme())
@@ -569,74 +587,79 @@ export function LandingPage() {
   const wordmarkLogoSrc = `${import.meta.env.BASE_URL}${theme === 'dark' ? 'PD_Logo_text_dark.png' : 'PD_Logo_text_light.png'}`
 
   return (
-    <div className="w-full flex flex-col gap-2xl px-md sm:px-lg lg:px-xl py-xl lg:py-2xl">
-      <div className="w-full max-w-[84rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
-        <div className="lg:col-span-5 flex flex-col items-start gap-lg max-w-[30rem]">
-          <div className="flex flex-col items-start gap-md">
-            <img
-              src={wordmarkLogoSrc}
-              width={268}
-              height={47}
-              className="h-lg w-auto"
-              alt="Pact Design"
-            />
-            <h1 className="text-display-sm sm:text-display-md text-fg m-none">
-              用於高資訊密度介面的設計系統
-            </h1>
-            <p className="text-body-md text-fg-subtle m-none">
-              Pact Design 提供緊湊的元件尺寸、深淺兩種主題，以及支援鍵盤操作的 React 元件，用來建立資料表、管理後台與專業工具。
+    <PactProvider portalContainer={portalContainer}>
+      <div
+        data-density={density}
+        className="w-full flex flex-col gap-2xl px-md sm:px-lg lg:px-xl py-xl lg:py-2xl"
+      >
+        <div className="w-full max-w-[84rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
+          <div className="lg:col-span-5 flex flex-col items-start gap-lg max-w-[30rem]">
+            <div className="flex flex-col items-start gap-md">
+              <img
+                src={wordmarkLogoSrc}
+                width={268}
+                height={47}
+                className="h-lg w-auto"
+                alt="Pact Design"
+              />
+              <h1 className="text-display-sm sm:text-display-md text-fg m-none">
+                用於高資訊密度介面的設計系統
+              </h1>
+              <p className="text-body-md text-fg-subtle m-none">
+                Pact Design 提供緊湊的元件尺寸、深淺兩種主題，以及支援鍵盤操作的 React 元件，用來建立資料表、管理後台與專業工具。
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-xs">
+              <Button
+                variant="solid"
+                color="primary"
+                size="md"
+                onClick={() => void navigate({ to: '/introduction' })}
+              >
+                開始使用
+                <RiArrowRightLine />
+              </Button>
+              <Button
+                variant="subtle"
+                color="neutral"
+                size="md"
+                onClick={() => void navigate({ to: '/components' })}
+              >
+                瀏覽元件
+              </Button>
+            </div>
+          </div>
+
+          <div
+            aria-label="元件範例"
+            className="lg:col-span-7 rounded-sm bg-layer-2 p-xs shadow-elevation-sm grid grid-cols-1 md:grid-cols-2 gap-xs"
+          >
+            <div className="flex flex-col gap-xs min-w-0">
+              <TeamMembersCard />
+              <NotificationsCard />
+              <ServicesTableCard className="flex-1" />
+            </div>
+
+            <div className="flex flex-col gap-xs min-w-0">
+              <SignInCard />
+              <ClusterConfigCard />
+              <ReleasePolicyCard className="flex-1" />
+            </div>
+          </div>
+        </div>
+
+        <section className="w-full flex flex-col gap-md pb-2xl" aria-labelledby="bom-demo-heading">
+          <div className="flex flex-col gap-3xs">
+            <h2 id="bom-demo-heading" className="text-heading-md text-fg m-none">範例：BOM 管理</h2>
+            <p className="text-body-sm text-fg-subtle m-none">
+              以 Pact Design 元件組成的料件清單管理介面，可以直接操作。
             </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-xs">
-            <Button
-              variant="solid"
-              color="primary"
-              size="md"
-              onClick={() => void navigate({ to: '/introduction' })}
-            >
-              開始使用
-              <RiArrowRightLine />
-            </Button>
-            <Button
-              variant="subtle"
-              color="neutral"
-              size="md"
-              onClick={() => void navigate({ to: '/components' })}
-            >
-              瀏覽元件
-            </Button>
-          </div>
-        </div>
-
-        <div
-          aria-label="元件範例"
-          className="lg:col-span-7 rounded-sm bg-layer-2 p-xs shadow-elevation-sm grid grid-cols-1 md:grid-cols-2 gap-xs"
-        >
-          <div className="flex flex-col gap-xs min-w-0">
-            <TeamMembersCard />
-            <NotificationsCard />
-            <ServicesTableCard className="flex-1" />
-          </div>
-
-          <div className="flex flex-col gap-xs min-w-0">
-            <SignInCard />
-            <ClusterConfigCard />
-            <ReleasePolicyCard className="flex-1" />
-          </div>
-        </div>
+          <BomDashboard />
+        </section>
       </div>
-
-      <section className="w-full flex flex-col gap-md pb-2xl" aria-labelledby="bom-demo-heading">
-        <div className="flex flex-col gap-3xs">
-          <h2 id="bom-demo-heading" className="text-heading-md text-fg m-none">範例：BOM 管理</h2>
-          <p className="text-body-sm text-fg-subtle m-none">
-            以 Pact Design 元件組成的料件清單管理介面，可以直接操作。
-          </p>
-        </div>
-        <BomDashboard />
-      </section>
-    </div>
+    </PactProvider>
   )
 }
 

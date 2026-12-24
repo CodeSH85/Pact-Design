@@ -127,7 +127,7 @@ export function ThemeCustomizer() {
       <div className="flex flex-col gap-xs">
         <div className="flex items-center justify-between">
           <span className="text-label-xs font-medium text-fg">間距密度</span>
-          <span className="text-caption-sm text-fg-subtle">僅套用於元件範例</span>
+          <span className="text-caption-sm text-fg-subtle">套用於首頁與元件範例</span>
         </div>
         <ToggleButtonGroup
           aria-label="元件範例密度"
